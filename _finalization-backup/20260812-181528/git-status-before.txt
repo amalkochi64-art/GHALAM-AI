@@ -1,0 +1,7 @@
+﻿ D core/approval/approval-engine.ts
+ D core/database/repository/product-repository.ts
+ D core/decision-engine/decision-engine.ts
+ M core/product/repository/product-repository.ts
+ D core/sales-agent/sales-engine.ts
+ D core/sales-agent/test-sales-engine.ts
+?? _finalization-backup/

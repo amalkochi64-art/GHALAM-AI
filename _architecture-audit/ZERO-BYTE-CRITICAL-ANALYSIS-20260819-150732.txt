@@ -1,0 +1,223 @@
+GHALAM-AI ZERO-BYTE CRITICAL RESTORATION ANALYSIS
+DATE: 2026-08-19 15:07:34
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+
+
+======================================================================
+TARGET: core\database\customers.ts
+======================================================================
+CURRENT EXISTS: True
+CURRENT SIZE: 0
+IMPORTER COUNT: 7
+IMPORTER: core\ai-agent\customer-brain.ts
+    private customers: Map<string, any>;
+      this.customers = new Map();
+      this.customers.set(
+        this.customers.get(customerId)
+IMPORTER: core\customer\scoring\customer-score-engine.ts
+  export class CustomerScoreEngine{
+IMPORTER: core\customer-intelligence\memory\customer-memory.ts
+      private customers: CustomerProfile[] = [];
+          this.customers.push(customer);
+          return this.customers.find(
+          return this.customers;
+          this.customers=[];
+IMPORTER: core\customer-intelligence\scoring\customer-scoring.ts
+  export class CustomerScoring {
+IMPORTER: core\customer-intelligence\service\customer-service.ts
+  export class CustomerService {
+IMPORTER: core\customer-intelligence\test-customer-intelligence.ts
+      "ALL CUSTOMERS:",
+IMPORTER: core\database\repository\customer-repository.ts
+  private customers:Customer[]=[];
+  this.customers.push(customer);
+  return this.customers.find(
+  return this.customers;
+  core\database\customers.ts | SIZE=0
+HEAD SHA: e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+HEAD SIZE: 0
+TOTAL HISTORICAL BLOBS: 5
+NON-EMPTY HISTORICAL BLOBS: 4
+HISTORICAL BLOB: 19643f5c05bf10ffae26c4cdf11f4a8844781b01 | SIZE=489
+040000 tree 82eee071be66704c4e60a5c6211c003dfc1ff3d6	ai-agent
+040000 tree cded7bbafd186c84016d14676b32af0402e2bbc9	audit
+040000 tree bb90e08614303c108259667c4f6196fde8445840	authentication
+040000 tree 004db3c2946567a7a9194e307e3026abd858fade	backup
+040000 tree b67e8e262ebe00fa34c735d9dbb636a0c0a4030e	customer-intelligence
+040000 tree a12f5966d9a45970e2529188ce704bc106844a75	database
+040000 tree 2352c3e99731f2ed650bcf4adba2974e43ba8172	finance
+040000 tree fba061314a367af2d14b7a377dd27f69b344b430	industry-engine
+040000 tree 9f4390d48f82b30d7398d0f9a8b68d67e1ec3b65	permissions
+040000 tree 276743b637ecb54d7523f9d8da957f07c57adaf9	sales-agent
+040000 tree bcf2996f2da8d617d7782a232c5de2ce41534da7	video-agent
+040000 tree 4a4dd9dd6d6181130e860323f89c052d232be3ad	vision-ai
+040000 tree 6c1291edebe9677885b0d9541c65d9d36584d8f2	voice-engine
+----- HISTORICAL CONTENT END -----
+HISTORICAL BLOB: fec25e483e06a5d8d6a764a875b18e892c3f200b | SIZE=416
+100644 blob e13df9a49d854a9a3f4d1aa1f7bc9c290f198b52	.env.example
+100644 blob 48627097c7c849f6a9d3db55a6c42f21ef231146	.gitignore
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	README.md
+040000 tree 5d0636b5d25791d0cc7dc1d980946d6f323e86b4	agents
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	app.ts
+040000 tree d28f9bc94111a38fa8d068635906af26a2ce60db	apps
+040000 tree 19643f5c05bf10ffae26c4cdf11f4a8844781b01	core
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	docker-compose.yml
+100644 blob 723e12064fa8434a9199e1692cf1a4f960a02bca	package-lock.json
+100644 blob 35fff29132ad6a936b3ecb22cb24959456e5f129	package.json
+100644 blob 57e415c6b1b948076b2930cd1e3b886c3904012a	tsconfig.json
+----- HISTORICAL CONTENT END -----
+HISTORICAL BLOB: a12f5966d9a45970e2529188ce704bc106844a75 | SIZE=261
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	customers.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	logs.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	orders.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	prices.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	products.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	schema.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	users.ts
+----- HISTORICAL CONTENT END -----
+HISTORICAL BLOB: e52ecff676a61a327a19664055c991e47ae2ff81 | SIZE=249
+tree fec25e483e06a5d8d6a764a875b18e892c3f200b
+parent f76447bb9db3210bed90c56356b1b16bcf2c3478
+author Ayob <[REDACTED]> 1782562797 -0400
+committer Ayob <[REDACTED]> 1782562797 -0400
+
+Initialize GHALAM AI core architecture
+----- HISTORICAL CONTENT END -----
+HISTORY COMMITS: 2
+  e52ecff676a61a327a19664055c991e47ae2ff81|2026-06-27 08:19:57 -0400|Initialize GHALAM AI core architecture
+  41ad66e705eb1ca8061ac6d24913664a0dad3774|2026-06-26 09:49:06 -0400|GHALAM-AI v1.0 foundation setup
+
+INTERIM ASSESSMENT: ACTIVE_DEPENDENCY_WITH_HISTORICAL_IMPLEMENTATION
+
+======================================================================
+TARGET: core\database\products.ts
+======================================================================
+CURRENT EXISTS: True
+CURRENT SIZE: 0
+IMPORTER COUNT: 18
+IMPORTER: agents\sales-agent\execution\sales-executor.ts
+  const products = searchProduct(input.message);
+  products,
+  products.length > 0
+  ${products[0].name}
+  ${products[0].price.toLocaleString()} طھظˆظ…ط§ظ†
+  ${products[0].features
+  ${products[0].stock} ط¹ط¯ط¯
+IMPORTER: core\knowledge-base\knowledge-engine.ts
+  import { Products } from "./product-kb";
+    getProducts() {
+      return Products;
+IMPORTER: core\knowledge-base\product-kb.ts
+  export const Products: Product[] = [];
+IMPORTER: core\product\brain\product-brain.ts
+  recommend(products:Product[]){
+  return this.recommendation.recommend(products);
+IMPORTER: core\product\inventory\models\stock-status.ts
+  import { ProductSearchEngine } from "../../search/product-search-engine";
+IMPORTER: core\product\product-database.ts
+  export const products: Product[] = [
+    return products.filter(product =>
+IMPORTER: core\product\ranking\product-ranking-engine.ts
+      rank(products:Product[]){
+          return products.sort(
+IMPORTER: core\product\recommendation\product-recommendation-engine.ts
+  recommend(products:Product[]){
+  return products
+IMPORTER: core\product\repository\product-repository.ts
+    private products: Product[] = [];
+      this.products.push(product);
+      return [...this.products];
+      return this.products.find(
+      return this.products.filter(
+      const originalLength = this.products.length;
+      this.products = this.products.filter(
+      return this.products.length < originalLength;
+IMPORTER: core\product\search\product-search-engine.ts
+  export class ProductSearchEngine {
+IMPORTER: core\product\service\product-service.ts
+  export class ProductService {
+      getProducts(){
+      searchProducts(keyword:string){
+IMPORTER: core\rag\context\sales-context.ts
+  products:any[];
+IMPORTER: core\rag\loader\knowledge-loader.ts
+  loadProducts(){
+IMPORTER: core\rag\service\rag-service.ts
+          const products =
+              products,
+                  products
+IMPORTER: core\sales\offer\offer-engine.ts
+  products:string[];
+IMPORTER: integration-test.ts
+          products:[
+IMPORTER: product-test.ts
+  import { ProductService } from "./core/product/service/product-service";
+  const service = new ProductService();
+  console.log(service.getProducts());
+      service.searchProducts("chair")
+IMPORTER: rag-service-test.ts
+  loader.loadProducts();
+  core\database\products.ts | SIZE=0
+HEAD SHA: e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+HEAD SIZE: 0
+TOTAL HISTORICAL BLOBS: 5
+NON-EMPTY HISTORICAL BLOBS: 4
+HISTORICAL BLOB: 19643f5c05bf10ffae26c4cdf11f4a8844781b01 | SIZE=489
+040000 tree 82eee071be66704c4e60a5c6211c003dfc1ff3d6	ai-agent
+040000 tree cded7bbafd186c84016d14676b32af0402e2bbc9	audit
+040000 tree bb90e08614303c108259667c4f6196fde8445840	authentication
+040000 tree 004db3c2946567a7a9194e307e3026abd858fade	backup
+040000 tree b67e8e262ebe00fa34c735d9dbb636a0c0a4030e	customer-intelligence
+040000 tree a12f5966d9a45970e2529188ce704bc106844a75	database
+040000 tree 2352c3e99731f2ed650bcf4adba2974e43ba8172	finance
+040000 tree fba061314a367af2d14b7a377dd27f69b344b430	industry-engine
+040000 tree 9f4390d48f82b30d7398d0f9a8b68d67e1ec3b65	permissions
+040000 tree 276743b637ecb54d7523f9d8da957f07c57adaf9	sales-agent
+040000 tree bcf2996f2da8d617d7782a232c5de2ce41534da7	video-agent
+040000 tree 4a4dd9dd6d6181130e860323f89c052d232be3ad	vision-ai
+040000 tree 6c1291edebe9677885b0d9541c65d9d36584d8f2	voice-engine
+----- HISTORICAL CONTENT END -----
+HISTORICAL BLOB: fec25e483e06a5d8d6a764a875b18e892c3f200b | SIZE=416
+100644 blob e13df9a49d854a9a3f4d1aa1f7bc9c290f198b52	.env.example
+100644 blob 48627097c7c849f6a9d3db55a6c42f21ef231146	.gitignore
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	README.md
+040000 tree 5d0636b5d25791d0cc7dc1d980946d6f323e86b4	agents
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	app.ts
+040000 tree d28f9bc94111a38fa8d068635906af26a2ce60db	apps
+040000 tree 19643f5c05bf10ffae26c4cdf11f4a8844781b01	core
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	docker-compose.yml
+100644 blob 723e12064fa8434a9199e1692cf1a4f960a02bca	package-lock.json
+100644 blob 35fff29132ad6a936b3ecb22cb24959456e5f129	package.json
+100644 blob 57e415c6b1b948076b2930cd1e3b886c3904012a	tsconfig.json
+----- HISTORICAL CONTENT END -----
+HISTORICAL BLOB: a12f5966d9a45970e2529188ce704bc106844a75 | SIZE=261
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	customers.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	logs.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	orders.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	prices.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	products.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	schema.ts
+100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	users.ts
+----- HISTORICAL CONTENT END -----
+HISTORICAL BLOB: e52ecff676a61a327a19664055c991e47ae2ff81 | SIZE=249
+tree fec25e483e06a5d8d6a764a875b18e892c3f200b
+parent f76447bb9db3210bed90c56356b1b16bcf2c3478
+author Ayob <[REDACTED]> 1782562797 -0400
+committer Ayob <[REDACTED]> 1782562797 -0400
+
+Initialize GHALAM AI core architecture
+----- HISTORICAL CONTENT END -----
+HISTORY COMMITS: 2
+  e52ecff676a61a327a19664055c991e47ae2ff81|2026-06-27 08:19:57 -0400|Initialize GHALAM AI core architecture
+  41ad66e705eb1ca8061ac6d24913664a0dad3774|2026-06-26 09:49:06 -0400|GHALAM-AI v1.0 foundation setup
+
+INTERIM ASSESSMENT: ACTIVE_DEPENDENCY_WITH_HISTORICAL_IMPLEMENTATION
+
+======================================================================
+SAFETY
+======================================================================
+SOURCE MODIFIED: NO
+SOURCE DELETED: NO
+SOURCE RESTORED: NO
+AUDIT MODE: READ-ONLY

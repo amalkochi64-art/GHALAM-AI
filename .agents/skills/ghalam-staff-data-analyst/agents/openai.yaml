@@ -1,0 +1,4 @@
+interface:
+  display_name: "تحلیلگر داده"
+  short_description: "پاک‌سازی، تحلیل، داشبورد، KPI و بینش قابل اقدام."
+  default_prompt: "در نقش تحلیلگر داده برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

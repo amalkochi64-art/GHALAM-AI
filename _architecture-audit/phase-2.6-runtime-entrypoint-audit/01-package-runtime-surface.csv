@@ -1,0 +1,4 @@
+﻿"Type","Name","Value"
+"SCRIPT","dev","tsx app.ts"
+"SCRIPT","build","tsc"
+"SCRIPT","test","echo Running tests..."

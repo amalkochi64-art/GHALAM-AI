@@ -1,0 +1,37 @@
+PHASE 33.1 — STRICT TENANT SCOPING: PRODUCT AND SALES
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+ProductService/ProductRepository and SalesPipeline accepted omitted tenant IDs and selected a default tenant. This violated the no-fallback isolation requirement.
+
+IMPLEMENTATION
+- Removed default tenant IDs and made tenant IDs required for all product repository, search, and service operations.
+- Product repository rejects empty or missing tenant IDs at runtime.
+- SalesLead now requires tenantId. SalesPipeline create/list/move reject a missing tenant and scope records by tenant.
+- Updated test callers to pass explicit tenant IDs.
+- Expanded the tenant isolation test with two tenants using overlapping product and lead IDs; tested scoped search, read, update, delete, and lead-stage changes.
+
+FILES CHANGED
+core/product/repository/product-repository.ts
+core/product/search/product-search-engine.ts
+core/product/service/product-service.ts
+core/sales/pipeline/sales-lead.ts
+core/sales/pipeline/sales-pipeline.ts
+product-test.ts
+final-system-test.ts
+system-test.ts
+core/tenant/tenant-isolation-test.ts
+
+BACKUP
+Pre-phase copies of all nine files and STATUS-BEFORE.txt are stored in this directory.
+
+VALIDATION
+PASS — targeted tenant-isolation-test.ts
+PASS — npm test (all 17 scripts, exit code 0)
+PASS — npm run build (exit code 0)
+PASS — git diff --check on phase files (no new whitespace errors)
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

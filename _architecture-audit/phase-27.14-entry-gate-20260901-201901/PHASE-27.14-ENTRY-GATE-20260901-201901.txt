@@ -1,0 +1,189 @@
+﻿GHALAM-AI - PHASE 27.14 ENTRY / PRE-FLIGHT AUDIT
+ROOT: C:\ayob\Projects\GHALAM-AI
+STAMP: 20260901-201901
+MODE: READ ONLY
+
+PASS : REQUIRED FILE VALID: C:\ayob\Projects\GHALAM-AI\package.json
+PASS : REQUIRED FILE VALID: C:\ayob\Projects\GHALAM-AI\apps\api\src\server.ts
+PASS : REQUIRED FILE VALID: C:\ayob\Projects\GHALAM-AI\apps\api\src\app.ts
+PASS : REQUIRED FILE VALID: C:\ayob\Projects\GHALAM-AI\apps\api\src\core-adapter.ts
+PASS : REQUIRED FILE VALID: C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts
+PASS : PACKAGE.JSON PARSE
+PASS : DEV CONTRACT = tsx apps/api/src/server.ts
+PASS : TEST SCRIPT PRESENT
+PASS : BUILD SCRIPT PRESENT
+CURRENT PACKAGE SHA256: FA63391DA771D4E3549B31D070F8C3425115111372F34AFAC276A6896FDED9F7
+PASS : SERVER -> APP
+PASS : SERVER HTTP LISTENER
+PASS : APP -> CORE-ADAPTER
+PASS : CORE-ADAPTER -> AI-KERNEL
+PASS : CORE-ADAPTER -> KERNEL.RUN
+PASS : AI-KERNEL -> AI-ORCHESTRATOR
+PASS : AI-KERNEL -> AI-BRAIN
+PASS : ROOT app.ts EXISTS BUT IS NOT HTTP OWNER
+PASS : ROOT app.ts NOT TARGETED BY DEV CONTRACT
+PASS : DIST ARTIFACT VALID: C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\server.js
+PASS : DIST ARTIFACT VALID: C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\app.js
+PASS : DIST ARTIFACT VALID: C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\core-adapter.js
+PASS : DIST ARTIFACT VALID: C:\ayob\Projects\GHALAM-AI\dist\core\kernel\ai-kernel.js
+PASS : TYPECHECK
+PASS : BUILD
+PASS : FINAL SYSTEM TEST
+GIT BRANCH: rag-engine-v1
+WARN : GIT WORKTREE MODIFIED
+GIT STATUS:
+   M agents/sales-agent/execution/sales-executor.ts
+   M apps/api/src/app.ts
+   D core/ai-agent/conversation-engine.ts
+   D core/ai-agent/industry-selector.ts
+   D core/approval/approval-engine.ts
+   D core/audit/audit-log.ts
+   D core/authentication/owner-auth.ts
+   D core/authentication/security-levels.ts
+   D core/backup/backup-engine.ts
+   D core/backup/backup-policy.ts
+   M core/brain/ai-brain.ts
+   M core/container/service-container.ts
+   M core/container/v2/application-container.ts
+   D core/customer-intelligence/behavior-analysis.ts
+   D core/customer-intelligence/customer-memory.ts
+   D core/customer-intelligence/customer-scoring.ts
+   D core/customer-intelligence/preference-engine.ts
+   M core/customer-intelligence/service/customer-service.ts
+   M core/customer-intelligence/test-customer-intelligence.ts
+   D core/database/customers.ts
+   D core/database/logs.ts
+   D core/database/orders.ts
+   D core/database/prices.ts
+   D core/database/products.ts
+   D core/database/repository/product-repository.ts
+   D core/database/schema.ts
+   D core/database/users.ts
+   D core/decision-engine/decision-engine.ts
+   D core/finance/asset-engine.ts
+   D core/finance/bank/bank-api.ts
+   D core/finance/bank/bank-connector.ts
+   D core/finance/bank/sms-reader.ts
+   D core/finance/bank/transaction-sync.ts
+   D core/finance/financial-engine.ts
+   D core/finance/matching/amount-check.ts
+   D core/finance/matching/time-check.ts
+   D core/finance/matching/tracking-check.ts
+   D core/finance/matching/transaction-matcher.ts
+   D core/finance/payment-engine.ts
+   D core/finance/receipt/fraud-detector.ts
+   D core/finance/receipt/ocr-engine.ts
+   D core/finance/receipt/receipt-reader.ts
+   D core/finance/receipt/receipt-validator.ts
+   D core/finance/reports/finance-report.ts
+   D core/finance/transaction-engine.ts
+   D core/finance/wallet-engine.ts
+   D core/industry-engine/bank-mode.ts
+   D core/industry-engine/gold-mode.ts
+   D core/industry-engine/government-mode.ts
+   D core/industry-engine/shop-mode.ts
+   M core/kernel/ai-kernel.ts
+   M core/knowledge-base/knowledge-engine.ts
+   M core/knowledge-base/product-kb.ts
+   D core/memory/memory-service.ts
+   D core/memory/models/memory-document.ts
+   D core/memory/repository/memory-repository.ts
+   D core/memory/vector/vector-engine.ts
+   M core/orchestrator/ai-orchestrator.ts
+   D core/permissions/access-control.ts
+   D core/permissions/permissions.ts
+   D core/permissions/roles.ts
+   D core/product/analytics/product-analytics.ts
+   D core/product/analytics/product-metrics-service.ts
+   M core/product/brain/product-brain.ts
+   M core/product/filter/product-filter-engine.ts
+   D core/product/intelligence/models/product-score.ts
+   D core/product/intelligence/product-intelligence-engine.ts
+   M core/product/intelligence/services/product-analysis-service.ts
+   D core/product/inventory/models/inventory-model.ts
+   M core/product/inventory/models/stock-status.ts
+   D core/product/knowledge/product-knowledge-engine.ts
+   M core/product/models/product-model.ts
+   D core/product/pricing/models/price-rule.ts
+   D core/product/pricing/models/pricing-model.ts
+   D core/product/product-database.ts
+   D core/product/product-service.ts
+   M core/product/ranking/product-ranking-engine.ts
+   D core/product/ranking/ranking-engine-service.ts
+   M core/product/recommendation/product-recommendation-engine.ts
+   D core/product/recommendation/recommendation-service.ts
+   M core/product/repository/product-repository.ts
+   M core/product/search/product-search-engine.ts
+   M core/product/service/product-service.ts
+   D core/product/tests/product-engine-test.ts
+   M core/rag/context/sales-context.ts
+   M core/rag/loader/knowledge-loader.ts
+   M core/rag/service/rag-service.ts
+   D core/sales-agent/negotiation-engine.ts
+   D core/sales-agent/offer-engine.ts
+   D core/sales-agent/sales-engine.ts
+   M core/sales-agent/test-sales-engine.ts
+   M core/sales/offer/offer-engine.ts
+   D core/video-agent/camera-analysis.ts
+   D core/video-agent/video-call.ts
+   D core/vision-ai/image-analyzer.ts
+   D core/voice-engine/speech-to-text.ts
+   D core/voice-engine/text-to-speech.ts
+   D core/voice-engine/voice-call-manager.ts
+   M integration-test.ts
+   M package.json
+   M product-test.ts
+   M rag-service-test.ts
+   M system-test.ts
+   M tsconfig.json
+  ?? _architecture-audit/
+  ?? _architecture-backup/
+  ?? _finalization-backup/
+  ?? apps/api/src/core-adapter.ts
+  ?? final-system-test.ts
+WARN : EXISTING PHASE 27.14-NAMED ARTIFACTS FOUND
+  C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.14-entry-gate-20260901-201901\build.stderr.txt
+  C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.14-entry-gate-20260901-201901\build.stdout.txt
+  C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.14-entry-gate-20260901-201901\system-test.stderr.txt
+  C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.14-entry-gate-20260901-201901\system-test.stdout.txt
+  C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.14-entry-gate-20260901-201901\typecheck.stderr.txt
+  C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.14-entry-gate-20260901-201901\typecheck.stdout.txt
+PASS : LATEST R4 DIRECTORY FOUND: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.13-r4-forensic-gate-20260901-201653
+PASS : R4 REPORT FILES FOUND: 1
+SHA256 | package.json | FA63391DA771D4E3549B31D070F8C3425115111372F34AFAC276A6896FDED9F7
+SHA256 | apps\api\src\server.ts | C9B52CC258411F6505C6CACD42DB465DAB5EABFF85E1B1D4017120E8018D45F7
+SHA256 | apps\api\src\app.ts | 51109FA481351CE7385F12DD9689716F0DAE2FA6AC2EF789661B895D8B62F02C
+SHA256 | apps\api\src\core-adapter.ts | 94EFA3CE4606D095A0C2DF027812E31F70DC2692220B911C38D08FF829189422
+SHA256 | core\kernel\ai-kernel.ts | EC3C012CF8AB8491DBC393907B996A5F7F69F7032BE59A67E50B85B7FF1405E3
+PROHIBITED WITHOUT EXPLICIT 27.14 AUTHORIZATION:
+  - package.json DEV CONTRACT
+  - apps/api/src/server.ts HTTP ownership
+  - apps/api/src/app.ts canonical Express ownership
+  - apps/api/src/core-adapter.ts API/core boundary
+  - core/kernel/ai-kernel.ts kernel boundary
+  - root app.ts restoration as HTTP owner
+  - deletion of legacy files based only on filename
+  - unrelated refactoring
+  - Phase 27.14 execution from this audit
+PASS : R3 CANONICAL BASELINE LOCKED FOR ENTRY REVIEW
+
+R3 FORENSIC STATE : VERIFIED
+PACKAGE STATE     : VALID
+DEV CONTRACT      : CANONICAL
+HTTP CHAIN        : VERIFIED
+TYPECHECK         : PASS
+BUILD             : PASS
+SYSTEM TEST       : PASS
+DIST BASELINE     : VALID
+CANONICAL HASHES  : RECORDED
+GIT BASELINE      : RECORDED
+
+VERDICT : PHASE_27.14_ENTRY_READY
+
+IMPORTANT:
+This command performs PRE-FLIGHT ONLY.
+It does NOT execute Phase 27.14.
+It does NOT modify source files.
+It does NOT modify package.json.
+It does NOT modify Git.
+

@@ -1,0 +1,82 @@
+﻿GHALAM-AI ZERO-BYTE ARCHITECTURE DECISION AUDIT V2
+DATE: 2026-08-19 09:32:52
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+ACTIVE TS/TSX: 164
+NON-ZERO: 113
+ZERO-BYTE: 51
+
+CLASSIFICATION SUMMARY
+----------------------
+CORE-PLACEHOLDER-CANDIDATE     : 41
+PATH-CANDIDATE                 : 2
+UNREFERENCED                   : 8
+
+GIT STATE SUMMARY
+-----------------
+NOT-IN-GIT-STATUS              : 51
+
+DETAILED RESULTS
+----------------
+CORE-PLACEHOLDER-CANDIDATE | core\audit\audit-log.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\authentication\owner-auth.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\authentication\security-levels.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\backup\backup-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\backup\backup-policy.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\logs.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\orders.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\prices.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\schema.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\users.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\asset-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\bank\bank-api.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\bank\bank-connector.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\bank\sms-reader.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\bank\transaction-sync.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\financial-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\matching\amount-check.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\matching\time-check.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\matching\tracking-check.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\matching\transaction-matcher.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\payment-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\receipt\fraud-detector.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\receipt\ocr-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\receipt\receipt-reader.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\receipt\receipt-validator.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\reports\finance-report.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\transaction-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\wallet-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\industry-engine\bank-mode.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\industry-engine\gold-mode.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\industry-engine\government-mode.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\industry-engine\shop-mode.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\permissions\access-control.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\permissions\permissions.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\permissions\roles.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\video-agent\camera-analysis.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\video-agent\video-call.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\vision-ai\image-analyzer.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\voice-engine\speech-to-text.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\voice-engine\text-to-speech.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+CORE-PLACEHOLDER-CANDIDATE | core\voice-engine\voice-call-manager.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+PATH-CANDIDATE | core\database\customers.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=2 | NAME=4
+  PATH CANDIDATES: core/customer-intelligence/scoring/customer-scoring.ts | core/customer-intelligence/test-customer-intelligence.ts
+  NAME REFERENCES: core/customer-intelligence/memory/customer-memory.ts | core/customer-intelligence/test-customer-intelligence.ts | core/database/repository/customer-repository.ts | core/ai-agent/customer-brain.ts
+PATH-CANDIDATE | core\database\products.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=8 | NAME=12
+  PATH CANDIDATES: core/rag/loader/knowledge-loader.ts | core/product/product-database.ts | core/product/inventory/models/stock-status.ts | core/rag/service/rag-service.ts | rag-service-test.ts | product-test.ts | integration-test.ts | agents/sales-agent/execution/sales-executor.ts
+  NAME REFERENCES: core/product/product-database.ts | core/rag/service/rag-service.ts | core/sales/offer/offer-engine.ts | core/knowledge-base/knowledge-engine.ts | core/product/ranking/product-ranking-engine.ts | core/rag/context/sales-context.ts | core/product/repository/product-repository.ts | core/product/brain/product-brain.ts | integration-test.ts | core/knowledge-base/product-kb.ts | core/product/recommendation/product-recommendation-engine.ts | agents/sales-agent/execution/sales-executor.ts
+UNREFERENCED | core\ai-agent\conversation-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+UNREFERENCED | core\ai-agent\industry-selector.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+UNREFERENCED | core\customer-intelligence\behavior-analysis.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+UNREFERENCED | core\customer-intelligence\preference-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+UNREFERENCED | core\product\inventory\models\inventory-model.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+UNREFERENCED | core\product\pricing\models\pricing-model.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+UNREFERENCED | core\product\tests\product-engine-test.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+UNREFERENCED | core\sales-agent\negotiation-engine.ts | GIT=NOT-IN-GIT-STATUS | IMPORTERS=0 | PATH=0 | NAME=0
+
+SAFETY
+------
+SOURCE MODIFIED: NO
+SOURCE DELETED: NO
+SOURCE RESTORED: NO
+AUDIT MODE: READ-ONLY

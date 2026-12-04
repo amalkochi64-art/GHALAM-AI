@@ -1,28 +1,25 @@
-import { AIOrchestrator } from "./core/orchestrator/ai-orchestrator";
+import { createTenantContext } from "./core/tenant/tenant-context";
+import { AIKernel } from "./core/kernel/ai-kernel";
 
 
-console.log(
-"🚀 GHALAM AI CORE ONLINE"
-);
+const kernel = new AIKernel();
 
 
-const ai = new AIOrchestrator();
 
+async function run(): Promise<void> {
+const result = await kernel.run({
+tenantId:"GHALAM-001",
+tenantContext:createTenantContext("GHALAM-001","001"),
+userId:"001",
 
-async function main(){
-
-const result = await ai.process({
-
- userId:"001",
-
- message:"قیمت صندلی مدیریتی چنده؟"
+    message:
+    "قیمت صندلی مدیریتی چنده؟"
 
 });
 
 
-console.log(result);
 
+console.log(result);
 }
 
-
-main();
+void run().catch(error => { console.error(error); process.exitCode = 1; });

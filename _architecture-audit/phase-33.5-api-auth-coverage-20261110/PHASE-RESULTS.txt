@@ -1,0 +1,22 @@
+PHASE 33.5 — API AUTHENTICATION AND TENANT BOUNDARY COVERAGE
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+JWT validation and API tenant checks had no automated regression coverage. Request data included identity-like fields that must never override JWT-derived user/tenant ownership.
+
+IMPLEMENTATION
+- Added JWT unit coverage for valid, expired, wrong-audience, unsigned, tampered, malformed tokens, and weak/placeholder secrets.
+- Added API integration coverage for health, unauthenticated requests, cross-tenant denial, and a valid offer request containing spoofed tenant/customer fields.
+- Added both checks to the root npm test chain.
+
+VALIDATION
+PASS — JWT unit test
+PASS — API auth integration test (executed with approved loopback access after sandbox EACCES)
+PASS — npm test (all prior scripts, JWT unit test, and API auth integration test; exit code 0, with approved loopback access).
+PASS — npm run build (exit code 0)
+PASS — git diff --check shows no phase-introduced whitespace errors; existing unrelated EOF blank-line warnings remain.
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

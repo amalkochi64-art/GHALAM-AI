@@ -1,0 +1,113 @@
+﻿ agents/sales-agent/execution/sales-executor.ts     | 137 +++++++++++----
+ apps/api/src/app.ts                                |  50 +++++-
+ core/ai-agent/conversation-engine.ts               |   0
+ core/ai-agent/industry-selector.ts                 |   0
+ core/approval/approval-engine.ts                   |  57 -------
+ core/approval/approval-service.ts                  | 108 ------------
+ core/audit/audit-log.ts                            |   0
+ core/authentication/owner-auth.ts                  |   0
+ core/authentication/security-levels.ts             |   0
+ core/backup/backup-engine.ts                       |   0
+ core/backup/backup-policy.ts                       |   0
+ core/brain/ai-brain.ts                             |  32 ++--
+ core/container/service-container.ts                |   1 +
+ core/container/v2/application-container.ts         |  20 ++-
+ core/customer-intelligence/behavior-analysis.ts    |   0
+ core/customer-intelligence/customer-memory.ts      |   0
+ core/customer-intelligence/customer-scoring.ts     |   0
+ core/customer-intelligence/preference-engine.ts    |   0
+ .../service/customer-service.ts                    |   7 +-
+ .../test-customer-intelligence.ts                  |   6 +-
+ core/customer/memory/storage/customer-memory.ts    |  15 --
+ core/customer/profile/customer-profile.ts          |  17 --
+ core/database/customers.ts                         |   0
+ core/database/logs.ts                              |   0
+ core/database/orders.ts                            |   0
+ core/database/prices.ts                            |   0
+ core/database/products.ts                          |   0
+ core/database/repository/product-repository.ts     |  49 ------
+ core/database/schema.ts                            |   0
+ core/database/users.ts                             |   0
+ core/decision-engine/decision-engine.ts            |  46 -----
+ core/finance/asset-engine.ts                       |   0
+ core/finance/bank/bank-api.ts                      |   0
+ core/finance/bank/bank-connector.ts                |   0
+ core/finance/bank/sms-reader.ts                    |   0
+ core/finance/bank/transaction-sync.ts              |   0
+ core/finance/financial-engine.ts                   |   0
+ core/finance/matching/amount-check.ts              |   0
+ core/finance/matching/time-check.ts                |   0
+ core/finance/matching/tracking-check.ts            |   0
+ core/finance/matching/transaction-matcher.ts       |   0
+ core/finance/payment-engine.ts                     |   0
+ core/finance/receipt/fraud-detector.ts             |   0
+ core/finance/receipt/ocr-engine.ts                 |   0
+ core/finance/receipt/receipt-reader.ts             |   0
+ core/finance/receipt/receipt-validator.ts          |   0
+ core/finance/reports/finance-report.ts             |   0
+ core/finance/transaction-engine.ts                 |   0
+ core/finance/wallet-engine.ts                      |   0
+ core/industry-engine/bank-mode.ts                  |   0
+ core/industry-engine/gold-mode.ts                  |   0
+ core/industry-engine/government-mode.ts            |   0
+ core/industry-engine/shop-mode.ts                  |   0
+ core/kernel/ai-kernel.ts                           | 104 ++++++++++--
+ core/knowledge-base/faq-kb.ts                      |  10 --
+ core/knowledge-base/knowledge-engine.ts            |  22 ---
+ core/knowledge-base/pricing-kb.ts                  |   4 -
+ core/knowledge-base/product-kb.ts                  |   9 -
+ core/knowledge-base/sales-kb.ts                    |   7 -
+ core/memory/memory-service.ts                      |   0
+ core/memory/models/memory-document.ts              |   0
+ core/memory/repository/memory-repository.ts        |   0
+ core/memory/vector/vector-engine.ts                |   0
+ core/orchestrator/ai-orchestrator.ts               | 135 ++++++++++-----
+ core/permissions/access-control.ts                 |   0
+ core/permissions/permissions.ts                    |   0
+ core/permissions/roles.ts                          |   0
+ core/product/analytics/product-analytics.ts        |   0
+ core/product/analytics/product-metrics-service.ts  |   0
+ core/product/brain/product-brain.ts                |   4 +-
+ core/product/filter/product-filter-engine.ts       | 155 +++++++++++++++++
+ core/product/intelligence/models/product-score.ts  |   0
+ .../intelligence/product-intelligence-engine.ts    |   0
+ .../services/product-analysis-service.ts           |   1 +
+ core/product/inventory/models/inventory-model.ts   |   0
+ core/product/inventory/models/stock-status.ts      |   4 +-
+ core/product/knowledge/product-knowledge-engine.ts |   0
+ core/product/models/product-model.ts               |  35 ++--
+ core/product/pricing/models/price-rule.ts          |   0
+ core/product/pricing/models/pricing-model.ts       |   0
+ core/product/product-database.ts                   |  46 -----
+ core/product/product-service.ts                    |   0
+ core/product/ranking/product-ranking-engine.ts     |  17 +-
+ core/product/ranking/ranking-engine-service.ts     |   0
+ .../product-recommendation-engine.ts               |  22 +--
+ .../recommendation/recommendation-service.ts       |   0
+ core/product/repository/product-repository.ts      | 187 ++++++++++-----------
+ core/product/search/product-search-engine.ts       |  19 +--
+ core/product/service/product-service.ts            |  49 +++++-
+ core/product/tests/product-engine-test.ts          |   0
+ core/rag/context/sales-context.ts                  |   1 +
+ core/rag/loader/knowledge-loader.ts                |   6 +-
+ core/rag/service/rag-service.ts                    |   4 +-
+ core/runtime/ghalam-runtime.ts                     |  10 +-
+ core/sales-agent/customer-profile.ts               |   5 -
+ core/sales-agent/negotiation-engine.ts             |   0
+ core/sales-agent/offer-engine.ts                   |   0
+ core/sales-agent/sales-engine.ts                   |  90 ----------
+ core/sales-agent/test-sales-engine.ts              |  55 ++----
+ core/sales/offer/offer-engine.ts                   |   1 +
+ core/video-agent/camera-analysis.ts                |   0
+ core/video-agent/video-call.ts                     |   0
+ core/vision-ai/image-analyzer.ts                   |   0
+ core/voice-engine/speech-to-text.ts                |   0
+ core/voice-engine/text-to-speech.ts                |   0
+ core/voice-engine/voice-call-manager.ts            |   0
+ integration-test.ts                                |   2 +-
+ package.json                                       |  39 ++---
+ product-test.ts                                    |  26 +--
+ rag-service-test.ts                                |   5 +-
+ system-test.ts                                     |   5 +-
+ tsconfig.json                                      |  42 ++---
+ 112 files changed, 785 insertions(+), 881 deletions(-)

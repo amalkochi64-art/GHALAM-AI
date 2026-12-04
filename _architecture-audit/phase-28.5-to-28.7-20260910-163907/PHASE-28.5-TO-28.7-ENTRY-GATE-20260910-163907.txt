@@ -1,0 +1,191 @@
+
+==============================================================================================================
+[STEP 01] BASELINE LOCK
+==============================================================================================================
+ROOT = C:\ayob\Projects\GHALAM-AI
+BRANCH = rag-engine-v1
+HEAD = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+PASS | BRANCH
+PASS | HEAD
+
+==============================================================================================================
+[STEP 02] PHASE 28.5 HARD GATE RECONFIRMATION
+==============================================================================================================
+PASS | CANONICAL | .\core\product\models\product-model.ts
+PASS | CANONICAL | .\core\product\repository\product-repository.ts
+PASS | CANONICAL | .\core\product\search\product-search-engine.ts
+PASS | CANONICAL | .\core\product\filter\product-filter-engine.ts
+PASS | CANONICAL | .\core\product\ranking\product-ranking-engine.ts
+PASS | CANONICAL | .\core\product\recommendation\product-recommendation-engine.ts
+PASS | CANONICAL | .\core\product\service\product-service.ts
+PASS | LEGACY ABSENT | .\core\database\products.ts
+PASS | LEGACY ABSENT | .\core\database\repository\product-repository.ts
+PASS | LEGACY ABSENT | .\core\knowledge-base\product-kb.ts
+PASS | LEGACY ABSENT | .\core\product\product-database.ts
+PASS | LEGACY ABSENT | .\core\product\product-service.ts
+PASS | LEGACY ABSENT | .\core\product\recommendation\recommendation-service.ts
+PASS | LEGACY ABSENT | .\core\product\ranking\ranking-engine-service.ts
+
+==============================================================================================================
+[STEP 03] FINAL-SYSTEM-TEST ENCODING CLASSIFICATION
+==============================================================================================================
+MOJIBAKE_SIGNATURE_COUNT = 33
+WARNING | POSSIBLE UTF-8 MOJIBAKE CONFIRMED BY SIGNATURE
+MOJIBAKE_SAMPLE_1 = ew AIBrain();
+
+const brainResult = brain.process(
+    "GHALAM-001",
+    "customer-001",
+    "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+    brainResult !== un
+MOJIBAKE_SAMPLE_2 = n();
+
+const brainResult = brain.process(
+    "GHALAM-001",
+    "customer-001",
+    "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+    brainResult !== undefined,
+MOJIBAKE_SAMPLE_3 = nst brainResult = brain.process(
+    "GHALAM-001",
+    "customer-001",
+    "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+    brainResult !== undefined,
+    "AI B
+MOJIBAKE_SAMPLE_4 = t = brain.process(
+    "GHALAM-001",
+    "customer-001",
+    "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+    brainResult !== undefined,
+    "AI Brain processes
+MOJIBAKE_SAMPLE_5 = HALAM-001",
+    "customer-001",
+    "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+    brainResult !== undefined,
+    "AI Brain processes customer message"
+);
+
+
+CLASSIFICATION = TEST-FIXTURE-TEXT CORRUPTION LIKELY
+ACTION = NO AUTOMATIC REPAIR
+
+==============================================================================================================
+[STEP 04] PREFERENCE AUTHORITY FORENSIC
+==============================================================================================================
+ABSENT | .\core\product\preference\product-preference-engine.ts
+ABSENT | .\core\customer-intelligence\preference-engine.ts
+PREFERENCE_REFERENCE_FILE_COUNT = 0
+WARNING | NO PREFERENCE ENGINE IMPLEMENTATION FOUND
+CLASSIFICATION = UNRESOLVED ARCHITECTURAL CAPABILITY
+
+==============================================================================================================
+[STEP 05] DECISION ENGINE AUTHORITY FORENSIC
+==============================================================================================================
+PASS | DecisionEngine implementation exists
+
+DECISION ENGINE DECLARATIONS:
+DECLARATION | export class DecisionEngine
+
+DECISION ENGINE PUBLIC METHODS:
+METHOD | decide(
+METHOD | private mapAction(
+METHOD | switch(
+PASS | AIBrain references DecisionEngine
+CLASSIFICATION = ACTIVE BRAIN COMPONENT UNTIL PROVEN OTHERWISE
+
+==============================================================================================================
+[STEP 06] DECISION ENGINE REFERENCE MAP
+==============================================================================================================
+DECISION_REFERENCE_TS_COUNT = 3
+DECISION_REFERENCE | C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts
+DECISION_REFERENCE | C:\ayob\Projects\GHALAM-AI\core\brain\decision\decision-engine.ts
+DECISION_REFERENCE | C:\ayob\Projects\GHALAM-AI\core\product\brain\product-decision.ts
+
+==============================================================================================================
+[STEP 07] PRODUCT SERVICE ACTUAL CONTRACT
+==============================================================================================================
+PASS | SERVICE METHOD | recommendProducts
+PASS | SERVICE METHOD | searchProducts
+PASS | SERVICE METHOD | getProducts
+PASS | SERVICE METHOD | getProduct
+PASS | SERVICE METHOD | create
+PASS | SERVICE METHOD | updateProduct
+PASS | SERVICE METHOD | deleteProduct
+INFO | recommendForPreferences not implemented
+
+==============================================================================================================
+[STEP 08] PRODUCT MODEL CONTRACT
+==============================================================================================================
+PASS | MODEL FIELD | id
+PASS | MODEL FIELD | name
+PASS | MODEL FIELD | category
+PASS | MODEL FIELD | price
+PASS | MODEL FIELD | stock
+PASS | MODEL FIELD | features
+FOUND | OPTIONAL MODEL FIELD | sales
+FOUND | OPTIONAL MODEL FIELD | popularity
+FOUND | OPTIONAL MODEL FIELD | tags
+FOUND | OPTIONAL MODEL FIELD | description
+FOUND | OPTIONAL MODEL FIELD | brand
+
+==============================================================================================================
+[STEP 09] RUNTIME / E2E / BUILD VALIDATION
+==============================================================================================================
+TSC_EXIT = 0
+PASS | TYPECHECK
+NPM_TEST_EXIT = 0
+PASS | FINAL SYSTEM TEST
+
+==============================================================================================================
+[STEP 10] PHASE 28.6 / 28.7 ENTRY DECISION
+==============================================================================================================
+HARD_FAILURE_COUNT = 0
+WARNING_COUNT = 3
+
+SOURCE SAFETY:
+MODIFY = NO
+DELETE = NO
+RESTORE = NO
+RESET = NO
+CHECKOUT = NO
+CLEAN = NO
+INSTALL = NO
+
+######################################################################################################
+# PHASE 28.5 STATUS = HARD PASS                                                                      #
+#                                                                                                    #
+# PHASE 28.6 ENTRY = FORENSICALLY ELIGIBLE                                                          #
+# PHASE 28.7 ENTRY = PENDING ARCHITECTURAL CLASSIFICATION                                            #
+#                                                                                                    #
+# NO SOURCE MODIFICATION WAS PERFORMED.                                                             #
+######################################################################################################
+
+REQUIRED ARCHITECTURAL REVIEW ITEMS:
+REVIEW | FINAL_SYSTEM_TEST_ENCODING_REVIEW
+REVIEW | PREFERENCE_AUTHORITY
+REVIEW | DECISION_ENGINE_ARCHITECTURAL_CLASSIFICATION
+
+FINAL DECISION RULE:
+1. No blind cleanup.
+2. No restore from deleted legacy files.
+3. No creation of Preference Engine until authority contract is proven.
+4. No deletion of DecisionEngine until its architectural role is proven.
+5. Mojibake in test fixture must be repaired only after exact content classification.
+6. Product -> Sales E2E must remain PASS after every modification.
+7. TSC and NPM TEST must remain PASS.
+
+REPORT_TARGET = C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.5-to-28.7-20260910-163907\PHASE-28.5-TO-28.7-ENTRY-GATE-20260910-163907.txt

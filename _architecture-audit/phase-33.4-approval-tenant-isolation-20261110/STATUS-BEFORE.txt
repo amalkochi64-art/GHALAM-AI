@@ -1,0 +1,146 @@
+## work/ghalam-ai-completion-20261031
+ M .env.example
+ M README.md
+ M agents/sales-agent/execution/sales-executor.ts
+ M app.ts
+ M apps/api/src/app.ts
+ M apps/api/src/server.ts
+ M brain-test.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/brain/memory/memory-store.ts
+ M core/brain/reasoning/reasoning-engine.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ M core/customer-intelligence/memory/customer-memory.ts
+ M core/customer-intelligence/models/customer-profile.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/customer/memory/storage/customer-memory.ts
+ M core/customer/profile/customer-profile-service.ts
+ D core/customer/profile/customer-profile.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ M core/database/repository/customer-repository.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ D core/knowledge-base/knowledge-engine.ts
+ M core/knowledge/knowledge-engine.ts
+ M core/knowledge/knowledge-item.ts
+ D core/memory/memory-service.ts
+ M core/memory/memory-store.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ M core/memory/semantic/semantic-search.ts
+ M core/memory/vector/vector-document.ts
+ D core/memory/vector/vector-engine.ts
+ M core/memory/vector/vector-store.ts
+ M core/orchestrator/ai-orchestrator.ts
+ M core/orchestrator/test-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/controller/rag-controller.ts
+ M core/rag/engine/rag-engine.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/product/product-retriever.ts
+ M core/rag/retriever/context-retriever.ts
+ M core/rag/service/rag-service.ts
+ M core/runtime/ghalam-runtime.ts
+ D core/sales-agent/customer-profile.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/engine/sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ M core/sales/pipeline/sales-lead.ts
+ M core/sales/pipeline/sales-pipeline.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M rag-test.ts
+ M system-test.ts
+ M tsconfig.json
+ M vector-memory-test.ts
+?? .agents/
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? apps/api/src/jwt-auth.ts
+?? core/identity/
+?? core/orchestrator/ai-orchestrator.ts.phase32.6-r14-backup
+?? core/tenant/
+?? final-system-test.ts
+work/ghalam-ai-completion-20261031
+5aa2f9615a055b2f1af7974d7af9b4d30b64954a

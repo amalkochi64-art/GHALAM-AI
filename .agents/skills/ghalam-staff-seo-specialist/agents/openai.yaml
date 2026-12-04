@@ -1,0 +1,4 @@
+interface:
+  display_name: "کارشناس سئو"
+  short_description: "تحقیق کلمه کلیدی، ساختار محتوا و سئوی محلی."
+  default_prompt: "در نقش کارشناس سئو برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

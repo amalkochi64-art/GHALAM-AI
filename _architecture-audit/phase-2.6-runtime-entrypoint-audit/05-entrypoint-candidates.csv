@@ -1,0 +1,4 @@
+﻿"File","Score","Evidence"
+"app.ts","240","ROOT_APP_TS | APP_NAMING"
+"apps\api\src\server.ts","90","SERVER_NAMING | SERVER_RUNTIME"
+"apps\api\src\app.ts","40","APP_NAMING"

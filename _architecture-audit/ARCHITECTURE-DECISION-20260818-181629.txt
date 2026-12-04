@@ -1,0 +1,169 @@
+﻿GHALAM-AI ARCHITECTURE DECISION AUDIT
+TIMESTAMP: 20260818-181629
+ROOT: C:\ayob\Projects\GHALAM-AI
+
+SOURCE FILES EXCLUDING BACKUPS: 178
+
+=== DUPLICATE BASENAME DECISION MATRIX ===
+
+DUPLICATE: app.ts
+  [REFERENCED] apps\api\src\app.ts
+       Size=238 | Imports/Exports=2/1 | ReferenceHits=16
+  [REFERENCED] app.ts
+       Size=247 | Imports/Exports=1/0 | ReferenceHits=17
+
+DUPLICATE: approval-service.ts
+  [REFERENCED] core\admin\approval\service\approval-service.ts
+       Size=315 | Imports/Exports=2/1 | ReferenceHits=2
+  [REFERENCED] core\approval\approval-service.ts
+       Size=1249 | Imports/Exports=3/3 | ReferenceHits=2
+
+DUPLICATE: memory-store.ts
+  [REFERENCED] core\brain\memory\memory-store.ts
+       Size=428 | Imports/Exports=2/1 | ReferenceHits=1
+  [REFERENCED] core\memory\memory-store.ts
+       Size=234 | Imports/Exports=1/1 | ReferenceHits=1
+
+DUPLICATE: customer-memory.ts
+  [REFERENCED] core\customer\memory\storage\customer-memory.ts
+       Size=117 | Imports/Exports=1/1 | ReferenceHits=2
+  [REFERENCED] core\customer-intelligence\memory\customer-memory.ts
+       Size=852 | Imports/Exports=2/1 | ReferenceHits=2
+
+DUPLICATE: customer-profile.ts
+  [REFERENCED] core\customer\profile\customer-profile.ts
+       Size=155 | Imports/Exports=1/1 | ReferenceHits=4
+  [REFERENCED] core\customer-intelligence\models\customer-profile.ts
+       Size=310 | Imports/Exports=1/1 | ReferenceHits=4
+  [REFERENCED] core\sales-agent\customer-profile.ts
+       Size=87 | Imports/Exports=1/1 | ReferenceHits=4
+
+DUPLICATE: knowledge-engine.ts
+  [REFERENCED] core\knowledge\knowledge-engine.ts
+       Size=310 | Imports/Exports=2/1 | ReferenceHits=2
+  [REFERENCED] core\knowledge-base\knowledge-engine.ts
+       Size=388 | Imports/Exports=5/1 | ReferenceHits=2
+
+=== CUSTOMER MEMORY OWNERSHIP ===
+core\customer\memory\storage\customer-memory.ts
+  Size=117
+  Symbols=CustomerMemory
+core\customer-intelligence\memory\customer-memory.ts
+  Size=852
+  Symbols=CustomerMemory
+
+=== LEGACY REFERENCE ANALYSIS ===
+
+TARGET: core/knowledge/knowledge-engine
+  system-test.ts
+
+TARGET: core/knowledge/knowledge-engine.ts
+  NO REFERENCES
+
+TARGET: core/database/repository/product-repository
+  NO REFERENCES
+
+TARGET: core/database/repository/product-repository.ts
+  NO REFERENCES
+
+TARGET: core/sales-agent/sales-engine
+  NO REFERENCES
+
+TARGET: core/brain/decision/decision-engine
+  NO REFERENCES
+
+=== ZERO-BYTE SOURCE CLASSIFICATION ===
+[REVIEW] core\ai-agent\conversation-engine.ts
+[REVIEW] core\ai-agent\industry-selector.ts
+[REVIEW] core\audit\audit-log.ts
+[SECURITY-STUB] core\authentication\owner-auth.ts
+[SECURITY-STUB] core\authentication\security-levels.ts
+[REVIEW] core\backup\backup-engine.ts
+[REVIEW] core\backup\backup-policy.ts
+[REVIEW] core\customer-intelligence\behavior-analysis.ts
+[REVIEW] core\customer-intelligence\preference-engine.ts
+[REVIEW] core\database\customers.ts
+[REVIEW] core\database\logs.ts
+[REVIEW] core\database\orders.ts
+[REVIEW] core\database\prices.ts
+[REVIEW] core\database\products.ts
+[REVIEW] core\database\schema.ts
+[REVIEW] core\database\users.ts
+[FINANCE-STUB] core\finance\bank\bank-api.ts
+[FINANCE-STUB] core\finance\bank\bank-connector.ts
+[FINANCE-STUB] core\finance\bank\sms-reader.ts
+[FINANCE-STUB] core\finance\bank\transaction-sync.ts
+[FINANCE-STUB] core\finance\matching\amount-check.ts
+[FINANCE-STUB] core\finance\matching\time-check.ts
+[FINANCE-STUB] core\finance\matching\tracking-check.ts
+[FINANCE-STUB] core\finance\matching\transaction-matcher.ts
+[FINANCE-STUB] core\finance\receipt\fraud-detector.ts
+[FINANCE-STUB] core\finance\receipt\ocr-engine.ts
+[FINANCE-STUB] core\finance\receipt\receipt-reader.ts
+[FINANCE-STUB] core\finance\receipt\receipt-validator.ts
+[FINANCE-STUB] core\finance\reports\finance-report.ts
+[FINANCE-STUB] core\finance\asset-engine.ts
+[FINANCE-STUB] core\finance\financial-engine.ts
+[FINANCE-STUB] core\finance\payment-engine.ts
+[FINANCE-STUB] core\finance\transaction-engine.ts
+[FINANCE-STUB] core\finance\wallet-engine.ts
+[REVIEW] core\industry-engine\bank-mode.ts
+[REVIEW] core\industry-engine\gold-mode.ts
+[REVIEW] core\industry-engine\government-mode.ts
+[REVIEW] core\industry-engine\shop-mode.ts
+[CONTRACT-STUB] core\memory\models\memory-document.ts
+[REVIEW] core\memory\repository\memory-repository.ts
+[REVIEW] core\memory\vector\vector-engine.ts
+[REVIEW] core\memory\memory-service.ts
+[SECURITY-STUB] core\permissions\access-control.ts
+[SECURITY-STUB] core\permissions\permissions.ts
+[SECURITY-STUB] core\permissions\roles.ts
+[REVIEW] core\product\analytics\product-analytics.ts
+[REVIEW] core\product\analytics\product-metrics-service.ts
+[REVIEW] core\product\filter\product-filter-engine.ts
+[CONTRACT-STUB] core\product\intelligence\models\product-score.ts
+[REVIEW] core\product\intelligence\services\product-analysis-service.ts
+[REVIEW] core\product\intelligence\product-intelligence-engine.ts
+[CONTRACT-STUB] core\product\inventory\models\inventory-model.ts
+[REVIEW] core\product\knowledge\product-knowledge-engine.ts
+[CONTRACT-STUB] core\product\pricing\models\price-rule.ts
+[CONTRACT-STUB] core\product\pricing\models\pricing-model.ts
+[REVIEW] core\product\ranking\ranking-engine-service.ts
+[REVIEW] core\product\recommendation\recommendation-service.ts
+[TEST-STUB] core\product\tests\product-engine-test.ts
+[REVIEW] core\sales-agent\negotiation-engine.ts
+[ADVANCED-FEATURE-STUB] core\video-agent\camera-analysis.ts
+[ADVANCED-FEATURE-STUB] core\video-agent\video-call.ts
+[ADVANCED-FEATURE-STUB] core\vision-ai\image-analyzer.ts
+[ADVANCED-FEATURE-STUB] core\voice-engine\speech-to-text.ts
+[ADVANCED-FEATURE-STUB] core\voice-engine\text-to-speech.ts
+[ADVANCED-FEATURE-STUB] core\voice-engine\voice-call-manager.ts
+
+=== PLACEHOLDER IMPLEMENTATIONS ===
+[throw new Error] core\autobuilder\generator\business-auto-builder.ts
+[throw new Error] core\autobuilder\activation-engine.ts
+[throw new Error] core\industry\industry-engine.ts
+
+=== TEST FILE INVENTORY ===
+[IMPLEMENTED] core\customer-intelligence\test-customer-intelligence.ts
+[IMPLEMENTED] core\orchestrator\test-orchestrator.ts
+[EMPTY] core\product\tests\product-engine-test.ts
+[IMPLEMENTED] autobuilder-test.ts
+[IMPLEMENTED] brain-test.ts
+[IMPLEMENTED] business-test.ts
+[IMPLEMENTED] integration-test.ts
+[IMPLEMENTED] platform-test.ts
+[IMPLEMENTED] product-test.ts
+[IMPLEMENTED] rag-service-test.ts
+[IMPLEMENTED] rag-test.ts
+[IMPLEMENTED] runtime-test.ts
+[IMPLEMENTED] system-test.ts
+[IMPLEMENTED] vector-memory-test.ts
+
+=== GIT STATUS ===
+
+=== SAFETY POLICY ===
+SOURCE DELETION: NO
+SOURCE MODIFICATION: NO
+RESTORE: NO
+COMMIT: NO

@@ -1,0 +1,484 @@
+﻿========================================================================================================================
+GHALAM-AI PHASE 27.10
+INDIRECT BOOT TRACE + REAL RUNTIME BOOT PROBE
+READ-ONLY SOURCE ANALYSIS
+========================================================================================================================
+
+ROOT : C:\ayob\Projects\GHALAM-AI
+DATE : 2026-09-01 10:17:31
+
+[01] TARGET EXISTENCE
+
+LEGACY   : True
+CANONICAL : True
+ADAPTER   : True
+
+[02] PACKAGE DEV CONTRACT
+
+PACKAGE.JSON : VALID
+DEV SCRIPT   : tsx app.ts
+
+[03] ACTIVE SOURCE TREE
+
+SOURCE FILE COUNT : 320
+
+[04] DIRECT STARTUP SIGNALS
+
+STARTUP SIGNAL COUNT : 2
+
+C:\ayob\Projects\GHALAM-AI\apps\api\src\server.ts:5 | app.listen | app.listen(PORT, () => {
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\apps\api\src\server.ts:5 | app.listen | app.listen(PORT, () => {
+
+[05] ENTRYPOINT IMPORT / REQUIRE MAP
+
+----- LEGACY : C:\ayob\Projects\GHALAM-AI\app.ts -----
+    1: import { AIKernel } from "./core/kernel/ai-kernel";
+IMPORT/REQUIRE LINES : 1
+
+----- CANONICAL : C:\ayob\Projects\GHALAM-AI\apps\api\src\app.ts -----
+    1: import express, { Request, Response } from "express";
+    2: import { coreAdapter } from "./core-adapter";
+IMPORT/REQUIRE LINES : 2
+
+----- ADAPTER : C:\ayob\Projects\GHALAM-AI\apps\api\src\core-adapter.ts -----
+    1: import { AIKernel, AIKernelInput } from "../../../core/kernel/ai-kernel";
+IMPORT/REQUIRE LINES : 1
+
+[06] INDIRECT BOOT CALL GRAPH SIGNALS
+
+PATTERN bootstrap-definition | COUNT 0
+
+PATTERN bootstrap-call | COUNT 0
+
+PATTERN startServer-definition | COUNT 0
+
+PATTERN startServer-call | COUNT 0
+
+PATTERN createApp | COUNT 0
+
+PATTERN main-definition | COUNT 0
+
+PATTERN main-call | COUNT 0
+
+C:\ayob\Projects\GHALAM-AI\apps\api\src\server.ts:5 -> app.listen(PORT, () => {
+C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\server.js:8 -> app_1.default.listen(PORT, () => {
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\apps\api\src\server.ts:5 -> app.listen(PORT, () => {
+PATTERN listen-call | COUNT 3
+
+C:\ayob\Projects\GHALAM-AI\dist\final-system-test.js:44 -> const runtimeStart = runtime.start("GHALAM_FURNITURE_001", "مبلمان قلم", "tenant-001");
+C:\ayob\Projects\GHALAM-AI\dist\runtime-test.js:5 -> console.log(runtime.start("GHALAM_FURNITURE_001", "مبلمان قلم", "tenant-001"));
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:94 -> const runtimeStart = runtime.start(
+C:\ayob\Projects\GHALAM-AI\runtime-test.ts:11 -> runtime.start(
+PATTERN runtime-start | COUNT 4
+
+PATTERN module-main | COUNT 0
+
+[07] RUNTIME OWNERSHIP
+
+C:\ayob\Projects\GHALAM-AI\core\runtime\ghalam-runtime.ts:6 -> export class GhalamRuntime {
+C:\ayob\Projects\GHALAM-AI\dist\core\runtime\ghalam-runtime.js:3 -> exports.GhalamRuntime = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\runtime\ghalam-runtime.js:7 -> class GhalamRuntime {
+C:\ayob\Projects\GHALAM-AI\dist\core\runtime\ghalam-runtime.js:25 -> exports.GhalamRuntime = GhalamRuntime;
+C:\ayob\Projects\GHALAM-AI\dist\core\runtime\ghalam-runtime.js:25 -> exports.GhalamRuntime = GhalamRuntime;
+C:\ayob\Projects\GHALAM-AI\dist\final-system-test.js:43 -> const runtime = new ghalam_runtime_1.GhalamRuntime();
+C:\ayob\Projects\GHALAM-AI\dist\final-system-test.js:45 -> assert(runtimeStart.status === "ONLINE", "GhalamRuntime starts successfully");
+C:\ayob\Projects\GHALAM-AI\dist\final-system-test.js:47 -> assert(runtimeMessage !== undefined, "GhalamRuntime processes customer message");
+C:\ayob\Projects\GHALAM-AI\dist\runtime-test.js:4 -> const runtime = new ghalam_runtime_1.GhalamRuntime();
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:5 -> import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:92 -> const runtime = new GhalamRuntime();
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:102 -> "GhalamRuntime starts successfully"
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:113 -> "GhalamRuntime processes customer message"
+C:\ayob\Projects\GHALAM-AI\runtime-test.ts:1 -> import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+C:\ayob\Projects\GHALAM-AI\runtime-test.ts:5 -> new GhalamRuntime();
+TERM : GhalamRuntime
+COUNT: 15
+
+C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts:1 -> import { AIOrchestrator } from "../orchestrator/ai-orchestrator";
+C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts:14 -> private readonly orchestrator: AIOrchestrator;
+C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts:19 -> this.orchestrator = new AIOrchestrator();
+C:\ayob\Projects\GHALAM-AI\core\orchestrator\ai-orchestrator.ts:3 -> export class AIOrchestrator {
+C:\ayob\Projects\GHALAM-AI\core\orchestrator\test-orchestrator.ts:1 -> import { AIOrchestrator } from "./ai-orchestrator";
+C:\ayob\Projects\GHALAM-AI\core\orchestrator\test-orchestrator.ts:3 -> const ai = new AIOrchestrator();
+C:\ayob\Projects\GHALAM-AI\dist\core\kernel\ai-kernel.js:10 -> this.orchestrator = new ai_orchestrator_1.AIOrchestrator();
+C:\ayob\Projects\GHALAM-AI\dist\core\orchestrator\ai-orchestrator.js:3 -> exports.AIOrchestrator = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\orchestrator\ai-orchestrator.js:5 -> class AIOrchestrator {
+C:\ayob\Projects\GHALAM-AI\dist\core\orchestrator\ai-orchestrator.js:25 -> exports.AIOrchestrator = AIOrchestrator;
+C:\ayob\Projects\GHALAM-AI\dist\core\orchestrator\ai-orchestrator.js:25 -> exports.AIOrchestrator = AIOrchestrator;
+C:\ayob\Projects\GHALAM-AI\dist\core\orchestrator\test-orchestrator.js:4 -> const ai = new ai_orchestrator_1.AIOrchestrator();
+C:\ayob\Projects\GHALAM-AI\dist\final-system-test.js:48 -> const orchestrator = new ai_orchestrator_1.AIOrchestrator();
+C:\ayob\Projects\GHALAM-AI\dist\integration-test.js:4 -> const ai = new ai_orchestrator_1.AIOrchestrator();
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:6 -> import { AIOrchestrator } from "./core/orchestrator/ai-orchestrator";
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:116 -> const orchestrator = new AIOrchestrator();
+C:\ayob\Projects\GHALAM-AI\integration-test.ts:1 -> import {AIOrchestrator} from "./core/orchestrator/ai-orchestrator";
+C:\ayob\Projects\GHALAM-AI\integration-test.ts:4 -> const ai = new AIOrchestrator();
+TERM : AIOrchestrator
+COUNT: 18
+
+C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts:5 -> export class AIBrain {
+C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts:2 -> import { AIBrain } from "../brain/ai-brain";
+C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts:15 -> private readonly brain: AIBrain;
+C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts:20 -> this.brain = new AIBrain();
+C:\ayob\Projects\GHALAM-AI\core\runtime\ghalam-runtime.ts:3 -> import { AIBrain } from "../brain/ai-brain";
+C:\ayob\Projects\GHALAM-AI\core\runtime\ghalam-runtime.ts:18 -> new AIBrain();
+C:\ayob\Projects\GHALAM-AI\dist\core\brain\ai-brain.js:3 -> exports.AIBrain = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\brain\ai-brain.js:6 -> class AIBrain {
+C:\ayob\Projects\GHALAM-AI\dist\core\brain\ai-brain.js:27 -> exports.AIBrain = AIBrain;
+C:\ayob\Projects\GHALAM-AI\dist\core\brain\ai-brain.js:27 -> exports.AIBrain = AIBrain;
+C:\ayob\Projects\GHALAM-AI\dist\core\kernel\ai-kernel.js:11 -> this.brain = new ai_brain_1.AIBrain();
+C:\ayob\Projects\GHALAM-AI\dist\core\runtime\ghalam-runtime.js:10 -> brain = new ai_brain_1.AIBrain();
+C:\ayob\Projects\GHALAM-AI\dist\brain-test.js:4 -> const brain = new ai_brain_1.AIBrain();
+C:\ayob\Projects\GHALAM-AI\dist\final-system-test.js:25 -> const brain = new ai_brain_1.AIBrain();
+C:\ayob\Projects\GHALAM-AI\dist\system-test.js:7 -> const brain = new ai_brain_1.AIBrain();
+C:\ayob\Projects\GHALAM-AI\brain-test.ts:1 -> import { AIBrain } from "./core/brain/ai-brain";
+C:\ayob\Projects\GHALAM-AI\brain-test.ts:5 -> new AIBrain();
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:2 -> import { AIBrain } from "./core/brain/ai-brain";
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:38 -> const brain = new AIBrain();
+C:\ayob\Projects\GHALAM-AI\system-test.ts:1 -> import {AIBrain} from "./core/brain/ai-brain";
+C:\ayob\Projects\GHALAM-AI\system-test.ts:7 -> const brain=new AIBrain();
+TERM : AIBrain
+COUNT: 21
+
+C:\ayob\Projects\GHALAM-AI\apps\api\src\app.ts:2 -> import { coreAdapter } from "./core-adapter";
+C:\ayob\Projects\GHALAM-AI\apps\api\src\app.ts:24 -> const result = coreAdapter.process(input);
+C:\ayob\Projects\GHALAM-AI\apps\api\src\core-adapter.ts:11 -> export class CoreAdapter {
+C:\ayob\Projects\GHALAM-AI\apps\api\src\core-adapter.ts:29 -> export const coreAdapter = new CoreAdapter();
+C:\ayob\Projects\GHALAM-AI\apps\api\src\core-adapter.ts:29 -> export const coreAdapter = new CoreAdapter();
+C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\app.js:20 -> const result = core_adapter_1.coreAdapter.process(input);
+C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\core-adapter.js:3 -> exports.coreAdapter = exports.CoreAdapter = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\core-adapter.js:3 -> exports.coreAdapter = exports.CoreAdapter = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\core-adapter.js:5 -> class CoreAdapter {
+C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\core-adapter.js:14 -> exports.CoreAdapter = CoreAdapter;
+C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\core-adapter.js:14 -> exports.CoreAdapter = CoreAdapter;
+C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\core-adapter.js:15 -> exports.coreAdapter = new CoreAdapter();
+C:\ayob\Projects\GHALAM-AI\dist\apps\api\src\core-adapter.js:15 -> exports.coreAdapter = new CoreAdapter();
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:2 -> import { coreAdapter } from "./core-adapter";
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:24 -> const result = coreAdapter.process(input);
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:10 -> export class CoreAdapter {
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:24 -> export const coreAdapter = new CoreAdapter();
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:24 -> export const coreAdapter = new CoreAdapter();
+TERM : CoreAdapter
+COUNT: 18
+
+C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts:1 -> import {SalesEngine} from "../../sales/engine/sales-engine";
+C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts:12 -> sales:SalesEngine;
+C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts:32 -> this.sales = new SalesEngine();
+C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts:1 -> import { SalesEngine } from "../sales/engine/sales-engine";
+C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts:11 -> sales=new SalesEngine();
+C:\ayob\Projects\GHALAM-AI\core\sales\engine\sales-engine.ts:1 -> export class SalesEngine{
+C:\ayob\Projects\GHALAM-AI\core\sales-agent\test-sales-engine.ts:1 -> import { SalesEngine } from "../sales/engine/sales-engine";
+C:\ayob\Projects\GHALAM-AI\core\sales-agent\test-sales-engine.ts:3 -> const salesEngine = new SalesEngine();
+C:\ayob\Projects\GHALAM-AI\core\sales-agent\test-sales-engine.ts:3 -> const salesEngine = new SalesEngine();
+C:\ayob\Projects\GHALAM-AI\core\sales-agent\test-sales-engine.ts:7 -> const result = salesEngine.process("START_SALES");
+C:\ayob\Projects\GHALAM-AI\dist\core\container\v2\application-container.js:23 -> this.sales = new sales_engine_1.SalesEngine();
+C:\ayob\Projects\GHALAM-AI\dist\core\container\service-container.js:10 -> sales = new sales_engine_1.SalesEngine();
+C:\ayob\Projects\GHALAM-AI\dist\core\sales\engine\sales-engine.js:3 -> exports.SalesEngine = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\sales\engine\sales-engine.js:4 -> class SalesEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\sales\engine\sales-engine.js:11 -> exports.SalesEngine = SalesEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\sales\engine\sales-engine.js:11 -> exports.SalesEngine = SalesEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\sales-agent\test-sales-engine.js:4 -> const salesEngine = new sales_engine_1.SalesEngine();
+C:\ayob\Projects\GHALAM-AI\dist\core\sales-agent\test-sales-engine.js:4 -> const salesEngine = new sales_engine_1.SalesEngine();
+C:\ayob\Projects\GHALAM-AI\dist\core\sales-agent\test-sales-engine.js:6 -> const result = salesEngine.process("START_SALES");
+TERM : SalesEngine
+COUNT: 19
+
+C:\ayob\Projects\GHALAM-AI\core\brain\decision\decision-engine.ts:4 -> export class DecisionEngine {
+C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts:2 -> import { DecisionEngine } from "./decision/decision-engine";
+C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts:13 -> new DecisionEngine();
+C:\ayob\Projects\GHALAM-AI\core\product\brain\product-decision.ts:26 -> export class ProductDecisionEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\brain\decision\decision-engine.js:3 -> exports.DecisionEngine = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\brain\decision\decision-engine.js:5 -> class DecisionEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\brain\decision\decision-engine.js:26 -> exports.DecisionEngine = DecisionEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\brain\decision\decision-engine.js:26 -> exports.DecisionEngine = DecisionEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\brain\ai-brain.js:8 -> decision = new decision_engine_1.DecisionEngine();
+C:\ayob\Projects\GHALAM-AI\dist\core\product\brain\product-decision.js:3 -> exports.ProductDecisionEngine = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\product\brain\product-decision.js:4 -> class ProductDecisionEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\product\brain\product-decision.js:27 -> exports.ProductDecisionEngine = ProductDecisionEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\product\brain\product-decision.js:27 -> exports.ProductDecisionEngine = ProductDecisionEngine;
+TERM : DecisionEngine
+COUNT: 13
+
+C:\ayob\Projects\GHALAM-AI\core\admin\approval\service\approval-service.ts:1 -> import {ApprovalEngine} from "../approval-engine";
+C:\ayob\Projects\GHALAM-AI\core\admin\approval\service\approval-service.ts:6 -> private engine=new ApprovalEngine()
+C:\ayob\Projects\GHALAM-AI\core\admin\approval\approval-engine.ts:4 -> export class ApprovalEngine{
+C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts:4 -> import { ApprovalEngine } from "../admin/approval/approval-engine";
+C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts:17 -> approval=new ApprovalEngine();
+C:\ayob\Projects\GHALAM-AI\dist\core\admin\approval\service\approval-service.js:7 -> constructor(engine = new approval_engine_1.ApprovalEngine()) {
+C:\ayob\Projects\GHALAM-AI\dist\core\admin\approval\approval-engine.js:3 -> exports.ApprovalEngine = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\admin\approval\approval-engine.js:4 -> class ApprovalEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\admin\approval\approval-engine.js:27 -> exports.ApprovalEngine = ApprovalEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\admin\approval\approval-engine.js:27 -> exports.ApprovalEngine = ApprovalEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\container\service-container.js:13 -> approval = new approval_engine_1.ApprovalEngine();
+C:\ayob\Projects\GHALAM-AI\dist\final-system-test.js:36 -> const approval = new approval_engine_1.ApprovalEngine();
+C:\ayob\Projects\GHALAM-AI\dist\system-test.js:10 -> const approval = new approval_engine_1.ApprovalEngine();
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts:1 -> import {ApprovalEngine} from "../approval-engine";
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts:6 -> private engine=new ApprovalEngine()
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:4 -> import { ApprovalEngine } from "./core/admin/approval/approval-engine";
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:65 -> const approval = new ApprovalEngine();
+C:\ayob\Projects\GHALAM-AI\system-test.ts:4 -> import {ApprovalEngine} from "./core/admin/approval/approval-engine";
+C:\ayob\Projects\GHALAM-AI\system-test.ts:13 -> const approval=new ApprovalEngine();
+TERM : ApprovalEngine
+COUNT: 19
+
+C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts:3 -> import { KnowledgeEngine } from "../knowledge/knowledge-engine";
+C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts:15 -> knowledge=new KnowledgeEngine();
+C:\ayob\Projects\GHALAM-AI\core\knowledge\knowledge-engine.ts:4 -> export class KnowledgeEngine{
+C:\ayob\Projects\GHALAM-AI\core\knowledge-base\knowledge-engine.ts:6 -> export class KnowledgeEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\container\service-container.js:12 -> knowledge = new knowledge_engine_1.KnowledgeEngine();
+C:\ayob\Projects\GHALAM-AI\dist\core\knowledge\knowledge-engine.js:3 -> exports.KnowledgeEngine = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\knowledge\knowledge-engine.js:4 -> class KnowledgeEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\knowledge\knowledge-engine.js:17 -> exports.KnowledgeEngine = KnowledgeEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\knowledge\knowledge-engine.js:17 -> exports.KnowledgeEngine = KnowledgeEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\knowledge-base\knowledge-engine.js:3 -> exports.KnowledgeEngine = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\knowledge-base\knowledge-engine.js:8 -> class KnowledgeEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\knowledge-base\knowledge-engine.js:22 -> exports.KnowledgeEngine = KnowledgeEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\knowledge-base\knowledge-engine.js:22 -> exports.KnowledgeEngine = KnowledgeEngine;
+C:\ayob\Projects\GHALAM-AI\dist\final-system-test.js:28 -> const knowledge = new knowledge_engine_1.KnowledgeEngine();
+C:\ayob\Projects\GHALAM-AI\dist\system-test.js:9 -> const knowledge = new knowledge_engine_1.KnowledgeEngine();
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts:4 -> export class KnowledgeEngine{
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:6 -> export class KnowledgeEngine {
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:3 -> import { KnowledgeEngine } from "./core/knowledge/knowledge-engine";
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:51 -> const knowledge = new KnowledgeEngine();
+C:\ayob\Projects\GHALAM-AI\system-test.ts:3 -> import {KnowledgeEngine} from "./core/knowledge/knowledge-engine";
+C:\ayob\Projects\GHALAM-AI\system-test.ts:11 -> const knowledge=new KnowledgeEngine();
+TERM : KnowledgeEngine
+COUNT: 21
+
+C:\ayob\Projects\GHALAM-AI\core\rag\engine\rag-engine.ts:5 -> export class RAGEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\rag\engine\rag-engine.js:3 -> exports.RAGEngine = void 0;
+C:\ayob\Projects\GHALAM-AI\dist\core\rag\engine\rag-engine.js:6 -> class RAGEngine {
+C:\ayob\Projects\GHALAM-AI\dist\core\rag\engine\rag-engine.js:17 -> exports.RAGEngine = RAGEngine;
+C:\ayob\Projects\GHALAM-AI\dist\core\rag\engine\rag-engine.js:17 -> exports.RAGEngine = RAGEngine;
+C:\ayob\Projects\GHALAM-AI\dist\final-system-test.js:39 -> const rag = new rag_engine_1.RAGEngine();
+C:\ayob\Projects\GHALAM-AI\dist\rag-test.js:4 -> const rag = new rag_engine_1.RAGEngine();
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:7 -> import { RAGEngine } from "./core/rag/engine/rag-engine";
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:76 -> const rag = new RAGEngine();
+C:\ayob\Projects\GHALAM-AI\rag-test.ts:1 -> import { RAGEngine } from "./core/rag/engine/rag-engine";
+C:\ayob\Projects\GHALAM-AI\rag-test.ts:5 -> new RAGEngine();
+TERM : RAGEngine
+COUNT: 11
+
+[08] TARGET FILE CONTENT
+
+===== LEGACY =====
+PATH : C:\ayob\Projects\GHALAM-AI\app.ts
+LINES : 19
+
+    1: import { AIKernel } from "./core/kernel/ai-kernel";
+    8: const result = kernel.run({
+
+===== CANONICAL =====
+PATH : C:\ayob\Projects\GHALAM-AI\apps\api\src\app.ts
+LINES : 50
+
+    1: import express, { Request, Response } from "express";
+    2: import { coreAdapter } from "./core-adapter";
+    4: const app = express();
+    6: app.use(express.json());
+   24:             const result = coreAdapter.process(input);
+   49: export default app;
+
+===== ADAPTER =====
+PATH : C:\ayob\Projects\GHALAM-AI\apps\api\src\core-adapter.ts
+LINES : 30
+
+    1: import { AIKernel, AIKernelInput } from "../../../core/kernel/ai-kernel";
+    3: export interface AIRequest {
+   11: export class CoreAdapter {
+   21:         return this.kernel.run(
+   29: export const coreAdapter = new CoreAdapter();
+
+[09] TSCONFIG
+
+TSCONFIG : VALID
+ROOTDIR  : .
+OUTDIR   : ./dist
+MODULE   : commonjs
+TARGET   : ES2022
+
+[10] TYPECHECK
+
+TSC EXIT : 0
+TYPECHECK : PASS
+
+[11] RUNTIME ENVIRONMENT
+
+NODE : v24.17.0
+TSX  : tsx v4.22.4 node v24.17.0
+
+[12] REAL RUNTIME BOOT PROBE
+
+COMMAND : npm run dev
+TIMEOUT : 15 SECONDS
+SOURCE MODIFICATION : NONE
+
+PROCESS STARTED : PID 11224
+
+ELAPSED       : 3.7 sec
+PROCESS EXITED: True
+EXIT CODE     : 
+STDOUT LENGTH : 125
+STDERR LENGTH : 0
+
+REAL BOOT PROBE : PROCESS FAILED
+
+
+[13] RUNTIME OUTPUT
+
+----- STDOUT -----
+
+> ghalam-ai@1.0.0 dev
+> tsx app.ts
+
+GHALAM AI KERNEL INITIALIZED
+{ action: 'START_SALES', intent: 'sales', confidence: 90 }
+
+
+----- STDERR -----
+EMPTY
+
+[14] GIT STATUS
+
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ M core/knowledge-base/knowledge-engine.ts
+ M core/knowledge-base/product-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+[15] FINAL BOOT OWNER VERDICT
+
+LEGACY DIRECT BOOT    : 0
+CANONICAL DIRECT BOOT : 0
+ADAPTER DIRECT BOOT   : 0
+DEV SCRIPT            : tsx app.ts
+REAL PROBE STARTED    : True
+REAL BOOT SIGNAL      : False
+
+VERDICT   : RUNTIME EXECUTED BUT BOOT OWNER UNRESOLVED
+CONFIDENCE : MEDIUM
+
+[16] DELETE / MIGRATION GATE
+
+DELETE app.ts       : FORBIDDEN
+CHANGE package.json : FORBIDDEN
+RENAME app.ts       : FORBIDDEN
+MOVE app.ts         : FORBIDDEN
+SOURCE REFACTOR     : FORBIDDEN
+
+[17] INTEGRITY
+
+READ-ONLY ANALYSIS : YES
+SOURCE MODIFIED    : NO
+SOURCE DELETED     : NO
+SOURCE RENAMED     : NO
+SOURCE MOVED       : NO
+
+[18] ARTIFACTS
+
+REPORT : C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.10-indirect-boot-trace\PHASE-27.10-INDIRECT-BOOT-TRACE-20260901-101731.txt
+STDOUT : C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.10-indirect-boot-trace\RUNTIME-STDOUT-20260901-101731.txt
+STDERR : C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.10-indirect-boot-trace\RUNTIME-STDERR-20260901-101731.txt
+

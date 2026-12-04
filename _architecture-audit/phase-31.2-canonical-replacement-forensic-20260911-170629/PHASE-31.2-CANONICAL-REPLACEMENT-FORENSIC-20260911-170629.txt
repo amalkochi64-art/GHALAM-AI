@@ -1,0 +1,138 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260911170629
+Username: DESKTOP-SCNQ6AD\ayob
+RunAs User: DESKTOP-SCNQ6AD\ayob
+Configuration Name: 
+Machine: DESKTOP-SCNQ6AD (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\ayob\AppData\Local\Programs\Microsoft VS Code\110a328ea5\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 13376
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+####################################################################
+# GHALAM-AI PHASE 31.2
+# CANONICAL REPLACEMENT + IMPORT RESOLUTION FORENSICS
+# READ ONLY / NO RESTORE / NO RESET / NO CLEANUP / NO COMMIT
+####################################################################
+
+============================================================
+GATE 01 - BASELINE IDENTITY
+============================================================
+BRANCH: rag-engine-v1
+HEAD:   a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+IDENTITY = PASS
+
+============================================================
+GATE 02 - WORKTREE SNAPSHOT
+============================================================
+STATUS_COUNT: 119
+STATUS SNAPSHOT: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-31.2-canonical-replacement-forensic-20260911-170629\STATUS-SNAPSHOT.txt
+
+============================================================
+GATE 03 - ACTIVE SOURCE INDEX
+============================================================
+ACTIVE_TS_TSX_COUNT: 115
+ACTIVE SOURCE INDEX CREATED
+
+============================================================
+GATE 04 - ACTUAL DIFF NAME STATUS
+============================================================
+DIFF_ENTRIES: 112
+
+============================================================
+GATE 05 - DELETED NON-ZERO SOURCE FILES
+============================================================
+DELETED_PATH_COUNT: 81
+NONZERO: core/approval/approval-engine.ts :: 765 bytes
+NONZERO: core/approval/approval-service.ts :: 1249 bytes
+NONZERO: core/customer/memory/storage/customer-memory.ts :: 126 bytes
+NONZERO: core/customer/profile/customer-profile.ts :: 166 bytes
+NONZERO: core/database/repository/product-repository.ts :: 406 bytes
+NONZERO: core/decision-engine/decision-engine.ts :: 709 bytes
+NONZERO: core/knowledge-base/faq-kb.ts :: 166 bytes
+NONZERO: core/knowledge-base/knowledge-engine.ts :: 388 bytes
+NONZERO: core/knowledge-base/pricing-kb.ts :: 60 bytes
+NONZERO: core/knowledge-base/product-kb.ts :: 166 bytes
+NONZERO: core/knowledge-base/sales-kb.ts :: 134 bytes
+NONZERO: core/product/product-database.ts :: 1373 bytes
+NONZERO: core/sales-agent/customer-profile.ts :: 87 bytes
+NONZERO: core/sales-agent/sales-engine.ts :: 1394 bytes
+
+DELETED_NONZERO_COUNT: 14
+
+============================================================
+GATE 06 - REAL IMPORT RESOLUTION
+============================================================
+RESOLVED_IMPORT_COUNT: 129
+UNRESOLVED_IMPORT_COUNT: 0
+
+============================================================
+GATE 07 - DELETED PATH DIRECT IMPORT MATCH
+============================================================
+DIRECT_DELETED_BASENAME_IMPORT_MATCHES: 31
+final-system-test.ts :: IMPORT_SPEC = ./core/admin/approval/approval-engine :: DELETED_BASENAME=approval-engine
+system-test.ts :: IMPORT_SPEC = ./core/admin/approval/approval-engine :: DELETED_BASENAME=approval-engine
+core\admin\approval\service\approval-service.ts :: IMPORT_SPEC = ../approval-engine :: DELETED_BASENAME=approval-engine
+core\container\service-container.ts :: IMPORT_SPEC = ../admin/approval/approval-engine :: DELETED_BASENAME=approval-engine
+core\container\v2\application-container.ts :: IMPORT_SPEC = ../../admin/approval/service/approval-service :: DELETED_BASENAME=approval-service
+core\sales\offer\offer-workflow.ts :: IMPORT_SPEC = ../../admin/approval/service/approval-service :: DELETED_BASENAME=approval-service
+core\customer-intelligence\test-customer-intelligence.ts :: IMPORT_SPEC = ./memory/customer-memory :: DELETED_BASENAME=customer-memory
+core\customer-intelligence\service\customer-service.ts :: IMPORT_SPEC = ../memory/customer-memory :: DELETED_BASENAME=customer-memory
+core\customer-intelligence\test-customer-intelligence.ts :: IMPORT_SPEC = ./memory/customer-memory :: DELETED_BASENAME=customer-memory
+core\customer-intelligence\service\customer-service.ts :: IMPORT_SPEC = ../memory/customer-memory :: DELETED_BASENAME=customer-memory
+core\customer-intelligence\memory\customer-memory.ts :: IMPORT_SPEC = ../models/customer-profile :: DELETED_BASENAME=customer-profile
+core\customer-intelligence\scoring\customer-scoring.ts :: IMPORT_SPEC = ../models/customer-profile :: DELETED_BASENAME=customer-profile
+core\customer-intelligence\service\customer-service.ts :: IMPORT_SPEC = ../models/customer-profile :: DELETED_BASENAME=customer-profile
+core\product\inventory\models\stock-status.ts :: IMPORT_SPEC = ../../repository/product-repository :: DELETED_BASENAME=product-repository
+core\product\search\product-search-engine.ts :: IMPORT_SPEC = ../repository/product-repository :: DELETED_BASENAME=product-repository
+core\product\service\product-service.ts :: IMPORT_SPEC = ../repository/product-repository :: DELETED_BASENAME=product-repository
+core\brain\ai-brain.ts :: IMPORT_SPEC = ./decision/decision-engine :: DELETED_BASENAME=decision-engine
+final-system-test.ts :: IMPORT_SPEC = ./core/knowledge/knowledge-engine :: DELETED_BASENAME=knowledge-engine
+system-test.ts :: IMPORT_SPEC = ./core/knowledge/knowledge-engine :: DELETED_BASENAME=knowledge-engine
+core\container\service-container.ts :: IMPORT_SPEC = ../knowledge/knowledge-engine :: DELETED_BASENAME=knowledge-engine
+final-system-test.ts :: IMPORT_SPEC = ./core/product/service/product-service :: DELETED_BASENAME=product-service
+product-test.ts :: IMPORT_SPEC = ./core/product/service/product-service :: DELETED_BASENAME=product-service
+agents\sales-agent\execution\sales-executor.ts :: IMPORT_SPEC = ../../../core/product/service/product-service :: DELETED_BASENAME=product-service
+core\container\v2\application-container.ts :: IMPORT_SPEC = ../../product/service/product-service :: DELETED_BASENAME=product-service
+core\customer-intelligence\memory\customer-memory.ts :: IMPORT_SPEC = ../models/customer-profile :: DELETED_BASENAME=customer-profile
+core\customer-intelligence\scoring\customer-scoring.ts :: IMPORT_SPEC = ../models/customer-profile :: DELETED_BASENAME=customer-profile
+core\customer-intelligence\service\customer-service.ts :: IMPORT_SPEC = ../models/customer-profile :: DELETED_BASENAME=customer-profile
+core\container\service-container.ts :: IMPORT_SPEC = ../sales/offer/offer-engine :: DELETED_BASENAME=offer-engine
+core\container\service-container.ts :: IMPORT_SPEC = ../sales/engine/sales-engine :: DELETED_BASENAME=sales-engine
+core\container\v2\application-container.ts :: IMPORT_SPEC = ../../sales/engine/sales-engine :: DELETED_BASENAME=sales-engine
+core\sales-agent\test-sales-engine.ts :: IMPORT_SPEC = ../sales/engine/sales-engine :: DELETED_BASENAME=sales-engine
+
+============================================================
+GATE 08 - CANONICAL REPLACEMENT SEARCH
+============================================================
+
+RESTORE_CANDIDATE_COUNT:          0
+CANONICAL_REPLACEMENT_COUNT:      9
+ARCHITECTURE_MIGRATION_COUNT:     5
+LEGACY_UNREFERENCED_COUNT:        67
+UNKNOWN_COUNT:                     0
+
+============================================================
+GATE 09 - HIGH PRIORITY ARCHITECTURE FORENSICS
+============================================================
+PS>TerminatingError(git.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: fatal: path 'core\decision-engine\decision-engine.ts' does not exist in 'HEAD'"
+
+####################################################################
+# HARD FAILURE - PHASE 31.2
+####################################################################
+fatal: path 'core\decision-engine\decision-engine.ts' does not exist in 'HEAD'
+
+NO RESTORE / RESET / CLEANUP / COMMIT PERFORMED
+REPORT: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-31.2-canonical-replacement-forensic-20260911-170629\PHASE-31.2-CANONICAL-REPLACEMENT-FORENSIC-20260911-170629.txt
+**********************
+Windows PowerShell transcript end
+End time: 20260911170709
+**********************

@@ -1,0 +1,551 @@
+﻿
+============================================================
+GHALAM-AI - SALES / ORCHESTRATOR ARCHITECTURE AUDIT
+============================================================
+DATE        : 2026-08-28 18:56:18
+ROOT        : C:\ayob\Projects\GHALAM-AI
+AUDIT       : READ ONLY
+SOURCE MOD  : NONE
+TS FILES    : 135
+
+
+============================================================
+[1] GIT STATE
+============================================================
+BRANCH      : rag-engine-v1
+WORKTREE    : MODIFIED
+MODIFIED FILES:
+   M agents/sales-agent/execution/sales-executor.ts
+   M apps/api/src/app.ts
+   D core/ai-agent/conversation-engine.ts
+   D core/ai-agent/industry-selector.ts
+   D core/approval/approval-engine.ts
+   D core/audit/audit-log.ts
+   D core/authentication/owner-auth.ts
+   D core/authentication/security-levels.ts
+   D core/backup/backup-engine.ts
+   D core/backup/backup-policy.ts
+   M core/brain/ai-brain.ts
+   M core/container/service-container.ts
+   M core/container/v2/application-container.ts
+   D core/customer-intelligence/behavior-analysis.ts
+   D core/customer-intelligence/customer-memory.ts
+   D core/customer-intelligence/customer-scoring.ts
+   D core/customer-intelligence/preference-engine.ts
+   M core/customer-intelligence/service/customer-service.ts
+   M core/customer-intelligence/test-customer-intelligence.ts
+   D core/database/customers.ts
+   D core/database/logs.ts
+   D core/database/orders.ts
+   D core/database/prices.ts
+   D core/database/products.ts
+   D core/database/repository/product-repository.ts
+   D core/database/schema.ts
+   D core/database/users.ts
+   D core/decision-engine/decision-engine.ts
+   D core/finance/asset-engine.ts
+   D core/finance/bank/bank-api.ts
+   D core/finance/bank/bank-connector.ts
+   D core/finance/bank/sms-reader.ts
+   D core/finance/bank/transaction-sync.ts
+   D core/finance/financial-engine.ts
+   D core/finance/matching/amount-check.ts
+   D core/finance/matching/time-check.ts
+   D core/finance/matching/tracking-check.ts
+   D core/finance/matching/transaction-matcher.ts
+   D core/finance/payment-engine.ts
+   D core/finance/receipt/fraud-detector.ts
+   D core/finance/receipt/ocr-engine.ts
+   D core/finance/receipt/receipt-reader.ts
+   D core/finance/receipt/receipt-validator.ts
+   D core/finance/reports/finance-report.ts
+   D core/finance/transaction-engine.ts
+   D core/finance/wallet-engine.ts
+   D core/industry-engine/bank-mode.ts
+   D core/industry-engine/gold-mode.ts
+   D core/industry-engine/government-mode.ts
+   D core/industry-engine/shop-mode.ts
+   M core/kernel/ai-kernel.ts
+   M core/knowledge-base/knowledge-engine.ts
+   M core/knowledge-base/product-kb.ts
+   D core/memory/memory-service.ts
+   D core/memory/models/memory-document.ts
+   D core/memory/repository/memory-repository.ts
+   D core/memory/vector/vector-engine.ts
+   M core/orchestrator/ai-orchestrator.ts
+   D core/permissions/access-control.ts
+   D core/permissions/permissions.ts
+   D core/permissions/roles.ts
+   D core/product/analytics/product-analytics.ts
+   D core/product/analytics/product-metrics-service.ts
+   M core/product/brain/product-brain.ts
+   M core/product/filter/product-filter-engine.ts
+   D core/product/intelligence/models/product-score.ts
+   D core/product/intelligence/product-intelligence-engine.ts
+   M core/product/intelligence/services/product-analysis-service.ts
+   D core/product/inventory/models/inventory-model.ts
+   M core/product/inventory/models/stock-status.ts
+   D core/product/knowledge/product-knowledge-engine.ts
+   M core/product/models/product-model.ts
+   D core/product/pricing/models/price-rule.ts
+   D core/product/pricing/models/pricing-model.ts
+   D core/product/product-database.ts
+   D core/product/product-service.ts
+   M core/product/ranking/product-ranking-engine.ts
+   D core/product/ranking/ranking-engine-service.ts
+   M core/product/recommendation/product-recommendation-engine.ts
+   D core/product/recommendation/recommendation-service.ts
+   M core/product/repository/product-repository.ts
+   M core/product/search/product-search-engine.ts
+   M core/product/service/product-service.ts
+   D core/product/tests/product-engine-test.ts
+   M core/rag/context/sales-context.ts
+   M core/rag/loader/knowledge-loader.ts
+   M core/rag/service/rag-service.ts
+   D core/sales-agent/negotiation-engine.ts
+   D core/sales-agent/offer-engine.ts
+   D core/sales-agent/sales-engine.ts
+   M core/sales-agent/test-sales-engine.ts
+   M core/sales/offer/offer-engine.ts
+   D core/video-agent/camera-analysis.ts
+   D core/video-agent/video-call.ts
+   D core/vision-ai/image-analyzer.ts
+   D core/voice-engine/speech-to-text.ts
+   D core/voice-engine/text-to-speech.ts
+   D core/voice-engine/voice-call-manager.ts
+   M integration-test.ts
+   M package.json
+   M product-test.ts
+   M rag-service-test.ts
+   M system-test.ts
+   M tsconfig.json
+  ?? _architecture-audit/
+  ?? _architecture-backup/
+  ?? _finalization-backup/
+  ?? apps/api/src/core-adapter.ts
+  ?? final-system-test.ts
+
+============================================================
+[2] CANONICAL SALES / ORCHESTRATOR FILES
+============================================================
+PASS  .\core\sales\engine\sales-engine.ts
+      SIZE : 94
+      PATH : C:\ayob\Projects\GHALAM-AI\core\sales\engine\sales-engine.ts
+PASS  .\core\orchestrator\ai-orchestrator.ts
+      SIZE : 919
+      PATH : C:\ayob\Projects\GHALAM-AI\core\orchestrator\ai-orchestrator.ts
+PASS  .\core\kernel\ai-kernel.ts
+      SIZE : 2050
+      PATH : C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts
+PASS  .\apps\api\src\app.ts
+      SIZE : 908
+      PATH : C:\ayob\Projects\GHALAM-AI\apps\api\src\app.ts
+
+============================================================
+[3] SALES ENGINE FILE DISCOVERY
+============================================================
+SALES ENGINE FILE COUNT: 2
+
+  core\sales\engine\sales-engine.ts
+  core\sales-agent\test-sales-engine.ts
+
+============================================================
+[4] CANONICAL SALES ENGINE API
+============================================================
+SalesEngine class : PASS
+process() API      : PASS
+analyze() API      : PASS - NONE
+
+CANONICAL SALES ENGINE CONTENT:
+export class SalesEngine{
+
+
+process(intent:string){
+
+
+return {
+
+action:intent
+
+};
+
+
+}
+
+
+}
+
+============================================================
+[5] SALES ENGINE IMPORT GRAPH
+============================================================
+CANONICAL IMPORT REFERENCES: 3
+
+  core\container\service-container.ts:1  import { SalesEngine } from "../sales/engine/sales-engine";
+  core\container\v2\application-container.ts:1  import {SalesEngine} from "../../sales/engine/sales-engine";
+  core\sales-agent\test-sales-engine.ts:1  import { SalesEngine } from "../sales/engine/sales-engine";
+
+============================================================
+[6] OBSOLETE SALES ENGINE REFERENCES
+============================================================
+OBSOLETE SALES ANALYZE REFERENCES: NONE
+
+============================================================
+[7] SALES ENGINE USAGE
+============================================================
+SALES ENGINE USAGE REFERENCES: 10
+
+  core\container\service-container.ts:1  import { SalesEngine } from "../sales/engine/sales-engine";
+  core\container\service-container.ts:11  sales=new SalesEngine();
+  core\container\v2\application-container.ts:1  import {SalesEngine} from "../../sales/engine/sales-engine";
+  core\container\v2\application-container.ts:12  sales:SalesEngine;
+  core\container\v2\application-container.ts:32  this.sales = new SalesEngine();
+  core\orchestrator\ai-orchestrator.ts:20  this.container.sales.process(
+  core\sales\engine\sales-engine.ts:1  export class SalesEngine{
+  core\sales-agent\test-sales-engine.ts:1  import { SalesEngine } from "../sales/engine/sales-engine";
+  core\sales-agent\test-sales-engine.ts:3  const salesEngine = new SalesEngine();
+  core\sales-agent\test-sales-engine.ts:7  const result = salesEngine.process("START_SALES");
+
+============================================================
+[8] AI ORCHESTRATOR INSPECTION
+============================================================
+FILE: .\core\orchestrator\ai-orchestrator.ts
+
+SalesEngine dependency : WARNING
+SalesEngine.process() call : PASS
+Orchestrator process() : PASS
+
+ORCHESTRATOR CONTENT:
+import { ApplicationContainer } from "../container/v2/application-container";
+
+export class AIOrchestrator {
+
+    private readonly container: ApplicationContainer;
+
+    constructor() {
+
+        this.container =
+            new ApplicationContainer();
+
+    }
+
+    execute(
+        intent: string,
+        data: any
+    ) {
+
+        const decision =
+            this.container.sales.process(
+                intent
+            );
+
+        this.container.events.emit(
+            "AI_DECISION",
+            decision
+        );
+
+        if (
+            decision.action === "CREATE_OFFER"
+        ) {
+
+            return this.container.offerWorkflow.createOffer(
+                data
+            );
+
+        }
+
+        return decision;
+
+    }
+
+    process(input: any) {
+
+        return this.execute(
+
+            input.intent ??
+            "unknown",
+
+            input.data ??
+            input
+
+        );
+
+    }
+
+}
+
+============================================================
+[9] AI KERNEL INSPECTION
+============================================================
+FILE: .\core\kernel\ai-kernel.ts
+
+Brain process() routing : PASS
+Kernel process() : PASS
+
+AI KERNEL CONTENT:
+import { AIOrchestrator } from "../orchestrator/ai-orchestrator";
+import { AIBrain } from "../brain/ai-brain";
+
+export interface AIKernelInput {
+    tenantId?: string;
+    userId?: string;
+    message?: string;
+    intent?: string;
+    data?: unknown;
+}
+
+export class AIKernel {
+
+    private readonly orchestrator: AIOrchestrator;
+    private readonly brain: AIBrain;
+
+    constructor() {
+
+        this.orchestrator = new AIOrchestrator();
+        this.brain = new AIBrain();
+
+        console.log(
+            "GHALAM AI KERNEL INITIALIZED"
+        );
+
+    }
+
+    run(input: AIKernelInput) {
+
+        const tenantId =
+            input.tenantId ??
+            "default-tenant";
+
+        const userId =
+            input.userId ??
+            "anonymous-user";
+
+        const message =
+            input.message ??
+            "";
+
+        /*
+         * Explicit intent remains supported.
+         * If no intent is supplied, the Brain becomes
+         * the canonical intent-routing layer.
+         */
+        const brainResult =
+            message.trim().length > 0
+                ? this.brain.process(
+                    tenantId,
+                    userId,
+                    message
+                )
+                : {
+                    action: input.intent ?? "GENERAL_RESPONSE",
+                    confidence: 100,
+                    intent: input.intent ?? "unknown"
+                };
+
+        /*
+         * The Brain has already converted the natural-language
+         * message into a canonical business action.
+         *
+         * Example:
+         *
+         * "قیمت صندلی مدیریتی چنده؟"
+         *        ↓
+         * intent = sales
+         *        ↓
+         * action = START_SALES
+         */
+        const result =
+            this.orchestrator.execute(
+                brainResult.action,
+                input.data ?? input
+            );
+
+        return {
+            ...result,
+            intent: brainResult.intent,
+            confidence: brainResult.confidence
+        };
+
+    }
+
+}
+
+============================================================
+[10] HTTP API INSPECTION
+============================================================
+FILE: .\apps\api\src\app.ts
+
+POST /api/ai/process : PASS
+coreAdapter.process() : PASS
+
+HTTP API CONTENT:
+import express, { Request, Response } from "express";
+import { coreAdapter } from "./core-adapter";
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/health", (_req: Request, res: Response) => {
+    res.json({
+        status: "ok",
+        system: "GHALAM-AI",
+        version: "1.0.0"
+    });
+});
+
+app.post(
+    "/api/ai/process",
+    (req: Request, res: Response) => {
+
+        try {
+
+            const input = req.body ?? {};
+
+            const result = coreAdapter.process(input);
+
+            res.json({
+                success: true,
+                result
+            });
+
+        }
+        catch (error) {
+
+            console.error(
+                "GHALAM-AI CORE ERROR:",
+                error
+            );
+
+            res.status(500).json({
+                success: false,
+                error: "CORE_PROCESSING_ERROR"
+            });
+
+        }
+
+    }
+);
+
+export default app;
+
+============================================================
+[11] SERVICE CONTAINER SALES BINDING
+============================================================
+FILE: .\core\container\service-container.ts
+  SalesEngine reference : PASS
+  new SalesEngine()      : PASS
+
+FILE: .\core\container\v2\application-container.ts
+  SalesEngine reference : PASS
+  new SalesEngine()      : PASS
+
+
+============================================================
+[12] SALES ENGINE PROCESS CONTRACT
+============================================================
+process(intent: string) : PASS
+action <- intent mapping : PASS
+
+============================================================
+[13] CROSS-LAYER REFERENCE AUDIT
+============================================================
+
+HTTP endpoint: 2 reference(s)
+  apps\api\src\app.ts:17  "/api/ai/process",
+  _finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:17  "/api/ai/process",
+
+coreAdapter.process: 2 reference(s)
+  apps\api\src\app.ts:24  const result = coreAdapter.process(input);
+  _finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:24  const result = coreAdapter.process(input);
+
+Kernel process: 6 reference(s)
+  brain-test.ts:11  brain.process(
+  brain-test.ts:27  brain.process(
+  final-system-test.ts:40  const brainResult = brain.process(
+  system-test.ts:17  brain.process(
+  core\kernel\ai-kernel.ts:49  ? this.brain.process(
+  core\runtime\ghalam-runtime.ts:69  return this.brain.process(
+
+Orchestrator process: 6 reference(s)
+  final-system-test.ts:118  const orchestration = orchestrator.process({
+  final-system-test.ts:129  "AI Orchestrator processes sales request"
+  core\orchestrator\ai-orchestrator.ts:9  this.container =
+  core\orchestrator\ai-orchestrator.ts:20  this.container.sales.process(
+  core\orchestrator\ai-orchestrator.ts:24  this.container.events.emit(
+  core\orchestrator\ai-orchestrator.ts:33  return this.container.offerWorkflow.createOffer(
+
+SalesEngine process: 2 reference(s)
+  core\orchestrator\ai-orchestrator.ts:20  this.container.sales.process(
+  core\sales-agent\test-sales-engine.ts:7  const result = salesEngine.process("START_SALES");
+
+SalesEngine analyze: 0 reference(s)
+
+============================================================
+[14] REAL TYPECHECK
+============================================================
+TYPECHECK: PASS
+
+============================================================
+[15] REAL BUILD
+============================================================
+BUILD: PASS
+
+============================================================
+[16] REAL SYSTEM TEST
+============================================================
+NPM TEST: PASS
+
+============================================================
+[17] PACKAGE TEST CONTRACT
+============================================================
+scripts.test : tsx final-system-test.ts
+TEST SCRIPT  : PASS
+
+============================================================
+[18] ARCHITECTURAL RISK SCAN
+============================================================
+
+sales-engine.ts : 1 active file(s)
+  core\sales\engine\sales-engine.ts
+
+sales-agent.ts : 0 active file(s)
+
+ai-orchestrator.ts : 1 active file(s)
+  core\orchestrator\ai-orchestrator.ts
+
+============================================================
+[19] EXPECTED ARCHITECTURAL CHAIN
+============================================================
+HTTP
+  ↓
+apps/api/src/app.ts
+  ↓
+coreAdapter.process()
+  ↓
+AI Kernel
+  ↓
+Brain / Intent Routing
+  ↓
+AI Orchestrator
+  ↓
+Service Container
+  ↓
+Canonical SalesEngine
+  ↓
+SalesEngine.process(intent)
+
+ARCHITECTURAL TARGET:
+HTTP → Kernel → Brain → Orchestrator → SalesEngine
+
+============================================================
+[20] FINAL AUDIT RESULT
+============================================================
+STATUS: PASS
+
+SALES / ORCHESTRATOR ARCHITECTURE: PASS
+TYPECHECK                     : PASS
+BUILD                         : PASS
+NPM TEST                      : PASS
+CANONICAL SALES ENGINE        : PASS
+OBSOLETE ANALYZE REFERENCES   : NONE
+SOURCE MODIFICATION           : NONE

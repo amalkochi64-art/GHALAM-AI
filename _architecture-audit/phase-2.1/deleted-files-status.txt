@@ -1,0 +1,11 @@
+﻿D	core/approval/approval-engine.ts
+D	core/customer-intelligence/customer-memory.ts
+D	core/customer-intelligence/customer-scoring.ts
+D	core/database/repository/product-repository.ts
+D	core/decision-engine/decision-engine.ts
+D	core/product/product-service.ts
+M	core/product/repository/product-repository.ts
+D	core/sales-agent/offer-engine.ts
+D	core/sales-agent/sales-engine.ts
+D	core/sales-agent/test-sales-engine.ts
+M	tsconfig.json

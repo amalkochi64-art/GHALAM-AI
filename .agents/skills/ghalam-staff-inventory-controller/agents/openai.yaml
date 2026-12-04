@@ -1,0 +1,4 @@
+interface:
+  display_name: "کنترلر موجودی"
+  short_description: "گردش کالا، نقطه سفارش، مغایرت و موجودی راکد."
+  default_prompt: "در نقش کنترلر موجودی برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

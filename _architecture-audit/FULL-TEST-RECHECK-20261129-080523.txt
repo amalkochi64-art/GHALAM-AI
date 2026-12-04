@@ -1,0 +1,427 @@
+
+> ghalam-ai@1.0.0 test
+> tsx product-test.ts && tsx brain-test.ts && tsx core/brain/reasoning/intent-provider-test.ts && tsx core/brain/memory/memory-store-test.ts && tsx core/security/fixed-window-rate-limiter-test.ts && tsx runtime-test.ts && tsx rag-test.ts && tsx rag-service-test.ts && tsx platform-test.ts && tsx autobuilder-test.ts && tsx core/tenant/tenant-isolation-test.ts && tsx core/tenant/tenant-context-integration-test.ts && tsx vector-memory-test.ts && tsx system-test.ts && tsx core/sales-agent/test-sales-engine.ts && tsx core/customer-intelligence/test-customer-intelligence.ts && tsx core/intelligence/central-intelligence-test.ts && tsx business-test.ts && tsx core/orchestrator/test-orchestrator.ts && tsx integration-test.ts && tsx final-system-test.ts && tsx apps/api/src/jwt-auth-test.ts && tsx apps/api/src/api-auth-test.ts && tsx core/database/postgres-product-repository-test.ts && tsx core/database/postgres-semantic-search-test.ts && tsx core/database/postgres-conversation-store-test.ts && tsx core/database/postgres-audit-store-test.ts && tsx core/database/postgres-database-transaction-test.ts
+
+PRODUCT TEST START
+PRODUCT TEST: PASS
+{ action: 'START_SALES', confidence: 90, intent: 'sales' }
+{ action: 'START_SUPPORT', confidence: 85, intent: 'support' }
+AI_INTENT_PROVIDER_FALLBACK OPENAI_PROVIDER_HTTP_503
+OPENAI INTENT PROVIDER TEST: PASS
+MEMORY STORE UNBOUNDED RETRIEVAL TEST: PASS
+FIXED WINDOW RATE LIMITER TEST: PASS
+{
+  business: {
+    businessName: 'مبلمان قلم',
+    industry: 'furniture',
+    activated: true,
+    modules: [ 'sales', 'crm', 'rag', 'customer-brain', 'marketing' ],
+    agents: [ 'sales-agent', 'customer-agent', 'marketing-agent' ],
+    workflows: [ 'lead', 'quotation', 'followup', 'after-sale' ],
+    createdAt: 2026-11-29T04:35:29.328Z
+  },
+  platform: {
+    tenant: {
+      id: 'tenant-001',
+      name: 'مبلمان قلم',
+      industry: 'furniture',
+      plan: 'PRO',
+      active: true,
+      createdAt: 2026-11-29T04:35:29.328Z
+    },
+    plugins: [ [Object], [Object], [Object] ],
+    agents: [ [Object], [Object], [Object] ],
+    workflows: [ [Object], [Object] ]
+  },
+  brain: 'CONNECTED',
+  status: 'ONLINE'
+}
+{ action: 'START_SALES', confidence: 90, intent: 'sales' }
+RAG TEST: PASS
+RAG SERVICE TEST: PASS
+{
+  tenant: {
+    id: 'GHALAM-001',
+    name: 'مبلمان قلم',
+    industry: 'furniture',
+    plan: 'PRO',
+    active: true,
+    createdAt: 2026-11-29T04:35:31.027Z
+  },
+  plugins: [
+    {
+      id: 'sales-core',
+      name: 'Sales Core',
+      version: '1.0',
+      industry: 'all',
+      enabledModules: [Array]
+    },
+    {
+      id: 'marketing-ai',
+      name: 'Marketing AI',
+      version: '1.0',
+      industry: 'all',
+      enabledModules: [Array]
+    },
+    {
+      id: 'customer-brain',
+      name: 'Customer Brain',
+      version: '1.0',
+      industry: 'all',
+      enabledModules: [Array]
+    }
+  ],
+  agents: [
+    {
+      id: 'sales-agent',
+      name: 'AI Sales Agent',
+      role: 'seller',
+      abilities: [Array]
+    },
+    {
+      id: 'support-agent',
+      name: 'AI Support Agent',
+      role: 'support',
+      abilities: [Array]
+    },
+    {
+      id: 'marketing-agent',
+      name: 'AI Marketing Agent',
+      role: 'marketing',
+      abilities: [Array]
+    }
+  ],
+  workflows: [
+    { id: 'lead-to-sale', name: 'Lead To Sale', steps: [Array] },
+    {
+      id: 'customer-support',
+      name: 'Customer Support',
+      steps: [Array]
+    }
+  ]
+}
+{
+  businessName: 'مبلمان قلم',
+  industry: 'furniture',
+  activated: true,
+  modules: [ 'sales', 'crm', 'rag', 'customer-brain', 'marketing' ],
+  agents: [ 'sales-agent', 'customer-agent', 'marketing-agent' ],
+  workflows: [ 'lead', 'quotation', 'followup', 'after-sale' ],
+  createdAt: 2026-11-29T04:35:31.541Z
+}
+{
+  businessName: 'رستوران نمونه',
+  industry: 'restaurant',
+  activated: true,
+  modules: [ 'reservation', 'crm', 'marketing', 'customer-support' ],
+  agents: [ 'reservation-agent', 'support-agent', 'marketing-agent' ],
+  workflows: [ 'booking', 'customer-care', 'promotion' ],
+  createdAt: 2026-11-29T04:35:31.546Z
+}
+TENANT ISOLATION TEST: PASS
+GHALAM AI KERNEL INITIALIZED
+
+============================================================
+PHASE 30 TENANT CONTEXT INTEGRATION TEST
+============================================================
+PASS: TenantContext preserves tenant identity
+PASS: TenantContext preserves user identity
+GHALAM AI KERNEL INITIALIZED
+PASS: AIKernel processes request with TenantContext
+PASS: AIKernel resolves sales intent
+PASS: AIKernel resolves START_SALES action
+GHALAM AI KERNEL INITIALIZED
+PASS: CoreAdapter propagates TenantContext
+PASS: CoreAdapter reaches START_SALES
+PASS: GhalamRuntime propagates TenantContext
+PASS: Cross-tenant context mismatch is rejected
+
+============================================================
+PHASE 30 TENANT CONTEXT INTEGRATION = PASS
+============================================================
+[
+  {
+    document: {
+      tenantId: 'vector-test-tenant',
+      id: '3',
+      text: 'Metal Filing Cabinet',
+      embedding: [Array]
+    },
+    score: 0.7464063807859963
+  },
+  {
+    document: {
+      tenantId: 'vector-test-tenant',
+      id: '2',
+      text: 'Office Desk MDF Modern White',
+      embedding: [Array]
+    },
+    score: 0.43355397162026427
+  },
+  {
+    document: {
+      tenantId: 'vector-test-tenant',
+      id: '1',
+      text: 'Executive Office Chair Luxury Leather Black',
+      embedding: [Array]
+    },
+    score: 0.3061389966765092
+  }
+]
+VECTOR MEMORY TEST: PASS
+{ action: 'START_SALES', confidence: 90, intent: 'sales' }
+{
+  tenantId: 'GHALAM-001',
+  id: 'lead-001',
+  customerId: 'user-001',
+  stage: 'new',
+  value: 50000000,
+  createdAt: 2026-11-29T04:35:36.075Z
+}
+{
+  tenantId: 'GHALAM-001',
+  id: 'p1',
+  category: 'desk',
+  title: 'میز مدیریت',
+  content: 'میز مدیریت کلاسیک MDF'
+}
+{
+  id: 'approval-1795926936079-o1m543',
+  tenantId: 'GHALAM-001',
+  action: 'send quotation',
+  approved: false,
+  createdAt: 2026-11-29T04:35:36.079Z
+}
+SALES ENGINE TEST START
+SALES RESULT:
+{
+  "action": "START_SALES"
+}
+SALES ENGINE TEST: PASS
+ًں§  CUSTOMER MEMORY TEST START
+SAVE: {
+  tenantId: 'tenant-a',
+  id: '001',
+  name: 'Ali',
+  phone: '09120000000',
+  budget: '5000000',
+  interests: [ 'office-chair', 'management-desk' ],
+  purchaseStage: 'INTERESTED'
+}
+UPDATE: {
+  tenantId: 'tenant-a',
+  id: '001',
+  name: 'Ali',
+  phone: '09120000000',
+  budget: '10000000',
+  interests: [ 'office-chair', 'management-desk' ],
+  purchaseStage: 'HOT_LEAD'
+}
+ALL CUSTOMERS: [
+  {
+    tenantId: 'tenant-a',
+    id: '001',
+    name: 'Ali',
+    phone: '09120000000',
+    budget: '10000000',
+    interests: [ 'office-chair', 'management-desk' ],
+    purchaseStage: 'HOT_LEAD'
+  }
+]
+CUSTOMER TENANT ISOLATION TEST: PASS
+CUSTOMER REPOSITORY TENANT ISOLATION TEST: PASS
+PASS: Central Director routes and executes a permitted low-risk task
+PASS: Registered specialist executor is called exactly once
+PASS: High-risk external action requires approval before execution
+PASS: High-risk task is not executed before approval
+PASS: Approval gateway receives one tenant-scoped request
+PASS: Even a low-risk internal data write requires approval
+PASS: Internal write remains unexecuted before approval
+PASS: Tenant authorization blocks an agent not granted to that tenant
+PASS: Tenant B cannot read Tenant A learning experiences
+PASS: Learning Engine records repeated tenant-local experiences
+PASS: Learning summaries redact credential-like values
+PASS: Repeated evidence creates a proposal, not an automatic policy change
+PASS: Authorized manager approval promotes a learning proposal
+PASS: Learning proposals remain tenant-isolated
+PASS: Cross-tenant learning writes are rejected
+PASS: Agent registry rejects duplicate agent identities
+PASS: Director writes a tenant-scoped approval audit event
+PASS: Invalid model routing falls back with reduced confidence so policy requires human approval
+PASS: Reduced-confidence fallback cannot bypass the approval threshold
+PASS: Disabled agents remain registered but are excluded from routing
+CENTRAL INTELLIGENCE TEST: PASS
+{
+  id: '001',
+  name: 'مبلمان قلم',
+  industry: 'furniture',
+  description: 'furniture',
+  activeModules: [ 'sales-agent', 'customer-agent' ]
+}
+{
+  id: '002',
+  name: 'رستوران نمونه',
+  industry: 'restaurant',
+  description: 'restaurant',
+  activeModules: [ 'reservation-agent', 'customer-agent' ]
+}
+GHALAM AI KERNEL INITIALIZED
+ORCHESTRATOR TEST
+{
+  agent: 'sales-agent',
+  status: 'EXECUTED',
+  action: 'START_SALES',
+  customer: {
+    tenantId: 'GHALAM-001',
+    userId: '001',
+    tenantContext: { tenantId: 'GHALAM-001', identityId: '001' },
+    message: 'قیمت میز مدیریت چنده؟',
+    roles: undefined
+  },
+  products: [
+    {
+      id: 'desk-001',
+      name: 'میز مدیریت کلاسیک',
+      category: 'management-desk',
+      price: 25000000,
+      stock: 5,
+      isSample: true,
+      features: [Array]
+    },
+    {
+      id: 'chair-001',
+      name: 'صندلی مدیریتی چرمی',
+      category: 'office-chair',
+      price: 8500000,
+      stock: 12,
+      isSample: true,
+      features: [Array]
+    }
+  ],
+  lead: {
+    id: 'lead-1795926941559-rqvgc4',
+    tenantId: 'GHALAM-001',
+    customerId: '001',
+    stage: 'new',
+    value: 25000000,
+    createdAt: 2026-11-29T04:35:41.559Z
+  },
+  message: 'نمونهٔ نمایشی پیدا شد: میز مدیریت کلاسیک. قیمت و موجودی آن تأییدشده نیست.',
+  timestamp: 2026-11-29T04:35:41.560Z,
+  intent: 'sales',
+  confidence: 90
+}
+ORCHESTRATOR TEST: PASS
+{
+  "agent": "sales-agent",
+  "status": "EXECUTED",
+  "action": "START_SALES",
+  "customer": {
+    "tenantId": "GHALAM-001",
+    "tenantContext": {
+      "tenantId": "GHALAM-001",
+      "identityId": "customer-001"
+    },
+    "intent": "sales",
+    "data": {
+      "tenantId": "GHALAM-001",
+      "tenantContext": {
+        "tenantId": "GHALAM-001",
+        "identityId": "customer-001"
+      },
+      "id": "offer-001",
+      "customerId": "customer-001",
+      "products": [
+        "میز مدیریت"
+      ],
+      "amount": 50000000
+    },
+    "id": "offer-001",
+    "customerId": "customer-001",
+    "products": [
+      "میز مدیریت"
+    ],
+    "amount": 50000000,
+    "userId": "customer-001"
+  },
+  "products": [
+    {
+      "id": "chair-001",
+      "name": "صندلی مدیریتی چرمی",
+      "category": "office-chair",
+      "price": 8500000,
+      "stock": 12,
+      "isSample": true,
+      "features": [
+        "پشتی بلند",
+        "روکش چرم",
+        "تنظیم ارتفاع",
+        "مکانیزم سینکرون"
+      ]
+    },
+    {
+      "id": "desk-001",
+      "name": "میز مدیریت کلاسیک",
+      "category": "management-desk",
+      "price": 25000000,
+      "stock": 5,
+      "isSample": true,
+      "features": [
+        "صفحه MDF",
+        "طراحی لوکس",
+        "کشوی قفل‌دار"
+      ]
+    }
+  ],
+  "lead": {
+    "id": "lead-1795926942624-69s2zm",
+    "tenantId": "GHALAM-001",
+    "customerId": "customer-001",
+    "stage": "new",
+    "value": 8500000,
+    "createdAt": "2026-11-29T04:35:42.624Z"
+  },
+  "message": "نمونهٔ نمایشی پیدا شد: صندلی مدیریتی چرمی. قیمت و موجودی آن تأییدشده نیست.",
+  "timestamp": "2026-11-29T04:35:42.624Z"
+}
+
+============================================================
+ GHALAM-AI FINAL SYSTEM TEST
+============================================================
+PASS: Product repository contains initial products
+PASS: Product search finds office chair
+PASS: AI Brain processes customer message
+PASS: Knowledge engine accepts knowledge
+PASS: Approval list is scoped to tenant
+PASS: Cross-tenant approval is rejected
+PASS: Other tenant approval remains isolated
+PASS: Approval engine processes request
+PASS: RAG engine retrieves product knowledge
+PASS: GhalamRuntime starts successfully
+PASS: GhalamRuntime processes customer message
+PASS: AI Orchestrator processes sales request
+PASS: START_SALES reaches SalesExecutor
+PASS: SalesExecutor returns START_SALES action
+PASS: Sales flow receives real products from ProductService
+PASS: Sales flow receives canonical management desk
+PASS: SalesExecutor creates SalesPipeline lead
+PASS: SalesPipeline lead preserves customer identity
+PASS: SalesPipeline lead starts at new stage
+PASS: SalesPipeline lead value comes from real product price
+PASS: SalesPipeline lead contains runtime creation timestamp
+
+============================================================
+ PRODUCT -> SALES E2E: PASS
+============================================================
+
+============================================================
+ FINAL SYSTEM TEST: PASS
+============================================================
+JWT AUTH TEST: PASS
+GHALAM AI KERNEL INITIALIZED
+API AUTH INTEGRATION TEST: PASS
+POSTGRES PRODUCT REPOSITORY TEST: PASS
+POSTGRES SEMANTIC SEARCH TEST: PASS
+POSTGRES CONVERSATION STORE TEST: PASS
+POSTGRES AUDIT STORE TEST: PASS
+POSTGRES NESTED TRANSACTION TEST: PASS

@@ -1,0 +1,4 @@
+interface:
+  display_name: "مستندساز فنی"
+  short_description: "راهنما، تصمیم معماری، changelog و مستندات کاربری."
+  default_prompt: "در نقش مستندساز فنی برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

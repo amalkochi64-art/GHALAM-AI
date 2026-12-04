@@ -1,0 +1,1432 @@
+﻿GHALAM-AI
+PHASE 28.2D - CANONICAL PRODUCT/SALES PIPELINE DESIGN AUDIT
+READ-ONLY
+TIMESTAMP: 20260905-195154
+ROOT: C:\ayob\Projects\GHALAM-AI
+
+BRANCH:
+rag-engine-v1
+
+HEAD:
+a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+
+====================================================================================================
+PRODUCT MODEL :: .\core\product\models\product-model.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\product\models\product-model.ts
+SIZE: 241
+LINES: 13
+
+    1: export interface Product {
+    2:   id: string;
+    3:   name: string;
+    4:   category: string;
+    5:   price: number;
+    6:   stock: number;
+    7:   features: string[];
+    8:   sales?: number;
+    9:   popularity?: number;
+   10:   tags?: string[];
+   11:   description?: string;
+   12:   brand?: string;
+   13: }
+
+====================================================================================================
+PRODUCT REPOSITORY :: .\core\product\repository\product-repository.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\product\repository\product-repository.ts
+SIZE: 1960
+LINES: 93
+
+    1: import { Product } from "../models/product-model";
+    2: 
+    3: const INITIAL_PRODUCTS: Product[] = [
+    4:   {
+    5:     id: "chair-001",
+    6:     name: "صندلی مدیریتی چرمی",
+    7:     category: "office-chair",
+    8:     price: 8500000,
+    9:     stock: 12,
+   10:     features: [
+   11:       "پشتی بلند",
+   12:       "روکش چرم",
+   13:       "تنظیم ارتفاع",
+   14:       "مکانیزم سینکرون"
+   15:     ]
+   16:   },
+   17:   {
+   18:     id: "desk-001",
+   19:     name: "میز مدیریت کلاسیک",
+   20:     category: "management-desk",
+   21:     price: 25000000,
+   22:     stock: 5,
+   23:     features: [
+   24:       "صفحه MDF",
+   25:       "طراحی لوکس",
+   26:       "کشوی قفل‌دار"
+   27:     ]
+   28:   }
+   29: ];
+   30: 
+   31: export class ProductRepository {
+   32:   private products: Product[] = [...INITIAL_PRODUCTS];
+   33: 
+   34:   add(product: Product): Product {
+   35:     this.products.push(product);
+   36:     return product;
+   37:   }
+   38: 
+   39:   getAll(): Product[] {
+   40:     return [...this.products];
+   41:   }
+   42: 
+   43:   findById(id: string): Product | undefined {
+   44:     return this.products.find(
+   45:       (product) => product.id === id
+   46:     );
+   47:   }
+   48: 
+   49:   search(keyword: string): Product[] {
+   50:     const key = keyword.trim().toLowerCase();
+   51: 
+   52:     if (!key) {
+   53:       return this.getAll();
+   54:     }
+   55: 
+   56:     return this.products.filter(
+   57:       (product) =>
+   58:         product.name.toLowerCase().includes(key) ||
+   59:         product.category.toLowerCase().includes(key) ||
+   60:         product.features.some(
+   61:           (feature) => feature.toLowerCase().includes(key)
+   62:         ) ||
+   63:         (product.tags?.some(
+   64:           (tag) => tag.toLowerCase().includes(key)
+   65:         ) ?? false)
+   66:     );
+   67:   }
+   68: 
+   69:   update(
+   70:     id: string,
+   71:     data: Partial<Product>
+   72:   ): Product | null {
+   73:     const product = this.findById(id);
+   74: 
+   75:     if (!product) {
+   76:       return null;
+   77:     }
+   78: 
+   79:     Object.assign(product, data);
+   80: 
+   81:     return product;
+   82:   }
+   83: 
+   84:   remove(id: string): boolean {
+   85:     const originalLength = this.products.length;
+   86: 
+   87:     this.products = this.products.filter(
+   88:       (product) => product.id !== id
+   89:     );
+   90: 
+   91:     return this.products.length < originalLength;
+   92:   }
+   93: }
+
+====================================================================================================
+PRODUCT SEARCH :: .\core\product\search\product-search-engine.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\product\search\product-search-engine.ts
+SIZE: 282
+LINES: 14
+
+    1: import { ProductRepository } from "../repository/product-repository";
+    2: 
+    3: export class ProductSearchEngine {
+    4: 
+    5:     constructor(
+    6:         private readonly repository: ProductRepository
+    7:     ) {}
+    8: 
+    9:     search(keyword: string) {
+   10:         return this.repository.search(keyword);
+   11:     }
+   12: 
+   13: }
+   14: 
+
+====================================================================================================
+PRODUCT FILTER :: .\core\product\filter\product-filter-engine.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\product\filter\product-filter-engine.ts
+SIZE: 2
+LINES: 1
+
+    1: 
+
+====================================================================================================
+PRODUCT RANKING :: .\core\product\ranking\product-ranking-engine.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\product\ranking\product-ranking-engine.ts
+SIZE: 412
+LINES: 26
+
+    1: import { Product } from "../models/product-model";
+    2: 
+    3: 
+    4: export class ProductRankingEngine {
+    5: 
+    6: 
+    7:     rank(products:Product[]){
+    8: 
+    9:         return products.sort(
+   10:             (a,b)=>{
+   11: 
+   12:                 const scoreA =
+   13:                 a.stock + a.price;
+   14: 
+   15:                 const scoreB =
+   16:                 b.stock + b.price;
+   17: 
+   18: 
+   19:                 return scoreB-scoreA;
+   20: 
+   21:             }
+   22:         );
+   23: 
+   24:     }
+   25: 
+   26: }
+
+====================================================================================================
+PRODUCT RECOMMENDATION :: .\core\product\recommendation\product-recommendation-engine.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts
+SIZE: 225
+LINES: 26
+
+    1: import { Product } from "../models/product-model";
+    2: 
+    3: 
+    4: export class ProductRecommendationEngine {
+    5: 
+    6: 
+    7: recommend(products:Product[]){
+    8: 
+    9: 
+   10: return products
+   11: 
+   12: .sort(
+   13: (a,b)=>
+   14: (b.sales ?? 0)
+   15: -
+   16: (a.sales ?? 0)
+   17: )
+   18: 
+   19: .slice(0,5);
+   20: 
+   21: 
+   22: }
+   23: 
+   24: 
+   25: }
+   26: 
+
+====================================================================================================
+PRODUCT BRAIN :: .\core\product\brain\product-brain.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts
+SIZE: 869
+LINES: 65
+
+    1: import { Product } from "../models/product-model";
+    2: 
+    3: import { InventoryEngine }
+    4: from "../inventory/inventory-engine";
+    5: 
+    6: import { PricingEngine }
+    7: from "../pricing/pricing-engine";
+    8: 
+    9: import { ProductRecommendationEngine }
+   10: from "../recommendation/product-recommendation-engine";
+   11: 
+   12: import { ProductIntelligenceService }
+   13: from "../intelligence/services/product-intelligence-service";
+   14: 
+   15: 
+   16: export class ProductBrain {
+   17: 
+   18: 
+   19: inventory =
+   20: new InventoryEngine();
+   21: 
+   22: 
+   23: pricing =
+   24: new PricingEngine();
+   25: 
+   26: 
+   27: recommendation =
+   28: new ProductRecommendationEngine();
+   29: 
+   30: 
+   31: intelligence =
+   32: new ProductIntelligenceService();
+   33: 
+   34: 
+   35: analyze(product:Product){
+   36: 
+   37: 
+   38: return {
+   39: 
+   40: product,
+   41: 
+   42: stock:
+   43: this.inventory.checkStock(product),
+   44: 
+   45: price:
+   46: this.pricing.calculate(product),
+   47: 
+   48: intelligence:
+   49: this.intelligence.analyze(product)
+   50: 
+   51: };
+   52: 
+   53: 
+   54: }
+   55: 
+   56: 
+   57: recommend(products:Product[]){
+   58: 
+   59: return this.recommendation.recommend(products);
+   60: 
+   61: }
+   62: 
+   63: 
+   64: }
+   65: 
+
+====================================================================================================
+PRICING ENGINE :: .\core\product\pricing\pricing-engine.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\product\pricing\pricing-engine.ts
+SIZE: 220
+LINES: 26
+
+    1: import { Product } from "../models/product-model";
+    2: 
+    3: 
+    4: export class PricingEngine {
+    5: 
+    6: 
+    7: calculate(product:Product){
+    8: 
+    9: 
+   10: return {
+   11: 
+   12: productId:product.id,
+   13: 
+   14: price:product.price,
+   15: 
+   16: discount:0,
+   17: 
+   18: finalPrice:product.price
+   19: 
+   20: };
+   21: 
+   22: 
+   23: }
+   24: 
+   25: 
+   26: }
+
+====================================================================================================
+PRODUCT SERVICE :: .\core\product\service\product-service.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts
+SIZE: 764
+LINES: 47
+
+    1: import { Product } from "../models/product-model";
+    2: import { ProductRepository } from "../repository/product-repository";
+    3: 
+    4: export class ProductService {
+    5: 
+    6:     private repository = new ProductRepository();
+    7: 
+    8: 
+    9:     create(product: Product){
+   10:         return this.repository.add(product);
+   11:     }
+   12: 
+   13: 
+   14:     getProducts(){
+   15:         return this.repository.getAll();
+   16:     }
+   17: 
+   18: 
+   19:     getProduct(id:string){
+   20:         return this.repository.findById(id);
+   21:     }
+   22: 
+   23: 
+   24:     searchProducts(keyword:string){
+   25:         return this.repository.search(keyword);
+   26:     }
+   27: 
+   28: 
+   29:     updateProduct(id:string,data:Partial<Product>){
+   30: 
+   31:         return this.repository.update(
+   32:             id,
+   33:             data
+   34:         );
+   35: 
+   36:     }
+   37: 
+   38: 
+   39:     deleteProduct(id:string){
+   40: 
+   41:         return this.repository.remove(id);
+   42: 
+   43:     }
+   44: 
+   45: 
+   46: }
+   47: 
+
+====================================================================================================
+SALES ENGINE :: .\core\sales\engine\sales-engine.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\sales\engine\sales-engine.ts
+SIZE: 94
+LINES: 17
+
+    1: export class SalesEngine{
+    2: 
+    3: 
+    4: process(intent:string){
+    5: 
+    6: 
+    7: return {
+    8: 
+    9: action:intent
+   10: 
+   11: };
+   12: 
+   13: 
+   14: }
+   15: 
+   16: 
+   17: }
+
+====================================================================================================
+OFFER ENGINE :: .\core\sales\offer\offer-engine.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\sales\offer\offer-engine.ts
+SIZE: 234
+LINES: 40
+
+    1: export interface Offer{
+    2: 
+    3: 
+    4: id:string;
+    5: 
+    6: customerId:string;
+    7: 
+    8: products:string[];
+    9: 
+   10: amount:number;
+   11: 
+   12: status:string;
+   13: 
+   14: 
+   15: }
+   16: 
+   17: 
+   18: export class OfferEngine{
+   19: 
+   20: 
+   21: create(
+   22: offer:Offer
+   23: ){
+   24: 
+   25: 
+   26: return {
+   27: 
+   28: ...offer,
+   29: 
+   30: status:"PENDING_APPROVAL"
+   31: 
+   32: 
+   33: };
+   34: 
+   35: 
+   36: }
+   37: 
+   38: 
+   39: }
+   40: 
+
+====================================================================================================
+OFFER WORKFLOW :: .\core\sales\offer\offer-workflow.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\sales\offer\offer-workflow.ts
+SIZE: 479
+LINES: 45
+
+    1: import {ApprovalService} from "../../admin/approval/service/approval-service";
+    2: import {EventBus} from "../../events/event-bus";
+    3: 
+    4: 
+    5: export class OfferWorkflow{
+    6: 
+    7: 
+    8: constructor(
+    9: private approval:ApprovalService,
+   10: private events:EventBus
+   11: ){}
+   12: 
+   13: 
+   14: createOffer(data:any){
+   15: 
+   16: const approval =
+   17: this.approval.requestApproval(
+   18: "CREATE_OFFER"
+   19: );
+   20: 
+   21: 
+   22: this.events.emit(
+   23: "OFFER_WAITING_APPROVAL",
+   24: {
+   25: offer:data,
+   26: approval
+   27: }
+   28: );
+   29: 
+   30: 
+   31: return {
+   32: 
+   33: status:"WAITING_APPROVAL",
+   34: 
+   35: offer:data,
+   36: 
+   37: approval
+   38: 
+   39: };
+   40: 
+   41: 
+   42: }
+   43: 
+   44: 
+   45: }
+
+====================================================================================================
+SALES EXECUTOR :: .\agents\sales-agent\execution\sales-executor.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts
+SIZE: 978
+LINES: 47
+
+    1: import { ProductService } from "../../../core/product/service/product-service";
+    2: 
+    3: export class SalesExecutor {
+    4:   private productService = new ProductService();
+    5: 
+    6:   async execute(input: any) {
+    7:     const products = this.productService.searchProducts(
+    8:       String(input?.message ?? "")
+    9:     );
+   10: 
+   11:     return {
+   12:       agent: "sales-agent",
+   13:       status: "EXECUTED",
+   14:       action: "START_SALES_FLOW",
+   15:       customer: input,
+   16:       products,
+   17: 
+   18:       message:
+   19:         products.length > 0
+   20:           ? `
+   21: سلام 🌿
+   22: 
+   23: محصول مورد نظر شما پیدا شد:
+   24: 
+   25: ${products[0].name}
+   26: 
+   27: 💰 قیمت:
+   28: ${products[0].price.toLocaleString()} تومان
+   29: 
+   30: ویژگی‌ها:
+   31: 
+   32: ${products[0].features
+   33:   .map((feature: string) => "✅ " + feature)
+   34:   .join("\n")}
+   35: 
+   36: موجودی:
+   37: ${products[0].stock} عدد
+   38: 
+   39: آیا عکس محصول یا اطلاعات بیشتری ارسال کنم؟
+   40: `
+   41:           : "محصول مورد نظر موجود نیست.",
+   42: 
+   43:       timestamp: new Date()
+   44:     };
+   45:   }
+   46: }
+   47: 
+
+====================================================================================================
+APPROVAL ENGINE :: .\core\admin\approval\approval-engine.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\admin\approval\approval-engine.ts
+SIZE: 462
+LINES: 64
+
+    1: import {ApprovalRequest} from "./approval-request";
+    2: 
+    3: 
+    4: export class ApprovalEngine{
+    5: 
+    6: 
+    7: private requests:ApprovalRequest[]=[];
+    8: 
+    9: 
+   10: 
+   11: request(
+   12: action:string
+   13: ){
+   14: 
+   15: const item={
+   16: 
+   17: id:Date.now().toString(),
+   18: 
+   19: action,
+   20: 
+   21: approved:false,
+   22: 
+   23: createdAt:new Date()
+   24: 
+   25: };
+   26: 
+   27: 
+   28: this.requests.push(item);
+   29: 
+   30: 
+   31: return item;
+   32: 
+   33: }
+   34: 
+   35: 
+   36: 
+   37: approve(id:string){
+   38: 
+   39: const item=this.requests.find(
+   40: x=>x.id===id
+   41: );
+   42: 
+   43: 
+   44: if(item){
+   45: 
+   46: item.approved=true;
+   47: 
+   48: }
+   49: 
+   50: 
+   51: return item;
+   52: 
+   53: }
+   54: 
+   55: 
+   56: 
+   57: list(){
+   58: 
+   59: return this.requests;
+   60: 
+   61: }
+   62: 
+   63: 
+   64: }
+
+====================================================================================================
+APPROVAL REQUEST :: .\core\admin\approval\approval-request.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\admin\approval\approval-request.ts
+SIZE: 105
+LINES: 11
+
+    1: export interface ApprovalRequest{
+    2: 
+    3: id:string;
+    4: 
+    5: action:string;
+    6: 
+    7: approved:boolean;
+    8: 
+    9: createdAt:Date;
+   10: 
+   11: }
+
+====================================================================================================
+APPROVAL SERVICE :: .\core\admin\approval\service\approval-service.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\admin\approval\service\approval-service.ts
+SIZE: 315
+LINES: 29
+
+    1: import {ApprovalEngine} from "../approval-engine";
+    2: 
+    3: export class ApprovalService{
+    4: 
+    5: constructor(
+    6: private engine=new ApprovalEngine()
+    7: ){}
+    8: 
+    9: 
+   10: requestApproval(
+   11: action:string
+   12: ){
+   13: return this.engine.request(action);
+   14: }
+   15: 
+   16: 
+   17: approve(
+   18: id:string
+   19: ){
+   20: return this.engine.approve(id);
+   21: }
+   22: 
+   23: 
+   24: list(){
+   25: return this.engine.list();
+   26: }
+   27: 
+   28: 
+   29: }
+
+====================================================================================================
+APPLICATION CONTAINER :: .\core\container\v2\application-container.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+SIZE: 1019
+LINES: 43
+
+    1: import {SalesEngine} from "../../sales/engine/sales-engine";
+    2: import {OfferWorkflow} from "../../sales/offer/offer-workflow";
+    3: import {ApprovalService} from "../../admin/approval/service/approval-service";
+    4: import {EventBus} from "../../events/event-bus";
+    5: import {CustomerProfileService} from "../../customer/profile/customer-profile-service";
+    6: import {AnalyticsEngine} from "../../analytics/analytics-engine";
+    7: import {SecurityService} from "../../security/security-service";
+    8: 
+    9: 
+   10: export class ApplicationContainer{
+   11: 
+   12: sales:SalesEngine;
+   13: approval:ApprovalService;
+   14: offerWorkflow:OfferWorkflow;
+   15: events:EventBus;
+   16: customer:CustomerProfileService;
+   17: analytics:AnalyticsEngine;
+   18: security:SecurityService;
+   19: 
+   20: 
+   21: constructor(){
+   22: 
+   23: this.events = new EventBus();
+   24: 
+   25: this.approval = new ApprovalService();
+   26: 
+   27: this.offerWorkflow = new OfferWorkflow(
+   28: this.approval,
+   29: this.events
+   30: );
+   31: 
+   32: this.sales = new SalesEngine();
+   33: 
+   34: this.customer = new CustomerProfileService();
+   35: 
+   36: this.analytics = new AnalyticsEngine();
+   37: 
+   38: this.security = new SecurityService();
+   39: 
+   40: }
+   41: 
+   42: }
+   43: 
+
+====================================================================================================
+SERVICE CONTAINER :: .\core\container\service-container.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts
+SIZE: 486
+LINES: 23
+
+    1: import { SalesEngine } from "../sales/engine/sales-engine";
+    2: import { OfferEngine } from "../sales/offer/offer-engine";
+    3: import { KnowledgeEngine } from "../knowledge/knowledge-engine";
+    4: import { ApprovalEngine } from "../admin/approval/approval-engine";
+    5: import { EventBus } from "../events/event-bus";
+    6: 
+    7: 
+    8: export class ServiceContainer{
+    9: 
+   10: 
+   11: sales=new SalesEngine();
+   12: 
+   13: offer=new OfferEngine();
+   14: 
+   15: knowledge=new KnowledgeEngine();
+   16: 
+   17: approval=new ApprovalEngine();
+   18: 
+   19: events=new EventBus();
+   20: 
+   21: 
+   22: }
+   23: 
+
+====================================================================================================
+AI ORCHESTRATOR :: .\core\orchestrator\ai-orchestrator.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\orchestrator\ai-orchestrator.ts
+SIZE: 919
+LINES: 57
+
+    1: import { ApplicationContainer } from "../container/v2/application-container";
+    2: 
+    3: export class AIOrchestrator {
+    4: 
+    5:     private readonly container: ApplicationContainer;
+    6: 
+    7:     constructor() {
+    8: 
+    9:         this.container =
+   10:             new ApplicationContainer();
+   11: 
+   12:     }
+   13: 
+   14:     execute(
+   15:         intent: string,
+   16:         data: any
+   17:     ) {
+   18: 
+   19:         const decision =
+   20:             this.container.sales.process(
+   21:                 intent
+   22:             );
+   23: 
+   24:         this.container.events.emit(
+   25:             "AI_DECISION",
+   26:             decision
+   27:         );
+   28: 
+   29:         if (
+   30:             decision.action === "CREATE_OFFER"
+   31:         ) {
+   32: 
+   33:             return this.container.offerWorkflow.createOffer(
+   34:                 data
+   35:             );
+   36: 
+   37:         }
+   38: 
+   39:         return decision;
+   40: 
+   41:     }
+   42: 
+   43:     process(input: any) {
+   44: 
+   45:         return this.execute(
+   46: 
+   47:             input.intent ??
+   48:             "unknown",
+   49: 
+   50:             input.data ??
+   51:             input
+   52: 
+   53:         );
+   54: 
+   55:     }
+   56: 
+   57: }
+
+====================================================================================================
+AI BRAIN :: .\core\brain\ai-brain.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts
+SIZE: 567
+LINES: 67
+
+    1: import { MemoryStore } from "./memory/memory-store";
+    2: import { DecisionEngine } from "./decision/decision-engine";
+    3: 
+    4: 
+    5: export class AIBrain {
+    6: 
+    7: 
+    8: memory =
+    9: new MemoryStore();
+   10: 
+   11: 
+   12: decision =
+   13: new DecisionEngine();
+   14: 
+   15: 
+   16: process(
+   17: 
+   18: tenantId:string,
+   19: 
+   20: userId:string,
+   21: 
+   22: message:string
+   23: 
+   24: ){
+   25: 
+   26: 
+   27: this.memory.save({
+   28: 
+   29: id:
+   30: Date.now().toString(),
+   31: 
+   32: tenantId,
+   33: 
+   34: userId,
+   35: 
+   36: type:"conversation",
+   37: 
+   38: content:message,
+   39: 
+   40: metadata:{},
+   41: 
+   42: createdAt:new Date()
+   43: 
+   44: });
+   45: 
+   46: 
+   47: return this.decision.decide({
+   48: 
+   49: 
+   50: tenantId,
+   51: 
+   52: userId,
+   53: 
+   54: message,
+   55: 
+   56: history:
+   57: this.memory.getUserMemory(userId)
+   58: 
+   59: 
+   60: });
+   61: 
+   62: 
+   63: }
+   64: 
+   65: 
+   66: }
+   67: 
+
+====================================================================================================
+AI KERNEL :: .\core\kernel\ai-kernel.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts
+SIZE: 2050
+LINES: 86
+
+    1: import { AIOrchestrator } from "../orchestrator/ai-orchestrator";
+    2: import { AIBrain } from "../brain/ai-brain";
+    3: 
+    4: export interface AIKernelInput {
+    5:     tenantId?: string;
+    6:     userId?: string;
+    7:     message?: string;
+    8:     intent?: string;
+    9:     data?: unknown;
+   10: }
+   11: 
+   12: export class AIKernel {
+   13: 
+   14:     private readonly orchestrator: AIOrchestrator;
+   15:     private readonly brain: AIBrain;
+   16: 
+   17:     constructor() {
+   18: 
+   19:         this.orchestrator = new AIOrchestrator();
+   20:         this.brain = new AIBrain();
+   21: 
+   22:         console.log(
+   23:             "GHALAM AI KERNEL INITIALIZED"
+   24:         );
+   25: 
+   26:     }
+   27: 
+   28:     run(input: AIKernelInput) {
+   29: 
+   30:         const tenantId =
+   31:             input.tenantId ??
+   32:             "default-tenant";
+   33: 
+   34:         const userId =
+   35:             input.userId ??
+   36:             "anonymous-user";
+   37: 
+   38:         const message =
+   39:             input.message ??
+   40:             "";
+   41: 
+   42:         /*
+   43:          * Explicit intent remains supported.
+   44:          * If no intent is supplied, the Brain becomes
+   45:          * the canonical intent-routing layer.
+   46:          */
+   47:         const brainResult =
+   48:             message.trim().length > 0
+   49:                 ? this.brain.process(
+   50:                     tenantId,
+   51:                     userId,
+   52:                     message
+   53:                 )
+   54:                 : {
+   55:                     action: input.intent ?? "GENERAL_RESPONSE",
+   56:                     confidence: 100,
+   57:                     intent: input.intent ?? "unknown"
+   58:                 };
+   59: 
+   60:         /*
+   61:          * The Brain has already converted the natural-language
+   62:          * message into a canonical business action.
+   63:          *
+   64:          * Example:
+   65:          *
+   66:          * "قیمت صندلی مدیریتی چنده؟"
+   67:          *        ↓
+   68:          * intent = sales
+   69:          *        ↓
+   70:          * action = START_SALES
+   71:          */
+   72:         const result =
+   73:             this.orchestrator.execute(
+   74:                 brainResult.action,
+   75:                 input.data ?? input
+   76:             );
+   77: 
+   78:         return {
+   79:             ...result,
+   80:             intent: brainResult.intent,
+   81:             confidence: brainResult.confidence
+   82:         };
+   83: 
+   84:     }
+   85: 
+   86: }
+
+====================================================================================================
+GHALAM RUNTIME :: .\core\runtime\ghalam-runtime.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\core\runtime\ghalam-runtime.ts
+SIZE: 743
+LINES: 79
+
+    1: import { ActivationEngine } from "../autobuilder/activation-engine";
+    2: import { PlatformCore } from "../platform/platform-core";
+    3: import { AIBrain } from "../brain/ai-brain";
+    4: 
+    5: 
+    6: export class GhalamRuntime {
+    7: 
+    8: 
+    9: private activation =
+   10: new ActivationEngine();
+   11: 
+   12: 
+   13: private platform =
+   14: new PlatformCore();
+   15: 
+   16: 
+   17: private brain =
+   18: new AIBrain();
+   19: 
+   20: 
+   21: 
+   22: start(
+   23: key:string,
+   24: businessName:string,
+   25: tenantId:string
+   26: ){
+   27: 
+   28: 
+   29: const business =
+   30: this.activation.activate(
+   31: key,
+   32: businessName
+   33: );
+   34: 
+   35: 
+   36: 
+   37: const platform =
+   38: this.platform.deploy(
+   39: tenantId,
+   40: businessName,
+   41: business.industry
+   42: );
+   43: 
+   44: 
+   45: 
+   46: return {
+   47: 
+   48: business,
+   49: 
+   50: platform,
+   51: 
+   52: brain:"CONNECTED",
+   53: 
+   54: status:"ONLINE"
+   55: 
+   56: };
+   57: 
+   58: 
+   59: }
+   60: 
+   61: 
+   62: 
+   63: message(
+   64: tenantId:string,
+   65: userId:string,
+   66: text:string
+   67: ){
+   68: 
+   69: return this.brain.process(
+   70: tenantId,
+   71: userId,
+   72: text
+   73: );
+   74: 
+   75: 
+   76: }
+   77: 
+   78: 
+   79: }
+
+====================================================================================================
+CORE ADAPTER :: .\apps\api\src\core-adapter.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\apps\api\src\core-adapter.ts
+SIZE: 519
+LINES: 29
+
+    1: import { AIKernel, AIKernelInput } from "../../../core/kernel/ai-kernel";
+    2: 
+    3: export interface AIRequest {
+    4:     tenantId?: string;
+    5:     userId?: string;
+    6:     message?: string;
+    7:     intent?: string;
+    8:     data?: unknown;
+    9: }
+   10: 
+   11: export class CoreAdapter {
+   12: 
+   13:     private readonly kernel: AIKernel;
+   14: 
+   15:     constructor() {
+   16:         this.kernel = new AIKernel();
+   17:     }
+   18: 
+   19:     process(input: AIRequest) {
+   20: 
+   21:         return this.kernel.run(
+   22:             input as AIKernelInput
+   23:         );
+   24: 
+   25:     }
+   26: 
+   27: }
+   28: 
+   29: export const coreAdapter = new CoreAdapter();
+
+====================================================================================================
+API APP :: .\apps\api\src\app.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\apps\api\src\app.ts
+SIZE: 908
+LINES: 49
+
+    1: import express, { Request, Response } from "express";
+    2: import { coreAdapter } from "./core-adapter";
+    3: 
+    4: const app = express();
+    5: 
+    6: app.use(express.json());
+    7: 
+    8: app.get("/health", (_req: Request, res: Response) => {
+    9:     res.json({
+   10:         status: "ok",
+   11:         system: "GHALAM-AI",
+   12:         version: "1.0.0"
+   13:     });
+   14: });
+   15: 
+   16: app.post(
+   17:     "/api/ai/process",
+   18:     (req: Request, res: Response) => {
+   19: 
+   20:         try {
+   21: 
+   22:             const input = req.body ?? {};
+   23: 
+   24:             const result = coreAdapter.process(input);
+   25: 
+   26:             res.json({
+   27:                 success: true,
+   28:                 result
+   29:             });
+   30: 
+   31:         }
+   32:         catch (error) {
+   33: 
+   34:             console.error(
+   35:                 "GHALAM-AI CORE ERROR:",
+   36:                 error
+   37:             );
+   38: 
+   39:             res.status(500).json({
+   40:                 success: false,
+   41:                 error: "CORE_PROCESSING_ERROR"
+   42:             });
+   43: 
+   44:         }
+   45: 
+   46:     }
+   47: );
+   48: 
+   49: export default app;
+
+====================================================================================================
+API SERVER :: .\apps\api\src\server.ts
+====================================================================================================
+STATUS: PRESENT
+FULL PATH: C:\ayob\Projects\GHALAM-AI\apps\api\src\server.ts
+SIZE: 146
+LINES: 9
+
+    1: import app from "./app";
+    2: 
+    3: const PORT = 3000;
+    4: 
+    5: app.listen(PORT, () => {
+    6:   console.log(
+    7:     `GHALAM-AI API running on port ${PORT}`
+    8:   );
+    9: });
+
+====================================================================================================
+EXISTING SALES PIPELINE SEARCH
+====================================================================================================
+core\sales\pipeline\sales-pipeline.ts:4: export class SalesPipeline{
+system-test.ts:2: import {SalesPipeline} from "./core/sales/pipeline/sales-pipeline";
+system-test.ts:9: const sales=new SalesPipeline();
+
+====================================================================================================
+PRODUCT METHOD CALL GRAPH
+====================================================================================================
+
+PATTERN: repository\.search
+  core\product\search\product-search-engine.ts:10: return this.repository.search(keyword);
+  core\product\service\product-service.ts:25: return this.repository.search(keyword);
+
+PATTERN: repository\.getAll
+  core\product\service\product-service.ts:15: return this.repository.getAll();
+
+PATTERN: repository\.findById
+  core\product\service\product-service.ts:20: return this.repository.findById(id);
+
+PATTERN: \.search\(
+  core\memory\semantic\semantic-search.ts:23: return this.store.search(
+  core\product\search\product-search-engine.ts:10: return this.repository.search(keyword);
+  core\product\service\product-service.ts:25: return this.repository.search(keyword);
+  core\rag\product\product-retriever.ts:30: return this.memory.search(
+  core\rag\retriever\context-retriever.ts:25: return this.memory.search(query);
+  core\rag\service\rag-service.ts:35: this.retriever.search(query);
+  vector-memory-test.ts:21: memory.search("luxury office chair")
+
+PATTERN: \.filter\(
+  core\brain\memory\memory-store.ts:30: return this.memories.filter(
+  core\brain\memory\memory-store.ts:42: return this.memories.filter(
+  core\knowledge\knowledge-engine.ts:26: return this.data.filter(
+  core\product\repository\product-repository.ts:56: return this.products.filter(
+  core\product\repository\product-repository.ts:87: this.products = this.products.filter(
+
+PATTERN: \.rank\(
+  NONE
+
+PATTERN: \.recommend\(
+  core\product\brain\product-brain.ts:59: return this.recommendation.recommend(products);
+
+PATTERN: pricing\.calculate
+  core\product\brain\product-brain.ts:46: this.pricing.calculate(product),
+
+PATTERN: new ProductSearchEngine
+  NONE
+
+PATTERN: new ProductFilterEngine
+  NONE
+
+PATTERN: new ProductRankingEngine
+  NONE
+
+PATTERN: new ProductRecommendationEngine
+  core\product\brain\product-brain.ts:28: new ProductRecommendationEngine();
+
+PATTERN: new ProductBrain
+  NONE
+
+PATTERN: new PricingEngine
+  core\product\brain\product-brain.ts:24: new PricingEngine();
+
+====================================================================================================
+SALES METHOD CALL GRAPH
+====================================================================================================
+
+PATTERN: new SalesEngine
+  core\container\v2\application-container.ts:32: this.sales = new SalesEngine();
+  core\container\service-container.ts:11: sales=new SalesEngine();
+  core\sales-agent\test-sales-engine.ts:3: const salesEngine = new SalesEngine();
+
+PATTERN: sales\.process
+  core\orchestrator\ai-orchestrator.ts:20: this.container.sales.process(
+
+PATTERN: salesEngine\.process
+  core\sales-agent\test-sales-engine.ts:7: const result = salesEngine.process("START_SALES");
+
+PATTERN: new SalesExecutor
+  NONE
+
+PATTERN: salesExecutor\.execute
+  NONE
+
+PATTERN: new OfferEngine
+  core\container\service-container.ts:13: offer=new OfferEngine();
+
+PATTERN: offer\.create
+  NONE
+
+PATTERN: new OfferWorkflow
+  core\container\v2\application-container.ts:27: this.offerWorkflow = new OfferWorkflow(
+
+PATTERN: offerWorkflow\.createOffer
+  core\orchestrator\ai-orchestrator.ts:33: return this.container.offerWorkflow.createOffer(
+
+PATTERN: requestApproval
+  core\admin\approval\service\approval-service.ts:10: requestApproval(
+  core\sales\offer\offer-workflow.ts:17: this.approval.requestApproval(
+
+PATTERN: approval\.approve
+  NONE
+
+====================================================================================================
+TEST INVENTORY
+====================================================================================================
+core\customer-intelligence\test-customer-intelligence.ts
+core\orchestrator\test-orchestrator.ts
+core\sales-agent\test-sales-engine.ts
+autobuilder-test.ts
+brain-test.ts
+business-test.ts
+final-system-test.ts
+integration-test.ts
+platform-test.ts
+product-test.ts
+rag-service-test.ts
+rag-test.ts
+runtime-test.ts
+system-test.ts
+vector-memory-test.ts
+
+====================================================================================================
+CANONICAL DESIGN TARGET
+====================================================================================================
+PRODUCT SIDE:
+  ProductRepository = persistence boundary
+  ProductSearchEngine = candidate discovery
+  ProductFilterEngine = candidate filtering
+  ProductRankingEngine = candidate ranking
+  ProductRecommendationEngine = final recommendation
+  ProductBrain = product intelligence/orchestration
+  PricingEngine = pricing boundary
+
+SALES SIDE:
+  SalesEngine = sales-flow boundary
+  SalesExecutor = execution boundary
+  OfferEngine = offer semantics
+  OfferWorkflow = approval/event workflow
+  ApprovalService = approval boundary
+
+SYSTEM SIDE:
+  AIOrchestrator = high-level orchestration
+  No legacy architecture restoration
+  No duplicate ApprovalEngine
+  No duplicate DecisionEngine
+  Existing public contracts should be preserved where possible
+  Real Product-to-Sales E2E test is mandatory
+
+====================================================================================================
+STRUCTURAL GATE
+====================================================================================================
+PRESENT: .\core\product\models\product-model.ts
+PRESENT: .\core\product\repository\product-repository.ts
+PRESENT: .\core\product\search\product-search-engine.ts
+PRESENT: .\core\product\filter\product-filter-engine.ts
+PRESENT: .\core\product\ranking\product-ranking-engine.ts
+PRESENT: .\core\product\recommendation\product-recommendation-engine.ts
+PRESENT: .\core\product\brain\product-brain.ts
+PRESENT: .\core\product\pricing\pricing-engine.ts
+PRESENT: .\core\sales\engine\sales-engine.ts
+PRESENT: .\core\sales\offer\offer-engine.ts
+PRESENT: .\core\sales\offer\offer-workflow.ts
+PRESENT: .\agents\sales-agent\execution\sales-executor.ts
+PRESENT: .\core\admin\approval\approval-engine.ts
+PRESENT: .\core\admin\approval\service\approval-service.ts
+PRESENT: .\core\orchestrator\ai-orchestrator.ts
+
+MISSING REQUIRED FILE COUNT: 0
+
+====================================================================================================
+TYPECHECK
+====================================================================================================
+
+TSC EXIT CODE: 0
+TYPECHECK: PASS
+
+====================================================================================================
+PHASE 28.2D STATUS
+====================================================================================================
+PHASE 28.2D: PASS
+MODE: READ-ONLY
+SOURCE MODIFIED: NO
+SOURCE DELETED: NO
+SOURCE RESTORED: NO
+NEXT: PHASE 28.2E ATOMIC IMPLEMENTATION
+
+REPORT: .\_architecture-audit\phase-28.2d-pipeline-design-20260905-195154\PHASE-28.2D-PIPELINE-DESIGN-20260905-195154.txt

@@ -1,0 +1,24 @@
+PHASE 33.4 — APPROVAL WORKFLOW TENANT ISOLATION
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+Approval requests had no tenant owner; any caller holding an ID could approve a request and list() returned approvals globally. Offer creation did not pass tenant ownership into the approval system.
+
+IMPLEMENTATION
+- Added required tenantId to approval requests and explicit tenant arguments to create, approve, and list.
+- Approval lookup and listing are scoped to the tenant; an ID from another tenant does not authorize approval.
+- OfferWorkflow requires a tenant from the offer data or tenantContext and forwards it to approval.
+- Updated system callers and added cross-tenant approval/list regression assertions.
+
+BACKUP
+Pre-phase copies of all six edited files plus STATUS-BEFORE.txt are stored in this directory.
+
+VALIDATION
+PASS — npm test (all 17 scripts; final-system-test PASS with approval isolation assertions)
+PASS — npm run build (exit code 0)
+PASS — git diff --check reports no introduced whitespace errors in phase files; existing unrelated EOF blank-line warnings remain.
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

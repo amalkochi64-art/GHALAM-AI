@@ -1,0 +1,348 @@
+
+============================================================
+PHASE 27.14 API EQUIVALENCE GATE
+============================================================
+DATE: 2026-09-05 16:05:19
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+HEAD: a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+
+READ ONLY: YES
+SOURCE MODIFICATION: NO
+RESTORE: NO
+DELETE: NO
+RESET: NO
+CHECKOUT: NO
+COMMIT: NO
+
+============================================================
+[01] TARGET DEFINITIONS
+============================================================
+APPROVAL ENGINE
+  OLD: core/approval/approval-engine.ts
+  CURRENT CANONICAL: core/admin/approval/approval-engine.ts
+DECISION ENGINE
+  OLD: core/decision-engine/decision-engine.ts
+  CURRENT CANONICAL: core/brain/decision/decision-engine.ts
+PRODUCT REPOSITORY
+  OLD: core/database/repository/product-repository.ts
+  CURRENT CANONICAL: core/product/repository/product-repository.ts
+PRODUCT DATABASE
+  OLD: core/product/product-database.ts
+  CURRENT CANONICAL: core/product/repository/product-repository.ts
+SALES ENGINE
+  OLD: core/sales-agent/sales-engine.ts
+  CURRENT CANONICAL: core/sales/engine/sales-engine.ts
+
+============================================================
+[02] API / EXPORT EQUIVALENCE
+============================================================
+
+------------------------------------------------------------
+APPROVAL ENGINE
+OLD: core/approval/approval-engine.ts
+NEW: core/admin/approval/approval-engine.ts
+------------------------------------------------------------
+OLD HEAD BYTES: 709
+NEW CURRENT BYTES: 459
+
+OLD EXPORTS:
+  ApprovalEngine
+NEW EXPORTS:
+  ApprovalEngine
+
+EXPORTS ONLY IN OLD:
+  <NONE>
+EXPORTS ONLY IN NEW:
+  <NONE>
+
+CLASSES OLD:
+  ApprovalEngine
+CLASSES NEW:
+  ApprovalEngine
+CLASSES ONLY OLD:
+CLASSES ONLY NEW:
+
+INTERFACES OLD:
+  <NONE>
+INTERFACES NEW:
+  <NONE>
+
+FUNCTIONS OLD:
+  <NONE>
+FUNCTIONS NEW:
+  <NONE>
+
+METHODS OLD:
+  approve
+  check
+  reject
+METHODS NEW:
+  approve
+  list
+  request
+
+IMPORTS OLD:
+  <NONE>
+IMPORTS NEW:
+  ./approval-request
+
+PRELIMINARY CLASSIFICATION:
+  LIKELY-DUPLICATE
+
+------------------------------------------------------------
+DECISION ENGINE
+OLD: core/decision-engine/decision-engine.ts
+NEW: core/brain/decision/decision-engine.ts
+------------------------------------------------------------
+OLD HEAD BYTES: 664
+NEW CURRENT BYTES: 531
+
+OLD EXPORTS:
+  DecisionEngine
+NEW EXPORTS:
+  DecisionEngine
+
+EXPORTS ONLY IN OLD:
+  <NONE>
+EXPORTS ONLY IN NEW:
+  <NONE>
+
+CLASSES OLD:
+  DecisionEngine
+CLASSES NEW:
+  DecisionEngine
+CLASSES ONLY OLD:
+CLASSES ONLY NEW:
+
+INTERFACES OLD:
+  <NONE>
+INTERFACES NEW:
+  <NONE>
+
+FUNCTIONS OLD:
+  <NONE>
+FUNCTIONS NEW:
+  <NONE>
+
+METHODS OLD:
+  analyze
+METHODS NEW:
+  decide
+  mapAction
+
+IMPORTS OLD:
+  <NONE>
+IMPORTS NEW:
+  ../reasoning/reasoning-engine
+
+PRELIMINARY CLASSIFICATION:
+  LIKELY-DUPLICATE
+
+------------------------------------------------------------
+PRODUCT REPOSITORY
+OLD: core/database/repository/product-repository.ts
+NEW: core/product/repository/product-repository.ts
+------------------------------------------------------------
+OLD HEAD BYTES: 358
+NEW CURRENT BYTES: 1957
+
+OLD EXPORTS:
+  Product
+  ProductRepository
+NEW EXPORTS:
+  ProductRepository
+
+EXPORTS ONLY IN OLD:
+  Product
+EXPORTS ONLY IN NEW:
+  <NONE>
+
+CLASSES OLD:
+  ProductRepository
+CLASSES NEW:
+  ProductRepository
+CLASSES ONLY OLD:
+CLASSES ONLY NEW:
+
+INTERFACES OLD:
+  Product
+INTERFACES NEW:
+  <NONE>
+
+FUNCTIONS OLD:
+  <NONE>
+FUNCTIONS NEW:
+  <NONE>
+
+METHODS OLD:
+  add
+  list
+  search
+METHODS NEW:
+  add
+  findById
+  getAll
+  remove
+  search
+  update
+
+IMPORTS OLD:
+  <NONE>
+IMPORTS NEW:
+  ../models/product-model
+
+PRELIMINARY CLASSIFICATION:
+  API-DIFFERENCE-REVIEW
+
+------------------------------------------------------------
+PRODUCT DATABASE
+OLD: core/product/product-database.ts
+NEW: core/product/repository/product-repository.ts
+------------------------------------------------------------
+OLD HEAD BYTES: 1328
+NEW CURRENT BYTES: 1957
+
+OLD EXPORTS:
+  Product
+  products
+  searchProduct
+NEW EXPORTS:
+  ProductRepository
+
+EXPORTS ONLY IN OLD:
+  Product
+  products
+  searchProduct
+EXPORTS ONLY IN NEW:
+  ProductRepository
+
+CLASSES OLD:
+  <NONE>
+CLASSES NEW:
+  ProductRepository
+CLASSES ONLY OLD:
+CLASSES ONLY NEW:
+  ProductRepository
+
+INTERFACES OLD:
+  Product
+INTERFACES NEW:
+  <NONE>
+
+FUNCTIONS OLD:
+  searchProduct
+FUNCTIONS NEW:
+  <NONE>
+
+METHODS OLD:
+  <NONE>
+METHODS NEW:
+  add
+  findById
+  getAll
+  remove
+  search
+  update
+
+IMPORTS OLD:
+  <NONE>
+IMPORTS NEW:
+  ../models/product-model
+
+PRELIMINARY CLASSIFICATION:
+  API-DIFFERENCE-REVIEW
+
+------------------------------------------------------------
+SALES ENGINE
+OLD: core/sales-agent/sales-engine.ts
+NEW: core/sales/engine/sales-engine.ts
+------------------------------------------------------------
+OLD HEAD BYTES: 1305
+NEW CURRENT BYTES: 91
+
+OLD EXPORTS:
+  SalesEngine
+NEW EXPORTS:
+  SalesEngine
+
+EXPORTS ONLY IN OLD:
+  <NONE>
+EXPORTS ONLY IN NEW:
+  <NONE>
+
+CLASSES OLD:
+  SalesEngine
+CLASSES NEW:
+  SalesEngine
+CLASSES ONLY OLD:
+CLASSES ONLY NEW:
+
+INTERFACES OLD:
+  <NONE>
+INTERFACES NEW:
+  <NONE>
+
+FUNCTIONS OLD:
+  <NONE>
+FUNCTIONS NEW:
+  <NONE>
+
+METHODS OLD:
+  analyze
+  createOffer
+  start
+METHODS NEW:
+  process
+
+IMPORTS OLD:
+  ../customer-intelligence/models/customer-profile
+IMPORTS NEW:
+  <NONE>
+
+PRELIMINARY CLASSIFICATION:
+  API-DIFFERENCE-REVIEW
+
+============================================================
+[03] EXACT ACTIVE SALES ENGINE REFERENCES
+============================================================
+COUNT: 8
+  core/container/service-container.ts:1:ي╗┐import { SalesEngine } from "../sales/engine/sales-engine";
+  core/container/service-container.ts:11:sales=new SalesEngine();
+  core/container/v2/application-container.ts:1:ي╗┐import {SalesEngine} from "../../sales/engine/sales-engine";
+  core/container/v2/application-container.ts:12:sales:SalesEngine;
+  core/container/v2/application-container.ts:32:this.sales = new SalesEngine();
+  core/sales-agent/test-sales-engine.ts:1:ي╗┐import { SalesEngine } from "../sales/engine/sales-engine";
+  core/sales-agent/test-sales-engine.ts:3:const salesEngine = new SalesEngine();
+  core/sales/engine/sales-engine.ts:1:ي╗┐export class SalesEngine{
+
+============================================================
+[04] EXACT ACTIVE PRODUCT REFERENCES
+============================================================
+COUNT: 8
+  agents/sales-agent/execution/sales-executor.ts:7:    const products = this.productService.searchProducts(
+  core/product/inventory/models/stock-status.ts:1:ي╗┐import { ProductRepository } from "../../repository/product-repository";
+  core/product/repository/product-repository.ts:31:export class ProductRepository {
+  core/product/search/product-search-engine.ts:1:ي╗┐import { ProductRepository } from "../repository/product-repository";
+  core/product/search/product-search-engine.ts:6:        private readonly repository: ProductRepository
+  core/product/service/product-service.ts:2:import { ProductRepository } from "../repository/product-repository";
+  core/product/service/product-service.ts:6:    private repository = new ProductRepository();
+  core/product/service/product-service.ts:24:    searchProducts(keyword:string){
+
+============================================================
+[05] TYPECHECK
+============================================================
+TSC EXIT CODE: 0
+TYPECHECK: PASS
+
+============================================================
+[06] FINAL GIT SAFETY
+============================================================
+STATUS COUNT: 109
+RESTORE EXECUTED: NO
+DELETE EXECUTED: NO
+RESET EXECUTED: NO
+CHECKOUT EXECUTED: NO
+COMMIT EXECUTED: NO
+SOURCE MODIFICATION: NO
+GIT HISTORY MODIFICATION: NO

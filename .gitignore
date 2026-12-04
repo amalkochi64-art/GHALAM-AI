@@ -18,5 +18,11 @@ build/
 Thumbs.db
 
 # IDE
-.vscode/
 .idea/
+.ghalam-automation-backups/
+
+# Local durable offline queue (normally stored under LocalAppData)
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

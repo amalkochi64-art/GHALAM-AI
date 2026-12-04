@@ -1,0 +1,26 @@
+{
+  "name": "ghalam-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GHALAM AI Automation Platform",
+  "scripts": {
+    "dev": "tsx apps/api/src/server.ts",
+    "build": "tsc",
+    "db:migrate": "tsx apps/api/src/migrate.ts",
+    "test": "tsx product-test.ts && tsx brain-test.ts && tsx core/brain/reasoning/intent-provider-test.ts && tsx core/brain/memory/memory-store-test.ts && tsx runtime-test.ts && tsx rag-test.ts && tsx rag-service-test.ts && tsx platform-test.ts && tsx autobuilder-test.ts && tsx core/tenant/tenant-isolation-test.ts && tsx core/tenant/tenant-context-integration-test.ts && tsx vector-memory-test.ts && tsx system-test.ts && tsx core/sales-agent/test-sales-engine.ts && tsx core/customer-intelligence/test-customer-intelligence.ts && tsx business-test.ts && tsx core/orchestrator/test-orchestrator.ts && tsx integration-test.ts && tsx final-system-test.ts && tsx apps/api/src/jwt-auth-test.ts && tsx apps/api/src/api-auth-test.ts && tsx core/database/postgres-product-repository-test.ts && tsx core/database/postgres-semantic-search-test.ts && tsx core/database/postgres-conversation-store-test.ts && tsx core/database/postgres-audit-store-test.ts"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "agents/*"
+  ],
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.22.4",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  }
+}

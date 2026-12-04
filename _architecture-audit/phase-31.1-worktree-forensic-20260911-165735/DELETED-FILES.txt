@@ -1,0 +1,896 @@
+
+============================================================
+DELETED: core/ai-agent/conversation-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/ai-agent/industry-selector.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/approval/approval-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 765
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 1
+  EXPORT: ApprovalEngine
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 4
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\admin\approval\service\approval-service.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/approval/approval-service.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 1249
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 3
+  EXPORT: ApprovalStatus
+  EXPORT: ApprovalRequest
+  EXPORT: ApprovalService
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 2
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\sales\offer\offer-workflow.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/audit/audit-log.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/authentication/owner-auth.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/authentication/security-levels.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/backup/backup-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/backup/backup-policy.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/customer-intelligence/behavior-analysis.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/customer-intelligence/customer-memory.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 2
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\test-customer-intelligence.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/customer-intelligence/customer-scoring.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/customer-intelligence/preference-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/customer/memory/storage/customer-memory.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 126
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 1
+  EXPORT: CustomerMemory
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 2
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\test-customer-intelligence.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/customer/profile/customer-profile.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 166
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 1
+  EXPORT: CustomerProfile
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 4
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\memory\customer-memory.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\scoring\customer-scoring.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/database/customers.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 7
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\ai-agent\customer-brain.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer\scoring\customer-score-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\test-customer-intelligence.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\memory\customer-memory.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\scoring\customer-scoring.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\database\repository\customer-repository.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/database/logs.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/database/orders.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/database/prices.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/database/products.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 18
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\integration-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\product-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\rag-service-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\filter\product-filter-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\stock-status.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\ranking\product-ranking-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\repository\product-repository.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\search\product-search-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\rag\context\sales-context.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\rag\loader\knowledge-loader.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\rag\service\rag-service.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\sales\offer\offer-engine.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/database/repository/product-repository.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 406
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 2
+  EXPORT: Product
+  EXPORT: ProductRepository
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 3
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\stock-status.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\search\product-search-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/database/schema.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/database/users.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/decision-engine/decision-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 709
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 1
+  EXPORT: DecisionEngine
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 1
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/asset-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/bank/bank-api.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/bank/bank-connector.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/bank/sms-reader.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/bank/transaction-sync.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/financial-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/matching/amount-check.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/matching/time-check.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/matching/tracking-check.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/matching/transaction-matcher.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/payment-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/receipt/fraud-detector.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/receipt/ocr-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/receipt/receipt-reader.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/receipt/receipt-validator.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/reports/finance-report.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/transaction-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/finance/wallet-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/industry-engine/bank-mode.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/industry-engine/gold-mode.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/industry-engine/government-mode.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/industry-engine/shop-mode.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/knowledge-base/faq-kb.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 166
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 3
+  EXPORT: FAQ
+  EXPORT: FAQ
+  EXPORT: FAQs
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/knowledge-base/knowledge-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 388
+HEAD_IMPORT_COUNT = 4
+  IMPORT: ./product-kb
+  IMPORT: ./pricing-kb
+  IMPORT: ./faq-kb
+  IMPORT: ./sales-kb
+HEAD_EXPORT_DECLARATION_COUNT = 1
+  EXPORT: KnowledgeEngine
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 3
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/knowledge-base/pricing-kb.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 60
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 1
+  EXPORT: PricingRules
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/knowledge-base/product-kb.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 166
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 2
+  EXPORT: Product
+  EXPORT: Products
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/knowledge-base/sales-kb.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 134
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 2
+  EXPORT: SalesRule
+  EXPORT: SalesRules
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/memory/memory-service.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/memory/models/memory-document.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/memory/repository/memory-repository.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/memory/vector/vector-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/permissions/access-control.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/permissions/permissions.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/permissions/roles.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/analytics/product-analytics.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/analytics/product-metrics-service.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/intelligence/models/product-score.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/intelligence/product-intelligence-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/inventory/models/inventory-model.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/knowledge/product-knowledge-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/pricing/models/price-rule.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/pricing/models/pricing-model.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/product-database.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 1373
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 3
+  EXPORT: Product
+  EXPORT: products
+  EXPORT: searchProduct
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/product-service.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 4
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\product-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/ranking/ranking-engine-service.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/recommendation/recommendation-service.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/product/tests/product-engine-test.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/sales-agent/customer-profile.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 87
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 1
+  EXPORT: CustomerProfile
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 4
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\memory\customer-memory.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\scoring\customer-scoring.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/sales-agent/negotiation-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/sales-agent/offer-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 1
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/sales-agent/sales-engine.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 1394
+HEAD_IMPORT_COUNT = 1
+  IMPORT: ../customer-intelligence/models/customer-profile
+HEAD_EXPORT_DECLARATION_COUNT = 1
+  EXPORT: SalesEngine
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 3
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\sales-agent\test-sales-engine.ts
+FORENSIC_CLASS = REFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/video-agent/camera-analysis.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/video-agent/video-call.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/vision-ai/image-analyzer.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/voice-engine/speech-to-text.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/voice-engine/text-to-speech.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE
+
+============================================================
+DELETED: core/voice-engine/voice-call-manager.ts
+============================================================
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES = 0
+HEAD_IMPORT_COUNT = 0
+HEAD_EXPORT_DECLARATION_COUNT = 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT = 0
+FORENSIC_CLASS = UNREFERENCED_DELETED_FILE

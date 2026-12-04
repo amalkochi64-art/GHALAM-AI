@@ -1,0 +1,35 @@
+﻿GHALAM-AI ZERO-BYTE DATABASE DEPENDENCY MIGRATION AUDIT
+DATE: 2026-08-19 15:05:02
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+MODE: READ-ONLY
+
+
+======================================================================
+TARGET: core\database\customers.ts
+======================================================================
+CURRENT SIZE: 0
+EXACT IMPORT/EXPORT REFERENCES: 0
+NO EXACT IMPORT/EXPORT REFERENCE FOUND.
+
+
+======================================================================
+TARGET: core\database\products.ts
+======================================================================
+CURRENT SIZE: 0
+EXACT IMPORT/EXPORT REFERENCES: 3
+REFERENCES:
+  core\knowledge-base\knowledge-engine.ts:1
+    import { Products } from "./product-kb";
+  core\product\inventory\models\stock-status.ts:2
+    import { ProductSearchEngine } from "../../search/product-search-engine";
+  product-test.ts:1
+    import { ProductService } from "./core/product/service/product-service";
+
+======================================================================
+SAFETY
+======================================================================
+SOURCE MODIFIED: NO
+SOURCE DELETED: NO
+SOURCE RESTORED: NO
+AUDIT MODE: READ-ONLY

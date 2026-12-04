@@ -1,0 +1,249 @@
+﻿GHALAM-AI DUPLICATE FAMILY DEPENDENCY RESOLUTION
+TIMESTAMP: 20260825-173517
+
+===== 1. SOURCE INVENTORY =====
+ACTIVE SOURCE FILES: 114
+
+===== 2. DUPLICATE FAMILIES =====
+DUPLICATE FAMILIES: 6
+
+============================================================
+DUPLICATE FAMILY: app.ts
+============================================================
+
+FILE: app.ts
+SIZE: 247
+LAST WRITE: 08/04/2026 17:09:50
+IMPORTERS: 1
+  IMPORTER: apps\api\src\server.ts
+EXPORT SIGNALS:
+  const kernel = new AIKernel();
+  const result = kernel.run({
+ROLE: ROOT-ENTRYPOINT-CANDIDATE
+
+
+FILE: apps\api\src\app.ts
+SIZE: 908
+LAST WRITE: 08/24/2026 18:51:02
+IMPORTERS: 1
+  IMPORTER: apps\api\src\server.ts
+EXPORT SIGNALS:
+  const app = express();
+  const input = req.body ?? {};
+  const result = coreAdapter.process(input);
+ROLE: API-ENTRYPOINT-CANDIDATE
+
+============================================================
+DUPLICATE FAMILY: approval-service.ts
+============================================================
+
+FILE: core\admin\approval\service\approval-service.ts
+SIZE: 315
+LAST WRITE: 08/05/2026 10:44:07
+IMPORTERS: 2
+  IMPORTER: core\container\v2\application-container.ts
+  IMPORTER: core\sales\offer\offer-workflow.ts
+EXPORT SIGNALS:
+  export class ApprovalService{
+ROLE: CANONICAL-CANDIDATE
+
+
+FILE: core\approval\approval-service.ts
+SIZE: 1249
+LAST WRITE: 08/04/2026 17:09:50
+IMPORTERS: 2
+  IMPORTER: core\container\v2\application-container.ts
+  IMPORTER: core\sales\offer\offer-workflow.ts
+EXPORT SIGNALS:
+  export type ApprovalStatus =
+  export interface ApprovalRequest {
+  export class ApprovalService {
+  const request:ApprovalRequest = {
+  const request = this.requests.find(
+  const request = this.requests.find(
+ROLE: LEGACY-CANDIDATE
+
+============================================================
+DUPLICATE FAMILY: customer-memory.ts
+============================================================
+
+FILE: core\customer\memory\storage\customer-memory.ts
+SIZE: 117
+LAST WRITE: 08/05/2026 09:40:42
+IMPORTERS: 2
+  IMPORTER: core\customer-intelligence\service\customer-service.ts
+  IMPORTER: core\customer-intelligence\test-customer-intelligence.ts
+EXPORT SIGNALS:
+  export interface CustomerMemory{
+ROLE: UNKNOWN
+
+
+FILE: core\customer-intelligence\memory\customer-memory.ts
+SIZE: 852
+LAST WRITE: 08/04/2026 17:09:50
+IMPORTERS: 2
+  IMPORTER: core\customer-intelligence\service\customer-service.ts
+  IMPORTER: core\customer-intelligence\test-customer-intelligence.ts
+EXPORT SIGNALS:
+  export class CustomerMemory {
+  const customer = this.find(id);
+ROLE: LEGACY-CANDIDATE
+
+============================================================
+DUPLICATE FAMILY: customer-profile.ts
+============================================================
+
+FILE: core\customer\profile\customer-profile.ts
+SIZE: 155
+LAST WRITE: 08/05/2026 09:35:32
+IMPORTERS: 3
+  IMPORTER: core\customer-intelligence\memory\customer-memory.ts
+  IMPORTER: core\customer-intelligence\scoring\customer-scoring.ts
+  IMPORTER: core\customer-intelligence\service\customer-service.ts
+EXPORT SIGNALS:
+  export interface CustomerProfile {
+ROLE: UNKNOWN
+
+
+FILE: core\customer-intelligence\models\customer-profile.ts
+SIZE: 310
+LAST WRITE: 08/04/2026 17:09:50
+IMPORTERS: 3
+  IMPORTER: core\customer-intelligence\memory\customer-memory.ts
+  IMPORTER: core\customer-intelligence\scoring\customer-scoring.ts
+  IMPORTER: core\customer-intelligence\service\customer-service.ts
+EXPORT SIGNALS:
+  export interface CustomerProfile {
+ROLE: LEGACY-CANDIDATE
+
+
+FILE: core\sales-agent\customer-profile.ts
+SIZE: 87
+LAST WRITE: 07/20/2026 12:30:40
+IMPORTERS: 3
+  IMPORTER: core\customer-intelligence\memory\customer-memory.ts
+  IMPORTER: core\customer-intelligence\scoring\customer-scoring.ts
+  IMPORTER: core\customer-intelligence\service\customer-service.ts
+EXPORT SIGNALS:
+  export interface CustomerProfile {
+ROLE: LEGACY-CANDIDATE
+
+============================================================
+DUPLICATE FAMILY: knowledge-engine.ts
+============================================================
+
+FILE: core\knowledge\knowledge-engine.ts
+SIZE: 310
+LAST WRITE: 08/05/2026 09:37:43
+IMPORTERS: 3
+  IMPORTER: core\container\service-container.ts
+  IMPORTER: final-system-test.ts
+  IMPORTER: system-test.ts
+EXPORT SIGNALS:
+  export class KnowledgeEngine{
+ROLE: CANONICAL-CANDIDATE
+
+
+FILE: core\knowledge-base\knowledge-engine.ts
+SIZE: 388
+LAST WRITE: 07/20/2026 12:30:40
+IMPORTERS: 3
+  IMPORTER: core\container\service-container.ts
+  IMPORTER: final-system-test.ts
+  IMPORTER: system-test.ts
+EXPORT SIGNALS:
+  export class KnowledgeEngine {
+ROLE: LEGACY-CANDIDATE
+
+============================================================
+DUPLICATE FAMILY: memory-store.ts
+============================================================
+
+FILE: core\brain\memory\memory-store.ts
+SIZE: 428
+LAST WRITE: 08/05/2026 08:23:58
+IMPORTERS: 1
+  IMPORTER: core\brain\ai-brain.ts
+EXPORT SIGNALS:
+  export class MemoryStore {
+ROLE: CANONICAL-CANDIDATE
+
+
+FILE: core\memory\memory-store.ts
+SIZE: 234
+LAST WRITE: 07/20/2026 12:30:40
+IMPORTERS: 1
+  IMPORTER: core\brain\ai-brain.ts
+EXPORT SIGNALS:
+  NONE DETECTED
+ROLE: LEGACY-CANDIDATE
+
+============================================================
+KNOWN LEGACY FILE IMPORT CHECK
+============================================================
+
+LEGACY FILE: core\approval\approval-service.ts
+IMPORTERS: 2
+  core\container\v2\application-container.ts
+  core\sales\offer\offer-workflow.ts
+
+LEGACY FILE: core\knowledge-base\knowledge-engine.ts
+IMPORTERS: 3
+  core\container\service-container.ts
+  final-system-test.ts
+  system-test.ts
+
+LEGACY FILE: core\sales-agent\customer-profile.ts
+IMPORTERS: 3
+  core\customer-intelligence\memory\customer-memory.ts
+  core\customer-intelligence\scoring\customer-scoring.ts
+  core\customer-intelligence\service\customer-service.ts
+
+LEGACY FILE: core\customer-intelligence\models\customer-profile.ts
+IMPORTERS: 3
+  core\customer-intelligence\memory\customer-memory.ts
+  core\customer-intelligence\scoring\customer-scoring.ts
+  core\customer-intelligence\service\customer-service.ts
+
+LEGACY FILE: core\memory\memory-store.ts
+IMPORTERS: 1
+  core\brain\ai-brain.ts
+
+============================================================
+ENTRYPOINT ANALYSIS
+============================================================
+
+ENTRYPOINT: app.ts
+STATUS: PRESENT
+IMPORTS:
+  import { AIKernel } from "./core/kernel/ai-kernel";
+
+ENTRYPOINT: apps\api\src\app.ts
+STATUS: PRESENT
+IMPORTS:
+  import express, { Request, Response } from "express";
+  import { coreAdapter } from "./core-adapter";
+
+ENTRYPOINT: apps\api\src\server.ts
+STATUS: PRESENT
+IMPORTS:
+  import app from "./app";
+
+============================================================
+PACKAGE SCRIPTS
+============================================================
+dev: tsx app.ts
+build: tsc
+test: tsx final-system-test.ts
+
+============================================================
+DEPENDENCY RESOLUTION DECISION
+============================================================
+DUPLICATE FAMILIES: 6
+NO SOURCE FILE MODIFIED
+NO SOURCE FILE DELETED
+NO SOURCE FILE RESTORED
+
+STATUS: REVIEW REQUIRED
+NEXT: USE THIS REPORT TO DETERMINE SAFE CANONICAL/LEGACY ACTIONS
+

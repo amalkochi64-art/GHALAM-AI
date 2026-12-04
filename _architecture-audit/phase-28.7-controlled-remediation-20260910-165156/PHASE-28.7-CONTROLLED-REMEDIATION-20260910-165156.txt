@@ -1,0 +1,298 @@
+
+==============================================================================================================
+[STEP 01] BASELINE + CONTROLLED REMEDIATION SAFETY
+==============================================================================================================
+ROOT = C:\ayob\Projects\GHALAM-AI
+DATE = 2026-09-10 16:51:56
+BRANCH = rag-engine-v1
+HEAD = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+PASS | EXPECTED BRANCH
+PASS | EXPECTED HEAD
+
+CONTROLLED REMEDIATION CONTRACT:
+DELETE = NO
+RESTORE = NO
+RESET = NO
+CHECKOUT = NO
+CLEAN = NO
+INSTALL = NO
+PREFERENCE ENGINE CREATION = NO
+DECISION ENGINE DELETE = NO
+DECISION ENGINE RESTORE = NO
+
+==============================================================================================================
+[STEP 02] GIT WORKTREE SAFETY
+==============================================================================================================
+GIT_STATUS_ENTRY_COUNT = 116
+GIT_STATUS |  M agents/sales-agent/execution/sales-executor.ts
+GIT_STATUS |  M apps/api/src/app.ts
+GIT_STATUS |  D core/ai-agent/conversation-engine.ts
+GIT_STATUS |  D core/ai-agent/industry-selector.ts
+GIT_STATUS |  D core/approval/approval-engine.ts
+GIT_STATUS |  D core/approval/approval-service.ts
+GIT_STATUS |  D core/audit/audit-log.ts
+GIT_STATUS |  D core/authentication/owner-auth.ts
+GIT_STATUS |  D core/authentication/security-levels.ts
+GIT_STATUS |  D core/backup/backup-engine.ts
+GIT_STATUS |  D core/backup/backup-policy.ts
+GIT_STATUS |  M core/brain/ai-brain.ts
+GIT_STATUS |  M core/container/service-container.ts
+GIT_STATUS |  M core/container/v2/application-container.ts
+GIT_STATUS |  D core/customer-intelligence/behavior-analysis.ts
+GIT_STATUS |  D core/customer-intelligence/customer-memory.ts
+GIT_STATUS |  D core/customer-intelligence/customer-scoring.ts
+GIT_STATUS |  D core/customer-intelligence/preference-engine.ts
+GIT_STATUS |  M core/customer-intelligence/service/customer-service.ts
+GIT_STATUS |  M core/customer-intelligence/test-customer-intelligence.ts
+GIT_STATUS |  D core/customer/memory/storage/customer-memory.ts
+GIT_STATUS |  D core/customer/profile/customer-profile.ts
+GIT_STATUS |  D core/database/customers.ts
+GIT_STATUS |  D core/database/logs.ts
+GIT_STATUS |  D core/database/orders.ts
+GIT_STATUS |  D core/database/prices.ts
+GIT_STATUS |  D core/database/products.ts
+GIT_STATUS |  D core/database/repository/product-repository.ts
+GIT_STATUS |  D core/database/schema.ts
+GIT_STATUS |  D core/database/users.ts
+GIT_STATUS |  D core/decision-engine/decision-engine.ts
+GIT_STATUS |  D core/finance/asset-engine.ts
+GIT_STATUS |  D core/finance/bank/bank-api.ts
+GIT_STATUS |  D core/finance/bank/bank-connector.ts
+GIT_STATUS |  D core/finance/bank/sms-reader.ts
+GIT_STATUS |  D core/finance/bank/transaction-sync.ts
+GIT_STATUS |  D core/finance/financial-engine.ts
+GIT_STATUS |  D core/finance/matching/amount-check.ts
+GIT_STATUS |  D core/finance/matching/time-check.ts
+GIT_STATUS |  D core/finance/matching/tracking-check.ts
+GIT_STATUS |  D core/finance/matching/transaction-matcher.ts
+GIT_STATUS |  D core/finance/payment-engine.ts
+GIT_STATUS |  D core/finance/receipt/fraud-detector.ts
+GIT_STATUS |  D core/finance/receipt/ocr-engine.ts
+GIT_STATUS |  D core/finance/receipt/receipt-reader.ts
+GIT_STATUS |  D core/finance/receipt/receipt-validator.ts
+GIT_STATUS |  D core/finance/reports/finance-report.ts
+GIT_STATUS |  D core/finance/transaction-engine.ts
+GIT_STATUS |  D core/finance/wallet-engine.ts
+GIT_STATUS |  D core/industry-engine/bank-mode.ts
+GIT_STATUS |  D core/industry-engine/gold-mode.ts
+GIT_STATUS |  D core/industry-engine/government-mode.ts
+GIT_STATUS |  D core/industry-engine/shop-mode.ts
+GIT_STATUS |  M core/kernel/ai-kernel.ts
+GIT_STATUS |  D core/knowledge-base/faq-kb.ts
+GIT_STATUS |  D core/knowledge-base/knowledge-engine.ts
+GIT_STATUS |  D core/knowledge-base/pricing-kb.ts
+GIT_STATUS |  D core/knowledge-base/product-kb.ts
+GIT_STATUS |  D core/knowledge-base/sales-kb.ts
+GIT_STATUS |  D core/memory/memory-service.ts
+GIT_STATUS |  D core/memory/models/memory-document.ts
+GIT_STATUS |  D core/memory/repository/memory-repository.ts
+GIT_STATUS |  D core/memory/vector/vector-engine.ts
+GIT_STATUS |  M core/orchestrator/ai-orchestrator.ts
+GIT_STATUS |  D core/permissions/access-control.ts
+GIT_STATUS |  D core/permissions/permissions.ts
+GIT_STATUS |  D core/permissions/roles.ts
+GIT_STATUS |  D core/product/analytics/product-analytics.ts
+GIT_STATUS |  D core/product/analytics/product-metrics-service.ts
+GIT_STATUS |  M core/product/brain/product-brain.ts
+GIT_STATUS |  M core/product/filter/product-filter-engine.ts
+GIT_STATUS |  D core/product/intelligence/models/product-score.ts
+GIT_STATUS |  D core/product/intelligence/product-intelligence-engine.ts
+GIT_STATUS |  M core/product/intelligence/services/product-analysis-service.ts
+GIT_STATUS |  D core/product/inventory/models/inventory-model.ts
+GIT_STATUS |  M core/product/inventory/models/stock-status.ts
+GIT_STATUS |  D core/product/knowledge/product-knowledge-engine.ts
+GIT_STATUS |  M core/product/models/product-model.ts
+GIT_STATUS |  D core/product/pricing/models/price-rule.ts
+GIT_STATUS |  D core/product/pricing/models/pricing-model.ts
+GIT_STATUS |  D core/product/product-database.ts
+GIT_STATUS |  D core/product/product-service.ts
+GIT_STATUS |  M core/product/ranking/product-ranking-engine.ts
+GIT_STATUS |  D core/product/ranking/ranking-engine-service.ts
+GIT_STATUS |  M core/product/recommendation/product-recommendation-engine.ts
+GIT_STATUS |  D core/product/recommendation/recommendation-service.ts
+GIT_STATUS |  M core/product/repository/product-repository.ts
+GIT_STATUS |  M core/product/search/product-search-engine.ts
+GIT_STATUS |  M core/product/service/product-service.ts
+GIT_STATUS |  D core/product/tests/product-engine-test.ts
+GIT_STATUS |  M core/rag/context/sales-context.ts
+GIT_STATUS |  M core/rag/loader/knowledge-loader.ts
+GIT_STATUS |  M core/rag/service/rag-service.ts
+GIT_STATUS |  D core/sales-agent/customer-profile.ts
+GIT_STATUS |  D core/sales-agent/negotiation-engine.ts
+GIT_STATUS |  D core/sales-agent/offer-engine.ts
+GIT_STATUS |  D core/sales-agent/sales-engine.ts
+GIT_STATUS |  M core/sales-agent/test-sales-engine.ts
+GIT_STATUS |  M core/sales/offer/offer-engine.ts
+GIT_STATUS |  D core/video-agent/camera-analysis.ts
+GIT_STATUS |  D core/video-agent/video-call.ts
+GIT_STATUS |  D core/vision-ai/image-analyzer.ts
+GIT_STATUS |  D core/voice-engine/speech-to-text.ts
+GIT_STATUS |  D core/voice-engine/text-to-speech.ts
+GIT_STATUS |  D core/voice-engine/voice-call-manager.ts
+GIT_STATUS |  M integration-test.ts
+GIT_STATUS |  M package.json
+GIT_STATUS |  M product-test.ts
+GIT_STATUS |  M rag-service-test.ts
+GIT_STATUS |  M system-test.ts
+GIT_STATUS |  M tsconfig.json
+GIT_STATUS | ?? _architecture-audit/
+GIT_STATUS | ?? _architecture-backup/
+GIT_STATUS | ?? _finalization-backup/
+GIT_STATUS | ?? apps/api/src/core-adapter.ts
+GIT_STATUS | ?? final-system-test.ts
+
+IMPORTANT:
+Existing user/project changes will NOT be reverted.
+This Batch will never execute reset/checkout/clean.
+
+==============================================================================================================
+[STEP 03] FINAL SYSTEM TEST CURRENT FORENSICS
+==============================================================================================================
+FINAL_TEST_SHA256_BEFORE = 4E25F02142A8AC284EA3AD8CD4E13EB5337BF120D3697B85BFA841EF39312E66
+FINAL_TEST_BYTE_LENGTH_BEFORE = 6328
+PASS | STRICT UTF-8 READ
+CURRENT_MOJIBAKE_SIGNATURE_COUNT = 144
+CURRENT_MOJIBAKE_LINE_COUNT = 8
+SUSPICIOUS_LINE | 43 |     "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+SUSPICIOUS_LINE | 56 |     title: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾",
+SUSPICIOUS_LINE | 57 |     content: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط·آ§ط·آ¯ط·آ§ط·آ±ط؛إ’"
+SUSPICIOUS_LINE | 80 |     "ط·آµط¸â€ ط·آ¯ط¸â€‍ط؛إ’ ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ط؛إ’ ط¹â€ ط·آ±ط¸â€¦ط؛إ’ ط·آ¨ط·آ§ ط·آ·ط·آ±ط·آ§ط·آ­ط؛إ’ ط¸â€‍ط¸ث†ط¹آ©ط·آ³"
+SUSPICIOUS_LINE | 84 |     "ط·آµط¸â€ ط·آ¯ط¸â€‍ط؛إ’ ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ط؛إ’"
+SUSPICIOUS_LINE | 96 |     "ط¸â€¦ط·آ¨ط¸â€‍ط¸â€¦ط·آ§ط¸â€  ط¸â€ڑط¸â€‍ط¸â€¦",
+SUSPICIOUS_LINE | 108 |     "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾"
+SUSPICIOUS_LINE | 122 |         products: ["ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾"],
+
+==============================================================================================================
+[STEP 04] FINAL SYSTEM TEST HISTORICAL RECOVERY FORENSICS
+==============================================================================================================
+FINAL_TEST_HISTORY_COUNT = 0
+
+HISTORICAL_FINAL_TEST_CANDIDATE_COUNT = 0
+
+==============================================================================================================
+[STEP 05] EXACT RECOVERY CANDIDATE DETERMINATION
+==============================================================================================================
+WARNING | NO HISTORICAL FINAL TEST CANDIDATES
+
+==============================================================================================================
+[STEP 06] PREFERENCE AUTHORITY FINAL FORENSICS
+==============================================================================================================
+ABSENT | PREFERENCE IMPLEMENTATION | core/product/preference/product-preference-engine.ts
+ABSENT | PREFERENCE IMPLEMENTATION | core/customer-intelligence/preference-engine.ts
+PREFERENCE_ACTIVE_REFERENCE_COUNT = 1
+REFERENCE | C:\ayob\Projects\GHALAM-AI\structure.txt
+WARNING | ACTIVE PREFERENCE REFERENCES EXIST
+
+==============================================================================================================
+[STEP 07] DECISION ENGINE PROTECTION GATE
+==============================================================================================================
+CURRENT_DECISION_ENGINE_SHA256 = 51BB2EE87B3D934876170E167FC34D7855C83BD32DBEA85058176DABE7546935
+PASS | CURRENT DecisionEngine CLASS EXISTS
+PASS | AIBrain REFERENCES CURRENT DecisionEngine
+
+PROTECTION:
+CURRENT DecisionEngine DELETE = FORBIDDEN
+HISTORICAL DecisionEngine RESTORE = FORBIDDEN
+
+==============================================================================================================
+[STEP 08] CONTROLLED MOJIBAKE REMEDIATION
+==============================================================================================================
+NO VERIFIED RECOVERY CANDIDATE
+ACTION = NO SOURCE REPAIR
+MOJIBAKE_REPAIR = NOT PERFORMED
+CLASSIFICATION | MOJIBAKE_REPAIR = HELD FOR EXACT RECOVERY
+
+==============================================================================================================
+[STEP 09] POST-CHANGE SOURCE INTEGRITY
+==============================================================================================================
+FINAL_TEST_HASH_BEFORE_BATCH = 4E25F02142A8AC284EA3AD8CD4E13EB5337BF120D3697B85BFA841EF39312E66
+FINAL_TEST_HASH_AFTER_BATCH = 4E25F02142A8AC284EA3AD8CD4E13EB5337BF120D3697B85BFA841EF39312E66
+REPAIR_PERFORMED = False
+INFO | NO SOURCE REPAIR WAS AUTHORIZED/APPLIED
+
+==============================================================================================================
+[STEP 10] FULL LEGACY SOURCE IMPORT GATE
+==============================================================================================================
+REAL_LEGACY_SOURCE_HIT_COUNT = 0
+PASS | NO ACTIVE LEGACY IMPORT HIT
+
+==============================================================================================================
+[STEP 11] PRODUCT -> SALES CONTRACT GATE
+==============================================================================================================
+PASS | CONTRACT FILE | core/product/models/product-model.ts
+PASS | CONTRACT FILE | core/product/repository/product-repository.ts
+PASS | CONTRACT FILE | core/product/search/product-search-engine.ts
+PASS | CONTRACT FILE | core/product/filter/product-filter-engine.ts
+PASS | CONTRACT FILE | core/product/ranking/product-ranking-engine.ts
+PASS | CONTRACT FILE | core/product/recommendation/product-recommendation-engine.ts
+PASS | CONTRACT FILE | core/product/service/product-service.ts
+PASS | CONTRACT FILE | agents/sales-agent/execution/sales-executor.ts
+PASS | PRODUCT SERVICE METHOD | recommendProducts
+PASS | PRODUCT SERVICE METHOD | searchProducts
+PASS | PRODUCT SERVICE METHOD | getProducts
+PASS | PRODUCT SERVICE METHOD | getProduct
+PASS | PRODUCT SERVICE METHOD | create
+PASS | PRODUCT SERVICE METHOD | updateProduct
+PASS | PRODUCT SERVICE METHOD | deleteProduct
+
+==============================================================================================================
+[STEP 12] TYPESCRIPT TYPECHECK
+==============================================================================================================
+TSC_EXIT = 0
+PASS | TYPESCRIPT TYPECHECK
+
+==============================================================================================================
+[STEP 13] NPM TEST + PRODUCT -> SALES E2E
+==============================================================================================================
+NPM_TEST_EXIT = 0
+PASS | NPM TEST
+PASS | PRODUCT -> SALES E2E EXPECTED BY FINAL SYSTEM TEST
+
+==============================================================================================================
+[STEP 14] FINAL SOURCE INVENTORY
+==============================================================================================================
+FINAL_REAL_TYPESCRIPT_SOURCE_COUNT = 300
+FINAL_ZERO_BYTE_TS_COUNT = 2
+FAIL | ZERO-BYTE | C:\ayob\Projects\GHALAM-AI\docker-compose.yml
+FAIL | ZERO-BYTE | C:\ayob\Projects\GHALAM-AI\README.md
+
+==============================================================================================================
+[STEP 15] PHASE 28.7 FINAL CLASSIFICATION
+==============================================================================================================
+HARD_FAILURE_COUNT = 1
+WARNING_COUNT = 3
+REPAIR_PERFORMED = False
+
+CLASSIFICATIONS:
+CLASSIFICATION | MOJIBAKE_REPAIR = HELD FOR EXACT RECOVERY
+
+FAILURES:
+FAILURE | ZERO_BYTE_TS
+
+WARNINGS:
+WARNING | FINAL_TEST_HISTORY_UNAVAILABLE
+WARNING | PREFERENCE_ACTIVE_CONTRACT_REQUIRES_REVIEW
+WARNING | MOJIBAKE_REPAIR_HELD
+
+==============================================================================================================
+FINAL DECISION
+==============================================================================================================
+DECISION = BLOCKED
+
+SAFETY CONFIRMATION:
+NO DELETE = YES
+NO RESTORE = YES
+NO RESET = YES
+NO CHECKOUT = YES
+NO CLEAN = YES
+NO INSTALL = YES
+NO PREFERENCE ENGINE CREATION = YES
+NO DECISION ENGINE DELETE = YES
+
+PHASE 28.7 RESULT:
+MOJIBAKE = NOT MODIFIED WITHOUT EXACT RECOVERY
+PREFERENCE = NOT CREATED
+DECISION ENGINE = PROTECTED
+PROJECT CORE TESTS = EXECUTED
+
+REPORT_TARGET = C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.7-controlled-remediation-20260910-165156\PHASE-28.7-CONTROLLED-REMEDIATION-20260910-165156.txt

@@ -1,0 +1,616 @@
+﻿GHALAM-AI - ZERO-BYTE ARCHITECTURAL AUDIT V2
+DATE: 2026-08-19 15:19:12
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+MODE: READ-ONLY
+
+ACTIVE TS/TSX FILES: 162
+ZERO-BYTE FILES: 49
+
+======================================================================
+FILE: core\ai-agent\conversation-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\ai-agent\industry-selector.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\audit\audit-log.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\authentication\owner-auth.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\authentication\security-levels.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\backup\backup-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\backup\backup-policy.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\customer-intelligence\behavior-analysis.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\customer-intelligence\preference-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\database\logs.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\database\orders.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\database\prices.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\database\schema.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\database\users.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\asset-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\bank\bank-api.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\bank\bank-connector.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\bank\sms-reader.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\bank\transaction-sync.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\financial-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\matching\amount-check.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\matching\time-check.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\matching\tracking-check.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\matching\transaction-matcher.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\payment-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\receipt\fraud-detector.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\receipt\ocr-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\receipt\receipt-reader.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\receipt\receipt-validator.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\reports\finance-report.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\transaction-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\finance\wallet-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\industry-engine\bank-mode.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\industry-engine\gold-mode.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\industry-engine\government-mode.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\industry-engine\shop-mode.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\permissions\access-control.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\permissions\permissions.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\permissions\roles.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\product\inventory\models\inventory-model.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\product\pricing\models\pricing-model.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\product\tests\product-engine-test.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\sales-agent\negotiation-engine.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\video-agent\camera-analysis.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\video-agent\video-call.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\vision-ai\image-analyzer.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\voice-engine\speech-to-text.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\voice-engine\text-to-speech.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+FILE: core\voice-engine\voice-call-manager.ts
+SIZE: 0
+REAL IMPORTERS: 0
+SAME-NAME FILES: 1
+HISTORY COMMITS: 2
+HISTORICAL NON-EMPTY BLOBS: 0
+NAME REFERENCES: 0
+HEAD SIZE: 0
+DECISION: DELETE_CANDIDATE
+
+======================================================================
+AUDIT SUMMARY
+======================================================================
+TOTAL ZERO-BYTE: 49
+DELETE CANDIDATES: 49
+LEGACY CANDIDATES: 0
+ARCHITECTURAL REVIEWS: 0
+
+DELETE CANDIDATES:
+  core\ai-agent\conversation-engine.ts
+  core\ai-agent\industry-selector.ts
+  core\audit\audit-log.ts
+  core\authentication\owner-auth.ts
+  core\authentication\security-levels.ts
+  core\backup\backup-engine.ts
+  core\backup\backup-policy.ts
+  core\customer-intelligence\behavior-analysis.ts
+  core\customer-intelligence\preference-engine.ts
+  core\database\logs.ts
+  core\database\orders.ts
+  core\database\prices.ts
+  core\database\schema.ts
+  core\database\users.ts
+  core\finance\asset-engine.ts
+  core\finance\bank\bank-api.ts
+  core\finance\bank\bank-connector.ts
+  core\finance\bank\sms-reader.ts
+  core\finance\bank\transaction-sync.ts
+  core\finance\financial-engine.ts
+  core\finance\matching\amount-check.ts
+  core\finance\matching\time-check.ts
+  core\finance\matching\tracking-check.ts
+  core\finance\matching\transaction-matcher.ts
+  core\finance\payment-engine.ts
+  core\finance\receipt\fraud-detector.ts
+  core\finance\receipt\ocr-engine.ts
+  core\finance\receipt\receipt-reader.ts
+  core\finance\receipt\receipt-validator.ts
+  core\finance\reports\finance-report.ts
+  core\finance\transaction-engine.ts
+  core\finance\wallet-engine.ts
+  core\industry-engine\bank-mode.ts
+  core\industry-engine\gold-mode.ts
+  core\industry-engine\government-mode.ts
+  core\industry-engine\shop-mode.ts
+  core\permissions\access-control.ts
+  core\permissions\permissions.ts
+  core\permissions\roles.ts
+  core\product\inventory\models\inventory-model.ts
+  core\product\pricing\models\pricing-model.ts
+  core\product\tests\product-engine-test.ts
+  core\sales-agent\negotiation-engine.ts
+  core\video-agent\camera-analysis.ts
+  core\video-agent\video-call.ts
+  core\vision-ai\image-analyzer.ts
+  core\voice-engine\speech-to-text.ts
+  core\voice-engine\text-to-speech.ts
+  core\voice-engine\voice-call-manager.ts
+
+LEGACY CANDIDATES:
+
+REVIEW REQUIRED:
+
+SAFETY
+SOURCE MODIFIED: NO
+SOURCE DELETED: NO
+SOURCE RESTORED: NO
+AUDIT MODE: READ-ONLY

@@ -1,0 +1,346 @@
+﻿==============================================================================================================
+GHALAM-AI PHASE 27.6 - ENTRYPOINT CHAIN FORENSIC AUDIT
+READ-ONLY / NO SOURCE MODIFICATION
+==============================================================================================================
+
+ROOT : C:\ayob\Projects\GHALAM-AI
+
+[01] ENTRYPOINT FILE EXISTENCE
+
+LEGACY    : app.ts
+EXISTS    : True
+
+CANONICAL : apps/api/src/app.ts
+EXISTS    : True
+
+ADAPTER   : apps/api/src/core-adapter.ts
+EXISTS    : True
+
+[02] PACKAGE.JSON EXECUTION CONTRACT
+
+PACKAGE.JSON : VALID
+NAME         : ghalam-ai
+VERSION      : 1.0.0
+
+SCRIPT [dev] : tsx app.ts
+SCRIPT [build] : tsc
+SCRIPT [test] : tsx final-system-test.ts
+
+[03] LEGACY ENTRYPOINT - app.ts
+
+LINE COUNT : 19
+
+--- BEGIN app.ts ---
+import { AIKernel } from "./core/kernel/ai-kernel";
+
+
+const kernel = new AIKernel();
+
+
+
+const result = kernel.run({
+
+    userId:"001",
+
+    message:
+    "قیمت صندلی مدیریتی چنده؟"
+
+});
+
+
+
+console.log(result);
+--- END app.ts ---
+
+[04] CANONICAL ENTRYPOINT - apps/api/src/app.ts
+
+LINE COUNT : 50
+
+--- BEGIN apps/api/src/app.ts ---
+import express, { Request, Response } from "express";
+import { coreAdapter } from "./core-adapter";
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/health", (_req: Request, res: Response) => {
+    res.json({
+        status: "ok",
+        system: "GHALAM-AI",
+        version: "1.0.0"
+    });
+});
+
+app.post(
+    "/api/ai/process",
+    (req: Request, res: Response) => {
+
+        try {
+
+            const input = req.body ?? {};
+
+            const result = coreAdapter.process(input);
+
+            res.json({
+                success: true,
+                result
+            });
+
+        }
+        catch (error) {
+
+            console.error(
+                "GHALAM-AI CORE ERROR:",
+                error
+            );
+
+            res.status(500).json({
+                success: false,
+                error: "CORE_PROCESSING_ERROR"
+            });
+
+        }
+
+    }
+);
+
+export default app;
+
+--- END apps/api/src/app.ts ---
+
+[05] CANONICAL CORE ADAPTER
+
+LINE COUNT : 30
+
+--- BEGIN core-adapter.ts ---
+import { AIKernel, AIKernelInput } from "../../../core/kernel/ai-kernel";
+
+export interface AIRequest {
+    tenantId?: string;
+    userId?: string;
+    message?: string;
+    intent?: string;
+    data?: unknown;
+}
+
+export class CoreAdapter {
+
+    private readonly kernel: AIKernel;
+
+    constructor() {
+        this.kernel = new AIKernel();
+    }
+
+    process(input: AIRequest) {
+
+        return this.kernel.run(
+            input as AIKernelInput
+        );
+
+    }
+
+}
+
+export const coreAdapter = new CoreAdapter();
+
+--- END core-adapter.ts ---
+
+[06] LEGACY IMPORT GRAPH
+
+IMPORT COUNT : 1
+  IMPORT : ./core/kernel/ai-kernel
+
+[07] CANONICAL IMPORT GRAPH
+
+IMPORT COUNT : 2
+  IMPORT : express
+  IMPORT : ./core-adapter
+
+[08] CORE ADAPTER IMPORT GRAPH
+
+IMPORT COUNT : 1
+  IMPORT : ../../../core/kernel/ai-kernel
+
+[09] RUNTIME SIGNAL ANALYSIS
+
+LEGACY app.ts
+  express : 0
+  server.listen : 0
+  listen : 0
+  app.use : 0
+  app.get : 0
+  app.post : 0
+  createServer : 0
+  GhalamRuntime : 0
+  AIOrchestrator : 0
+  AIBrain : 0
+  CoreAdapter : 0
+
+CANONICAL apps/api/src/app.ts
+  express : 1
+  server.listen : 0
+  listen : 0
+  app.use : 1
+  app.get : 1
+  app.post : 1
+  createServer : 0
+  GhalamRuntime : 0
+  AIOrchestrator : 0
+  AIBrain : 0
+  CoreAdapter : 0
+
+CORE ADAPTER
+  express : 0
+  server.listen : 0
+  listen : 0
+  app.use : 0
+  app.get : 0
+  app.post : 0
+  createServer : 0
+  GhalamRuntime : 0
+  AIOrchestrator : 0
+  AIBrain : 0
+  CoreAdapter : 2
+
+[10] FULL REPOSITORY ENTRYPOINT REFERENCES
+
+LEGACY app.ts REFERENCE FILES : 4
+  <- package.json
+  <- _finalization-backup/20260809-123401/package.json
+  <- _finalization-backup/FINAL-20260825-165146/package.json
+  <- _finalization-backup/runtime-repair/package-20260825-172921.json
+
+CANONICAL ENTRYPOINT REFERENCE FILES : 0
+
+[11] EXECUTION CONTRACT ANALYSIS
+
+DEV SCRIPT : tsx app.ts
+DEV ENTRYPOINT : LEGACY
+
+[12] GIT WORKTREE
+
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ M core/knowledge-base/knowledge-engine.ts
+ M core/knowledge-base/product-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+[13] FORENSIC VERDICT
+
+ARCHITECTURAL STATE : DUAL ENTRYPOINT / LEGACY STILL ACTIVE
+RECOMMENDATION      : DO NOT DELETE app.ts YET
+NEXT GATE            : TRACE LEGACY RUNTIME + CANONICAL RUNTIME
+
+[14] INTEGRITY
+
+READ-ONLY       : YES
+SOURCE MODIFIED : NO
+SOURCE DELETED  : NO
+SOURCE RENAMED  : NO
+SOURCE MOVED    : NO
+

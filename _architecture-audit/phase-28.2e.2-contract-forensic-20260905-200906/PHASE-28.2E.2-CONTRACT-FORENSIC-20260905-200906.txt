@@ -1,0 +1,1278 @@
+﻿
+======================================================================
+GHALAM-AI
+PHASE 28.2E.2 - SEARCH FILTER RANKING RECOMMENDATION
+CONTRACT + PIPELINE FORENSIC GATE
+======================================================================
+TIMESTAMP: 20260905-200906
+ROOT: C:\ayob\Projects\GHALAM-AI
+
+======================================================================
+1. GIT STATE
+======================================================================
+BRANCH: rag-engine-v1
+HEAD:   a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+
+======================================================================
+2. TARGET FILE PRESENCE
+======================================================================
+PRESENT : core\product\models\product-model.ts
+SIZE    : 241
+LINES   : 13
+
+PRESENT : core\product\search\product-search-engine.ts
+SIZE    : 282
+LINES   : 14
+
+PRESENT : core\product\filter\product-filter-engine.ts
+SIZE    : 4157
+LINES   : 155
+
+PRESENT : core\product\ranking\product-ranking-engine.ts
+SIZE    : 412
+LINES   : 26
+
+PRESENT : core\product\recommendation\product-recommendation-engine.ts
+SIZE    : 225
+LINES   : 26
+
+PRESENT : core\product\service\product-service.ts
+SIZE    : 764
+LINES   : 47
+
+PRESENT : core\product\repository\product-repository.ts
+SIZE    : 1960
+LINES   : 93
+
+PRESENT : core\product\brain\product-brain.ts
+SIZE    : 869
+LINES   : 65
+
+PRESENT : core\sales\pipeline\sales-pipeline.ts
+SIZE    : 344
+LINES   : 50
+
+PRESENT : core\sales\engine\sales-engine.ts
+SIZE    : 94
+LINES   : 17
+
+PRESENT : agents\sales-agent\execution\sales-executor.ts
+SIZE    : 978
+LINES   : 47
+
+PRESENT : core\orchestrator\ai-orchestrator.ts
+SIZE    : 919
+LINES   : 57
+
+PRESENT : core\container\v2\application-container.ts
+SIZE    : 1019
+LINES   : 43
+
+PRESENT : core\container\service-container.ts
+SIZE    : 486
+LINES   : 23
+
+PRESENT : system-test.ts
+SIZE    : 832
+LINES   : 62
+
+PRESENT : product-test.ts
+SIZE    : 472
+LINES   : 25
+
+PRESENT : final-system-test.ts
+SIZE    : 3209
+LINES   : 136
+
+======================================================================
+3. EXACT SOURCE CONTRACTS
+======================================================================
+
+----------------------------------------------------------------------
+FILE: core\product\models\product-model.ts
+----------------------------------------------------------------------
+export interface Product {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  stock: number;
+  features: string[];
+  sales?: number;
+  popularity?: number;
+  tags?: string[];
+  description?: string;
+  brand?: string;
+}
+
+
+----------------------------------------------------------------------
+FILE: core\product\search\product-search-engine.ts
+----------------------------------------------------------------------
+import { ProductRepository } from "../repository/product-repository";
+
+export class ProductSearchEngine {
+
+    constructor(
+        private readonly repository: ProductRepository
+    ) {}
+
+    search(keyword: string) {
+        return this.repository.search(keyword);
+    }
+
+}
+
+
+
+----------------------------------------------------------------------
+FILE: core\product\filter\product-filter-engine.ts
+----------------------------------------------------------------------
+import { Product } from "../models/product-model";
+
+export interface ProductFilterCriteria {
+    category?: string;
+    brand?: string;
+    tags?: string[];
+    features?: string[];
+    minPrice?: number;
+    maxPrice?: number;
+    minStock?: number;
+    inStock?: boolean;
+    search?: string;
+}
+
+export class ProductFilterEngine {
+
+    filter(
+        products: Product[],
+        criteria: ProductFilterCriteria = {}
+    ): Product[] {
+
+        return products.filter((product) => {
+
+            if (
+                criteria.category !== undefined &&
+                product.category.toLocaleLowerCase() !==
+                criteria.category.toLocaleLowerCase()
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.brand !== undefined &&
+                (product.brand ?? "").toLocaleLowerCase() !==
+                criteria.brand.toLocaleLowerCase()
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.minPrice !== undefined &&
+                product.price < criteria.minPrice
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.maxPrice !== undefined &&
+                product.price > criteria.maxPrice
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.minStock !== undefined &&
+                product.stock < criteria.minStock
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.inStock === true &&
+                product.stock <= 0
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.inStock === false &&
+                product.stock > 0
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.tags !== undefined &&
+                criteria.tags.length > 0
+            ) {
+
+                const productTags =
+                    (product.tags ?? [])
+                        .map((tag) => tag.toLocaleLowerCase());
+
+                const requiredTags =
+                    criteria.tags.map((tag) =>
+                        tag.toLocaleLowerCase()
+                    );
+
+                const hasAllTags =
+                    requiredTags.every((tag) =>
+                        productTags.includes(tag)
+                    );
+
+                if (!hasAllTags) {
+                    return false;
+                }
+            }
+
+            if (
+                criteria.features !== undefined &&
+                criteria.features.length > 0
+            ) {
+
+                const productFeatures =
+                    product.features.map((feature) =>
+                        feature.toLocaleLowerCase()
+                    );
+
+                const requiredFeatures =
+                    criteria.features.map((feature) =>
+                        feature.toLocaleLowerCase()
+                    );
+
+                const hasAllFeatures =
+                    requiredFeatures.every((feature) =>
+                        productFeatures.some((item) =>
+                            item.includes(feature)
+                        )
+                    );
+
+                if (!hasAllFeatures) {
+                    return false;
+                }
+            }
+
+            if (
+                criteria.search !== undefined &&
+                criteria.search.trim().length > 0
+            ) {
+
+                const query =
+                    criteria.search
+                        .trim()
+                        .toLocaleLowerCase();
+
+                const searchableText = [
+                    product.name,
+                    product.category,
+                    product.brand ?? "",
+                    product.description ?? "",
+                    ...(product.features ?? []),
+                    ...(product.tags ?? [])
+                ]
+                    .join(" ")
+                    .toLocaleLowerCase();
+
+                if (!searchableText.includes(query)) {
+                    return false;
+                }
+            }
+
+            return true;
+        });
+    }
+}
+
+----------------------------------------------------------------------
+FILE: core\product\ranking\product-ranking-engine.ts
+----------------------------------------------------------------------
+import { Product } from "../models/product-model";
+
+
+export class ProductRankingEngine {
+
+
+    rank(products:Product[]){
+
+        return products.sort(
+            (a,b)=>{
+
+                const scoreA =
+                a.stock + a.price;
+
+                const scoreB =
+                b.stock + b.price;
+
+
+                return scoreB-scoreA;
+
+            }
+        );
+
+    }
+
+}
+
+
+----------------------------------------------------------------------
+FILE: core\product\recommendation\product-recommendation-engine.ts
+----------------------------------------------------------------------
+import { Product } from "../models/product-model";
+
+
+export class ProductRecommendationEngine {
+
+
+recommend(products:Product[]){
+
+
+return products
+
+.sort(
+(a,b)=>
+(b.sales ?? 0)
+-
+(a.sales ?? 0)
+)
+
+.slice(0,5);
+
+
+}
+
+
+}
+
+
+
+----------------------------------------------------------------------
+FILE: core\product\service\product-service.ts
+----------------------------------------------------------------------
+import { Product } from "../models/product-model";
+import { ProductRepository } from "../repository/product-repository";
+
+export class ProductService {
+
+    private repository = new ProductRepository();
+
+
+    create(product: Product){
+        return this.repository.add(product);
+    }
+
+
+    getProducts(){
+        return this.repository.getAll();
+    }
+
+
+    getProduct(id:string){
+        return this.repository.findById(id);
+    }
+
+
+    searchProducts(keyword:string){
+        return this.repository.search(keyword);
+    }
+
+
+    updateProduct(id:string,data:Partial<Product>){
+
+        return this.repository.update(
+            id,
+            data
+        );
+
+    }
+
+
+    deleteProduct(id:string){
+
+        return this.repository.remove(id);
+
+    }
+
+
+}
+
+
+
+----------------------------------------------------------------------
+FILE: core\product\repository\product-repository.ts
+----------------------------------------------------------------------
+import { Product } from "../models/product-model";
+
+const INITIAL_PRODUCTS: Product[] = [
+  {
+    id: "chair-001",
+    name: "صندلی مدیریتی چرمی",
+    category: "office-chair",
+    price: 8500000,
+    stock: 12,
+    features: [
+      "پشتی بلند",
+      "روکش چرم",
+      "تنظیم ارتفاع",
+      "مکانیزم سینکرون"
+    ]
+  },
+  {
+    id: "desk-001",
+    name: "میز مدیریت کلاسیک",
+    category: "management-desk",
+    price: 25000000,
+    stock: 5,
+    features: [
+      "صفحه MDF",
+      "طراحی لوکس",
+      "کشوی قفل‌دار"
+    ]
+  }
+];
+
+export class ProductRepository {
+  private products: Product[] = [...INITIAL_PRODUCTS];
+
+  add(product: Product): Product {
+    this.products.push(product);
+    return product;
+  }
+
+  getAll(): Product[] {
+    return [...this.products];
+  }
+
+  findById(id: string): Product | undefined {
+    return this.products.find(
+      (product) => product.id === id
+    );
+  }
+
+  search(keyword: string): Product[] {
+    const key = keyword.trim().toLowerCase();
+
+    if (!key) {
+      return this.getAll();
+    }
+
+    return this.products.filter(
+      (product) =>
+        product.name.toLowerCase().includes(key) ||
+        product.category.toLowerCase().includes(key) ||
+        product.features.some(
+          (feature) => feature.toLowerCase().includes(key)
+        ) ||
+        (product.tags?.some(
+          (tag) => tag.toLowerCase().includes(key)
+        ) ?? false)
+    );
+  }
+
+  update(
+    id: string,
+    data: Partial<Product>
+  ): Product | null {
+    const product = this.findById(id);
+
+    if (!product) {
+      return null;
+    }
+
+    Object.assign(product, data);
+
+    return product;
+  }
+
+  remove(id: string): boolean {
+    const originalLength = this.products.length;
+
+    this.products = this.products.filter(
+      (product) => product.id !== id
+    );
+
+    return this.products.length < originalLength;
+  }
+}
+
+
+----------------------------------------------------------------------
+FILE: core\product\brain\product-brain.ts
+----------------------------------------------------------------------
+import { Product } from "../models/product-model";
+
+import { InventoryEngine }
+from "../inventory/inventory-engine";
+
+import { PricingEngine }
+from "../pricing/pricing-engine";
+
+import { ProductRecommendationEngine }
+from "../recommendation/product-recommendation-engine";
+
+import { ProductIntelligenceService }
+from "../intelligence/services/product-intelligence-service";
+
+
+export class ProductBrain {
+
+
+inventory =
+new InventoryEngine();
+
+
+pricing =
+new PricingEngine();
+
+
+recommendation =
+new ProductRecommendationEngine();
+
+
+intelligence =
+new ProductIntelligenceService();
+
+
+analyze(product:Product){
+
+
+return {
+
+product,
+
+stock:
+this.inventory.checkStock(product),
+
+price:
+this.pricing.calculate(product),
+
+intelligence:
+this.intelligence.analyze(product)
+
+};
+
+
+}
+
+
+recommend(products:Product[]){
+
+return this.recommendation.recommend(products);
+
+}
+
+
+}
+
+
+
+----------------------------------------------------------------------
+FILE: core\sales\pipeline\sales-pipeline.ts
+----------------------------------------------------------------------
+import {SalesLead} from "./sales-lead";
+
+
+export class SalesPipeline{
+
+
+private leads:SalesLead[]=[];
+
+
+create(
+lead:SalesLead
+){
+
+this.leads.push(lead);
+
+return lead;
+
+}
+
+
+move(
+id:string,
+stage:string
+){
+
+const lead=this.leads.find(
+x=>x.id===id
+);
+
+
+if(lead){
+
+lead.stage=stage;
+
+}
+
+
+return lead;
+
+}
+
+
+list(){
+
+return this.leads;
+
+}
+
+
+}
+
+
+----------------------------------------------------------------------
+FILE: core\sales\engine\sales-engine.ts
+----------------------------------------------------------------------
+export class SalesEngine{
+
+
+process(intent:string){
+
+
+return {
+
+action:intent
+
+};
+
+
+}
+
+
+}
+
+
+----------------------------------------------------------------------
+FILE: agents\sales-agent\execution\sales-executor.ts
+----------------------------------------------------------------------
+import { ProductService } from "../../../core/product/service/product-service";
+
+export class SalesExecutor {
+  private productService = new ProductService();
+
+  async execute(input: any) {
+    const products = this.productService.searchProducts(
+      String(input?.message ?? "")
+    );
+
+    return {
+      agent: "sales-agent",
+      status: "EXECUTED",
+      action: "START_SALES_FLOW",
+      customer: input,
+      products,
+
+      message:
+        products.length > 0
+          ? `
+سلام 🌿
+
+محصول مورد نظر شما پیدا شد:
+
+${products[0].name}
+
+💰 قیمت:
+${products[0].price.toLocaleString()} تومان
+
+ویژگی‌ها:
+
+${products[0].features
+  .map((feature: string) => "✅ " + feature)
+  .join("\n")}
+
+موجودی:
+${products[0].stock} عدد
+
+آیا عکس محصول یا اطلاعات بیشتری ارسال کنم؟
+`
+          : "محصول مورد نظر موجود نیست.",
+
+      timestamp: new Date()
+    };
+  }
+}
+
+
+
+----------------------------------------------------------------------
+FILE: core\orchestrator\ai-orchestrator.ts
+----------------------------------------------------------------------
+import { ApplicationContainer } from "../container/v2/application-container";
+
+export class AIOrchestrator {
+
+    private readonly container: ApplicationContainer;
+
+    constructor() {
+
+        this.container =
+            new ApplicationContainer();
+
+    }
+
+    execute(
+        intent: string,
+        data: any
+    ) {
+
+        const decision =
+            this.container.sales.process(
+                intent
+            );
+
+        this.container.events.emit(
+            "AI_DECISION",
+            decision
+        );
+
+        if (
+            decision.action === "CREATE_OFFER"
+        ) {
+
+            return this.container.offerWorkflow.createOffer(
+                data
+            );
+
+        }
+
+        return decision;
+
+    }
+
+    process(input: any) {
+
+        return this.execute(
+
+            input.intent ??
+            "unknown",
+
+            input.data ??
+            input
+
+        );
+
+    }
+
+}
+
+
+----------------------------------------------------------------------
+FILE: core\container\v2\application-container.ts
+----------------------------------------------------------------------
+import {SalesEngine} from "../../sales/engine/sales-engine";
+import {OfferWorkflow} from "../../sales/offer/offer-workflow";
+import {ApprovalService} from "../../admin/approval/service/approval-service";
+import {EventBus} from "../../events/event-bus";
+import {CustomerProfileService} from "../../customer/profile/customer-profile-service";
+import {AnalyticsEngine} from "../../analytics/analytics-engine";
+import {SecurityService} from "../../security/security-service";
+
+
+export class ApplicationContainer{
+
+sales:SalesEngine;
+approval:ApprovalService;
+offerWorkflow:OfferWorkflow;
+events:EventBus;
+customer:CustomerProfileService;
+analytics:AnalyticsEngine;
+security:SecurityService;
+
+
+constructor(){
+
+this.events = new EventBus();
+
+this.approval = new ApprovalService();
+
+this.offerWorkflow = new OfferWorkflow(
+this.approval,
+this.events
+);
+
+this.sales = new SalesEngine();
+
+this.customer = new CustomerProfileService();
+
+this.analytics = new AnalyticsEngine();
+
+this.security = new SecurityService();
+
+}
+
+}
+
+
+
+----------------------------------------------------------------------
+FILE: core\container\service-container.ts
+----------------------------------------------------------------------
+import { SalesEngine } from "../sales/engine/sales-engine";
+import { OfferEngine } from "../sales/offer/offer-engine";
+import { KnowledgeEngine } from "../knowledge/knowledge-engine";
+import { ApprovalEngine } from "../admin/approval/approval-engine";
+import { EventBus } from "../events/event-bus";
+
+
+export class ServiceContainer{
+
+
+sales=new SalesEngine();
+
+offer=new OfferEngine();
+
+knowledge=new KnowledgeEngine();
+
+approval=new ApprovalEngine();
+
+events=new EventBus();
+
+
+}
+
+
+
+----------------------------------------------------------------------
+FILE: system-test.ts
+----------------------------------------------------------------------
+import {AIBrain} from "./core/brain/ai-brain";
+import {SalesPipeline} from "./core/sales/pipeline/sales-pipeline";
+import {KnowledgeEngine} from "./core/knowledge/knowledge-engine";
+import {ApprovalEngine} from "./core/admin/approval/approval-engine";
+
+
+const brain=new AIBrain();
+
+const sales=new SalesPipeline();
+
+const knowledge=new KnowledgeEngine();
+
+const approval=new ApprovalEngine();
+
+
+console.log(
+brain.process(
+"GHALAM-001",
+"user-001",
+"قیمت میز مدیریت"
+)
+);
+
+
+console.log(
+sales.create({
+
+id:"lead-001",
+
+customerId:"user-001",
+
+stage:"new",
+
+value:50000000,
+
+createdAt:new Date()
+
+})
+);
+
+
+console.log(
+knowledge.add({
+
+id:"p1",
+
+category:"desk",
+
+title:"میز مدیریت",
+
+content:"میز مدیریت کلاسیک MDF"
+
+})
+);
+
+
+console.log(
+approval.request(
+"send quotation"
+)
+);
+
+
+
+----------------------------------------------------------------------
+FILE: product-test.ts
+----------------------------------------------------------------------
+import { ProductService } from "./core/product/service/product-service";
+
+const service = new ProductService();
+
+service.create({
+    id: "chair-001",
+    name: "Executive Office Chair",
+    category: "Office Chair",
+    price: 15000000,
+    stock: 10,
+    sales: 120,
+    tags: [
+        "مدیریتی",
+        "اداری",
+        "لوکس"
+    ],
+    features: []
+});
+
+console.log(service.getProducts());
+
+console.log(
+    service.searchProducts("chair")
+);
+
+
+
+----------------------------------------------------------------------
+FILE: final-system-test.ts
+----------------------------------------------------------------------
+import { ProductService } from "./core/product/service/product-service";
+import { AIBrain } from "./core/brain/ai-brain";
+import { KnowledgeEngine } from "./core/knowledge/knowledge-engine";
+import { ApprovalEngine } from "./core/admin/approval/approval-engine";
+import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+import { AIOrchestrator } from "./core/orchestrator/ai-orchestrator";
+import { RAGEngine } from "./core/rag/engine/rag-engine";
+
+function assert(condition: boolean, message: string): void {
+    if (!condition) {
+        throw new Error("ASSERTION FAILED: " + message);
+    }
+
+    console.log("PASS:", message);
+}
+
+console.log("");
+console.log("============================================================");
+console.log(" GHALAM-AI FINAL SYSTEM TEST");
+console.log("============================================================");
+
+const products = new ProductService();
+
+const initialProducts = products.getProducts();
+
+assert(
+    initialProducts.length >= 2,
+    "Product repository contains initial products"
+);
+
+const chairResults = products.searchProducts("صندلی");
+
+assert(
+    chairResults.length > 0,
+    "Product search finds office chair"
+);
+
+const brain = new AIBrain();
+
+const brainResult = brain.process(
+    "GHALAM-001",
+    "customer-001",
+    "قیمت میز مدیریت چنده؟"
+);
+
+assert(
+    brainResult !== undefined,
+    "AI Brain processes customer message"
+);
+
+const knowledge = new KnowledgeEngine();
+
+const knowledgeResult = knowledge.add({
+    id: "final-kb-001",
+    category: "product",
+    title: "میز مدیریت",
+    content: "میز مدیریت اداری"
+});
+
+assert(
+    knowledgeResult !== undefined,
+    "Knowledge engine accepts knowledge"
+);
+
+const approval = new ApprovalEngine();
+
+const approvalResult = approval.request(
+    "FINALIZATION_TEST"
+);
+
+assert(
+    approvalResult !== undefined,
+    "Approval engine processes request"
+);
+
+const rag = new RAGEngine();
+
+rag.addKnowledge(
+    "final-product-001",
+    "صندلی مدیریتی چرمی با طراحی لوکس"
+);
+
+const ragResult = rag.ask(
+    "صندلی مدیریتی"
+);
+
+assert(
+    ragResult !== undefined,
+    "RAG engine retrieves product knowledge"
+);
+
+const runtime = new GhalamRuntime();
+
+const runtimeStart = runtime.start(
+    "GHALAM_FURNITURE_001",
+    "مبلمان قلم",
+    "tenant-001"
+);
+
+assert(
+    runtimeStart.status === "ONLINE",
+    "GhalamRuntime starts successfully"
+);
+
+const runtimeMessage = runtime.message(
+    "tenant-001",
+    "customer-001",
+    "قیمت میز مدیریت"
+);
+
+assert(
+    runtimeMessage !== undefined,
+    "GhalamRuntime processes customer message"
+);
+
+const orchestrator = new AIOrchestrator();
+
+const orchestration = orchestrator.process({
+    intent: "sales",
+    data: {
+        customerId: "customer-001",
+        products: ["میز مدیریت"],
+        amount: 50000000
+    }
+});
+
+assert(
+    orchestration !== undefined,
+    "AI Orchestrator processes sales request"
+);
+
+console.log("");
+console.log("============================================================");
+console.log(" FINAL SYSTEM TEST: PASS");
+console.log("============================================================");
+
+
+
+======================================================================
+4. PRODUCTION INSTANTIATION MAP
+======================================================================
+
+SYMBOL: ProductSearchEngine
+  INSTANTIATIONS: 0
+
+SYMBOL: ProductFilterEngine
+  INSTANTIATIONS: 1
+  -> _architecture-audit\phase-28.2e.1-product-filter-20260905-195748\phase-28.2e.1-filter-behavior-test.ts
+
+SYMBOL: ProductRankingEngine
+  INSTANTIATIONS: 0
+
+SYMBOL: ProductRecommendationEngine
+  INSTANTIATIONS: 2
+  -> core\product\brain\product-brain.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\product\brain\product-brain.ts
+
+SYMBOL: ProductBrain
+  INSTANTIATIONS: 0
+
+SYMBOL: ProductService
+  INSTANTIATIONS: 12
+  -> agents\sales-agent\execution\sales-executor.ts
+  -> _architecture-backup\phase-architecture-lock-20260828-173718\final-system-test.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\agents\sales-agent\execution\sales-executor.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\final-system-test.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\product-test.ts
+  -> _architecture-backup\pre-product-test-repair-20260820-194122\product-test.ts
+  -> _architecture-backup\pre-product-test-repair-20260820-194803\product-test.ts
+  -> _architecture-backup\product-canonicalization-20260819-162633\product-test.ts
+  -> _architecture-backup\product-canonicalization-20260819-163343\product-test.ts
+  -> _architecture-backup\repair-20260824-145651\product-test.ts
+  -> final-system-test.ts
+  -> product-test.ts
+
+SYMBOL: SalesPipeline
+  INSTANTIATIONS: 2
+  -> _architecture-backup\phase-final-capability-20260828-173459\system-test.ts
+  -> system-test.ts
+
+SYMBOL: SalesExecutor
+  INSTANTIATIONS: 0
+
+SYMBOL: SalesEngine
+  INSTANTIATIONS: 7
+  -> core\container\v2\application-container.ts
+  -> core\container\service-container.ts
+  -> core\sales-agent\test-sales-engine.ts
+  -> _architecture-backup\phase-1.6.4-build-repair-20260828-184413\core\sales-agent\test-sales-engine.ts
+  -> _architecture-backup\phase-1.6.4-final-sales-test-20260828-185251\core\sales-agent\test-sales-engine.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\container\v2\application-container.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\container\service-container.ts
+
+======================================================================
+5. PIPELINE METHOD USAGE
+======================================================================
+
+METHOD: ProductSearchEngine.search
+  USAGE: 15
+  -> core\memory\semantic\semantic-search.ts
+  -> core\product\search\product-search-engine.ts
+  -> core\product\service\product-service.ts
+  -> core\rag\product\product-retriever.ts
+  -> core\rag\retriever\context-retriever.ts
+  -> core\rag\service\rag-service.ts
+  -> _architecture-audit\RECONSTRUCTION-CONTENT-20260813-122532\core__product__service__product-service.ts
+  -> _architecture-backup\phase-architecture-lock-20260828-173718\core\product\search\product-search-engine.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\product\search\product-search-engine.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\product\service\product-service.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\rag\service\rag-service.ts
+  -> _architecture-backup\product-canonicalization-20260819-162633\core\product\service\product-service.ts
+  -> _architecture-backup\product-canonicalization-20260819-163343\core\product\service\product-service.ts
+  -> _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts
+  -> vector-memory-test.ts
+
+METHOD: ProductFilterEngine.filter
+  USAGE: 26
+  -> core\brain\memory\memory-store.ts
+  -> core\knowledge\knowledge-engine.ts
+  -> core\product\filter\product-filter-engine.ts
+  -> core\product\repository\product-repository.ts
+  -> _architecture-audit\phase-28.2e.1-product-filter-20260905-195748\phase-28.2e.1-filter-behavior-test.ts
+  -> _architecture-audit\product-migration-backup-20260819-154334\product-database.ts
+  -> _architecture-audit\product-migration-backup-20260819-154334\product-repository.ts
+  -> _architecture-audit\RECONSTRUCTION-CONTENT-20260813-122532\core__brain__memory__memory-store.ts
+  -> _architecture-audit\RECONSTRUCTION-CONTENT-20260813-122532\core__knowledge__knowledge-engine.ts
+  -> _architecture-audit\RECONSTRUCTION-CONTENT-20260813-122532\core__product__repository__product-repository.ts
+  -> _architecture-backup\phase-28.2e.1-product-filter-20260905-195748\product-filter-engine.ts
+  -> _architecture-backup\phase-28.2e.1-product-filter-20260905-200116\product-filter-engine.ts
+  -> _architecture-backup\phase-architecture-lock-20260828-173718\core\brain\memory\memory-store.ts
+  -> _architecture-backup\phase-architecture-lock-20260828-173718\core\knowledge\knowledge-engine.ts
+  -> _architecture-backup\phase-architecture-lock-20260828-173718\core\product\repository\product-repository.ts
+  -> _architecture-backup\product-canonicalization-20260819-162633\core\product\repository\product-repository.ts
+  -> _architecture-backup\product-canonicalization-20260819-162633\core\product\search\product-search-engine.ts
+  -> _architecture-backup\product-canonicalization-20260819-162633\core\product\product-database.ts
+  -> _architecture-backup\product-canonicalization-20260819-163343\core\product\repository\product-repository.ts
+  -> _architecture-backup\product-canonicalization-20260819-163343\core\product\search\product-search-engine.ts
+  -> _architecture-backup\product-canonicalization-20260819-163343\core\product\product-database.ts
+  -> _architecture-backup\product-database-finalization-20260824-150538\product-database.ts
+  -> _finalization-backup\FINAL-20260825-165146\core\brain\memory\memory-store.ts
+  -> _finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts
+  -> _finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts
+  -> _finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts
+
+METHOD: ProductRankingEngine.rank
+  USAGE: 0
+
+METHOD: ProductRecommendationEngine.recommend
+  USAGE: 2
+  -> core\product\brain\product-brain.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\product\brain\product-brain.ts
+
+METHOD: ProductBrain.recommend
+  USAGE: 2
+  -> core\product\brain\product-brain.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\product\brain\product-brain.ts
+
+METHOD: ProductService.searchProducts
+  USAGE: 12
+  -> agents\sales-agent\execution\sales-executor.ts
+  -> _architecture-backup\phase-architecture-lock-20260828-173718\final-system-test.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\agents\sales-agent\execution\sales-executor.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\final-system-test.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\product-test.ts
+  -> _architecture-backup\pre-product-test-repair-20260820-194122\product-test.ts
+  -> _architecture-backup\pre-product-test-repair-20260820-194803\product-test.ts
+  -> _architecture-backup\product-canonicalization-20260819-162633\product-test.ts
+  -> _architecture-backup\product-canonicalization-20260819-163343\product-test.ts
+  -> _architecture-backup\repair-20260824-145651\product-test.ts
+  -> final-system-test.ts
+  -> product-test.ts
+
+METHOD: SalesPipeline.process
+  USAGE: 20
+  -> apps\api\src\app.ts
+  -> core\kernel\ai-kernel.ts
+  -> core\orchestrator\ai-orchestrator.ts
+  -> core\orchestrator\test-orchestrator.ts
+  -> core\runtime\ghalam-runtime.ts
+  -> core\sales-agent\test-sales-engine.ts
+  -> _architecture-backup\phase-1.6.3-intent-routing-20260828-184205\core\kernel\ai-kernel.ts
+  -> _architecture-backup\phase-1.6.3-intent-routing-20260828-184205\core\orchestrator\ai-orchestrator.ts
+  -> _architecture-backup\phase-architecture-lock-20260828-173718\apps\api\src\app.ts
+  -> _architecture-backup\phase-architecture-lock-20260828-173718\final-system-test.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\final-system-test.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\integration-test.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\system-test.ts
+  -> _architecture-backup\product-canonicalization-20260819-162633\core\orchestrator\test-orchestrator.ts
+  -> _architecture-backup\product-canonicalization-20260819-163343\core\orchestrator\test-orchestrator.ts
+  -> _finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts
+  -> brain-test.ts
+  -> final-system-test.ts
+  -> integration-test.ts
+  -> system-test.ts
+
+METHOD: SalesPipeline.execute
+  USAGE: 3
+  -> core\kernel\ai-kernel.ts
+  -> core\orchestrator\ai-orchestrator.ts
+  -> _architecture-backup\phase-1.6.3-intent-routing-20260828-184205\core\orchestrator\ai-orchestrator.ts
+
+METHOD: SalesExecutor.execute
+  USAGE: 3
+  -> core\kernel\ai-kernel.ts
+  -> core\orchestrator\ai-orchestrator.ts
+  -> _architecture-backup\phase-1.6.3-intent-routing-20260828-184205\core\orchestrator\ai-orchestrator.ts
+
+======================================================================
+6. PRODUCT PIPELINE IMPORT GRAPH
+======================================================================
+
+SYMBOL: ProductSearchEngine
+  IMPORTERS: 2
+  -> core\product\inventory\models\stock-status.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\product\inventory\models\stock-status.ts
+
+SYMBOL: ProductFilterEngine
+  IMPORTERS: 1
+  -> _architecture-audit\phase-28.2e.1-product-filter-20260905-195748\phase-28.2e.1-filter-behavior-test.ts
+
+SYMBOL: ProductRankingEngine
+  IMPORTERS: 0
+
+SYMBOL: ProductRecommendationEngine
+  IMPORTERS: 4
+  -> core\product\brain\product-brain.ts
+  -> core\product\inventory\models\stock-status.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\product\brain\product-brain.ts
+  -> _architecture-backup\phase-final-capability-20260828-173459\core\product\inventory\models\stock-status.ts
+
+======================================================================
+7. TYPESCRIPT TYPECHECK
+======================================================================
+EXIT CODE: 0
+TYPECHECK: PASS
+
+======================================================================
+8. MODIFICATION GATE
+======================================================================
+SOURCE MODIFIED BY THIS SCRIPT: NO
+SOURCE DELETED BY THIS SCRIPT:  NO
+SOURCE RESTORED BY THIS SCRIPT: NO
+

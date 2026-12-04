@@ -1,0 +1,247 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260911164533
+Username: DESKTOP-SCNQ6AD\ayob
+RunAs User: DESKTOP-SCNQ6AD\ayob
+Configuration Name: 
+Machine: DESKTOP-SCNQ6AD (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\ayob\AppData\Local\Programs\Microsoft VS Code\110a328ea5\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 13376
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+============================================================
+GHALAM-AI PHASE 31 - ENTRY / FORENSIC GATE
+POWERSELL 5.1 SAFE / READ ONLY
+============================================================
+
+GATE 01 - PROJECT ROOT
+PROJECT ROOT = PASS
+
+GATE 02 - BRANCH / HEAD
+BRANCH: rag-engine-v1
+HEAD:   a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+BRANCH = PASS
+HEAD = PASS
+
+GATE 03 - WORKTREE SNAPSHOT
+GIT_STATUS_ENTRY_COUNT: 119
+WORKTREE CLEAN = NO
+NO CLEANUP / RESET / COMMIT WILL BE PERFORMED
+
+FIRST STATUS ENTRIES:
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/approval/approval-service.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/customer/memory/storage/customer-memory.ts
+ D core/customer/profile/customer-profile.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+
+GATE 04 - PHASE 30 FILE PRESENCE
+.\core\kernel\ai-kernel.ts :: PRESENT
+.\core\brain\ai-brain.ts :: PRESENT
+.\core\orchestrator\ai-orchestrator.ts :: PRESENT
+.\apps\api\src\core-adapter.ts :: PRESENT
+.\agents\sales-agent\execution\sales-executor.ts :: PRESENT
+.\core\runtime\ghalam-runtime.ts :: PRESENT
+.\core\tenant\tenant-context.ts :: PRESENT
+.\core\tenant\tenant-context-integration-test.ts :: PRESENT
+
+GATE 05 - ACTIVE TYPESCRIPT INVENTORY
+SCANNED_ACTIVE_TS_TSX_FILE_COUNT: 115
+ZERO_BYTE_ACTIVE_FILE_COUNT: 0
+
+GATE 06 - PHASE 30 SOURCE HASH INTEGRITY
+.\core\brain\ai-brain.ts :: SAME=True
+.\apps\api\src\core-adapter.ts :: SAME=True
+.\core\kernel\ai-kernel.ts :: SAME=True
+.\agents\sales-agent\execution\sales-executor.ts :: SAME=True
+.\core\orchestrator\ai-orchestrator.ts :: SAME=True
+.\core\tenant\tenant-context-integration-test.ts :: SAME=True
+.\core\tenant\tenant-context.ts :: SAME=True
+.\core\runtime\ghalam-runtime.ts :: SAME=True
+SOURCE HASH INTEGRITY = PASS
+
+GATE 07 - ARCHITECTURE MAP
+.\core :: FILE_COUNT=95
+.\agents :: FILE_COUNT=6
+.\apps :: FILE_COUNT=4
+
+GATE 08 - IMPORTANT ARCHITECTURE FILE DISCOVERY
+
+*kernel*.ts :: COUNT=1
+  C:\ayob\Projects\GHALAM-AI\core\kernel\ai-kernel.ts
+
+*brain*.ts :: COUNT=4
+  C:\ayob\Projects\GHALAM-AI\brain-test.ts
+  C:\ayob\Projects\GHALAM-AI\core\ai-agent\customer-brain.ts
+  C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts
+
+*orchestrator*.ts :: COUNT=2
+  C:\ayob\Projects\GHALAM-AI\core\orchestrator\ai-orchestrator.ts
+  C:\ayob\Projects\GHALAM-AI\core\orchestrator\test-orchestrator.ts
+
+*runtime*.ts :: COUNT=2
+  C:\ayob\Projects\GHALAM-AI\runtime-test.ts
+  C:\ayob\Projects\GHALAM-AI\core\runtime\ghalam-runtime.ts
+
+*tenant*.ts :: COUNT=8
+  C:\ayob\Projects\GHALAM-AI\core\business\tenant-manager.ts
+  C:\ayob\Projects\GHALAM-AI\core\platform\tenant\tenant-registry.ts
+  C:\ayob\Projects\GHALAM-AI\core\platform\tenant\tenant.ts
+  C:\ayob\Projects\GHALAM-AI\core\tenant\tenant-context-integration-test.ts
+  C:\ayob\Projects\GHALAM-AI\core\tenant\tenant-context.ts
+  C:\ayob\Projects\GHALAM-AI\core\tenant\tenant-isolation-test.ts
+  C:\ayob\Projects\GHALAM-AI\core\tenant\tenant-model.ts
+  C:\ayob\Projects\GHALAM-AI\core\tenant\tenant-service.ts
+
+*context*.ts :: COUNT=6
+  C:\ayob\Projects\GHALAM-AI\core\brain\context\ai-context.ts
+  C:\ayob\Projects\GHALAM-AI\core\kernel\system-context.ts
+  C:\ayob\Projects\GHALAM-AI\core\rag\context\sales-context.ts
+  C:\ayob\Projects\GHALAM-AI\core\rag\retriever\context-retriever.ts
+  C:\ayob\Projects\GHALAM-AI\core\tenant\tenant-context-integration-test.ts
+  C:\ayob\Projects\GHALAM-AI\core\tenant\tenant-context.ts
+
+*sales*.ts :: COUNT=6
+  C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts
+  C:\ayob\Projects\GHALAM-AI\core\rag\context\sales-context.ts
+  C:\ayob\Projects\GHALAM-AI\core\sales\engine\sales-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\sales\pipeline\sales-lead.ts
+  C:\ayob\Projects\GHALAM-AI\core\sales\pipeline\sales-pipeline.ts
+  C:\ayob\Projects\GHALAM-AI\core\sales-agent\test-sales-engine.ts
+
+*product*.ts :: COUNT=14
+  C:\ayob\Projects\GHALAM-AI\product-test.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-decision.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\filter\product-filter-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\intelligence\models\product-intelligence-model.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\intelligence\services\product-analysis-service.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\intelligence\services\product-intelligence-service.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\models\product-model.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\ranking\product-ranking-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\repository\product-repository.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\search\product-search-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts
+  C:\ayob\Projects\GHALAM-AI\core\rag\product\product-retriever.ts
+
+*rag*.ts :: COUNT=5
+  C:\ayob\Projects\GHALAM-AI\rag-service-test.ts
+  C:\ayob\Projects\GHALAM-AI\rag-test.ts
+  C:\ayob\Projects\GHALAM-AI\core\rag\controller\rag-controller.ts
+  C:\ayob\Projects\GHALAM-AI\core\rag\engine\rag-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\rag\service\rag-service.ts
+
+*knowledge*.ts :: COUNT=3
+  C:\ayob\Projects\GHALAM-AI\core\knowledge\knowledge-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\knowledge\knowledge-item.ts
+  C:\ayob\Projects\GHALAM-AI\core\rag\loader\knowledge-loader.ts
+
+*approval*.ts :: COUNT=3
+  C:\ayob\Projects\GHALAM-AI\core\admin\approval\approval-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\admin\approval\approval-request.ts
+  C:\ayob\Projects\GHALAM-AI\core\admin\approval\service\approval-service.ts
+
+*customer*.ts :: COUNT=9
+  C:\ayob\Projects\GHALAM-AI\core\ai-agent\customer-brain.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer\profile\customer-profile-service.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer\scoring\customer-score-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\test-customer-intelligence.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\memory\customer-memory.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\models\customer-profile.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\scoring\customer-scoring.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+  C:\ayob\Projects\GHALAM-AI\core\database\repository\customer-repository.ts
+
+GATE 09 - TENANT CONTRACT FORENSICS
+TenantContext :: TOTAL_HITS=44 :: FILES=9
+createTenantContext :: TOTAL_HITS=15 :: FILES=8
+assertTenantContext :: TOTAL_HITS=12 :: FILES=6
+TENANT_ISOLATION_VIOLATION :: TOTAL_HITS=2 :: FILES=2
+TENANT_CONTEXT_REQUIRED :: TOTAL_HITS=1 :: FILES=1
+
+GATE 10 - LEGACY IMPORT ACTIVE SOURCE ONLY
+LEGACY_HIT_COUNT: 0
+
+GATE 11 - TODO / FIXME INVENTORY
+TODO :: COUNT=0
+FIXME :: COUNT=0
+NOT_IMPLEMENTED :: COUNT=0
+IMPLEMENT_ME :: COUNT=0
+
+============================================================
+PHASE 31 ENTRY / FORENSIC GATE
+============================================================
+BRANCH = PASS
+HEAD = PASS
+REQUIRED FILES = PASS
+PHASE 30 HASH INTEGRITY = PASS
+ACTIVE SOURCE INVENTORY = COMPLETE
+LEGACY SCAN = COMPLETE
+
+NO SOURCE MUTATION
+NO CLEANUP
+NO RESET
+NO COMMIT
+NO PUSH
+
+PHASE 31 ENTRY / FORENSIC GATE = PASS
+REPORT: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-31-entry-forensic-20260911-164533\PHASE-31-ENTRY-FORENSIC-20260911-164533.txt
+**********************
+Windows PowerShell transcript end
+End time: 20260911164539
+**********************

@@ -1,0 +1,6 @@
+
+> ghalam-ai@1.0.0 dev
+> tsx app.ts
+
+GHALAM AI KERNEL INITIALIZED
+{ action: 'START_SALES', intent: 'sales', confidence: 90 }

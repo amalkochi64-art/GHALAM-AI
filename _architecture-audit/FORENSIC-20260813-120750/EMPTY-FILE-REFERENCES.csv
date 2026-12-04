@@ -1,0 +1,4 @@
+﻿"Target","Consumer","Line","ImportLine"
+"core\database\products.ts","core\knowledge-base\knowledge-engine.ts","1","import { Products } from ""./product-kb"";"
+"core\database\products.ts","core\product\inventory\models\stock-status.ts","2","import { ProductSearchEngine } from ""../../search/product-search-engine"";"
+"core\database\products.ts","product-test.ts","1","import { ProductService } from ""./core/product/service/product-service"";"

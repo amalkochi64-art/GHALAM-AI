@@ -1,0 +1,449 @@
+
+==============================================================================================================
+[01] ENVIRONMENT
+==============================================================================================================
+ROOT = C:\ayob\Projects\GHALAM-AI
+DATE = 2026-09-10 15:59:45
+BRANCH = rag-engine-v1
+HEAD   = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+PASS | EXPECTED BRANCH = rag-engine-v1
+PASS | EXPECTED HEAD MATCH
+
+==============================================================================================================
+[02] CANONICAL PRODUCT CONTRACT
+==============================================================================================================
+PASS | EXISTS | CANONICAL:.\core\product\models\product-model.ts | .\core\product\models\product-model.ts
+PASS | EXISTS | CANONICAL:.\core\product\repository\product-repository.ts | .\core\product\repository\product-repository.ts
+PASS | EXISTS | CANONICAL:.\core\product\search\product-search-engine.ts | .\core\product\search\product-search-engine.ts
+PASS | EXISTS | CANONICAL:.\core\product\filter\product-filter-engine.ts | .\core\product\filter\product-filter-engine.ts
+PASS | EXISTS | CANONICAL:.\core\product\ranking\product-ranking-engine.ts | .\core\product\ranking\product-ranking-engine.ts
+PASS | EXISTS | CANONICAL:.\core\product\recommendation\product-recommendation-engine.ts | .\core\product\recommendation\product-recommendation-engine.ts
+PASS | EXISTS | CANONICAL:.\core\product\service\product-service.ts | .\core\product\service\product-service.ts
+
+==============================================================================================================
+[03] LEGACY PRODUCT PATHS
+==============================================================================================================
+PASS | ABSENT | LEGACY:.\core\database\products.ts | .\core\database\products.ts
+PASS | ABSENT | LEGACY:.\core\database\repository\product-repository.ts | .\core\database\repository\product-repository.ts
+PASS | ABSENT | LEGACY:.\core\knowledge-base\product-kb.ts | .\core\knowledge-base\product-kb.ts
+PASS | ABSENT | LEGACY:.\core\product\product-database.ts | .\core\product\product-database.ts
+PASS | ABSENT | LEGACY:.\core\product\product-service.ts | .\core\product\product-service.ts
+PASS | ABSENT | LEGACY:.\core\product\recommendation\recommendation-service.ts | .\core\product\recommendation\recommendation-service.ts
+PASS | ABSENT | LEGACY:.\core\product\ranking\ranking-engine-service.ts | .\core\product\ranking\ranking-engine-service.ts
+
+==============================================================================================================
+[04] PREFERENCE AUTHORITY
+==============================================================================================================
+CANONICAL EXPECTED PATH = .\core\product\preference\product-preference-engine.ts
+CANONICAL EXISTS = False
+OLD PATH = .\core\customer-intelligence\preference-engine.ts
+OLD EXISTS = False
+WARNING | NO PREFERENCE ENGINE FOUND AT EITHER EXPECTED PATH
+PREFERENCE AUTHORITY = NOT ESTABLISHED
+
+==============================================================================================================
+[05] DECISION ENGINE AUTHORITY
+==============================================================================================================
+DECISION PATH = .\core\brain\decision\decision-engine.ts
+DECISION EXISTS = True
+AI-BRAIN EXISTS = True
+
+DECISION ENGINE DECLARATIONS:
+export class DecisionEngine {
+
+AI-BRAIN DECISION REFERENCES:
+import { DecisionEngine } from "./decision/decision-engine";
+new DecisionEngine();
+
+DECISION AUTHORITY = REQUIRES ARCHITECTURAL CLASSIFICATION
+
+==============================================================================================================
+[06] PRODUCT SERVICE CONTRACT
+==============================================================================================================
+FOUND | PRODUCT SERVICE METHOD | recommendProducts
+ABSENT | PRODUCT SERVICE METHOD | recommendForPreferences
+FOUND | PRODUCT SERVICE METHOD | searchProducts
+FOUND | PRODUCT SERVICE METHOD | getProducts
+FOUND | PRODUCT SERVICE METHOD | getProduct
+FOUND | PRODUCT SERVICE METHOD | create
+FOUND | PRODUCT SERVICE METHOD | updateProduct
+FOUND | PRODUCT SERVICE METHOD | deleteProduct
+
+==============================================================================================================
+[07] PRODUCT MODEL CONTRACT
+==============================================================================================================
+FOUND | MODEL FIELD | id
+FOUND | MODEL FIELD | name
+FOUND | MODEL FIELD | category
+FOUND | MODEL FIELD | price
+FOUND | MODEL FIELD | stock
+FOUND | MODEL FIELD | features
+ABSENT | MODEL FIELD | sales
+ABSENT | MODEL FIELD | popularity
+ABSENT | MODEL FIELD | tags
+ABSENT | MODEL FIELD | description
+ABSENT | MODEL FIELD | brand
+
+==============================================================================================================
+[08] RECOMMENDATION LINEAGE
+==============================================================================================================
+PASS | RECOMMENDATION FILE PRESENT
+
+RECENT GIT HISTORY:
+a6fba63 Build Unified Product AI Brain Core
+0c775c6 Complete Product AI Brain Intelligence Layer
+22a827a Complete Product AI Brain Core Engines V3
+bbc04f9 Fix Product Brain Core Engine Modules
+9c90669 Initialize Product Knowledge Engine structure
+
+CURRENT FILE SIGNATURE:
+export class ProductRecommendationEngine {
+    recommend(products: Product[]): Product[] {
+
+==============================================================================================================
+[09] LEGACY IMPORT FORENSIC
+==============================================================================================================
+FAIL | LEGACY IMPORT PATTERNS DETECTED | COUNT=1
+LEGACY HIT | C:\ayob\Projects\GHALAM-AI\structure.txt -> knowledge-base
+
+==============================================================================================================
+[10] DECISION-ENGINE REFERENCE FORENSIC
+==============================================================================================================
+WARNING | DecisionEngine reference files = 7
+REFERENCE | C:\ayob\Projects\GHALAM-AI\structure.txt
+REFERENCE | C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts
+REFERENCE | C:\ayob\Projects\GHALAM-AI\core\brain\decision\decision-engine.ts
+REFERENCE | C:\ayob\Projects\GHALAM-AI\core\product\brain\product-decision.ts
+REFERENCE | C:\ayob\Projects\GHALAM-AI\dist\core\brain\ai-brain.js
+REFERENCE | C:\ayob\Projects\GHALAM-AI\dist\core\brain\decision\decision-engine.js
+REFERENCE | C:\ayob\Projects\GHALAM-AI\dist\core\product\brain\product-decision.js
+STATUS | REQUIRES ARCHITECTURAL CLASSIFICATION
+
+==============================================================================================================
+[11] ENCODING / MOJIBAKE
+==============================================================================================================
+FAIL | POSSIBLE MOJIBAKE FILES = 1
+MOJIBAKE | C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+
+==============================================================================================================
+[12] ZERO-BYTE TYPESCRIPT
+==============================================================================================================
+FAIL | ZERO-BYTE TYPESCRIPT FILES = 2
+ZERO-BYTE | C:\ayob\Projects\GHALAM-AI\docker-compose.yml
+ZERO-BYTE | C:\ayob\Projects\GHALAM-AI\README.md
+
+==============================================================================================================
+[13] TYPECHECK
+==============================================================================================================
+TSC_EXIT=0
+PASS | TYPESCRIPT TYPECHECK
+
+==============================================================================================================
+[14] NPM TEST
+==============================================================================================================
+NPM_TEST_EXIT=0
+PASS | NPM TEST
+
+==============================================================================================================
+[15] GIT STATUS — READ ONLY
+==============================================================================================================
+WORKTREE ENTRIES = 116
+GIT |  M agents/sales-agent/execution/sales-executor.ts
+GIT |  M apps/api/src/app.ts
+GIT |  D core/ai-agent/conversation-engine.ts
+GIT |  D core/ai-agent/industry-selector.ts
+GIT |  D core/approval/approval-engine.ts
+GIT |  D core/approval/approval-service.ts
+GIT |  D core/audit/audit-log.ts
+GIT |  D core/authentication/owner-auth.ts
+GIT |  D core/authentication/security-levels.ts
+GIT |  D core/backup/backup-engine.ts
+GIT |  D core/backup/backup-policy.ts
+GIT |  M core/brain/ai-brain.ts
+GIT |  M core/container/service-container.ts
+GIT |  M core/container/v2/application-container.ts
+GIT |  D core/customer-intelligence/behavior-analysis.ts
+GIT |  D core/customer-intelligence/customer-memory.ts
+GIT |  D core/customer-intelligence/customer-scoring.ts
+GIT |  D core/customer-intelligence/preference-engine.ts
+GIT |  M core/customer-intelligence/service/customer-service.ts
+GIT |  M core/customer-intelligence/test-customer-intelligence.ts
+GIT |  D core/customer/memory/storage/customer-memory.ts
+GIT |  D core/customer/profile/customer-profile.ts
+GIT |  D core/database/customers.ts
+GIT |  D core/database/logs.ts
+GIT |  D core/database/orders.ts
+GIT |  D core/database/prices.ts
+GIT |  D core/database/products.ts
+GIT |  D core/database/repository/product-repository.ts
+GIT |  D core/database/schema.ts
+GIT |  D core/database/users.ts
+GIT |  D core/decision-engine/decision-engine.ts
+GIT |  D core/finance/asset-engine.ts
+GIT |  D core/finance/bank/bank-api.ts
+GIT |  D core/finance/bank/bank-connector.ts
+GIT |  D core/finance/bank/sms-reader.ts
+GIT |  D core/finance/bank/transaction-sync.ts
+GIT |  D core/finance/financial-engine.ts
+GIT |  D core/finance/matching/amount-check.ts
+GIT |  D core/finance/matching/time-check.ts
+GIT |  D core/finance/matching/tracking-check.ts
+GIT |  D core/finance/matching/transaction-matcher.ts
+GIT |  D core/finance/payment-engine.ts
+GIT |  D core/finance/receipt/fraud-detector.ts
+GIT |  D core/finance/receipt/ocr-engine.ts
+GIT |  D core/finance/receipt/receipt-reader.ts
+GIT |  D core/finance/receipt/receipt-validator.ts
+GIT |  D core/finance/reports/finance-report.ts
+GIT |  D core/finance/transaction-engine.ts
+GIT |  D core/finance/wallet-engine.ts
+GIT |  D core/industry-engine/bank-mode.ts
+GIT |  D core/industry-engine/gold-mode.ts
+GIT |  D core/industry-engine/government-mode.ts
+GIT |  D core/industry-engine/shop-mode.ts
+GIT |  M core/kernel/ai-kernel.ts
+GIT |  D core/knowledge-base/faq-kb.ts
+GIT |  D core/knowledge-base/knowledge-engine.ts
+GIT |  D core/knowledge-base/pricing-kb.ts
+GIT |  D core/knowledge-base/product-kb.ts
+GIT |  D core/knowledge-base/sales-kb.ts
+GIT |  D core/memory/memory-service.ts
+GIT |  D core/memory/models/memory-document.ts
+GIT |  D core/memory/repository/memory-repository.ts
+GIT |  D core/memory/vector/vector-engine.ts
+GIT |  M core/orchestrator/ai-orchestrator.ts
+GIT |  D core/permissions/access-control.ts
+GIT |  D core/permissions/permissions.ts
+GIT |  D core/permissions/roles.ts
+GIT |  D core/product/analytics/product-analytics.ts
+GIT |  D core/product/analytics/product-metrics-service.ts
+GIT |  M core/product/brain/product-brain.ts
+GIT |  M core/product/filter/product-filter-engine.ts
+GIT |  D core/product/intelligence/models/product-score.ts
+GIT |  D core/product/intelligence/product-intelligence-engine.ts
+GIT |  M core/product/intelligence/services/product-analysis-service.ts
+GIT |  D core/product/inventory/models/inventory-model.ts
+GIT |  M core/product/inventory/models/stock-status.ts
+GIT |  D core/product/knowledge/product-knowledge-engine.ts
+GIT |  M core/product/models/product-model.ts
+GIT |  D core/product/pricing/models/price-rule.ts
+GIT |  D core/product/pricing/models/pricing-model.ts
+GIT |  D core/product/product-database.ts
+GIT |  D core/product/product-service.ts
+GIT |  M core/product/ranking/product-ranking-engine.ts
+GIT |  D core/product/ranking/ranking-engine-service.ts
+GIT |  M core/product/recommendation/product-recommendation-engine.ts
+GIT |  D core/product/recommendation/recommendation-service.ts
+GIT |  M core/product/repository/product-repository.ts
+GIT |  M core/product/search/product-search-engine.ts
+GIT |  M core/product/service/product-service.ts
+GIT |  D core/product/tests/product-engine-test.ts
+GIT |  M core/rag/context/sales-context.ts
+GIT |  M core/rag/loader/knowledge-loader.ts
+GIT |  M core/rag/service/rag-service.ts
+GIT |  D core/sales-agent/customer-profile.ts
+GIT |  D core/sales-agent/negotiation-engine.ts
+GIT |  D core/sales-agent/offer-engine.ts
+GIT |  D core/sales-agent/sales-engine.ts
+GIT |  M core/sales-agent/test-sales-engine.ts
+GIT |  M core/sales/offer/offer-engine.ts
+GIT |  D core/video-agent/camera-analysis.ts
+GIT |  D core/video-agent/video-call.ts
+GIT |  D core/vision-ai/image-analyzer.ts
+GIT |  D core/voice-engine/speech-to-text.ts
+GIT |  D core/voice-engine/text-to-speech.ts
+GIT |  D core/voice-engine/voice-call-manager.ts
+GIT |  M integration-test.ts
+GIT |  M package.json
+GIT |  M product-test.ts
+GIT |  M rag-service-test.ts
+GIT |  M system-test.ts
+GIT |  M tsconfig.json
+GIT | ?? _architecture-audit/
+GIT | ?? _architecture-backup/
+GIT | ?? _finalization-backup/
+GIT | ?? apps/api/src/core-adapter.ts
+GIT | ?? final-system-test.ts
+
+==============================================================================================================
+[16] SOURCE MODIFICATION CLASSIFICATION
+==============================================================================================================
+SOURCE/CONFIG MODIFICATION ENTRIES = 113
+SOURCE STATUS |  M agents/sales-agent/execution/sales-executor.ts
+SOURCE STATUS |  M apps/api/src/app.ts
+SOURCE STATUS |  D core/ai-agent/conversation-engine.ts
+SOURCE STATUS |  D core/ai-agent/industry-selector.ts
+SOURCE STATUS |  D core/approval/approval-engine.ts
+SOURCE STATUS |  D core/approval/approval-service.ts
+SOURCE STATUS |  D core/audit/audit-log.ts
+SOURCE STATUS |  D core/authentication/owner-auth.ts
+SOURCE STATUS |  D core/authentication/security-levels.ts
+SOURCE STATUS |  D core/backup/backup-engine.ts
+SOURCE STATUS |  D core/backup/backup-policy.ts
+SOURCE STATUS |  M core/brain/ai-brain.ts
+SOURCE STATUS |  M core/container/service-container.ts
+SOURCE STATUS |  M core/container/v2/application-container.ts
+SOURCE STATUS |  D core/customer-intelligence/behavior-analysis.ts
+SOURCE STATUS |  D core/customer-intelligence/customer-memory.ts
+SOURCE STATUS |  D core/customer-intelligence/customer-scoring.ts
+SOURCE STATUS |  D core/customer-intelligence/preference-engine.ts
+SOURCE STATUS |  M core/customer-intelligence/service/customer-service.ts
+SOURCE STATUS |  M core/customer-intelligence/test-customer-intelligence.ts
+SOURCE STATUS |  D core/customer/memory/storage/customer-memory.ts
+SOURCE STATUS |  D core/customer/profile/customer-profile.ts
+SOURCE STATUS |  D core/database/customers.ts
+SOURCE STATUS |  D core/database/logs.ts
+SOURCE STATUS |  D core/database/orders.ts
+SOURCE STATUS |  D core/database/prices.ts
+SOURCE STATUS |  D core/database/products.ts
+SOURCE STATUS |  D core/database/repository/product-repository.ts
+SOURCE STATUS |  D core/database/schema.ts
+SOURCE STATUS |  D core/database/users.ts
+SOURCE STATUS |  D core/decision-engine/decision-engine.ts
+SOURCE STATUS |  D core/finance/asset-engine.ts
+SOURCE STATUS |  D core/finance/bank/bank-api.ts
+SOURCE STATUS |  D core/finance/bank/bank-connector.ts
+SOURCE STATUS |  D core/finance/bank/sms-reader.ts
+SOURCE STATUS |  D core/finance/bank/transaction-sync.ts
+SOURCE STATUS |  D core/finance/financial-engine.ts
+SOURCE STATUS |  D core/finance/matching/amount-check.ts
+SOURCE STATUS |  D core/finance/matching/time-check.ts
+SOURCE STATUS |  D core/finance/matching/tracking-check.ts
+SOURCE STATUS |  D core/finance/matching/transaction-matcher.ts
+SOURCE STATUS |  D core/finance/payment-engine.ts
+SOURCE STATUS |  D core/finance/receipt/fraud-detector.ts
+SOURCE STATUS |  D core/finance/receipt/ocr-engine.ts
+SOURCE STATUS |  D core/finance/receipt/receipt-reader.ts
+SOURCE STATUS |  D core/finance/receipt/receipt-validator.ts
+SOURCE STATUS |  D core/finance/reports/finance-report.ts
+SOURCE STATUS |  D core/finance/transaction-engine.ts
+SOURCE STATUS |  D core/finance/wallet-engine.ts
+SOURCE STATUS |  D core/industry-engine/bank-mode.ts
+SOURCE STATUS |  D core/industry-engine/gold-mode.ts
+SOURCE STATUS |  D core/industry-engine/government-mode.ts
+SOURCE STATUS |  D core/industry-engine/shop-mode.ts
+SOURCE STATUS |  M core/kernel/ai-kernel.ts
+SOURCE STATUS |  D core/knowledge-base/faq-kb.ts
+SOURCE STATUS |  D core/knowledge-base/knowledge-engine.ts
+SOURCE STATUS |  D core/knowledge-base/pricing-kb.ts
+SOURCE STATUS |  D core/knowledge-base/product-kb.ts
+SOURCE STATUS |  D core/knowledge-base/sales-kb.ts
+SOURCE STATUS |  D core/memory/memory-service.ts
+SOURCE STATUS |  D core/memory/models/memory-document.ts
+SOURCE STATUS |  D core/memory/repository/memory-repository.ts
+SOURCE STATUS |  D core/memory/vector/vector-engine.ts
+SOURCE STATUS |  M core/orchestrator/ai-orchestrator.ts
+SOURCE STATUS |  D core/permissions/access-control.ts
+SOURCE STATUS |  D core/permissions/permissions.ts
+SOURCE STATUS |  D core/permissions/roles.ts
+SOURCE STATUS |  D core/product/analytics/product-analytics.ts
+SOURCE STATUS |  D core/product/analytics/product-metrics-service.ts
+SOURCE STATUS |  M core/product/brain/product-brain.ts
+SOURCE STATUS |  M core/product/filter/product-filter-engine.ts
+SOURCE STATUS |  D core/product/intelligence/models/product-score.ts
+SOURCE STATUS |  D core/product/intelligence/product-intelligence-engine.ts
+SOURCE STATUS |  M core/product/intelligence/services/product-analysis-service.ts
+SOURCE STATUS |  D core/product/inventory/models/inventory-model.ts
+SOURCE STATUS |  M core/product/inventory/models/stock-status.ts
+SOURCE STATUS |  D core/product/knowledge/product-knowledge-engine.ts
+SOURCE STATUS |  M core/product/models/product-model.ts
+SOURCE STATUS |  D core/product/pricing/models/price-rule.ts
+SOURCE STATUS |  D core/product/pricing/models/pricing-model.ts
+SOURCE STATUS |  D core/product/product-database.ts
+SOURCE STATUS |  D core/product/product-service.ts
+SOURCE STATUS |  M core/product/ranking/product-ranking-engine.ts
+SOURCE STATUS |  D core/product/ranking/ranking-engine-service.ts
+SOURCE STATUS |  M core/product/recommendation/product-recommendation-engine.ts
+SOURCE STATUS |  D core/product/recommendation/recommendation-service.ts
+SOURCE STATUS |  M core/product/repository/product-repository.ts
+SOURCE STATUS |  M core/product/search/product-search-engine.ts
+SOURCE STATUS |  M core/product/service/product-service.ts
+SOURCE STATUS |  D core/product/tests/product-engine-test.ts
+SOURCE STATUS |  M core/rag/context/sales-context.ts
+SOURCE STATUS |  M core/rag/loader/knowledge-loader.ts
+SOURCE STATUS |  M core/rag/service/rag-service.ts
+SOURCE STATUS |  D core/sales-agent/customer-profile.ts
+SOURCE STATUS |  D core/sales-agent/negotiation-engine.ts
+SOURCE STATUS |  D core/sales-agent/offer-engine.ts
+SOURCE STATUS |  D core/sales-agent/sales-engine.ts
+SOURCE STATUS |  M core/sales-agent/test-sales-engine.ts
+SOURCE STATUS |  M core/sales/offer/offer-engine.ts
+SOURCE STATUS |  D core/video-agent/camera-analysis.ts
+SOURCE STATUS |  D core/video-agent/video-call.ts
+SOURCE STATUS |  D core/vision-ai/image-analyzer.ts
+SOURCE STATUS |  D core/voice-engine/speech-to-text.ts
+SOURCE STATUS |  D core/voice-engine/text-to-speech.ts
+SOURCE STATUS |  D core/voice-engine/voice-call-manager.ts
+SOURCE STATUS |  M integration-test.ts
+SOURCE STATUS |  M package.json
+SOURCE STATUS |  M product-test.ts
+SOURCE STATUS |  M rag-service-test.ts
+SOURCE STATUS |  M system-test.ts
+SOURCE STATUS |  M tsconfig.json
+SOURCE STATUS | ?? apps/api/src/core-adapter.ts
+SOURCE STATUS | ?? final-system-test.ts
+NOTE | THIS GATE DID NOT MODIFY SOURCE OR CONFIG.
+
+==============================================================================================================
+[17] PRODUCT GIT HISTORY — AUTHORITY EVIDENCE
+==============================================================================================================
+PRODUCT SERVICE:
+ec47e40 Build Product Service Layer
+db4c06d Complete Product Service and Decision Layer
+
+PRODUCT REPOSITORY:
+a17d650 Build Product Repository Layer
+5140c2e Fix Product Repository nullable tags handling
+70b4f38 Fix Product Repository and stabilize Product Brain
+5e29f5d (origin/product-knowledge-engine-v1, origin/product-engine-implementation-v1, product-knowledge-engine-v1, product-engine-implementation-v1) Implement Product Model and Repository
+9c90669 Initialize Product Knowledge Engine structure
+
+PREFERENCE HISTORY:
+COMMIT e52ecff676a61a327a19664055c991e47ae2ff81 Initialize GHALAM AI core architecture
+A	core/customer-intelligence/preference-engine.ts
+
+==============================================================================================================
+[18] SOURCE SAFETY
+==============================================================================================================
+RULE = THIS GATE IS READ-ONLY
+SOURCE MODIFICATION REQUESTED = NO
+SOURCE DELETE REQUESTED = NO
+SOURCE RESTORE REQUESTED = NO
+GIT RESET REQUESTED = NO
+GIT CHECKOUT REQUESTED = NO
+GIT CLEAN REQUESTED = NO
+PACKAGE INSTALL REQUESTED = NO
+
+==============================================================================================================
+[19] FINAL GATE
+==============================================================================================================
+FAILURE_COUNT = 3
+WARNING_COUNT = 9
+
+######################################################################################################
+# PHASE 28.5 AUTHORITY GATE: BLOCKED                                                                #
+#                                                                                                    #
+# ONE OR MORE HARD FORENSIC FAILURES EXIST.                                                        #
+# NO SOURCE MODIFICATION WAS PERFORMED BY THIS GATE.                                                 #
+######################################################################################################
+
+BLOCKERS:
+BLOCKER | LEGACY_IMPORTS
+BLOCKER | MOJIBAKE
+BLOCKER | ZERO_BYTE
+
+==============================================================================================================
+[20] REPORT
+==============================================================================================================
+REPORT_TARGET = C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.5-authority-gate-fixed-20260910-155945\PHASE-28.5-AUTHORITY-GATE-FIXED-20260910-155945.txt
+
+WARNINGS:
+WARNING | PREFERENCE_AUTHORITY_NOT_ESTABLISHED
+WARNING | DECISION_ENGINE_CLASSIFICATION
+WARNING | PRODUCT_SERVICE_METHOD:recommendForPreferences
+WARNING | MODEL_FIELD:sales
+WARNING | MODEL_FIELD:popularity
+WARNING | MODEL_FIELD:tags
+WARNING | MODEL_FIELD:description
+WARNING | MODEL_FIELD:brand
+WARNING | DECISION_REFERENCE_CLASSIFICATION

@@ -1,0 +1,170 @@
+
+==============================================================================================================
+[01] BASELINE / PROJECT IDENTITY
+==============================================================================================================
+ROOT = C:\ayob\Projects\GHALAM-AI
+DATE = 2026-09-10 16:03:43
+BRANCH = rag-engine-v1
+HEAD   = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+PASS | EXPECTED BRANCH
+PASS | EXPECTED HEAD
+
+==============================================================================================================
+[02] REAL TYPESCRIPT SOURCE INVENTORY
+==============================================================================================================
+TYPESCRIPT_SOURCE_COUNT = 108
+PASS | TYPESCRIPT SOURCE INVENTORY AVAILABLE
+
+==============================================================================================================
+[03] ZERO-BYTE TYPESCRIPT - CORRECTED
+==============================================================================================================
+ZERO_BYTE_TS_COUNT = 0
+PASS | ZERO ZERO-BYTE TS/TSX SOURCE FILES
+
+==============================================================================================================
+[04] LEGACY IMPORT FORENSIC - SOURCE ONLY
+==============================================================================================================
+REAL_LEGACY_SOURCE_HITS = 0
+PASS | NO LEGACY IMPORT PATTERN IN TS/TSX
+
+==============================================================================================================
+[05] ENCODING FORENSIC - EXACT FILE ANALYSIS
+==============================================================================================================
+
+POSSIBLE_MOJIBAKE_FILE | C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+SIGNATURE_COUNT = 33
+MOJIBAKE_SAMPLE | in.process(
+    "GHALAM-001",
+    "customer-001",
+    "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛
+MOJIBAKE_SAMPLE | s(
+    "GHALAM-001",
+    "customer-001",
+    "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+
+MOJIBAKE_SAMPLE | HALAM-001",
+    "customer-001",
+    "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+ 
+MOJIBAKE_SAMPLE |    "customer-001",
+    "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+    brainResult
+MOJIBAKE_SAMPLE | ¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+    brainResult !== undefined,
+    "AI B
+MOJIBAKE_SAMPLE | ؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+    brainResult !== undefined,
+    "AI Brain 
+MOJIBAKE_SAMPLE | ·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+);
+
+assert(
+    brainResult !== undefined,
+    "AI Brain processes
+MOJIBAKE_SAMPLE | d: "final-kb-001",
+    category: "product",
+    title: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾",
+    content: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛
+MOJIBAKE_SAMPLE | 01",
+    category: "product",
+    title: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾",
+    content: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾
+MOJIBAKE_SAMPLE | "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾",
+    content: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط·آ§ط·آ¯ط·آ§ط·آ±ط؛إ’"
+});
+
+assert(
+   
+
+MOJIBAKE_FILE_COUNT = 1
+WARNING | MOJIBAKE SIGNATURE REQUIRES MANUAL CLASSIFICATION
+MOJIBAKE_FILE | C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+
+==============================================================================================================
+[06] CANONICAL PRODUCT AUTHORITY
+==============================================================================================================
+PASS | CANONICAL EXISTS | .\core\product\models\product-model.ts
+PASS | CANONICAL EXISTS | .\core\product\repository\product-repository.ts
+PASS | CANONICAL EXISTS | .\core\product\search\product-search-engine.ts
+PASS | CANONICAL EXISTS | .\core\product\filter\product-filter-engine.ts
+PASS | CANONICAL EXISTS | .\core\product\ranking\product-ranking-engine.ts
+PASS | CANONICAL EXISTS | .\core\product\recommendation\product-recommendation-engine.ts
+PASS | CANONICAL EXISTS | .\core\product\service\product-service.ts
+
+==============================================================================================================
+[07] LEGACY PRODUCT PATH AUTHORITY
+==============================================================================================================
+PASS | LEGACY ABSENT | .\core\database\products.ts
+PASS | LEGACY ABSENT | .\core\database\repository\product-repository.ts
+PASS | LEGACY ABSENT | .\core\knowledge-base\product-kb.ts
+PASS | LEGACY ABSENT | .\core\product\product-database.ts
+PASS | LEGACY ABSENT | .\core\product\product-service.ts
+PASS | LEGACY ABSENT | .\core\product\recommendation\recommendation-service.ts
+PASS | LEGACY ABSENT | .\core\product\ranking\ranking-engine-service.ts
+
+==============================================================================================================
+[08] PREFERENCE / DECISION AUTHORITY CLASSIFICATION
+==============================================================================================================
+PREFERENCE_CANONICAL_EXISTS = False
+PREFERENCE_OLD_EXISTS       = False
+WARNING | NO PREFERENCE ENGINE AT EITHER EXPECTED PATH
+DECISION_ENGINE = PRESENT
+PASS | DecisionEngine class declaration exists
+PASS | AIBrain references DecisionEngine
+
+==============================================================================================================
+[09] PRODUCT -> SALES E2E CONTRACT
+==============================================================================================================
+PASS | FINAL TEST MARKER | Product repository contains initial products
+PASS | FINAL TEST MARKER | Product search finds office chair
+PASS | FINAL TEST MARKER | SalesPipeline lead preserves customer identity
+PASS | FINAL TEST MARKER | SalesPipeline lead starts at new stage
+PASS | FINAL TEST MARKER | SalesPipeline lead value comes from real product price
+PASS | FINAL TEST MARKER | SalesPipeline lead contains runtime creation timestamp
+PASS | FINAL TEST MARKER | PRODUCT -> SALES E2E: PASS
+PASS | FINAL TEST MARKER | FINAL SYSTEM TEST: PASS
+
+==============================================================================================================
+[10] BUILD / TEST / FINAL FORENSIC DECISION
+==============================================================================================================
+TSC_EXIT = 0
+PASS | TYPESCRIPT TYPECHECK
+NPM_TEST_EXIT = 0
+PASS | NPM TEST
+
+READ-ONLY SAFETY CHECK:
+SOURCE MODIFICATION BY THIS GATE = NO
+DELETE BY THIS GATE = NO
+RESTORE BY THIS GATE = NO
+RESET/CHECKOUT/CLEAN BY THIS GATE = NO
+
+REAL_HARD_FAILURE_COUNT = 0
+WARNING_COUNT = 3
+
+######################################################################################################
+# PHASE 28.5 REVALIDATION: HARD FORENSIC GATE = PASS                                                 #
+#                                                                                                    #
+# This means no verified hard failure remains in the corrected checks.                              #
+# Architectural warnings remain separate and must not be silently promoted to PASS.                 #
+######################################################################################################
+
+ARCHITECTURAL / MANUAL REVIEW ITEMS:
+WARNING | MOJIBAKE_MANUAL_REVIEW
+WARNING | PREFERENCE_AUTHORITY_NOT_ESTABLISHED
+WARNING | DECISION_ENGINE_ARCHITECTURAL_CLASSIFICATION
+
+REPORT_TARGET = C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.5-revalidation-20260910-160343\PHASE-28.5-REVALIDATION-20260910-160343.txt

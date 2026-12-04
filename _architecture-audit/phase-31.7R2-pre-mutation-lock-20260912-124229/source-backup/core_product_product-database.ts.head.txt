@@ -1,0 +1,47 @@
+﻿export interface Product {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  stock: number;
+  features: string[];
+}
+
+export const products: Product[] = [
+  {
+    id: "chair-001",
+    name: "╪╡┘╪»┘█î ┘à╪»█î╪▒█î╪ز█î ┌╪▒┘à█î",
+    category: "office-chair",
+    price: 8500000,
+    stock: 12,
+    features: [
+      "┘╛╪┤╪ز█î ╪ذ┘┘╪»",
+      "╪▒┘ê┌ر╪┤ ┌╪▒┘à",
+      "╪ز┘╪╕█î┘à ╪د╪▒╪ز┘╪د╪╣",
+      "┘à┌ر╪د┘█î╪▓┘à ╪│█î┘┌ر╪▒┘ê┘"
+    ]
+  },
+  {
+    id: "desk-001",
+    name: "┘à█î╪▓ ┘à╪»█î╪▒█î╪ز ┌ر┘╪د╪│█î┌ر",
+    category: "management-desk",
+    price: 25000000,
+    stock: 5,
+    features: [
+      "╪╡┘╪ص┘ç MDF",
+      "╪╖╪▒╪د╪ص█î ┘┘ê┌ر╪│",
+      "┌ر╪┤┘ê ┘é┘┘ ╪»╪د╪▒"
+    ]
+  }
+];
+
+export function searchProduct(keyword: string) {
+  return products.filter(product =>
+    keyword.includes("┘à█î╪▓")
+      ? product.category === "management-desk"
+      : keyword.includes("╪╡┘╪»┘█î")
+      ? product.category === "office-chair"
+      : product.name.includes(keyword)
+  );
+}
+

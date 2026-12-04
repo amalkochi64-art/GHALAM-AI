@@ -1,0 +1,28 @@
+PHASE 33.8 — API PERSISTENCE WIRING AND CATALOG MANAGEMENT
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+Persistence repositories existed but the synchronous request path did not use them; product and lead writes could not be durable through the API. There was also no tenant-safe product management endpoint.
+
+IMPLEMENTATION
+- Converted product, sales pipeline, executor, orchestrator, kernel, adapter, and API processing to async.
+- Automatically selects tenant-scoped PostgreSQL product/lead repositories when DATABASE_URL is configured; keeps a shared in-memory repository for local tests/development without DB.
+- Applies migrations before API startup when DATABASE_URL is set; production startup fails closed without DATABASE_URL. Loads root `.env` for server/migration commands and closes the pool on shutdown.
+- Added authenticated product list/get/create/update/delete routes. Reads use only the tenant claim. Writes require signed `inventory` or `admin` roles; tenant fields in product bodies are ignored.
+- Added integration assertions for denied customer writes, accepted inventory writes, tenant isolation, and caller data not overriding authenticated roles.
+- Updated API/data setup documentation.
+
+VALIDATION
+PASS — npm test (all scripts, including API loopback and Postgres repository tests)
+PASS — npm run build
+PASS — npm audit --omit=dev: 0 vulnerabilities
+PASS — API authentication/catalog integration test
+LIMITATION — Live PostgreSQL migration and repository integration remain unverified because this host has no running Docker daemon and no configured DATABASE_URL.
+
+BACKUP
+Pre-phase copies of all 16 edited application/test files and STATUS-BEFORE.txt are stored in this directory. README pre-edit copy is also included.
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

@@ -1,0 +1,26 @@
+PHASE 33.9 — PERSISTENT AND AUDITABLE APPROVALS
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+Approval queue was process-local and had no reviewer identity or timestamp. The PostgreSQL schema already had an approvals table, but offer approval was not connected to it and no API approval routes existed.
+
+IMPLEMENTATION
+- Added PostgreSQL-backed approval storage selected automatically with DATABASE_URL; otherwise shared in-memory storage remains for development/tests.
+- Added additive schema migration 2 for approved_by and approved_at, preserving existing migration 1 records.
+- Added authenticated tenant-scoped GET /api/approvals for sales/admin and POST /api/approvals/:id/approve for admin only.
+- Approval writes record the JWT subject and timestamp; cross-tenant IDs are not found.
+- Added tests for offer approval creation, role enforcement, reviewer audit fields, and cross-tenant denial.
+
+VALIDATION
+PASS — npm run build
+PASS — npm test (all project/API/database repository scripts)
+PASS — API loopback integration test
+LIMITATION — live database migration remains unverified because Docker is not running and DATABASE_URL is not configured.
+
+BACKUP
+Pre-phase copies of all eight application/test files and STATUS-BEFORE.txt are stored here. Pre-audit copies of approval, database, API and test files are also included.
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

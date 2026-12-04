@@ -1,0 +1,121 @@
+
+==============================================================================================================
+GHALAM-AI | PHASE 28.7 GATE REVALIDATION
+CORRECTED TYPESCRIPT FILTER + TS-ONLY PREFERENCE SCAN
+READ-ONLY SOURCE / NO DELETE / NO RESTORE / NO RESET
+==============================================================================================================
+ROOT = C:\ayob\Projects\GHALAM-AI
+DATE = 2026-09-10 17:32:56
+
+[STEP 01] BASELINE
+BRANCH = rag-engine-v1
+HEAD = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+BRANCH_GATE = PASS
+HEAD_GATE = PASS
+
+[STEP 02] CORRECT REAL TYPESCRIPT INVENTORY
+REAL_TYPESCRIPT_SOURCE_COUNT = 108
+REAL_ZERO_BYTE_TS_COUNT = 0
+ZERO_BYTE_TS_GATE = PASS
+NON_TS_ZERO_BYTE_CONFIRMED_IGNORED = C:\ayob\Projects\GHALAM-AI\README.md
+NON_TS_ZERO_BYTE_CONFIRMED_IGNORED = C:\ayob\Projects\GHALAM-AI\docker-compose.yml
+
+[STEP 03] PREFERENCE AUTHORITY — TS/TSX ONLY
+PREFERENCE_IMPLEMENTATION_ABSENT = C:\ayob\Projects\GHALAM-AI\core\product\preference\product-preference-engine.ts
+PREFERENCE_IMPLEMENTATION_ABSENT = C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\preference-engine.ts
+ACTIVE_TS_PREFERENCE_REFERENCE_COUNT = 0
+PREFERENCE_ACTIVE_CONTRACT_GATE = PASS
+structure.txt = DOCUMENTATION ONLY / NOT COUNTED AS ACTIVE TS CONTRACT
+
+[STEP 04] LEGACY IMPORT GATE
+REAL_LEGACY_SOURCE_HIT_COUNT = 0
+LEGACY_IMPORT_GATE = PASS
+
+[STEP 05] CANONICAL PRODUCT PIPELINE
+PASS | CANONICAL = core\product\models\product-model.ts
+PASS | CANONICAL = core\product\repository\product-repository.ts
+PASS | CANONICAL = core\product\search\product-search-engine.ts
+PASS | CANONICAL = core\product\filter\product-filter-engine.ts
+PASS | CANONICAL = core\product\ranking\product-ranking-engine.ts
+PASS | CANONICAL = core\product\recommendation\product-recommendation-engine.ts
+PASS | CANONICAL = core\product\service\product-service.ts
+PASS | CANONICAL = agents\sales-agent\execution\sales-executor.ts
+CANONICAL_PRODUCT_GATE = PASS
+
+[STEP 06] PRODUCT SERVICE API
+PASS | METHOD = recommendProducts
+PASS | METHOD = searchProducts
+PASS | METHOD = getProducts
+PASS | METHOD = getProduct
+PASS | METHOD = create
+PASS | METHOD = updateProduct
+PASS | METHOD = deleteProduct
+PRODUCT_SERVICE_API_GATE = PASS
+
+[STEP 07] DECISION ENGINE PROTECTION
+CURRENT_DECISION_ENGINE = PRESENT
+CURRENT_DECISION_ENGINE_SHA256 = 51BB2EE87B3D934876170E167FC34D7855C83BD32DBEA85058176DABE7546935
+DECISION_ENGINE_CLASS = PASS
+AIBRAIN_CURRENT_DECISION_ENGINE_REFERENCE = PASS
+DECISION_ENGINE_DELETE = FORBIDDEN
+DECISION_ENGINE_RESTORE = FORBIDDEN
+
+[STEP 08] FINAL SYSTEM TEST FORENSICS
+FINAL_TEST_PRESENT = PASS
+FINAL_TEST_SHA256_BEFORE = 4E25F02142A8AC284EA3AD8CD4E13EB5337BF120D3697B85BFA841EF39312E66
+FINAL_TEST_BYTES = 6328
+MOJIBAKE_SIGNATURE_COUNT = 68
+MOJIBAKE_LINE_COUNT = 8
+MOJIBAKE_LINE =     "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+MOJIBAKE_LINE =     title: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾",
+MOJIBAKE_LINE =     content: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط·آ§ط·آ¯ط·آ§ط·آ±ط؛إ’"
+MOJIBAKE_LINE =     "ط·آµط¸â€ ط·آ¯ط¸â€‍ط؛إ’ ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ط؛إ’ ط¹â€ ط·آ±ط¸â€¦ط؛إ’ ط·آ¨ط·آ§ ط·آ·ط·آ±ط·آ§ط·آ­ط؛إ’ ط¸â€‍ط¸ث†ط¹آ©ط·آ³"
+MOJIBAKE_LINE =     "ط·آµط¸â€ ط·آ¯ط¸â€‍ط؛إ’ ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ط؛إ’"
+MOJIBAKE_LINE =     "ط¸â€¦ط·آ¨ط¸â€‍ط¸â€¦ط·آ§ط¸â€  ط¸â€ڑط¸â€‍ط¸â€¦",
+MOJIBAKE_LINE =     "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾"
+MOJIBAKE_LINE =         products: ["ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾"],
+MOJIBAKE_REPAIR = NOT PERFORMED
+MOJIBAKE_CLASSIFICATION = HELD_FOR_EXACT_RECOVERY
+
+[STEP 09] TYPESCRIPT BUILD
+TSC_EXIT = 0
+TSC_GATE = PASS
+
+[STEP 10] NPM TEST + PRODUCT -> SALES E2E
+NPM_TEST_EXIT = 0
+FINAL_SYSTEM_TEST_GATE = PASS
+PRODUCT_TO_SALES_E2E_GATE = PASS
+
+[STEP 11] SOURCE INTEGRITY
+FINAL_TEST_SHA256_AFTER = 4E25F02142A8AC284EA3AD8CD4E13EB5337BF120D3697B85BFA841EF39312E66
+FINAL_TEST_SOURCE_MODIFICATION = NO
+SOURCE_INTEGRITY_GATE = PASS
+
+[STEP 12] GIT SAFETY
+GIT_STATUS_ENTRY_COUNT = 116
+GIT_WORKTREE_REVERTED = NO
+GIT_RESET = NO
+GIT_CHECKOUT = NO
+GIT_CLEAN = NO
+
+[STEP 13] FINAL GATE DECISION
+HARD_FAILURE_COUNT = 0
+WARNING_COUNT = 1
+PHASE_28.7_GATE_DECISION = PASS_WITH_FORENSIC_WARNING
+
+[STEP 14] SAFETY CONTRACT
+DELETE = NO
+RESTORE = NO
+RESET = NO
+CHECKOUT = NO
+CLEAN = NO
+INSTALL = NO
+PREFERENCE_ENGINE_CREATION = NO
+DECISION_ENGINE_DELETE = NO
+DECISION_ENGINE_RESTORE = NO
+MOJIBAKE_HEURISTIC_REPAIR = NO
+
+==============================================================================================================
+REPORT
+==============================================================================================================
+REPORT_TARGET = C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.7-gate-revalidation-20260910-173256\PHASE-28.7-GATE-REVALIDATION-20260910-173256.txt

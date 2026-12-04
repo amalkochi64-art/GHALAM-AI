@@ -1,0 +1,28 @@
+PHASE 33.7 — POSTGRESQL PERSISTENCE FOUNDATION
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+The project declared DATABASE_URL but had no PostgreSQL driver, schema, migration process, or durable product/sales repository. No live DB URL or running Docker daemon was available.
+
+IMPLEMENTATION
+- Added pg and @types/pg; added dotenv for server/migration configuration loading.
+- Added a pooled PostgreSQL client with validated URL/pool configuration, transactions, health checks, safe shutdown, advisory-locked versioned migration, and tenant registry.
+- Added tenant-keyed tables/indexes for products, sales leads, customers, knowledge, approvals, and memory documents.
+- Added async PostgreSQL product and sales pipeline repositories.
+- Added root `npm run db:migrate`, a PostgreSQL 16 Docker Compose service with required password, and environment examples.
+- Added product repository tenant/SQL-parameter regression coverage.
+
+VALIDATION
+PASS — npm run build (exit code 0)
+PASS — Postgres product repository unit test
+PASS — docker compose config using a temporary validation-only password
+PASS — npm audit fix and final `npm audit --omit=dev`: 0 vulnerabilities
+NOT RUN — live PostgreSQL migration: Docker daemon is unavailable and no DATABASE_URL was provided.
+
+BACKUP
+Pre-phase copies of package manifests, lockfile, Docker/environment files, product and sales repository files, and STATUS-BEFORE.txt are stored in this directory. Additional pre-dotenv README/server/migration copies are included.
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

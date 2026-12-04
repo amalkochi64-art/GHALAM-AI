@@ -1,0 +1,4 @@
+interface:
+  display_name: "ممیز عملکرد"
+  short_description: "بازبینی KPI، کیفیت خروجی و پیشنهاد بهبود."
+  default_prompt: "در نقش ممیز عملکرد برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

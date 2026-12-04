@@ -1,0 +1,24 @@
+﻿
+################################################################
+# PHASE 31.12 - POST-COMMIT ARCHITECTURE VERIFICATION
+################################################################
+MODE                = READ-ONLY
+SOURCE MUTATION     = FORBIDDEN
+INDEX MUTATION      = FORBIDDEN
+RESTORE             = FORBIDDEN
+RESET               = FORBIDDEN
+CLEAN               = FORBIDDEN
+COMMIT              = FORBIDDEN
+PUSH                = FORBIDDEN
+EXPECTED BRANCH     = rag-engine-v1
+EXPECTED HEAD       = 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+EXPECTED PARENT     = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+################################################################
+
+============================================================
+[GATE 01] REPOSITORY / BRANCH / HEAD LOCK
+============================================================
+REPOSITORY = C:/ayob/Projects/GHALAM-AI
+BRANCH     = rag-engine-v1
+HEAD       = 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+HARD ERROR: REPOSITORY PATH MISMATCH

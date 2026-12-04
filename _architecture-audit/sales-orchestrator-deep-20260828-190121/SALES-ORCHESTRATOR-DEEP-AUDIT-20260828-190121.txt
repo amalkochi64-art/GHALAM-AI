@@ -1,0 +1,269 @@
+﻿
+============================================================
+[1] AUDIT ENVIRONMENT
+============================================================
+ROOT: C:\ayob\Projects\GHALAM-AI
+TIMESTAMP: 20260828-190121
+NODE: v24.17.0
+NPM: 11.13.0
+TSC: Version 5.9.3
+
+============================================================
+[2] CANONICAL SALES / ORCHESTRATOR FILE DISCOVERY
+============================================================
+Canonical SalesEngine : PRESENT
+  .\core\sales\engine\sales-engine.ts
+Canonical AIOrchestrator : PRESENT
+  .\core\orchestrator\ai-orchestrator.ts
+Canonical AIKernel : PRESENT
+  .\core\kernel\ai-kernel.ts
+Canonical AIBrain : PRESENT
+  .\core\brain\ai-brain.ts
+Canonical ApplicationContainer : PRESENT
+  .\core\container\v2\application-container.ts
+Legacy/Secondary ServiceContainer : PRESENT
+  .\core\container\service-container.ts
+HTTP API : PRESENT
+  .\apps\api\src\app.ts
+Core Adapter : PRESENT
+  .\apps\api\src\core-adapter.ts
+
+============================================================
+[3] SALES ENGINE CONTRACT
+============================================================
+
+FILE: .\core\sales\engine\sales-engine.ts
+LINES: 17
+class SalesEngine : PASS
+process() : PASS
+process(intent: string) : PASS
+action <- intent : PASS
+obsolete analyze() implementation : NONE
+
+============================================================
+[4] AI ORCHESTRATOR CONTRACT
+============================================================
+
+FILE: .\core\orchestrator\ai-orchestrator.ts
+LINES: 57
+ApplicationContainer dependency : PASS
+ApplicationContainer instantiation : PASS
+container.sales.process() : PASS
+execute() : PASS
+process() : PASS
+OfferWorkflow integration : PRESENT
+
+============================================================
+[5] APPLICATION CONTAINER SALES BINDING
+============================================================
+
+FILE: .\core\container\v2\application-container.ts
+LINES: 43
+SalesEngine reference : PASS
+sales property type : PASS
+new SalesEngine() : PASS
+
+============================================================
+[6] SECONDARY / LEGACY SERVICE CONTAINER
+============================================================
+
+FILE: .\core\container\service-container.ts
+LINES: 23
+Legacy ServiceContainer references SalesEngine : YES
+
+============================================================
+[7] REAL IMPORT GRAPH
+============================================================
+ACTIVE SOURCE FILES: 135
+
+
+SalesEngine imports
+REFERENCE COUNT: 3
+  core\container\v2\application-container.ts:1  import {SalesEngine} from "../../sales/engine/sales-engine";
+  core\container\service-container.ts:1  import { SalesEngine } from "../sales/engine/sales-engine";
+  core\sales-agent\test-sales-engine.ts:1  import { SalesEngine } from "../sales/engine/sales-engine";
+
+AIOrchestrator imports
+REFERENCE COUNT: 4
+  core\kernel\ai-kernel.ts:1  import { AIOrchestrator } from "../orchestrator/ai-orchestrator";
+  core\orchestrator\test-orchestrator.ts:1  import { AIOrchestrator } from "./ai-orchestrator";
+  final-system-test.ts:6  import { AIOrchestrator } from "./core/orchestrator/ai-orchestrator";
+  integration-test.ts:1  import {AIOrchestrator} from "./core/orchestrator/ai-orchestrator";
+
+AIKernel imports
+REFERENCE COUNT: 3
+  apps\api\src\core-adapter.ts:1  import { AIKernel, AIKernelInput } from "../../../core/kernel/ai-kernel";
+  _finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:1  import { AIKernel } from "../../../core/kernel/ai-kernel";
+  app.ts:1  import { AIKernel } from "./core/kernel/ai-kernel";
+
+AIBrain imports
+REFERENCE COUNT: 5
+  core\kernel\ai-kernel.ts:2  import { AIBrain } from "../brain/ai-brain";
+  core\runtime\ghalam-runtime.ts:3  import { AIBrain } from "../brain/ai-brain";
+  brain-test.ts:1  import { AIBrain } from "./core/brain/ai-brain";
+  final-system-test.ts:2  import { AIBrain } from "./core/brain/ai-brain";
+  system-test.ts:1  import {AIBrain} from "./core/brain/ai-brain";
+
+ApplicationContainer imports
+REFERENCE COUNT: 1
+  core\orchestrator\ai-orchestrator.ts:1  import { ApplicationContainer } from "../container/v2/application-container";
+
+CoreAdapter imports
+REFERENCE COUNT: 2
+  apps\api\src\app.ts:2  import { coreAdapter } from "./core-adapter";
+  _finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:2  import { coreAdapter } from "./core-adapter";
+
+============================================================
+[8] SALES ENGINE REVERSE DEPENDENCY AUDIT
+============================================================
+TOTAL SalesEngine REFERENCES: 9
+core\container\v2\application-container.ts:1  import {SalesEngine} from "../../sales/engine/sales-engine";
+core\container\v2\application-container.ts:12  sales:SalesEngine;
+core\container\v2\application-container.ts:32  this.sales = new SalesEngine();
+core\container\service-container.ts:1  import { SalesEngine } from "../sales/engine/sales-engine";
+core\container\service-container.ts:11  sales=new SalesEngine();
+core\sales\engine\sales-engine.ts:1  export class SalesEngine{
+core\sales-agent\test-sales-engine.ts:1  import { SalesEngine } from "../sales/engine/sales-engine";
+core\sales-agent\test-sales-engine.ts:3  const salesEngine = new SalesEngine();
+core\sales-agent\test-sales-engine.ts:7  const result = salesEngine.process("START_SALES");
+
+============================================================
+[9] ORCHESTRATOR REVERSE DEPENDENCY AUDIT
+============================================================
+TOTAL AIOrchestrator REFERENCES: 10
+core\kernel\ai-kernel.ts:1  import { AIOrchestrator } from "../orchestrator/ai-orchestrator";
+core\kernel\ai-kernel.ts:14  private readonly orchestrator: AIOrchestrator;
+core\kernel\ai-kernel.ts:19  this.orchestrator = new AIOrchestrator();
+core\orchestrator\ai-orchestrator.ts:3  export class AIOrchestrator {
+core\orchestrator\test-orchestrator.ts:1  import { AIOrchestrator } from "./ai-orchestrator";
+core\orchestrator\test-orchestrator.ts:3  const ai = new AIOrchestrator();
+final-system-test.ts:6  import { AIOrchestrator } from "./core/orchestrator/ai-orchestrator";
+final-system-test.ts:116  const orchestrator = new AIOrchestrator();
+integration-test.ts:1  import {AIOrchestrator} from "./core/orchestrator/ai-orchestrator";
+integration-test.ts:4  const ai = new AIOrchestrator();
+
+============================================================
+[10] KERNEL -> ORCHESTRATOR BINDING
+============================================================
+
+FILE: .\core\kernel\ai-kernel.ts
+LINES: 86
+AIOrchestrator import/reference : PASS
+new AIOrchestrator() : PASS
+orchestrator.execute() : PASS
+brain.process() : PASS
+
+============================================================
+[11] HTTP API -> CORE ADAPTER
+============================================================
+
+FILE: .\apps\api\src\app.ts
+LINES: 49
+
+FILE: .\apps\api\src\core-adapter.ts
+LINES: 29
+POST /api/ai/process : PASS
+coreAdapter.process() : PASS
+AIKernel reference : PASS
+new AIKernel() : PASS
+Kernel run() call : PASS
+
+============================================================
+[12] PARALLEL ARCHITECTURE SCAN
+============================================================
+
+sales-engine.ts : 1 active file(s)
+  core\sales\engine\sales-engine.ts
+
+ai-orchestrator.ts : 1 active file(s)
+  core\orchestrator\ai-orchestrator.ts
+
+application-container.ts : 1 active file(s)
+  core\container\v2\application-container.ts
+
+service-container.ts : 1 active file(s)
+  core\container\service-container.ts
+
+============================================================
+[13] OBSOLETE SALES API SCAN
+============================================================
+
+PATTERN: salesEngine\.analyze\s*\(
+COUNT: 0
+
+PATTERN: \.sales\.analyze\s*\(
+COUNT: 0
+
+PATTERN: SalesEngine.*analyze
+COUNT: 0
+
+PATTERN: START_SALES_FLOW
+COUNT: 1
+  agents\sales-agent\execution\sales-executor.ts:14  action: "START_SALES_FLOW",
+
+============================================================
+[14] CANONICAL ARCHITECTURAL CHAIN
+============================================================
+HTTP API
+  ↓
+coreAdapter
+  ↓
+AIKernel
+  ↓
+AIBrain
+  ↓
+AIOrchestrator
+  ↓
+ApplicationContainer
+  ↓
+SalesEngine
+  ↓
+SalesEngine.process(intent)
+
+============================================================
+[15] STATIC CHAIN VALIDATION
+============================================================
+API endpoint : PASS
+API -> coreAdapter : PASS
+CoreAdapter -> AIKernel : PASS
+AIKernel -> Brain : PASS
+AIKernel -> Orchestrator : PASS
+Orchestrator -> SalesEngine : PASS
+ApplicationContainer -> SalesEngine : PASS
+SalesEngine -> process : PASS
+
+============================================================
+[16] TYPECHECK
+============================================================
+TYPECHECK : PASS
+
+============================================================
+[17] BUILD
+============================================================
+BUILD : PASS
+
+============================================================
+[18] REAL SYSTEM TEST
+============================================================
+NPM TEST : PASS
+
+============================================================
+[19] FINAL ASSESSMENT
+============================================================
+FAILURE COUNT: 0
+WARNING COUNT: 2
+
+STATIC ARCHITECTURE STATUS: PASS
+
+WARNINGS:
+  WARNING: Two container layers reference SalesEngine
+  WARNING: Obsolete/legacy Sales API reference detected: START_SALES_FLOW
+
+============================================================
+READ-ONLY GUARANTEE
+============================================================
+SOURCE MODIFICATION: NONE
+SOURCE DELETION: NONE
+SOURCE RESTORATION: NONE
+BACKUP MODIFICATION: NONE
+

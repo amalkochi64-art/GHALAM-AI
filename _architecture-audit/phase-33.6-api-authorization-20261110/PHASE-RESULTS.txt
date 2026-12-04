@@ -1,0 +1,27 @@
+PHASE 33.6 — ROLE-BASED AUTHORIZATION FOR OFFER CREATION
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+SecurityService allowed every action for nearly every role and was not connected to the API request path. A signed token had no role claim in its authenticated principal, so sensitive offer initiation had no role gate.
+
+IMPLEMENTATION
+- Replaced permissive authorization with fail-closed role checks: admin can perform actions; sales can initiate CREATE_OFFER; unknown roles/actions are denied.
+- JWT roles are optional for ordinary users, but if present must be an array of known roles. Unknown roles invalidate the token.
+- Propagated authenticated roles through the API adapter and orchestration path; client-supplied data.roles is overwritten.
+- CREATE_OFFER authorization runs before offer/approval creation and returns HTTP 403 when denied.
+- Added tests for unknown JWT role rejection, customer-role denial, sales-role acceptance, and spoofed data.roles not escalating privileges.
+
+VALIDATION
+PASS — npm run build (exit code 0)
+PASS — npm test (all project scripts including API auth integration test, exit code 0; approved loopback access)
+
+BACKUP
+Pre-phase copies of all six files and STATUS-BEFORE.txt are stored in this directory.
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.
+
+DOCUMENTATION
+- Updated README API contract for signed role claims and offer creation authorization; exact pre-edit README backed up in README.md.pre-phase.

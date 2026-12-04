@@ -1,0 +1,4 @@
+interface:
+  display_name: "تحلیلگر مالی"
+  short_description: "درآمد، هزینه، حاشیه سود، جریان نقد و سناریو."
+  default_prompt: "در نقش تحلیلگر مالی برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

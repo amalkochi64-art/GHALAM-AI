@@ -1,0 +1,288 @@
+﻿============================================================
+GHALAM-AI - FINAL ARCHITECTURE AUDIT
+============================================================
+DATE: 2026-08-25 17:31:26
+ROOT: C:\ayob\Projects\GHALAM-AI
+
+===== 1. GIT STATE =====
+BRANCH: rag-engine-v1
+WORKTREE: MODIFIED
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ D core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ D core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ D core/product/ranking/ranking-engine-service.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ D core/product/tests/product-engine-test.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ D core/sales-agent/test-sales-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M package.json
+ M product-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+===== 2. SOURCE INVENTORY =====
+ACTIVE SOURCE FILES: 132
+
+===== 3. DUPLICATE FAMILY DETECTION =====
+
+DUPLICATE FAMILY: app.ts
+  app.ts
+  apps\api\src\app.ts
+  _finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts
+
+DUPLICATE FAMILY: approval-service.ts
+  core\admin\approval\service\approval-service.ts
+  core\approval\approval-service.ts
+  _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts
+
+DUPLICATE FAMILY: memory-store.ts
+  core\brain\memory\memory-store.ts
+  core\memory\memory-store.ts
+  _finalization-backup\FINAL-20260825-165146\core\brain\memory\memory-store.ts
+
+DUPLICATE FAMILY: customer-memory.ts
+  core\customer\memory\storage\customer-memory.ts
+  core\customer-intelligence\memory\customer-memory.ts
+  _finalization-backup\20260812-181528\core\customer-intelligence\customer-memory.ts
+  _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts
+
+DUPLICATE FAMILY: customer-profile.ts
+  core\customer\profile\customer-profile.ts
+  core\customer-intelligence\models\customer-profile.ts
+  core\sales-agent\customer-profile.ts
+  _finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile.ts
+  _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\models\customer-profile.ts
+
+DUPLICATE FAMILY: knowledge-engine.ts
+  core\knowledge\knowledge-engine.ts
+  core\knowledge-base\knowledge-engine.ts
+  _finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts
+  _finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts
+
+DUPLICATE FAMILY: product-repository.ts
+  core\product\repository\product-repository.ts
+  _finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts
+
+DUPLICATE FAMILY: product-service.ts
+  core\product\service\product-service.ts
+  _finalization-backup\20260812-181528\core\product\product-service.ts
+  _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts
+
+DUPLICATE FAMILIES: 8
+
+===== 4. ZERO-IMPORTER ANALYSIS =====
+ZERO IMPORTER: autobuilder-test.ts
+ZERO IMPORTER: brain-test.ts
+ZERO IMPORTER: business-test.ts
+ZERO IMPORTER: final-system-test.ts
+ZERO IMPORTER: integration-test.ts
+ZERO IMPORTER: platform-test.ts
+ZERO IMPORTER: product-test.ts
+ZERO IMPORTER: rag-service-test.ts
+ZERO IMPORTER: rag-test.ts
+ZERO IMPORTER: runtime-test.ts
+ZERO IMPORTER: system-test.ts
+ZERO IMPORTER: vector-memory-test.ts
+ZERO IMPORTER: agents\sales-agent\execution\sales-executor.ts
+ZERO IMPORTER: agents\sales-agent\src\agent.ts
+ZERO IMPORTER: apps\api\src\server.ts
+ZERO IMPORTER: core\ai-agent\customer-brain.ts
+ZERO IMPORTER: core\business\business-config.ts
+ZERO IMPORTER: core\config\config.ts
+ZERO IMPORTER: core\container\service-container.ts
+ZERO IMPORTER: core\customer\scoring\customer-score-engine.ts
+ZERO IMPORTER: core\customer-intelligence\test-customer-intelligence.ts
+ZERO IMPORTER: core\customer-intelligence\scoring\customer-scoring.ts
+ZERO IMPORTER: core\customer-intelligence\service\customer-service.ts
+ZERO IMPORTER: core\kernel\system-context.ts
+ZERO IMPORTER: core\knowledge-base\company-kb.ts
+ZERO IMPORTER: core\knowledge-base\prompt-library.ts
+ZERO IMPORTER: core\logging\logger.ts
+ZERO IMPORTER: core\orchestrator\test-orchestrator.ts
+ZERO IMPORTER: core\product\brain\product-brain.ts
+ZERO IMPORTER: core\product\brain\product-decision.ts
+ZERO IMPORTER: core\product\inventory\models\stock-status.ts
+ZERO IMPORTER: core\product\ranking\product-ranking-engine.ts
+ZERO IMPORTER: core\rag\context\sales-context.ts
+ZERO IMPORTER: core\types\ai-types.ts
+ZERO IMPORTER: _finalization-backup\20260812-181528\core\customer-intelligence\customer-scoring.ts
+ZERO IMPORTER: _finalization-backup\FINAL-20260825-165146\apps\api\src\server.ts
+
+ZERO-IMPORTER CANDIDATES: 36
+
+===== 5. CRITICAL ARCHITECTURE PATHS =====
+PASS: core\product\models\product-model.ts
+PASS: core\product\repository\product-repository.ts
+PASS: core\product\service\product-service.ts
+PASS: core\knowledge\knowledge-engine.ts
+PASS: core\brain\memory\memory-store.ts
+PASS: core\admin\approval\approval-engine.ts
+PASS: core\admin\approval\service\approval-service.ts
+PASS: core\brain\decision\decision-engine.ts
+PASS: core\orchestrator\ai-orchestrator.ts
+FAIL: MISSING agents\sales-agent\agent.ts
+FAIL: MISSING agents\sales-agent\sales-executor.ts
+
+===== 6. KNOWN LEGACY PATHS =====
+PRESENT: core\approval\approval-service.ts
+PRESENT: core\knowledge-base\knowledge-engine.ts
+ABSENT: core\database\repository\product-repository.ts
+ABSENT: core\product\product-database.ts
+PRESENT: core\sales-agent\customer-profile.ts
+ABSENT: core\customer-intelligence\customer-memory.ts
+PRESENT: core\customer-intelligence\models\customer-profile.ts
+PRESENT: core\memory\memory-store.ts
+
+===== 7. APPROVAL / DECISION REFERENCES =====
+APPROVAL REFERENCES: 19
+  final-system-test.ts : import { ApprovalEngine } from "./core/admin/approval/approval-engine";
+  final-system-test.ts : const approval = new ApprovalEngine();
+  system-test.ts : import {ApprovalEngine} from "./core/admin/approval/approval-engine";
+  system-test.ts : const approval=new ApprovalEngine();
+  core\admin\approval\approval-engine.ts : export class ApprovalEngine{
+  core\admin\approval\service\approval-service.ts : import {ApprovalEngine} from "../approval-engine";
+  core\admin\approval\service\approval-service.ts : export class ApprovalService{
+  core\admin\approval\service\approval-service.ts : private engine=new ApprovalEngine()
+  core\approval\approval-service.ts : export class ApprovalService {
+  core\container\service-container.ts : import { ApprovalEngine } from "../admin/approval/approval-engine";
+  core\container\service-container.ts : approval=new ApprovalEngine();
+  core\container\v2\application-container.ts : import {ApprovalService} from "../../admin/approval/service/approval-service";
+  core\container\v2\application-container.ts : approval:ApprovalService;
+  core\container\v2\application-container.ts : this.approval = new ApprovalService();
+  core\sales\offer\offer-workflow.ts : import {ApprovalService} from "../../admin/approval/service/approval-service";
+  core\sales\offer\offer-workflow.ts : private approval:ApprovalService,
+  _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts : import {ApprovalEngine} from "../approval-engine";
+  _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts : export class ApprovalService{
+  _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts : private engine=new ApprovalEngine()
+
+DECISION REFERENCES: 4
+  core\brain\ai-brain.ts : import { DecisionEngine } from "./decision/decision-engine";
+  core\brain\ai-brain.ts : new DecisionEngine();
+  core\brain\decision\decision-engine.ts : export class DecisionEngine {
+  core\product\brain\product-decision.ts : export class ProductDecisionEngine {
+
+===== 8. PRODUCT CANONICALIZATION =====
+PRODUCT REFERENCES: 20
+  final-system-test.ts : import { ProductService } from "./core/product/service/product-service";
+  final-system-test.ts : const products = new ProductService();
+  product-test.ts : import { ProductService } from "./core/product/service/product-service";
+  product-test.ts : const service = new ProductService();
+  agents\sales-agent\execution\sales-executor.ts : import { ProductService } from "../../../core/product/service/product-service";
+  agents\sales-agent\execution\sales-executor.ts : private productService = new ProductService();
+  agents\sales-agent\execution\sales-executor.ts : const products = this.productService.searchProducts(
+  core\product\inventory\models\stock-status.ts : import { ProductRepository } from "../../repository/product-repository";
+  core\product\repository\product-repository.ts : export class ProductRepository {
+  core\product\search\product-search-engine.ts : import { ProductRepository } from "../repository/product-repository";
+  core\product\search\product-search-engine.ts : private readonly repository: ProductRepository
+  core\product\service\product-service.ts : import { ProductRepository } from "../repository/product-repository";
+  core\product\service\product-service.ts : export class ProductService {
+  core\product\service\product-service.ts : private repository = new ProductRepository();
+  _finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts : export class ProductRepository {
+  _finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts : import { ProductRepository } from "../repository/product-repository";
+  _finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts : private repository: ProductRepository
+  _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts : import { ProductRepository } from "../repository/product-repository";
+  _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts : export class ProductService {
+  _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts : private repository = new ProductRepository();
+
+===== 9. ENTRYPOINT ANALYSIS =====
+PRESENT: app.ts
+PRESENT: apps\api\src\app.ts
+PRESENT: apps\api\src\server.ts
+ABSENT: server.ts
+ABSENT: index.ts
+
+PACKAGE SCRIPTS:
+  dev: tsx app.ts
+  build: tsc
+  test: tsx final-system-test.ts
+
+===== 10. TYPESCRIPT TYPECHECK =====
+TYPECHECK: PASS
+
+===== 11. BUILD =====
+BUILD: PASS
+
+============================================================
+FINAL ARCHITECTURE DECISION
+============================================================
+FINAL STATUS: FAIL
+ACTION: DO NOT DELETE OR CLEANUP ANY FILE.
+ACTION: REVIEW AUDIT FINDINGS FIRST.
+
+REPORT: C:\ayob\Projects\GHALAM-AI\_architecture-audit\final-architecture-20260825-173122\FINAL-ARCHITECTURE-AUDIT.txt

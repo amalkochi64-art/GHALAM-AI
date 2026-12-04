@@ -1,0 +1,4 @@
+interface:
+  display_name: "مهندس فرانت‌اند"
+  short_description: "رابط فارسی RTL، دسترس‌پذیری، تجربه کاربری و اتصال API."
+  default_prompt: "در نقش مهندس فرانت‌اند برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

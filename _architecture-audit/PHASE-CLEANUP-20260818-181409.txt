@@ -1,0 +1,166 @@
+﻿GHALAM-AI ARCHITECTURE CLEANUP PHASE
+TIMESTAMP: 20260818-181409
+BRANCH: rag-engine-v1
+
+SOURCE FILES: 182
+DUPLICATE GROUPS: 9
+ZERO-BYTE FILES: 69
+CUSTOMER MEMORY FILES: 3
+LEGACY IMPORT HITS: 1
+ORPHAN CANDIDATES: 19
+PLACEHOLDER CANDIDATES: 3
+FAILURES: 0
+WARNINGS: 7
+
+TYPECHECK EXIT CODE: 0
+BUILD EXIT CODE: 0
+
+AUTOMATIC SOURCE DELETION: NO
+AUTOMATIC SOURCE MODIFICATION: NO
+AUTOMATIC RESTORE: NO
+AUTOMATIC COMMIT: NO
+
+=== DUPLICATE GROUPS ===
+
+DUPLICATE: app.ts
+  C:\ayob\Projects\GHALAM-AI\apps\api\src\app.ts
+  C:\ayob\Projects\GHALAM-AI\app.ts
+
+DUPLICATE: approval-service.ts
+  C:\ayob\Projects\GHALAM-AI\core\admin\approval\service\approval-service.ts
+  C:\ayob\Projects\GHALAM-AI\core\approval\approval-service.ts
+
+DUPLICATE: memory-store.ts
+  C:\ayob\Projects\GHALAM-AI\core\brain\memory\memory-store.ts
+  C:\ayob\Projects\GHALAM-AI\core\memory\memory-store.ts
+
+DUPLICATE: customer-memory.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer\memory\storage\customer-memory.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\memory\customer-memory.ts
+  C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\customer-intelligence\customer-memory.ts
+
+DUPLICATE: customer-profile.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer\profile\customer-profile.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\models\customer-profile.ts
+  C:\ayob\Projects\GHALAM-AI\core\sales-agent\customer-profile.ts
+
+DUPLICATE: customer-scoring.ts
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\scoring\customer-scoring.ts
+  C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\customer-intelligence\customer-scoring.ts
+
+DUPLICATE: knowledge-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\knowledge\knowledge-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\knowledge-base\knowledge-engine.ts
+
+DUPLICATE: product-service.ts
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts
+  C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\product\product-service.ts
+
+DUPLICATE: offer-engine.ts
+  C:\ayob\Projects\GHALAM-AI\core\sales\offer\offer-engine.ts
+  C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\sales-agent\offer-engine.ts
+
+=== ZERO-BYTE FILES ===
+C:\ayob\Projects\GHALAM-AI\core\ai-agent\conversation-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\ai-agent\industry-selector.ts
+C:\ayob\Projects\GHALAM-AI\core\audit\audit-log.ts
+C:\ayob\Projects\GHALAM-AI\core\authentication\owner-auth.ts
+C:\ayob\Projects\GHALAM-AI\core\authentication\security-levels.ts
+C:\ayob\Projects\GHALAM-AI\core\backup\backup-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\backup\backup-policy.ts
+C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\behavior-analysis.ts
+C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\preference-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\database\customers.ts
+C:\ayob\Projects\GHALAM-AI\core\database\logs.ts
+C:\ayob\Projects\GHALAM-AI\core\database\orders.ts
+C:\ayob\Projects\GHALAM-AI\core\database\prices.ts
+C:\ayob\Projects\GHALAM-AI\core\database\products.ts
+C:\ayob\Projects\GHALAM-AI\core\database\schema.ts
+C:\ayob\Projects\GHALAM-AI\core\database\users.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\bank\bank-api.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\bank\bank-connector.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\bank\sms-reader.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\bank\transaction-sync.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\matching\amount-check.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\matching\time-check.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\matching\tracking-check.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\matching\transaction-matcher.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\receipt\fraud-detector.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\receipt\ocr-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\receipt\receipt-reader.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\receipt\receipt-validator.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\reports\finance-report.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\asset-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\financial-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\payment-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\transaction-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\finance\wallet-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\industry-engine\bank-mode.ts
+C:\ayob\Projects\GHALAM-AI\core\industry-engine\gold-mode.ts
+C:\ayob\Projects\GHALAM-AI\core\industry-engine\government-mode.ts
+C:\ayob\Projects\GHALAM-AI\core\industry-engine\shop-mode.ts
+C:\ayob\Projects\GHALAM-AI\core\memory\models\memory-document.ts
+C:\ayob\Projects\GHALAM-AI\core\memory\repository\memory-repository.ts
+C:\ayob\Projects\GHALAM-AI\core\memory\vector\vector-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\memory\memory-service.ts
+C:\ayob\Projects\GHALAM-AI\core\permissions\access-control.ts
+C:\ayob\Projects\GHALAM-AI\core\permissions\permissions.ts
+C:\ayob\Projects\GHALAM-AI\core\permissions\roles.ts
+C:\ayob\Projects\GHALAM-AI\core\product\analytics\product-analytics.ts
+C:\ayob\Projects\GHALAM-AI\core\product\analytics\product-metrics-service.ts
+C:\ayob\Projects\GHALAM-AI\core\product\filter\product-filter-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\product\intelligence\models\product-score.ts
+C:\ayob\Projects\GHALAM-AI\core\product\intelligence\services\product-analysis-service.ts
+C:\ayob\Projects\GHALAM-AI\core\product\intelligence\product-intelligence-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\inventory-model.ts
+C:\ayob\Projects\GHALAM-AI\core\product\knowledge\product-knowledge-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\product\pricing\models\price-rule.ts
+C:\ayob\Projects\GHALAM-AI\core\product\pricing\models\pricing-model.ts
+C:\ayob\Projects\GHALAM-AI\core\product\ranking\ranking-engine-service.ts
+C:\ayob\Projects\GHALAM-AI\core\product\recommendation\recommendation-service.ts
+C:\ayob\Projects\GHALAM-AI\core\product\tests\product-engine-test.ts
+C:\ayob\Projects\GHALAM-AI\core\sales-agent\negotiation-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\video-agent\camera-analysis.ts
+C:\ayob\Projects\GHALAM-AI\core\video-agent\video-call.ts
+C:\ayob\Projects\GHALAM-AI\core\vision-ai\image-analyzer.ts
+C:\ayob\Projects\GHALAM-AI\core\voice-engine\speech-to-text.ts
+C:\ayob\Projects\GHALAM-AI\core\voice-engine\text-to-speech.ts
+C:\ayob\Projects\GHALAM-AI\core\voice-engine\voice-call-manager.ts
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\customer-intelligence\customer-memory.ts
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\customer-intelligence\customer-scoring.ts
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\product\product-service.ts
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\sales-agent\offer-engine.ts
+
+=== CUSTOMER MEMORY ===
+C:\ayob\Projects\GHALAM-AI\core\customer\memory\storage\customer-memory.ts
+C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\memory\customer-memory.ts
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\customer-intelligence\customer-memory.ts
+
+=== LEGACY IMPORT HITS ===
+C:\ayob\Projects\GHALAM-AI\system-test.ts => core/knowledge/knowledge-engine
+
+=== ORPHAN CANDIDATES ===
+C:\ayob\Projects\GHALAM-AI\core\autobuilder\registry\template-registry.ts
+C:\ayob\Projects\GHALAM-AI\core\autobuilder\templates\business-template.ts
+C:\ayob\Projects\GHALAM-AI\core\backup\backup-engine.ts
+C:\ayob\Projects\GHALAM-AI\core\backup\backup-policy.ts
+C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\test-customer-intelligence.ts
+C:\ayob\Projects\GHALAM-AI\core\industry-engine\gold-mode.ts
+C:\ayob\Projects\GHALAM-AI\core\orchestrator\test-orchestrator.ts
+C:\ayob\Projects\GHALAM-AI\core\product\tests\product-engine-test.ts
+C:\ayob\Projects\GHALAM-AI\autobuilder-test.ts
+C:\ayob\Projects\GHALAM-AI\brain-test.ts
+C:\ayob\Projects\GHALAM-AI\business-test.ts
+C:\ayob\Projects\GHALAM-AI\integration-test.ts
+C:\ayob\Projects\GHALAM-AI\platform-test.ts
+C:\ayob\Projects\GHALAM-AI\product-test.ts
+C:\ayob\Projects\GHALAM-AI\rag-service-test.ts
+C:\ayob\Projects\GHALAM-AI\rag-test.ts
+C:\ayob\Projects\GHALAM-AI\runtime-test.ts
+C:\ayob\Projects\GHALAM-AI\system-test.ts
+C:\ayob\Projects\GHALAM-AI\vector-memory-test.ts
+
+=== PLACEHOLDER CANDIDATES ===
+C:\ayob\Projects\GHALAM-AI\core\autobuilder\generator\business-auto-builder.ts => throw new Error
+C:\ayob\Projects\GHALAM-AI\core\autobuilder\activation-engine.ts => throw new Error
+C:\ayob\Projects\GHALAM-AI\core\industry\industry-engine.ts => throw new Error

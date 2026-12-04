@@ -1,0 +1,869 @@
+﻿
+============================================================
+FILE: core/orchestrator/ai-orchestrator.ts
+============================================================
+import {ApplicationContainer} from "../container/v2/application-container";
+
+
+export class AIOrchestrator{
+
+
+private container:ApplicationContainer;
+
+
+constructor(){
+
+this.container = new ApplicationContainer();
+
+}
+
+
+
+execute(
+intent:string,
+data:any
+){
+
+
+const decision =
+this.container.sales.process(intent);
+
+
+
+this.container.events.emit(
+"AI_DECISION",
+decision
+);
+
+
+
+if(
+decision.action === "CREATE_OFFER"
+){
+
+return this.container.offerWorkflow.createOffer(
+data
+);
+
+}
+
+
+
+return decision;
+
+
+}
+
+
+
+process(input:any){
+
+return this.execute(
+
+input.intent ?? "unknown",
+
+input.data ?? input
+
+);
+
+}
+
+
+}
+
+
+============================================================
+FILE: core/container/v2/application-container.ts
+============================================================
+import {SalesEngine} from "../../sales/engine/sales-engine";
+import {OfferWorkflow} from "../../sales/offer/offer-workflow";
+import {ApprovalService} from "../../admin/approval/service/approval-service";
+import {EventBus} from "../../events/event-bus";
+import {CustomerProfileService} from "../../customer/profile/customer-profile-service";
+import {AnalyticsEngine} from "../../analytics/analytics-engine";
+import {SecurityService} from "../../security/security-service";
+
+
+export class ApplicationContainer{
+
+sales:SalesEngine;
+approval:ApprovalService;
+offerWorkflow:OfferWorkflow;
+events:EventBus;
+customer:CustomerProfileService;
+analytics:AnalyticsEngine;
+security:SecurityService;
+
+
+constructor(){
+
+this.events = new EventBus();
+
+this.approval = new ApprovalService();
+
+this.offerWorkflow = new OfferWorkflow(
+this.approval,
+this.events
+);
+
+this.sales = new SalesEngine();
+
+this.customer = new CustomerProfileService();
+
+this.analytics = new AnalyticsEngine();
+
+this.security = new SecurityService();
+
+}
+
+}
+
+
+============================================================
+FILE: core/brain/decision/decision-engine.ts
+============================================================
+import { ReasoningEngine } from "../reasoning/reasoning-engine";
+
+
+export class DecisionEngine {
+
+
+private reasoning =
+new ReasoningEngine();
+
+
+
+decide(
+context:any
+){
+
+
+const result =
+this.reasoning.analyze(
+context
+);
+
+
+
+return {
+
+
+action:
+this.mapAction(
+result.intent
+),
+
+
+confidence:
+result.confidence,
+
+
+intent:
+result.intent
+
+
+};
+
+
+}
+
+
+
+private mapAction(
+intent:string
+){
+
+
+switch(intent){
+
+
+case "sales":
+return "START_SALES";
+
+
+case "support":
+return "START_SUPPORT";
+
+
+default:
+return "GENERAL_RESPONSE";
+
+
+}
+
+
+
+}
+
+
+
+}
+
+
+============================================================
+FILE: core/admin/approval/approval-engine.ts
+============================================================
+import {ApprovalRequest} from "./approval-request";
+
+
+export class ApprovalEngine{
+
+
+private requests:ApprovalRequest[]=[];
+
+
+
+request(
+action:string
+){
+
+const item={
+
+id:Date.now().toString(),
+
+action,
+
+approved:false,
+
+createdAt:new Date()
+
+};
+
+
+this.requests.push(item);
+
+
+return item;
+
+}
+
+
+
+approve(id:string){
+
+const item=this.requests.find(
+x=>x.id===id
+);
+
+
+if(item){
+
+item.approved=true;
+
+}
+
+
+return item;
+
+}
+
+
+
+list(){
+
+return this.requests;
+
+}
+
+
+}
+
+
+============================================================
+FILE: core/admin/approval/service/approval-service.ts
+============================================================
+import {ApprovalEngine} from "../approval-engine";
+
+export class ApprovalService{
+
+constructor(
+private engine=new ApprovalEngine()
+){}
+
+
+requestApproval(
+action:string
+){
+return this.engine.request(action);
+}
+
+
+approve(
+id:string
+){
+return this.engine.approve(id);
+}
+
+
+list(){
+return this.engine.list();
+}
+
+
+}
+
+
+============================================================
+FILE: core/sales/engine/sales-engine.ts
+============================================================
+export class SalesEngine{
+
+
+process(intent:string){
+
+
+return {
+
+action:intent
+
+};
+
+
+}
+
+
+}
+
+
+============================================================
+FILE: core/sales/offer/offer-engine.ts
+============================================================
+export interface Offer{
+
+
+id:string;
+
+customerId:string;
+
+products:string[];
+
+amount:number;
+
+status:string;
+
+
+}
+
+
+export class OfferEngine{
+
+
+create(
+offer:Offer
+){
+
+
+return {
+
+...offer,
+
+status:"PENDING_APPROVAL"
+
+
+};
+
+
+}
+
+
+}
+
+
+============================================================
+FILE: core/sales/offer/offer-workflow.ts
+============================================================
+import {ApprovalService} from "../../admin/approval/service/approval-service";
+import {EventBus} from "../../events/event-bus";
+
+
+export class OfferWorkflow{
+
+
+constructor(
+private approval:ApprovalService,
+private events:EventBus
+){}
+
+
+createOffer(data:any){
+
+const approval =
+this.approval.requestApproval(
+"CREATE_OFFER"
+);
+
+
+this.events.emit(
+"OFFER_WAITING_APPROVAL",
+{
+offer:data,
+approval
+}
+);
+
+
+return {
+
+status:"WAITING_APPROVAL",
+
+offer:data,
+
+approval
+
+};
+
+
+}
+
+
+}
+
+
+============================================================
+FILE: core/sales/pipeline/sales-pipeline.ts
+============================================================
+import {SalesLead} from "./sales-lead";
+
+
+export class SalesPipeline{
+
+
+private leads:SalesLead[]=[];
+
+
+create(
+lead:SalesLead
+){
+
+this.leads.push(lead);
+
+return lead;
+
+}
+
+
+move(
+id:string,
+stage:string
+){
+
+const lead=this.leads.find(
+x=>x.id===id
+);
+
+
+if(lead){
+
+lead.stage=stage;
+
+}
+
+
+return lead;
+
+}
+
+
+list(){
+
+return this.leads;
+
+}
+
+
+}
+
+
+============================================================
+FILE: core/sales/pipeline/sales-lead.ts
+============================================================
+export interface SalesLead {
+
+id:string;
+
+customerId:string;
+
+stage:string;
+
+value:number;
+
+createdAt:Date;
+
+}
+
+
+============================================================
+FILE: core/product/repository/product-repository.ts
+============================================================
+import { Product } from "../models/product-model";
+
+export class ProductRepository {
+  private products: Product[] = [];
+
+  add(product: Product): Product {
+    this.products.push(product);
+    return product;
+  }
+
+  getAll(): Product[] {
+    return [...this.products];
+  }
+
+  findById(id: string): Product | undefined {
+    return this.products.find(
+      (product) => product.id === id
+    );
+  }
+
+  search(keyword: string): Product[] {
+    const key = keyword.trim().toLowerCase();
+
+    if (!key) {
+      return this.getAll();
+    }
+
+    return this.products.filter(
+      (product) =>
+        product.name.toLowerCase().includes(key) ||
+        product.category.toLowerCase().includes(key) ||
+        (product.tags?.some(
+          (tag) => tag.toLowerCase().includes(key)
+        ) ?? false)
+    );
+  }
+
+  update(
+    id: string,
+    data: Partial<Product>
+  ): Product | null {
+    const product = this.findById(id);
+
+    if (!product) {
+      return null;
+    }
+
+    Object.assign(product, data);
+
+    return product;
+  }
+
+  remove(id: string): boolean {
+    const originalLength = this.products.length;
+
+    this.products = this.products.filter(
+      (product) => product.id !== id
+    );
+
+    return this.products.length < originalLength;
+  }
+}
+
+============================================================
+FILE: core/product/service/product-service.ts
+============================================================
+import { Product } from "../models/product-model";
+import { ProductRepository } from "../repository/product-repository";
+
+export class ProductService {
+
+    private repository = new ProductRepository();
+
+
+    create(product: Product){
+        return this.repository.add(product);
+    }
+
+
+    getProducts(){
+        return this.repository.getAll();
+    }
+
+
+    getProduct(id:string){
+        return this.repository.findById(id);
+    }
+
+
+    searchProducts(keyword:string){
+        return this.repository.search(keyword);
+    }
+
+
+    updateProduct(id:string,data:Partial<Product>){
+
+        return this.repository.update(
+            id,
+            data
+        );
+
+    }
+
+
+    deleteProduct(id:string){
+
+        return this.repository.remove(id);
+
+    }
+
+
+}
+
+
+============================================================
+FILE: core/product/models/product-model.ts
+============================================================
+export interface Product {
+
+id:string;
+
+name:string;
+
+category:string;
+
+price:number;
+
+stock:number;
+
+sales?:number;
+
+popularity?:number;
+
+tags?:string[];
+
+description?:string;
+
+brand?:string;
+
+}
+
+
+
+============================================================
+FILE: core/knowledge/knowledge-engine.ts
+============================================================
+import {KnowledgeItem} from "./knowledge-item";
+
+
+export class KnowledgeEngine{
+
+
+private data:KnowledgeItem[]=[];
+
+
+add(
+item:KnowledgeItem
+){
+
+this.data.push(item);
+
+return item;
+
+}
+
+
+
+search(
+text:string
+){
+
+return this.data.filter(
+x=>x.content.includes(text)
+);
+
+}
+
+
+list(){
+
+return this.data;
+
+}
+
+
+}
+
+
+============================================================
+FILE: core/memory/memory-store.ts
+============================================================
+export async function executeSalesFlow(data: any) {
+
+    return {
+        agent: "sales-agent",
+        status: "EXECUTED",
+        action: "SALES_RESPONSE_READY",
+        input: data,
+        timestamp: new Date()
+    };
+
+}
+
+============================================================
+FILE: core/events/event-bus.ts
+============================================================
+export class EventBus{
+
+
+private events:any[]=[];
+
+
+emit(
+name:string,
+payload:any
+){
+
+
+this.events.push({
+
+name,
+
+payload,
+
+time:new Date()
+
+});
+
+
+}
+
+
+
+list(){
+
+return this.events;
+
+}
+
+
+}
+
+
+============================================================
+FILE: core/customer/profile/customer-profile-service.ts
+============================================================
+import {CustomerRepository} from "../../database/repository/customer-repository";
+
+
+export class CustomerProfileService{
+
+
+constructor(
+private repo=new CustomerRepository()
+){}
+
+
+
+createProfile(data:any){
+
+
+return this.repo.create({
+
+...data,
+
+score:0,
+
+createdAt:new Date()
+
+});
+
+
+}
+
+
+
+getProfile(id:string){
+
+return this.repo.find(id);
+
+}
+
+
+}
+
+
+============================================================
+FILE: core/analytics/analytics-engine.ts
+============================================================
+export class AnalyticsEngine{
+
+
+private events:any[]=[];
+
+
+
+track(
+event:string,
+data:any
+){
+
+
+this.events.push({
+
+event,
+
+data,
+
+time:new Date()
+
+});
+
+
+}
+
+
+
+report(){
+
+return {
+
+total:this.events.length,
+
+events:this.events
+
+};
+
+
+}
+
+
+
+}
+
+
+============================================================
+FILE: core/security/security-service.ts
+============================================================
+export class SecurityService{
+
+
+checkPermission(
+
+role:string,
+
+action:string
+
+){
+
+
+if(role==="admin")
+
+return true;
+
+
+
+if(
+action==="CREATE_OFFER"
+)
+
+return false;
+
+
+
+return true;
+
+
+}
+
+
+}
+

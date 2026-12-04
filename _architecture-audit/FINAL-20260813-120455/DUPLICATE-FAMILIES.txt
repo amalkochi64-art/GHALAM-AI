@@ -1,0 +1,23 @@
+﻿
+Family          File                                                   Status Bytes
+------          ----                                                   ------ -----
+ProductService  core/product/product-service.ts                        ABSENT     0
+ProductService  core/product/service/product-service.ts                ACTIVE   759
+KnowledgeEngine core/knowledge/knowledge-engine.ts                     ACTIVE   310
+KnowledgeEngine core/knowledge-base/knowledge-engine.ts                ACTIVE   388
+OfferEngine     core/sales/offer/offer-engine.ts                       ACTIVE   232
+OfferEngine     core/sales-agent/offer-engine.ts                       ABSENT     0
+CustomerMemory  core/customer-intelligence/customer-memory.ts          ABSENT     0
+CustomerMemory  core/customer-intelligence/memory/customer-memory.ts   ACTIVE   852
+CustomerMemory  core/customer/memory/storage/customer-memory.ts        ACTIVE   117
+CustomerProfile core/customer/profile/customer-profile.ts              ACTIVE   155
+CustomerProfile core/customer/profile/customer-profile-service.ts      ACTIVE   350
+CustomerProfile core/customer-intelligence/models/customer-profile.ts  ACTIVE   310
+CustomerProfile core/sales-agent/customer-profile.ts                   ACTIVE    87
+CustomerScoring core/customer/scoring/customer-score-engine.ts         ACTIVE   192
+CustomerScoring core/customer-intelligence/customer-scoring.ts         ABSENT     0
+CustomerScoring core/customer-intelligence/scoring/customer-scoring.ts ACTIVE   400
+MemoryStore     core/memory/memory-store.ts                            ACTIVE   234
+MemoryStore     core/brain/memory/memory-store.ts                      ACTIVE   428
+
+

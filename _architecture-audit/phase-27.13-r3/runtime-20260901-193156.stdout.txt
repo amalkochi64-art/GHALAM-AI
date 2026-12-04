@@ -1,0 +1,4 @@
+
+> ghalam-ai@1.0.0 dev
+> tsx apps/api/src/server.ts
+

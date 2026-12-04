@@ -1,0 +1,1270 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260911165735
+Username: DESKTOP-SCNQ6AD\ayob
+RunAs User: DESKTOP-SCNQ6AD\ayob
+Configuration Name: 
+Machine: DESKTOP-SCNQ6AD (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\ayob\AppData\Local\Programs\Microsoft VS Code\110a328ea5\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 13376
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+####################################################################
+# GHALAM-AI PHASE 31.1 - WORKTREE FORENSIC DIFFERENCE ANALYSIS
+# READ ONLY / NO RESTORE / NO RESET / NO CLEANUP / NO COMMIT
+####################################################################
+
+============================================================
+GATE 01 - BASELINE IDENTITY
+============================================================
+BRANCH: rag-engine-v1
+HEAD:   a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+BASELINE = PASS
+
+============================================================
+GATE 02 - COMPLETE WORKTREE STATUS INVENTORY
+============================================================
+TOTAL_STATUS_ENTRY_COUNT: 119
+MODIFIED_COUNT:   31
+DELETED_COUNT:    81
+ADDED_COUNT:      0
+RENAMED_COUNT:    0
+COPIED_COUNT:     0
+UNTRACKED_COUNT:  7
+OTHER_COUNT:      0
+
+GATE 03 - RAW STATUS REPORT
+STATUS REPORT: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-31.1-worktree-forensic-20260911-165735\STATUS-RAW.txt
+
+============================================================
+GATE 04 - MODIFIED FILE FORENSICS
+============================================================
+MODIFIED_FILES:
+
+MODIFIED: agents/sales-agent/execution/sales-executor.ts
+CURRENT_SHA256: 0CBA6F4DDF02C865C83BAD052567B6022564893368CAD3C32112790F62AD23FF
+HEAD_BLOB:      061b7151706e9c4c47c2a8d19d1c435bafbede24
+
+MODIFIED: apps/api/src/app.ts
+CURRENT_SHA256: 51109FA481351CE7385F12DD9689716F0DAE2FA6AC2EF789661B895D8B62F02C
+HEAD_BLOB:      b43bb141dd9ab31d65f3fd2f51bb667ab0849245
+
+MODIFIED: core/brain/ai-brain.ts
+CURRENT_SHA256: 3C8B72E852F4323237ED103C11B07B64695EEACD2C44424A4FC95C0C229D18DA
+HEAD_BLOB:      ae84244b3cdb70d5eb34fb335de6481c285785c0
+
+MODIFIED: core/container/service-container.ts
+CURRENT_SHA256: 121BEAE30E55CF9F3ACA7FD1CE98328BBA9049D2F13C7A2DD81ABC8E3564B80C
+HEAD_BLOB:      77025ba21f4a7138b7dca4365b5c188de7b4a5d4
+
+MODIFIED: core/container/v2/application-container.ts
+CURRENT_SHA256: A1A927DB58AEDFE44E03B959DA8FF1353ADE8F77227747B3703EADAEA55246C6
+HEAD_BLOB:      33de7387a9e1ea74bd44e8b865831916dcba4a8e
+
+MODIFIED: core/customer-intelligence/service/customer-service.ts
+CURRENT_SHA256: EA535106593B20EE93765D80440089E5317A1DE6D463D56D78F45150F0906CA2
+HEAD_BLOB:      ccc48d31e930c072042afb3b9ac670c24457c95c
+
+MODIFIED: core/customer-intelligence/test-customer-intelligence.ts
+CURRENT_SHA256: 36EBC1963E0222D0B974CFE22CFE7F00FDE3E19ABC34DD4027440FDD9173BF1C
+HEAD_BLOB:      f67b7be0f0dc9a560e6edf6da39de45b08b9fa6d
+
+MODIFIED: core/kernel/ai-kernel.ts
+CURRENT_SHA256: A767DDC92A727E914D82447D93655152EF13CB60DEEE867EF610099F5EDC1950
+HEAD_BLOB:      fe8894b4a0031c9d49f229ddf020fd69447665ad
+
+MODIFIED: core/orchestrator/ai-orchestrator.ts
+CURRENT_SHA256: 937EB65C1863E693552AA8C219FE963B12731B3FA335F520D950BB895096F65B
+HEAD_BLOB:      bbc71c19a58d4b45d69ce1b6d49b32ce70f787fd
+
+MODIFIED: core/product/brain/product-brain.ts
+CURRENT_SHA256: 1343E757212162AC3E811A8EFDE9278484219C9601C8D13217A947E55342A8E8
+HEAD_BLOB:      d6804c5b406f6ac690bb569e820190ec0c16eacf
+
+MODIFIED: core/product/filter/product-filter-engine.ts
+CURRENT_SHA256: 9137E5737BA3F2A3188CDC111538713769EB8A54DE345C443C4F1ED357EEF10C
+HEAD_BLOB:      e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+
+MODIFIED: core/product/intelligence/services/product-analysis-service.ts
+CURRENT_SHA256: 7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6
+HEAD_BLOB:      e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+
+MODIFIED: core/product/inventory/models/stock-status.ts
+CURRENT_SHA256: 7EAEAB48B5CCA3AE45AAE8DC7184B4FF2DC54687351FCF635AF6F5D57024706C
+HEAD_BLOB:      ec6c5cc697fb281b39e54cf002c4612803cfef8f
+
+MODIFIED: core/product/models/product-model.ts
+CURRENT_SHA256: 25B6A147897D9398D022F09DCC325369F1C737ECC1FA8CC65C33407FF53FF0F1
+HEAD_BLOB:      09baacc7d94a48e0b21778c98d7faaa566ca9f20
+
+MODIFIED: core/product/ranking/product-ranking-engine.ts
+CURRENT_SHA256: A0176F31D633D100974F3B40E115D70646D2D3AC24F8795EC98BC641C4342230
+HEAD_BLOB:      48f5ec7c96372c7bbd98454e6abed8fe3f7913c2
+
+MODIFIED: core/product/recommendation/product-recommendation-engine.ts
+CURRENT_SHA256: C9F8AFE956934269FB9C0C66B97910FA23A614347ECD5A90596BA9ADE0D534C2
+HEAD_BLOB:      7a8d88a267367881b5277d0e6c112a8444d7968f
+
+MODIFIED: core/product/repository/product-repository.ts
+CURRENT_SHA256: 30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+HEAD_BLOB:      e35faca646d845b41bf9a0a007e454b696a4bd4d
+
+MODIFIED: core/product/search/product-search-engine.ts
+CURRENT_SHA256: 6CFA263A55656EF08F324685C246960276FA1727568CDFD609FDBB075B47D07D
+HEAD_BLOB:      0689ccff2567589b46f908f1cd2b927ea741c062
+
+MODIFIED: core/product/service/product-service.ts
+CURRENT_SHA256: 20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657
+HEAD_BLOB:      9b3672f5dce3bfe0c79a99e90e5756c853b94dd1
+
+MODIFIED: core/rag/context/sales-context.ts
+CURRENT_SHA256: 32C9CCF73D1C35C661AFCD3F5A55FDAE6DCF6D5A876B3C39866C2A7F9E578B4D
+HEAD_BLOB:      f6340397cf1f93887460a7505691bec5b1aa1ea0
+
+MODIFIED: core/rag/loader/knowledge-loader.ts
+CURRENT_SHA256: BFFB74ADEA424F8F002BDD6861D717F8E91B49E087CE6D2E55D379EDEADBDF14
+HEAD_BLOB:      efee6c84a7308a5ab38a2334bd577cb08236715b
+
+MODIFIED: core/rag/service/rag-service.ts
+CURRENT_SHA256: A5FDFBCD2D4083E24A1285B4361786E46CA86D68E2D6BA6D8DFBCFB960F44DD0
+HEAD_BLOB:      f0f295b5e1d175b54658093a93c3903b30256463
+
+MODIFIED: core/runtime/ghalam-runtime.ts
+CURRENT_SHA256: 144A72747612FB21ACA176F6076765162BF474C6D1C5AD415F4E6B7DDE9CC266
+HEAD_BLOB:      3b6cf3704b302e673bc845caeda81f0e47b2bd11
+
+MODIFIED: core/sales-agent/test-sales-engine.ts
+CURRENT_SHA256: B7857C090CAA8BA3A10EF4F09C2008D78AAB48BA595A6827263D804A1DB6683F
+HEAD_BLOB:      c8e6a6b19529e516c19a291fe1adcd1037927886
+
+MODIFIED: core/sales/offer/offer-engine.ts
+CURRENT_SHA256: A49685B6EE804C7C04E0A152E5B1E0973C09C4E8A20A62C164392CDBD049D58E
+HEAD_BLOB:      e42a73691214eda1b4ca54627b08f2606b3085df
+
+MODIFIED: integration-test.ts
+CURRENT_SHA256: 3C646286F098FE066E2467E61E721E4F0C211574A3956D2535A31BC7480191D5
+HEAD_BLOB:      2f29aa2e5bf25c6256d68f9d42d41fe8b060010f
+
+MODIFIED: package.json
+CURRENT_SHA256: FA63391DA771D4E3549B31D070F8C3425115111372F34AFAC276A6896FDED9F7
+HEAD_BLOB:      e334be90a8e1be61c3bb2480c62856e92e1c1060
+
+MODIFIED: product-test.ts
+CURRENT_SHA256: D8848565B55071EA71A690B98476321C5F4EBDE0826642F2F3D45847D0E87911
+HEAD_BLOB:      a1afdeb341c202c3bec23fac48bb5d2a5ab9ea43
+
+MODIFIED: rag-service-test.ts
+CURRENT_SHA256: 52D1808C6002772383937BBA226A7375E88B18466F894F8B6D3D71E162558044
+HEAD_BLOB:      86e701015bfd58139d2aa88c1d79d87b02804e84
+
+MODIFIED: system-test.ts
+CURRENT_SHA256: BDABC8AD29D88601B69EC4316E7BE5D4A9B0E4D67C7CB7C34AC3E1BB6DDCD1B4
+HEAD_BLOB:      efaf5dd37030a1919b9067258f14059b562d82d9
+
+MODIFIED: tsconfig.json
+CURRENT_SHA256: 3314C14E3ED892615EAD989A7F8B3D147FD178676189B031C0FD400E8348364E
+HEAD_BLOB:      57e415c6b1b948076b2930cd1e3b886c3904012a
+
+============================================================
+GATE 05 - DELETED FILE FORENSICS
+============================================================
+DELETED_FILES = 81
+
+------------------------------------------------------------
+DELETED: core/ai-agent/conversation-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/ai-agent/industry-selector.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/approval/approval-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 765
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 1
+  EXPORT: ApprovalEngine
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 4
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\admin\approval\service\approval-service.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/approval/approval-service.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 1249
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 3
+  EXPORT: ApprovalStatus
+  EXPORT: ApprovalRequest
+  EXPORT: ApprovalService
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 2
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\sales\offer\offer-workflow.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/audit/audit-log.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/authentication/owner-auth.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/authentication/security-levels.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/backup/backup-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/backup/backup-policy.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/customer-intelligence/behavior-analysis.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/customer-intelligence/customer-memory.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 2
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\test-customer-intelligence.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/customer-intelligence/customer-scoring.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/customer-intelligence/preference-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/customer/memory/storage/customer-memory.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 126
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 1
+  EXPORT: CustomerMemory
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 2
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\test-customer-intelligence.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/customer/profile/customer-profile.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 166
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 1
+  EXPORT: CustomerProfile
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 4
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\memory\customer-memory.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\scoring\customer-scoring.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/database/customers.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 7
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\ai-agent\customer-brain.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer\scoring\customer-score-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\test-customer-intelligence.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\memory\customer-memory.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\scoring\customer-scoring.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\database\repository\customer-repository.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/database/logs.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/database/orders.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/database/prices.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/database/products.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 18
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\integration-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\product-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\rag-service-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\filter\product-filter-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\stock-status.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\ranking\product-ranking-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\repository\product-repository.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\search\product-search-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\rag\context\sales-context.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\rag\loader\knowledge-loader.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\rag\service\rag-service.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\sales\offer\offer-engine.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/database/repository/product-repository.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 406
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 2
+  EXPORT: Product
+  EXPORT: ProductRepository
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 3
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\stock-status.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\search\product-search-engine.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/database/schema.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/database/users.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/decision-engine/decision-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 709
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 1
+  EXPORT: DecisionEngine
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 1
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/asset-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/bank/bank-api.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/bank/bank-connector.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/bank/sms-reader.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/bank/transaction-sync.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/financial-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/matching/amount-check.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/matching/time-check.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/matching/tracking-check.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/matching/transaction-matcher.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/payment-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/receipt/fraud-detector.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/receipt/ocr-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/receipt/receipt-reader.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/receipt/receipt-validator.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/reports/finance-report.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/transaction-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/finance/wallet-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/industry-engine/bank-mode.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/industry-engine/gold-mode.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/industry-engine/government-mode.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/industry-engine/shop-mode.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/knowledge-base/faq-kb.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 166
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 3
+  EXPORT: FAQ
+  EXPORT: FAQ
+  EXPORT: FAQs
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/knowledge-base/knowledge-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 388
+HEAD_IMPORT_COUNT: 4
+  IMPORT: ./product-kb
+  IMPORT: ./pricing-kb
+  IMPORT: ./faq-kb
+  IMPORT: ./sales-kb
+HEAD_EXPORT_DECLARATION_COUNT: 1
+  EXPORT: KnowledgeEngine
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 3
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/knowledge-base/pricing-kb.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 60
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 1
+  EXPORT: PricingRules
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/knowledge-base/product-kb.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 166
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 2
+  EXPORT: Product
+  EXPORT: Products
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/knowledge-base/sales-kb.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 134
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 2
+  EXPORT: SalesRule
+  EXPORT: SalesRules
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/memory/memory-service.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/memory/models/memory-document.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/memory/repository/memory-repository.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/memory/vector/vector-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/permissions/access-control.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/permissions/permissions.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/permissions/roles.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/analytics/product-analytics.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/analytics/product-metrics-service.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/intelligence/models/product-score.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/intelligence/product-intelligence-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/inventory/models/inventory-model.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/knowledge/product-knowledge-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/pricing/models/price-rule.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/pricing/models/pricing-model.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/product-database.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 1373
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 3
+  EXPORT: Product
+  EXPORT: products
+  EXPORT: searchProduct
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/product-service.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 4
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\final-system-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\product-test.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/ranking/ranking-engine-service.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/recommendation/recommendation-service.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/product/tests/product-engine-test.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/sales-agent/customer-profile.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 87
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 1
+  EXPORT: CustomerProfile
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 4
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\memory\customer-memory.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\scoring\customer-scoring.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\service\customer-service.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/sales-agent/negotiation-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/sales-agent/offer-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 1
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/sales-agent/sales-engine.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 1394
+HEAD_IMPORT_COUNT: 1
+  IMPORT: ../customer-intelligence/models/customer-profile
+HEAD_EXPORT_DECLARATION_COUNT: 1
+  EXPORT: SalesEngine
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 3
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts
+  REFERENCE: C:\ayob\Projects\GHALAM-AI\core\sales-agent\test-sales-engine.ts
+FORENSIC_CLASS: REFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/video-agent/camera-analysis.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/video-agent/video-call.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/vision-ai/image-analyzer.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/voice-engine/speech-to-text.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/voice-engine/text-to-speech.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+------------------------------------------------------------
+DELETED: core/voice-engine/voice-call-manager.ts
+HEAD_SOURCE = EXISTS
+HEAD_SIZE_BYTES: 0
+HEAD_IMPORT_COUNT: 0
+HEAD_EXPORT_DECLARATION_COUNT: 0
+ACTIVE_SOURCE_BASENAME_REFERENCE_COUNT: 0
+FORENSIC_CLASS: UNREFERENCED_DELETED_FILE
+
+DELETED FORENSIC REPORT: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-31.1-worktree-forensic-20260911-165735\DELETED-FILES.txt
+
+============================================================
+GATE 06 - GIT RENAME / COPY DETECTION
+============================================================
+RENAME_DETECTION_COUNT: 0
+COPY_DETECTION_COUNT:   0
+
+============================================================
+GATE 07 - DIFF STATISTICS
+============================================================
+ agents/sales-agent/execution/sales-executor.ts     | 137 +++++++++++----
+ apps/api/src/app.ts                                |  50 +++++-
+ core/ai-agent/conversation-engine.ts               |   0
+ core/ai-agent/industry-selector.ts                 |   0
+ core/approval/approval-engine.ts                   |  57 -------
+ core/approval/approval-service.ts                  | 108 ------------
+ core/audit/audit-log.ts                            |   0
+ core/authentication/owner-auth.ts                  |   0
+ core/authentication/security-levels.ts             |   0
+ core/backup/backup-engine.ts                       |   0
+ core/backup/backup-policy.ts                       |   0
+ core/brain/ai-brain.ts                             |  32 ++--
+ core/container/service-container.ts                |   1 +
+ core/container/v2/application-container.ts         |  20 ++-
+ core/customer-intelligence/behavior-analysis.ts    |   0
+ core/customer-intelligence/customer-memory.ts      |   0
+ core/customer-intelligence/customer-scoring.ts     |   0
+ core/customer-intelligence/preference-engine.ts    |   0
+ .../service/customer-service.ts                    |   7 +-
+ .../test-customer-intelligence.ts                  |   6 +-
+ core/customer/memory/storage/customer-memory.ts    |  15 --
+ core/customer/profile/customer-profile.ts          |  17 --
+ core/database/customers.ts                         |   0
+ core/database/logs.ts                              |   0
+ core/database/orders.ts                            |   0
+ core/database/prices.ts                            |   0
+ core/database/products.ts                          |   0
+ core/database/repository/product-repository.ts     |  49 ------
+ core/database/schema.ts                            |   0
+ core/database/users.ts                             |   0
+ core/decision-engine/decision-engine.ts            |  46 -----
+ core/finance/asset-engine.ts                       |   0
+ core/finance/bank/bank-api.ts                      |   0
+ core/finance/bank/bank-connector.ts                |   0
+ core/finance/bank/sms-reader.ts                    |   0
+ core/finance/bank/transaction-sync.ts              |   0
+ core/finance/financial-engine.ts                   |   0
+ core/finance/matching/amount-check.ts              |   0
+ core/finance/matching/time-check.ts                |   0
+ core/finance/matching/tracking-check.ts            |   0
+ core/finance/matching/transaction-matcher.ts       |   0
+ core/finance/payment-engine.ts                     |   0
+ core/finance/receipt/fraud-detector.ts             |   0
+ core/finance/receipt/ocr-engine.ts                 |   0
+ core/finance/receipt/receipt-reader.ts             |   0
+ core/finance/receipt/receipt-validator.ts          |   0
+ core/finance/reports/finance-report.ts             |   0
+ core/finance/transaction-engine.ts                 |   0
+ core/finance/wallet-engine.ts                      |   0
+ core/industry-engine/bank-mode.ts                  |   0
+ core/industry-engine/gold-mode.ts                  |   0
+ core/industry-engine/government-mode.ts            |   0
+ core/industry-engine/shop-mode.ts                  |   0
+ core/kernel/ai-kernel.ts                           | 104 ++++++++++--
+ core/knowledge-base/faq-kb.ts                      |  10 --
+ core/knowledge-base/knowledge-engine.ts            |  22 ---
+ core/knowledge-base/pricing-kb.ts                  |   4 -
+ core/knowledge-base/product-kb.ts                  |   9 -
+ core/knowledge-base/sales-kb.ts                    |   7 -
+ core/memory/memory-service.ts                      |   0
+ core/memory/models/memory-document.ts              |   0
+ core/memory/repository/memory-repository.ts        |   0
+ core/memory/vector/vector-engine.ts                |   0
+ core/orchestrator/ai-orchestrator.ts               | 135 ++++++++++-----
+ core/permissions/access-control.ts                 |   0
+ core/permissions/permissions.ts                    |   0
+ core/permissions/roles.ts                          |   0
+ core/product/analytics/product-analytics.ts        |   0
+ core/product/analytics/product-metrics-service.ts  |   0
+ core/product/brain/product-brain.ts                |   4 +-
+ core/product/filter/product-filter-engine.ts       | 155 +++++++++++++++++
+ core/product/intelligence/models/product-score.ts  |   0
+ .../intelligence/product-intelligence-engine.ts    |   0
+ .../services/product-analysis-service.ts           |   1 +
+ core/product/inventory/models/inventory-model.ts   |   0
+ core/product/inventory/models/stock-status.ts      |   4 +-
+ core/product/knowledge/product-knowledge-engine.ts |   0
+ core/product/models/product-model.ts               |  35 ++--
+ core/product/pricing/models/price-rule.ts          |   0
+ core/product/pricing/models/pricing-model.ts       |   0
+ core/product/product-database.ts                   |  46 -----
+ core/product/product-service.ts                    |   0
+ core/product/ranking/product-ranking-engine.ts     |  17 +-
+ core/product/ranking/ranking-engine-service.ts     |   0
+ .../product-recommendation-engine.ts               |  22 +--
+ .../recommendation/recommendation-service.ts       |   0
+ core/product/repository/product-repository.ts      | 187 ++++++++++-----------
+ core/product/search/product-search-engine.ts       |  19 +--
+ core/product/service/product-service.ts            |  49 +++++-
+ core/product/tests/product-engine-test.ts          |   0
+ core/rag/context/sales-context.ts                  |   1 +
+ core/rag/loader/knowledge-loader.ts                |   6 +-
+ core/rag/service/rag-service.ts                    |   4 +-
+ core/runtime/ghalam-runtime.ts                     |  10 +-
+ core/sales-agent/customer-profile.ts               |   5 -
+ core/sales-agent/negotiation-engine.ts             |   0
+ core/sales-agent/offer-engine.ts                   |   0
+ core/sales-agent/sales-engine.ts                   |  90 ----------
+ core/sales-agent/test-sales-engine.ts              |  55 ++----
+ core/sales/offer/offer-engine.ts                   |   1 +
+
+============================================================
+GATE 08 - SOURCE DIFF SUMMARY
+============================================================
+DIFF_NAME_ONLY_COUNT: 112
+  agents/sales-agent/execution/sales-executor.ts
+  apps/api/src/app.ts
+  core/ai-agent/conversation-engine.ts
+  core/ai-agent/industry-selector.ts
+  core/approval/approval-engine.ts
+  core/approval/approval-service.ts
+  core/audit/audit-log.ts
+  core/authentication/owner-auth.ts
+  core/authentication/security-levels.ts
+  core/backup/backup-engine.ts
+  core/backup/backup-policy.ts
+  core/brain/ai-brain.ts
+  core/container/service-container.ts
+  core/container/v2/application-container.ts
+  core/customer-intelligence/behavior-analysis.ts
+  core/customer-intelligence/customer-memory.ts
+  core/customer-intelligence/customer-scoring.ts
+  core/customer-intelligence/preference-engine.ts
+  core/customer-intelligence/service/customer-service.ts
+  core/customer-intelligence/test-customer-intelligence.ts
+  core/customer/memory/storage/customer-memory.ts
+  core/customer/profile/customer-profile.ts
+  core/database/customers.ts
+  core/database/logs.ts
+  core/database/orders.ts
+  core/database/prices.ts
+  core/database/products.ts
+  core/database/repository/product-repository.ts
+  core/database/schema.ts
+  core/database/users.ts
+  core/decision-engine/decision-engine.ts
+  core/finance/asset-engine.ts
+  core/finance/bank/bank-api.ts
+  core/finance/bank/bank-connector.ts
+  core/finance/bank/sms-reader.ts
+  core/finance/bank/transaction-sync.ts
+  core/finance/financial-engine.ts
+  core/finance/matching/amount-check.ts
+  core/finance/matching/time-check.ts
+  core/finance/matching/tracking-check.ts
+  core/finance/matching/transaction-matcher.ts
+  core/finance/payment-engine.ts
+  core/finance/receipt/fraud-detector.ts
+  core/finance/receipt/ocr-engine.ts
+  core/finance/receipt/receipt-reader.ts
+  core/finance/receipt/receipt-validator.ts
+  core/finance/reports/finance-report.ts
+  core/finance/transaction-engine.ts
+  core/finance/wallet-engine.ts
+  core/industry-engine/bank-mode.ts
+  core/industry-engine/gold-mode.ts
+  core/industry-engine/government-mode.ts
+  core/industry-engine/shop-mode.ts
+  core/kernel/ai-kernel.ts
+  core/knowledge-base/faq-kb.ts
+  core/knowledge-base/knowledge-engine.ts
+  core/knowledge-base/pricing-kb.ts
+  core/knowledge-base/product-kb.ts
+  core/knowledge-base/sales-kb.ts
+  core/memory/memory-service.ts
+  core/memory/models/memory-document.ts
+  core/memory/repository/memory-repository.ts
+  core/memory/vector/vector-engine.ts
+  core/orchestrator/ai-orchestrator.ts
+  core/permissions/access-control.ts
+  core/permissions/permissions.ts
+  core/permissions/roles.ts
+  core/product/analytics/product-analytics.ts
+  core/product/analytics/product-metrics-service.ts
+  core/product/brain/product-brain.ts
+  core/product/filter/product-filter-engine.ts
+  core/product/intelligence/models/product-score.ts
+  core/product/intelligence/product-intelligence-engine.ts
+  core/product/intelligence/services/product-analysis-service.ts
+  core/product/inventory/models/inventory-model.ts
+  core/product/inventory/models/stock-status.ts
+  core/product/knowledge/product-knowledge-engine.ts
+  core/product/models/product-model.ts
+  core/product/pricing/models/price-rule.ts
+  core/product/pricing/models/pricing-model.ts
+  core/product/product-database.ts
+  core/product/product-service.ts
+  core/product/ranking/product-ranking-engine.ts
+  core/product/ranking/ranking-engine-service.ts
+  core/product/recommendation/product-recommendation-engine.ts
+  core/product/recommendation/recommendation-service.ts
+  core/product/repository/product-repository.ts
+  core/product/search/product-search-engine.ts
+  core/product/service/product-service.ts
+  core/product/tests/product-engine-test.ts
+  core/rag/context/sales-context.ts
+  core/rag/loader/knowledge-loader.ts
+  core/rag/service/rag-service.ts
+  core/runtime/ghalam-runtime.ts
+  core/sales-agent/customer-profile.ts
+  core/sales-agent/negotiation-engine.ts
+  core/sales-agent/offer-engine.ts
+  core/sales-agent/sales-engine.ts
+  core/sales-agent/test-sales-engine.ts
+  core/sales/offer/offer-engine.ts
+  core/video-agent/camera-analysis.ts
+  core/video-agent/video-call.ts
+  core/vision-ai/image-analyzer.ts
+  core/voice-engine/speech-to-text.ts
+  core/voice-engine/text-to-speech.ts
+  core/voice-engine/voice-call-manager.ts
+  integration-test.ts
+  package.json
+  product-test.ts
+  rag-service-test.ts
+  system-test.ts
+  tsconfig.json
+
+============================================================
+GATE 09 - CRITICAL ARCHITECTURE CHANGE CHECK
+============================================================
+CRITICAL_ARCHITECTURE_CHANGED_FILE_COUNT: 0
+
+============================================================
+GATE 10 - PHASE 30 IMMUTABILITY RECHECK
+============================================================
+.\core\brain\ai-brain.ts :: SAME=True
+.\apps\api\src\core-adapter.ts :: SAME=True
+.\core\kernel\ai-kernel.ts :: SAME=True
+.\agents\sales-agent\execution\sales-executor.ts :: SAME=True
+.\core\orchestrator\ai-orchestrator.ts :: SAME=True
+.\core\tenant\tenant-context-integration-test.ts :: SAME=True
+.\core\tenant\tenant-context.ts :: SAME=True
+.\core\runtime\ghalam-runtime.ts :: SAME=True
+
+####################################################################
+# PHASE 31.1 FINAL FORENSIC MATRIX
+####################################################################
+
+BRANCH = PASS
+HEAD = PASS
+WORKTREE INVENTORY = COMPLETE
+DELETED FILE FORENSICS = COMPLETE
+RENAME/COPY ANALYSIS = COMPLETE
+DIFF STATISTICS = COMPLETE
+CRITICAL ARCHITECTURE ANALYSIS = COMPLETE
+PHASE 30 IMMUTABILITY = PASS
+
+MUTATION PERFORMED = NO
+RESTORE PERFORMED = NO
+RESET PERFORMED = NO
+CLEANUP PERFORMED = NO
+COMMIT CREATED = NO
+PUSH PERFORMED = NO
+
+REPORT DIRECTORY:
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-31.1-worktree-forensic-20260911-165735
+
+PHASE 31.1 WORKTREE FORENSIC = PASS
+NO MUTATION PERFORMED
+**********************
+Windows PowerShell transcript end
+End time: 20260911165940
+**********************

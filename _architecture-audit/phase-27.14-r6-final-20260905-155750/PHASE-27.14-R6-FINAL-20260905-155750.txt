@@ -1,0 +1,286 @@
+
+============================================================
+GHALAM-AI PHASE 27.14 R6 FINAL FORENSIC DECISION GATE
+============================================================
+DATE: 2026-09-05 15:57:51
+ROOT: C:\ayob\Projects\GHALAM-AI
+REPORT: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.14-r6-final-20260905-155750\PHASE-27.14-R6-FINAL-20260905-155750.txt
+
+READ ONLY: YES
+SOURCE MODIFICATION: NO
+GIT MODIFICATION: NO
+RESTORE: NO
+DELETE: NO
+CHECKOUT: NO
+RESET: NO
+COMMIT: NO
+
+============================================================
+[01] GIT IDENTITY
+============================================================
+BRANCH: rag-engine-v1
+HEAD: a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+
+============================================================
+[02] CURRENT SOURCE INVENTORY
+============================================================
+ACTIVE TS/TSX FILES: 117
+
+============================================================
+[03] FIVE NON-ZERO DELETED TARGETS
+============================================================
+
+------------------------------------------------------------
+TARGET: APPROVAL ENGINE
+DELETED PATH: core/approval/approval-engine.ts
+CANONICAL: core/admin/approval/approval-engine.ts
+------------------------------------------------------------
+CURRENT DELETED-PATH FILE EXISTS: NO
+CURRENT CANONICAL EXISTS: YES
+HEAD CONTENT EXISTS: YES
+CANONICAL CONTENT EXISTS: NO
+
+HEAD EXPORTS:
+  ApprovalEngine
+CANONICAL EXPORTS:
+  ApprovalEngine
+
+SYMBOL OVERLAP:
+  ApprovalEngine : PRESENT IN BOTH
+
+EXACT HISTORICAL PATH REFERENCES: 0
+
+SYMBOL REFERENCES [ApprovalEngine]: 0
+
+CANONICAL BASENAME REFERENCES [approval-engine]: 0
+
+GIT HISTORY COUNT: 2
+  5fe867e Upgrade Approval Engine with Owner Control
+  98cb3a7 cleanup duplicate decision engine
+
+MACHINE CLASSIFICATION: DELETE-CANDIDATE
+
+------------------------------------------------------------
+TARGET: DECISION ENGINE
+DELETED PATH: core/decision-engine/decision-engine.ts
+CANONICAL: core/brain/decision/decision-engine.ts
+------------------------------------------------------------
+CURRENT DELETED-PATH FILE EXISTS: NO
+CURRENT CANONICAL EXISTS: YES
+HEAD CONTENT EXISTS: YES
+CANONICAL CONTENT EXISTS: NO
+
+HEAD EXPORTS:
+  DecisionEngine
+CANONICAL EXPORTS:
+  DecisionEngine
+
+SYMBOL OVERLAP:
+  DecisionEngine : PRESENT IN BOTH
+
+EXACT HISTORICAL PATH REFERENCES: 0
+
+SYMBOL REFERENCES [DecisionEngine]: 0
+
+CANONICAL BASENAME REFERENCES [decision-engine]: 0
+
+GIT HISTORY COUNT: 1
+  98cb3a7 cleanup duplicate decision engine
+
+MACHINE CLASSIFICATION: DELETE-CANDIDATE
+
+------------------------------------------------------------
+TARGET: PRODUCT REPOSITORY
+DELETED PATH: core/database/repository/product-repository.ts
+CANONICAL: core/product/repository/product-repository.ts
+------------------------------------------------------------
+CURRENT DELETED-PATH FILE EXISTS: NO
+CURRENT CANONICAL EXISTS: YES
+HEAD CONTENT EXISTS: YES
+CANONICAL CONTENT EXISTS: NO
+
+HEAD EXPORTS:
+  Product
+  ProductRepository
+CANONICAL EXPORTS:
+  ProductRepository
+
+SYMBOL OVERLAP:
+  Product : MISSING FROM CANONICAL
+  ProductRepository : PRESENT IN BOTH
+
+EXACT HISTORICAL PATH REFERENCES: 0
+
+SYMBOL REFERENCES [ProductRepository]: 0
+
+CANONICAL BASENAME REFERENCES [product-repository]: 0
+
+GIT HISTORY COUNT: 2
+  5055d0c Complete Approval Workflow Customer Database Analytics Security Integration
+  109cb52 Add Customer Repository Analytics and Security Layer
+
+MACHINE CLASSIFICATION: ARCHITECTURAL-REVIEW
+
+------------------------------------------------------------
+TARGET: PRODUCT DATABASE
+DELETED PATH: core/product/product-database.ts
+CANONICAL: core/product/repository/product-repository.ts
+------------------------------------------------------------
+CURRENT DELETED-PATH FILE EXISTS: NO
+CURRENT CANONICAL EXISTS: YES
+HEAD CONTENT EXISTS: YES
+CANONICAL CONTENT EXISTS: NO
+
+HEAD EXPORTS:
+  Product
+  products
+  searchProduct
+CANONICAL EXPORTS:
+  ProductRepository
+
+SYMBOL OVERLAP:
+  Product : MISSING FROM CANONICAL
+  products : MISSING FROM CANONICAL
+  searchProduct : MISSING FROM CANONICAL
+
+EXACT HISTORICAL PATH REFERENCES: 0
+
+SYMBOL REFERENCES [Product]: 0
+
+CANONICAL BASENAME REFERENCES [product-repository]: 0
+
+GIT HISTORY COUNT: 3
+  b2edfa9 Fix product search and sales executor
+  03d0c87 Improve product intelligence database
+  2e09414 Add product knowledge base foundation
+
+MACHINE CLASSIFICATION: ARCHITECTURAL-REVIEW
+
+------------------------------------------------------------
+TARGET: SALES ENGINE
+DELETED PATH: core/sales-agent/sales-engine.ts
+CANONICAL: agents/sales-agent/execution/sales-executor.ts
+------------------------------------------------------------
+CURRENT DELETED-PATH FILE EXISTS: NO
+CURRENT CANONICAL EXISTS: YES
+HEAD CONTENT EXISTS: YES
+CANONICAL CONTENT EXISTS: NO
+
+HEAD EXPORTS:
+  SalesEngine
+CANONICAL EXPORTS:
+  SalesExecutor
+
+SYMBOL OVERLAP:
+  SalesEngine : MISSING FROM CANONICAL
+
+EXACT HISTORICAL PATH REFERENCES: 0
+
+SYMBOL REFERENCES [SalesEngine]: 0
+
+CANONICAL BASENAME REFERENCES [sales-executor]: 0
+
+GIT HISTORY COUNT: 4
+  ae589f5 Add Sales Engine V1 Test
+  5a3ac00 Upgrade Customer Profile Model
+  fe9b04b Complete Knowledge Engine and Sales Engine
+  e52ecff Initialize GHALAM AI core architecture
+
+MACHINE CLASSIFICATION: DELETE-CANDIDATE
+
+============================================================
+[04] SALES ENGINE SPECIAL FORENSICS
+============================================================
+
+SEARCH: SalesEngine
+COUNT: 0
+
+SEARCH: ../sales/engine/sales-engine
+COUNT: 0
+
+SEARCH: ../../sales/engine/sales-engine
+COUNT: 0
+
+SEARCH: sales-engine
+COUNT: 0
+
+============================================================
+[05] PRODUCT DATABASE API FORENSICS
+============================================================
+Product : HEAD=True ; CANONICAL=True
+products : HEAD=True ; CANONICAL=True
+searchProduct : HEAD=True ; CANONICAL=False
+
+============================================================
+[06] PRODUCT INTERFACE CONSUMER FORENSICS
+============================================================
+LINES CONTAINING Product: 0
+
+============================================================
+[07] TYPECHECK
+============================================================
+COMMAND: npx tsc --noEmit
+TSC EXIT CODE: 0
+TYPECHECK: PASS
+
+============================================================
+[08] FINAL GIT SAFETY
+============================================================
+STATUS COUNT AFTER R6: 109
+RESTORE EXECUTED: NO
+DELETE EXECUTED: NO
+CHECKOUT EXECUTED: NO
+RESET EXECUTED: NO
+COMMIT EXECUTED: NO
+SOURCE MODIFICATION BY R6: NO
+GIT HISTORY MODIFICATION BY R6: NO
+
+============================================================
+[09] R6 FINAL DECISION SUMMARY
+============================================================
+
+APPROVAL ENGINE
+  CLASSIFICATION: DELETE-CANDIDATE
+  PATH REFERENCES: 0
+  SYMBOL REFERENCES: 0
+  MISSING SYMBOLS: 0
+  CANONICAL EXISTS: True
+
+DECISION ENGINE
+  CLASSIFICATION: DELETE-CANDIDATE
+  PATH REFERENCES: 0
+  SYMBOL REFERENCES: 0
+  MISSING SYMBOLS: 0
+  CANONICAL EXISTS: True
+
+PRODUCT REPOSITORY
+  CLASSIFICATION: ARCHITECTURAL-REVIEW
+  PATH REFERENCES: 0
+  SYMBOL REFERENCES: 0
+  MISSING SYMBOLS: 1
+  CANONICAL EXISTS: True
+
+PRODUCT DATABASE
+  CLASSIFICATION: ARCHITECTURAL-REVIEW
+  PATH REFERENCES: 0
+  SYMBOL REFERENCES: 0
+  MISSING SYMBOLS: 3
+  CANONICAL EXISTS: True
+
+SALES ENGINE
+  CLASSIFICATION: DELETE-CANDIDATE
+  PATH REFERENCES: 0
+  SYMBOL REFERENCES: 0
+  MISSING SYMBOLS: 1
+  CANONICAL EXISTS: True
+
+============================================================
+R6 GATE RESULT
+============================================================
+R6 GATE: ARCHITECTURAL REVIEW REQUIRED
+FILES REQUIRING REVIEW: 2
+NO DELETE/RESTORE ACTION AUTHORIZED.
+
+R6 ACTION: READ ONLY
+R6 RESTORE: NOT EXECUTED
+R6 DELETE: NOT EXECUTED

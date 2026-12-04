@@ -1,111 +1,136 @@
-import { DecisionEngine } 
-from "../decision-engine/decision-engine";
+import { ApplicationContainer } from "../container/v2/application-container";
+import { SecurityService } from "../security/security-service";
+import { SalesExecutionResult } from "../../agents/sales-agent/execution/sales-executor";
+import {
+    TenantContext,
+    assertTenantContext
+} from "../tenant/tenant-context";
 
-import { ApprovalEngine } 
-from "../approval/approval-engine";
+export interface AIOrchestrationInput {
+    tenantId: string;
+    tenantContext: TenantContext;
+    roles?: string[];
+    [key: string]: any;
+}
+export interface SalesDecisionResult {
+    action: string;
+}
 
-import { SalesExecutor } 
-from "../../agents/sales-agent/execution/sales-executor";
+export interface OfferExecutionResult {
+    status: string;
+    offer: any;
+    approval: {
+        id: string;
+        action: string;
+        approved: boolean;
+        createdAt: Date;
+    };
+}
 
+export type AIOrchestrationResult =
+    | SalesExecutionResult
+    | OfferExecutionResult
+    | SalesDecisionResult;
 
 export class AIOrchestrator {
 
+    private readonly container: ApplicationContainer;
+    private readonly security = new SecurityService();
 
-private decisionEngine:DecisionEngine;
+    constructor(container?: ApplicationContainer) {
 
-private approvalEngine:ApprovalEngine;
+        this.container = container ?? new ApplicationContainer();
 
-private salesExecutor:SalesExecutor;
+    }
 
+    async execute(
+        intent: string,
+        data: AIOrchestrationInput
+    ): Promise<AIOrchestrationResult> {
 
+        const tenantId = data.tenantId;
 
-constructor(){
+        const identityId =
+            String(
+                data?.userId ??
+                data?.customerId ??
+                "anonymous-user"
+            );
 
-this.decisionEngine =
-new DecisionEngine();
+        const tenantContext = data.tenantContext;
 
+        assertTenantContext(
+            tenantContext,
+            tenantId
+        );
 
-this.approvalEngine =
-new ApprovalEngine();
+        const executionData = {
+            ...data,
+            tenantId,
+            userId: identityId,
+            tenantContext,
+            roles: data.roles
+        };
 
+        const decision =
+            this.container.sales.process(
+                intent
+            );
 
-this.salesExecutor =
-new SalesExecutor();
+        this.container.events.emit(
+            "AI_DECISION",
+            decision
+        );
 
+        if (
+            decision.action === "START_SALES"
+        ) {
 
-}
+            return this.container.salesExecutor.execute(
+                executionData
+            );
 
+        }
 
+        if (
+            decision.action === "CREATE_OFFER"
+        ) {
 
-async process(input:{
-userId:string;
-message:string;
-}){
+            const roles = Array.isArray(executionData.roles) ? executionData.roles : [];
+            if (!this.security.checkPermission(roles, decision.action)) {
+                throw new Error("FORBIDDEN_ACTION");
+            }
 
+            return this.container.offerWorkflow.createOffer(
+                executionData
+            );
 
-const decision =
-this.decisionEngine.analyze(
-input.message
-);
+        }
 
+        return decision;
 
+    }
 
-const approval =
-this.approvalEngine.check(
-decision
-);
+    async process(
+        input: AIOrchestrationInput
+    ): Promise<AIOrchestrationResult> {
 
+        const nestedData =
+            input.data &&
+            typeof input.data === "object"
+                ? input.data
+                : {};
 
+        return this.execute(
+            String(input.intent ?? "unknown"),
+            {
+                ...input,
+                ...nestedData,
+                tenantId: input.tenantId,
+                tenantContext: input.tenantContext
+            }
+        );
 
-let execution:any = null;
-
-
-
-if(
-decision.intent==="SALE"
-&&
-approval.approved===false
-){
-
-execution =
-await this.salesExecutor.execute(input);
-
-}
-
-
-
-return {
-
-
-userId:
-input.userId,
-
-
-message:
-input.message,
-
-
-decision,
-
-
-approval,
-
-
-execution,
-
-
-status:
-"PROCESSED",
-
-
-timestamp:
-new Date()
-
-
-};
-
-
-}
-
+    }
 
 }

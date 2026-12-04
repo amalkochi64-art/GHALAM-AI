@@ -1,0 +1,482 @@
+============================================================
+GHALAM-AI PHASE 27.14 R5 CLEAN FORENSIC RESOLUTION
+============================================================
+DATE: 2026-09-05 15:51:19
+ROOT: C:\ayob\Projects\GHALAM-AI
+REPORT: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.14-r5-clean-20260905-155119\PHASE-27.14-R5-CLEAN-20260905-155119.txt
+
+READ ONLY: YES
+SOURCE MODIFICATION: NO
+GIT MODIFICATION: NO
+RESTORE: NO
+DELETE: NO
+CHECKOUT: NO
+RESET: NO
+COMMIT: NO
+
+============================================================
+[01] CURRENT GIT STATUS
+============================================================
+STATUS COUNT: 109
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ M core/knowledge-base/knowledge-engine.ts
+ M core/knowledge-base/product-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+============================================================
+[02] GIT IDENTITY
+============================================================
+BRANCH: rag-engine-v1
+HEAD: a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+
+============================================================
+[03] NON-ZERO DELETED TARGETS
+============================================================
+
+------------------------------------------------------------
+TARGET: APPROVAL ENGINE
+------------------------------------------------------------
+DELETED PATH : core/approval/approval-engine.ts
+CANONICAL    : core/admin/approval/approval-engine.ts
+WORKTREE FILE: ABSENT
+
+HEAD OBJECT:
+HEAD TYPE : blob
+HEAD SIZE : 709
+HEAD BLOB : 9cf882b7371aaec68aa3c06e146826e3f72c1070
+
+HEAD CONTENT LINE COUNT: 57
+
+HEAD DECLARATIONS / EXPORTS:
+export class ApprovalEngine {
+
+HISTORY:
+HISTORY COUNT: 2
+5fe867e | 2026-08-04 16:42:12 +0330 | Upgrade Approval Engine with Owner Control
+98cb3a7 | 2026-07-16 17:28:15 +0330 | cleanup duplicate decision engine
+
+CURRENT CANONICAL TARGET:
+CANONICAL EXISTS: YES
+CANONICAL SIZE: 462
+CANONICAL SHA : 4453C2A09EC5480F043B4A8B7EF4A93BE36AE9E08998E0DB7E1170AF705A916F
+CANONICAL LINE COUNT: 64
+
+CANONICAL EXPORTS / DECLARATIONS:
+export class ApprovalEngine{
+const item={
+const item=this.requests.find(
+
+API SYMBOL COMPARISON:
+HEAD SYMBOLS:
+  ApprovalEngine
+CANONICAL SYMBOLS:
+  ApprovalEngine
+  ApprovalEngine : PRESENT IN BOTH
+
+------------------------------------------------------------
+TARGET: DECISION ENGINE
+------------------------------------------------------------
+DELETED PATH : core/decision-engine/decision-engine.ts
+CANONICAL    : core/brain/decision/decision-engine.ts
+WORKTREE FILE: ABSENT
+
+HEAD OBJECT:
+HEAD TYPE : blob
+HEAD SIZE : 621
+HEAD BLOB : df39e0da6c0ce018e0cdb1c16f59718f945801b4
+
+HEAD CONTENT LINE COUNT: 46
+
+HEAD DECLARATIONS / EXPORTS:
+export class DecisionEngine {
+const text =
+let intent =
+
+HISTORY:
+HISTORY COUNT: 1
+98cb3a7 | 2026-07-16 17:28:15 +0330 | cleanup duplicate decision engine
+
+CURRENT CANONICAL TARGET:
+CANONICAL EXISTS: YES
+CANONICAL SIZE: 534
+CANONICAL SHA : 51BB2EE87B3D934876170E167FC34D7855C83BD32DBEA85058176DABE7546935
+CANONICAL LINE COUNT: 76
+
+CANONICAL EXPORTS / DECLARATIONS:
+export class DecisionEngine {
+const result =
+
+API SYMBOL COMPARISON:
+HEAD SYMBOLS:
+  DecisionEngine
+CANONICAL SYMBOLS:
+  DecisionEngine
+  DecisionEngine : PRESENT IN BOTH
+
+------------------------------------------------------------
+TARGET: PRODUCT REPOSITORY
+------------------------------------------------------------
+DELETED PATH : core/database/repository/product-repository.ts
+CANONICAL    : core/product/repository/product-repository.ts
+WORKTREE FILE: ABSENT
+
+HEAD OBJECT:
+HEAD TYPE : blob
+HEAD SIZE : 362
+HEAD BLOB : 354c34db48e235898a45934353f27f3ffc7a86ea
+
+HEAD CONTENT LINE COUNT: 49
+
+HEAD DECLARATIONS / EXPORTS:
+export interface Product{
+export class ProductRepository{
+
+HISTORY:
+HISTORY COUNT: 2
+5055d0c | 2026-08-05 11:40:28 +0330 | Complete Approval Workflow Customer Database Analytics Security Integration
+109cb52 | 2026-08-05 10:24:20 +0330 | Add Customer Repository Analytics and Security Layer
+
+CURRENT CANONICAL TARGET:
+CANONICAL EXISTS: YES
+CANONICAL SIZE: 1960
+CANONICAL SHA : 30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+CANONICAL LINE COUNT: 93
+
+CANONICAL EXPORTS / DECLARATIONS:
+const INITIAL_PRODUCTS: Product[] = [
+export class ProductRepository {
+const key = keyword.trim().toLowerCase();
+const product = this.findById(id);
+const originalLength = this.products.length;
+
+API SYMBOL COMPARISON:
+HEAD SYMBOLS:
+  Product
+  ProductRepository
+CANONICAL SYMBOLS:
+  ProductRepository
+  Product : MISSING FROM CANONICAL
+  ProductRepository : PRESENT IN BOTH
+
+------------------------------------------------------------
+TARGET: PRODUCT DATABASE
+------------------------------------------------------------
+DELETED PATH : core/product/product-database.ts
+CANONICAL    : core/product/repository/product-repository.ts
+WORKTREE FILE: ABSENT
+
+HEAD OBJECT:
+HEAD TYPE : blob
+HEAD SIZE : 1000
+HEAD BLOB : f36d90ba9dfc5ed8e7d29a3966a79f35578f8fe4
+
+HEAD CONTENT LINE COUNT: 46
+
+HEAD DECLARATIONS / EXPORTS:
+export interface Product {
+export const products: Product[] = [
+export function searchProduct(keyword: string) {
+
+HISTORY:
+HISTORY COUNT: 3
+b2edfa9 | 2026-07-21 10:12:36 +0330 | Fix product search and sales executor
+03d0c87 | 2026-07-16 19:41:03 +0330 | Improve product intelligence database
+2e09414 | 2026-07-16 19:33:00 +0330 | Add product knowledge base foundation
+
+CURRENT CANONICAL TARGET:
+CANONICAL EXISTS: YES
+CANONICAL SIZE: 1960
+CANONICAL SHA : 30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+CANONICAL LINE COUNT: 93
+
+CANONICAL EXPORTS / DECLARATIONS:
+const INITIAL_PRODUCTS: Product[] = [
+export class ProductRepository {
+const key = keyword.trim().toLowerCase();
+const product = this.findById(id);
+const originalLength = this.products.length;
+
+API SYMBOL COMPARISON:
+HEAD SYMBOLS:
+  Product
+  products
+  searchProduct
+CANONICAL SYMBOLS:
+  ProductRepository
+  Product : MISSING FROM CANONICAL
+  products : MISSING FROM CANONICAL
+  searchProduct : MISSING FROM CANONICAL
+
+------------------------------------------------------------
+TARGET: SALES ENGINE
+------------------------------------------------------------
+DELETED PATH : core/sales-agent/sales-engine.ts
+CANONICAL    : agents/sales-agent/execution/sales-executor.ts
+WORKTREE FILE: ABSENT
+
+HEAD OBJECT:
+HEAD TYPE : blob
+HEAD SIZE : 1302
+HEAD BLOB : 0cb70669228719cdb10c07d2e519b25038a923e4
+
+HEAD CONTENT LINE COUNT: 90
+
+HEAD DECLARATIONS / EXPORTS:
+import { CustomerProfile } from "../customer-intelligence/models/customer-profile";
+export class SalesEngine {
+let score = 0;
+
+HISTORY:
+HISTORY COUNT: 4
+ae589f5 | 2026-08-04 16:27:27 +0330 | Add Sales Engine V1 Test
+5a3ac00 | 2026-08-04 16:05:18 +0330 | Upgrade Customer Profile Model
+fe9b04b | 2026-07-08 13:04:48 -0400 | Complete Knowledge Engine and Sales Engine
+e52ecff | 2026-06-27 08:19:57 -0400 | Initialize GHALAM AI core architecture
+
+CURRENT CANONICAL TARGET:
+CANONICAL EXISTS: YES
+CANONICAL SIZE: 978
+CANONICAL SHA : 390FE33140D3A3BC7B08163222660DCCD5E8071370038AD5911D5E6AF04CDE6D
+CANONICAL LINE COUNT: 47
+
+CANONICAL EXPORTS / DECLARATIONS:
+export class SalesExecutor {
+const products = this.productService.searchProducts(
+
+API SYMBOL COMPARISON:
+HEAD SYMBOLS:
+  SalesEngine
+CANONICAL SYMBOLS:
+  SalesExecutor
+  SalesEngine : MISSING FROM CANONICAL
+
+============================================================
+[04] CURRENT SOURCE REFERENCE FORENSICS
+============================================================
+ACTIVE TS/TSX FILES SCANNED: 135
+
+------------------------------------------------------------
+REFERENCE TARGET: core/approval/approval-engine.ts
+------------------------------------------------------------
+EXACT PATH REFERENCES: 0
+IMPORT/BASENAME REFERENCES: 5
+  C:\ayob\Projects\GHALAM-AI\final-system-test.ts:4: import { ApprovalEngine } from "./core/admin/approval/approval-engine";
+  C:\ayob\Projects\GHALAM-AI\system-test.ts:4: import {ApprovalEngine} from "./core/admin/approval/approval-engine";
+  C:\ayob\Projects\GHALAM-AI\core\admin\approval\service\approval-service.ts:1: import {ApprovalEngine} from "../approval-engine";
+  C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts:4: import { ApprovalEngine } from "../admin/approval/approval-engine";
+  C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts:1: import {ApprovalEngine} from "../approval-engine";
+
+------------------------------------------------------------
+REFERENCE TARGET: core/decision-engine/decision-engine.ts
+------------------------------------------------------------
+EXACT PATH REFERENCES: 0
+IMPORT/BASENAME REFERENCES: 1
+  C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts:2: import { DecisionEngine } from "./decision/decision-engine";
+
+------------------------------------------------------------
+REFERENCE TARGET: core/database/repository/product-repository.ts
+------------------------------------------------------------
+EXACT PATH REFERENCES: 0
+IMPORT/BASENAME REFERENCES: 5
+  C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\stock-status.ts:1: import { ProductRepository } from "../../repository/product-repository";
+  C:\ayob\Projects\GHALAM-AI\core\product\search\product-search-engine.ts:1: import { ProductRepository } from "../repository/product-repository";
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:2: import { ProductRepository } from "../repository/product-repository";
+  C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts:1: import { ProductRepository } from "../repository/product-repository";
+  C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts:2: import { ProductRepository } from "../repository/product-repository";
+
+------------------------------------------------------------
+REFERENCE TARGET: core/product/product-database.ts
+------------------------------------------------------------
+EXACT PATH REFERENCES: 0
+IMPORT/BASENAME REFERENCES: 0
+NO CURRENT SOURCE REFERENCE DETECTED.
+
+------------------------------------------------------------
+REFERENCE TARGET: core/sales-agent/sales-engine.ts
+------------------------------------------------------------
+EXACT PATH REFERENCES: 0
+IMPORT/BASENAME REFERENCES: 3
+  C:\ayob\Projects\GHALAM-AI\core\container\service-container.ts:1: import { SalesEngine } from "../sales/engine/sales-engine";
+  C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts:1: import {SalesEngine} from "../../sales/engine/sales-engine";
+  C:\ayob\Projects\GHALAM-AI\core\sales-agent\test-sales-engine.ts:1: import { SalesEngine } from "../sales/engine/sales-engine";
+
+============================================================
+[05] CURRENT CANONICAL IMPORT CHECK
+============================================================
+
+CANONICAL: core/admin/approval/approval-engine.ts
+EXISTS: YES
+IMPORT REFERENCES: 1
+  System.Collections.Hashtable
+
+CANONICAL: core/brain/decision/decision-engine.ts
+EXISTS: YES
+IMPORT REFERENCES: 1
+  System.Collections.Hashtable
+
+CANONICAL: core/product/repository/product-repository.ts
+EXISTS: YES
+IMPORT REFERENCES: 1
+  System.Collections.Hashtable
+
+CANONICAL: agents/sales-agent/execution/sales-executor.ts
+EXISTS: YES
+IMPORT REFERENCES: 1
+  System.Collections.Hashtable
+
+============================================================
+[06] ZERO-BYTE FILE SAFETY CHECK
+============================================================
+CURRENT ZERO-BYTE TS/TSX FILES: 4
+
+ZERO-BYTE: C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\customer-intelligence\customer-memory.ts
+HEAD OBJECT: NOT FOUND
+
+ZERO-BYTE: C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\customer-intelligence\customer-scoring.ts
+HEAD OBJECT: NOT FOUND
+
+ZERO-BYTE: C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\product\product-service.ts
+HEAD OBJECT: NOT FOUND
+
+ZERO-BYTE: C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528\core\sales-agent\offer-engine.ts
+HEAD OBJECT: NOT FOUND
+
+============================================================
+[07] TYPECHECK
+============================================================
+COMMAND: npx tsc --noEmit
+TSC EXIT CODE: 0
+TYPECHECK: PASS
+
+============================================================
+[08] FINAL SAFETY VERIFICATION
+============================================================
+RESTORE EXECUTED: NO
+DELETE EXECUTED: NO
+CHECKOUT EXECUTED: NO
+RESET EXECUTED: NO
+COMMIT EXECUTED: NO
+SOURCE FILES MODIFIED BY THIS AUDIT: NO
+GIT HISTORY MODIFIED BY THIS AUDIT: NO
+
+============================================================
+[09] R5 FORENSIC VERDICT
+============================================================
+IMPORTANT:
+This phase produces evidence only.
+No deletion or restoration decision is executed.
+
+TYPECHECK STATE: PASS
+
+NON-ZERO DELETED TARGETS ANALYZED: 5
+ZERO-BYTE FILES OBSERVED: 4
+
+R5 STATUS: FORENSIC EVIDENCE GENERATED
+R5 ACTION STATUS: READ ONLY
+R5 RESTORE STATUS: NOT EXECUTED
+R5 DELETE STATUS: NOT EXECUTED

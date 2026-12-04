@@ -1,0 +1,27 @@
+PHASE 35.0 — PERSISTENT, TENANT-SCOPED CUSTOMER PROFILES
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+Customer profiles were in-memory and no authenticated CRM profile routes existed. Customer IDs and email casing were caller-controlled.
+
+IMPLEMENTATION
+- Added tenant-keyed PostgreSQL customer storage; repository selects it automatically with DATABASE_URL and otherwise uses shared memory in development/tests.
+- Added authenticated GET /api/customers and GET /api/customers/:id, limited to signed sales/admin roles.
+- Added POST /api/customers for sales/admin; server generates UUID, validates fields, normalizes email, and ignores caller-supplied identity/tenant fields by rejecting extra properties.
+- Added API integration checks for denied customer-role reads and cross-tenant access.
+- Updated README API/data contract.
+
+VALIDATION
+PASS — npm run build
+PASS — npm test (all project scripts)
+PASS — customer repository tenant isolation test
+PASS — API loopback CRM test
+LIMITATION — live PostgreSQL CRM repository test not run because there is no active Docker daemon or configured DATABASE_URL.
+
+BACKUP
+Pre-phase copies of all seven application/test/doc files and STATUS-BEFORE.txt are stored here.
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

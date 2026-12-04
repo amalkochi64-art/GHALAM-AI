@@ -1,0 +1,20 @@
+﻿
+Name                       Count
+----                       -----
+core/finance                  18
+core/product                  13
+core/database                  7
+core/industry-engine           4
+core/memory                    4
+core/permissions               3
+core/voice-engine              3
+core/ai-agent                  2
+core/video-agent               2
+core/authentication            2
+core/customer-intelligence     2
+core/backup                    2
+core/audit                     1
+core/vision-ai                 1
+core/sales-agent               1
+
+

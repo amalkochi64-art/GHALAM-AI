@@ -1,0 +1,339 @@
+﻿diff --git a/core/approval/approval-engine.ts b/core/approval/approval-engine.ts
+deleted file mode 100644
+index 9cf882b..0000000
+--- a/core/approval/approval-engine.ts
++++ /dev/null
+@@ -1,57 +0,0 @@
+-export class ApprovalEngine {
+-
+-    private approved = false;
+-
+-
+-    approve(){
+-
+-        this.approved = true;
+-
+-        return {
+-            approved:true,
+-            message:"Owner approved"
+-        };
+-
+-    }
+-
+-
+-    reject(){
+-
+-        this.approved = false;
+-
+-        return {
+-            approved:false,
+-            message:"Owner rejected"
+-        };
+-
+-    }
+-
+-
+-    check(decision:any){
+-
+-        if(decision.requiresApproval && !this.approved){
+-
+-            return {
+-
+-                approved:false,
+-
+-                message:
+-                "Waiting for owner approval"
+-
+-            };
+-
+-        }
+-
+-
+-        return {
+-
+-            approved:true,
+-
+-            message:
+-            "Approved"
+-
+-        };
+-
+-    }
+-
+-}
+\ No newline at end of file
+diff --git a/core/customer-intelligence/customer-memory.ts b/core/customer-intelligence/customer-memory.ts
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/core/customer-intelligence/customer-scoring.ts b/core/customer-intelligence/customer-scoring.ts
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/core/database/repository/product-repository.ts b/core/database/repository/product-repository.ts
+deleted file mode 100644
+index 354c34d..0000000
+--- a/core/database/repository/product-repository.ts
++++ /dev/null
+@@ -1,49 +0,0 @@
+-ي╗┐export interface Product{
+-
+-id:string;
+-
+-title:string;
+-
+-category:string;
+-
+-price:number;
+-
+-}
+-
+-
+-
+-export class ProductRepository{
+-
+-
+-private products:Product[]=[];
+-
+-
+-
+-add(product:Product){
+-
+-this.products.push(product);
+-
+-return product;
+-
+-}
+-
+-
+-
+-search(text:string){
+-
+-return this.products.filter(
+-p=>p.title.includes(text)
+-);
+-
+-}
+-
+-
+-
+-list(){
+-
+-return this.products;
+-
+-}
+-
+-
+-}
+diff --git a/core/decision-engine/decision-engine.ts b/core/decision-engine/decision-engine.ts
+deleted file mode 100644
+index df39e0d..0000000
+--- a/core/decision-engine/decision-engine.ts
++++ /dev/null
+@@ -1,46 +0,0 @@
+-export class DecisionEngine {
+-
+-
+-    analyze(message:string){
+-
+-
+-        const text =
+-        message.toLowerCase();
+-
+-
+-        let intent =
+-        "GENERAL";
+-
+-
+-        if(
+-            text.includes("┘é█î┘à╪ز") ||
+-            text.includes("╪«╪▒█î╪»") ||
+-            text.includes("╪│┘╪د╪▒╪┤")
+-        ){
+-
+-            intent="SALE";
+-
+-        }
+-
+-
+-        return {
+-
+-            intent,
+-
+-            confidence:80,
+-
+-            requiresApproval:
+-            intent==="SALE",
+-
+-            action:
+-            intent==="SALE"
+-            ?
+-            "START_SALES_FLOW"
+-            :
+-            "ANSWER"
+-
+-        };
+-
+-    }
+-
+-}
+\ No newline at end of file
+diff --git a/core/product/product-service.ts b/core/product/product-service.ts
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/core/sales-agent/offer-engine.ts b/core/sales-agent/offer-engine.ts
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/core/sales-agent/sales-engine.ts b/core/sales-agent/sales-engine.ts
+deleted file mode 100644
+index 0cb7066..0000000
+--- a/core/sales-agent/sales-engine.ts
++++ /dev/null
+@@ -1,90 +0,0 @@
+-import { CustomerProfile } from "../customer-intelligence/models/customer-profile";
+-
+-
+-export class SalesEngine {
+-
+-    constructor() {
+-        console.log("ظ£à GHALAM Sales Engine Initialized");
+-    }
+-
+-
+-    start(customer: CustomerProfile) {
+-
+-        return {
+-
+-            status: "ACTIVE",
+-
+-            customer: {
+-                id: customer.id,
+-                name: customer.name
+-            },
+-
+-            salesFlow: {
+-
+-                currentStage: "NEW_LEAD",
+-
+-                nextStep: "CUSTOMER_ANALYSIS"
+-
+-            }
+-
+-        };
+-
+-    }
+-
+-
+-    analyze(customer: CustomerProfile) {
+-
+-        let score = 0;
+-
+-
+-        if(customer.budget) {
+-            score += 30;
+-        }
+-
+-
+-        if(customer.interests?.length) {
+-            score += 40;
+-        }
+-
+-
+-        if(customer.purchaseStage) {
+-            score += 30;
+-        }
+-
+-
+-        return {
+-
+-            customerId: customer.id,
+-
+-            score,
+-
+-            status:
+-
+-                score >= 70
+-                ? "HOT_LEAD"
+-                :
+-                score >= 40
+-                ? "WARM_LEAD"
+-                :
+-                "COLD_LEAD"
+-
+-        };
+-
+-    }
+-
+-
+-    createOffer(product:string, price:number) {
+-
+-        return {
+-
+-            product,
+-
+-            price,
+-
+-            status:"PENDING_APPROVAL"
+-
+-        };
+-
+-    }
+-
+-}
+\ No newline at end of file
+diff --git a/core/sales-agent/test-sales-engine.ts b/core/sales-agent/test-sales-engine.ts
+deleted file mode 100644
+index c8e6a6b..0000000
+--- a/core/sales-agent/test-sales-engine.ts
++++ /dev/null
+@@ -1,51 +0,0 @@
+-import { SalesEngine } from "./sales-engine";
+-import { CustomerProfile } from "../customer-intelligence/models/customer-profile";
+-
+-
+-const salesEngine = new SalesEngine();
+-
+-
+-
+-const customer: CustomerProfile = {
+-
+-    id: "001",
+-
+-    name: "Ali",
+-
+-    phone: "09120000000",
+-
+-    budget: "10000000",
+-
+-    interests: [
+-        "╪╡┘╪»┘█î ┘à╪»█î╪▒█î╪ز█î",
+-        "┘à█î╪▓ ┘à╪»█î╪▒█î╪ز"
+-    ],
+-
+-    purchaseStage: "HOT_LEAD"
+-
+-};
+-
+-
+-
+-console.log(
+-    "≡ا¤ح SALES ENGINE TEST START"
+-);
+-
+-
+-
+-const result =
+-salesEngine.analyze(customer);
+-
+-
+-
+-console.log(
+-    "CUSTOMER:",
+-    customer
+-);
+-
+-
+-
+-console.log(
+-    "SALES RESULT:",
+-    result
+-);
+\ No newline at end of file

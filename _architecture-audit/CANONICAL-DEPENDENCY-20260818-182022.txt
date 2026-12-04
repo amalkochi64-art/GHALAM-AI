@@ -1,0 +1,209 @@
+﻿GHALAM-AI CANONICAL DEPENDENCY RESOLUTION AUDIT
+TIMESTAMP: 20260818-182022
+ROOT: C:\ayob\Projects\GHALAM-AI
+SOURCE FILES: 178
+
+
+============================================================
+TARGET: app.ts
+============================================================
+
+FILE: apps\api\src\app.ts
+SIZE: 238
+REFERENCED BY: 16
+  -> apps\api\src\server.ts
+  -> core\admin\approval\approval-engine.ts
+  -> core\admin\approval\approval-request.ts
+  -> core\admin\approval\service\approval-service.ts
+  -> core\approval\approval-service.ts
+  -> core\autobuilder\registry\template-registry.ts
+  -> core\config\config.ts
+  -> core\container\service-container.ts
+  -> core\container\v2\application-container.ts
+  -> core\industry\industry-registry.ts
+  -> core\kernel\system-context.ts
+  -> core\knowledge-base\company-kb.ts
+  -> core\orchestrator\ai-orchestrator.ts
+  -> core\sales\offer\offer-engine.ts
+  -> core\sales\offer\offer-workflow.ts
+  -> system-test.ts
+
+FILE: app.ts
+SIZE: 247
+REFERENCED BY: 17
+  -> apps\api\src\app.ts
+  -> apps\api\src\server.ts
+  -> core\admin\approval\approval-engine.ts
+  -> core\admin\approval\approval-request.ts
+  -> core\admin\approval\service\approval-service.ts
+  -> core\approval\approval-service.ts
+  -> core\autobuilder\registry\template-registry.ts
+  -> core\config\config.ts
+  -> core\container\service-container.ts
+  -> core\container\v2\application-container.ts
+  -> core\industry\industry-registry.ts
+  -> core\kernel\system-context.ts
+  -> core\knowledge-base\company-kb.ts
+  -> core\orchestrator\ai-orchestrator.ts
+  -> core\sales\offer\offer-engine.ts
+  -> core\sales\offer\offer-workflow.ts
+  -> system-test.ts
+
+============================================================
+TARGET: approval-service.ts
+============================================================
+
+FILE: core\admin\approval\service\approval-service.ts
+SIZE: 315
+REFERENCED BY: 2
+  -> core\container\v2\application-container.ts
+  -> core\sales\offer\offer-workflow.ts
+
+FILE: core\approval\approval-service.ts
+SIZE: 1249
+REFERENCED BY: 2
+  -> core\container\v2\application-container.ts
+  -> core\sales\offer\offer-workflow.ts
+
+============================================================
+TARGET: memory-store.ts
+============================================================
+
+FILE: core\brain\memory\memory-store.ts
+SIZE: 428
+REFERENCED BY: 1
+  -> core\brain\ai-brain.ts
+
+FILE: core\memory\memory-store.ts
+SIZE: 234
+REFERENCED BY: 1
+  -> core\brain\ai-brain.ts
+
+============================================================
+TARGET: customer-memory.ts
+============================================================
+
+FILE: core\customer\memory\storage\customer-memory.ts
+SIZE: 117
+REFERENCED BY: 2
+  -> core\customer-intelligence\service\customer-service.ts
+  -> core\customer-intelligence\test-customer-intelligence.ts
+
+FILE: core\customer-intelligence\memory\customer-memory.ts
+SIZE: 852
+REFERENCED BY: 2
+  -> core\customer-intelligence\service\customer-service.ts
+  -> core\customer-intelligence\test-customer-intelligence.ts
+
+============================================================
+TARGET: customer-profile.ts
+============================================================
+
+FILE: core\customer\profile\customer-profile.ts
+SIZE: 155
+REFERENCED BY: 4
+  -> core\container\v2\application-container.ts
+  -> core\customer-intelligence\memory\customer-memory.ts
+  -> core\customer-intelligence\scoring\customer-scoring.ts
+  -> core\customer-intelligence\service\customer-service.ts
+
+FILE: core\customer-intelligence\models\customer-profile.ts
+SIZE: 310
+REFERENCED BY: 4
+  -> core\container\v2\application-container.ts
+  -> core\customer-intelligence\memory\customer-memory.ts
+  -> core\customer-intelligence\scoring\customer-scoring.ts
+  -> core\customer-intelligence\service\customer-service.ts
+
+FILE: core\sales-agent\customer-profile.ts
+SIZE: 87
+REFERENCED BY: 4
+  -> core\container\v2\application-container.ts
+  -> core\customer-intelligence\memory\customer-memory.ts
+  -> core\customer-intelligence\scoring\customer-scoring.ts
+  -> core\customer-intelligence\service\customer-service.ts
+
+============================================================
+TARGET: knowledge-engine.ts
+============================================================
+
+FILE: core\knowledge\knowledge-engine.ts
+SIZE: 310
+REFERENCED BY: 2
+  -> core\container\service-container.ts
+  -> system-test.ts
+
+FILE: core\knowledge-base\knowledge-engine.ts
+SIZE: 388
+REFERENCED BY: 2
+  -> core\container\service-container.ts
+  -> system-test.ts
+
+============================================================
+LEGACY / CANONICAL REFERENCE SCAN
+============================================================
+
+TARGET: core/knowledge/knowledge-engine
+  HIT: system-test.ts
+    LINE 3: import {KnowledgeEngine} from "./core/knowledge/knowledge-engine";
+
+TARGET: core/database/repository/product-repository
+  NO REFERENCE FOUND
+
+TARGET: core/sales-agent/sales-engine
+  NO REFERENCE FOUND
+
+TARGET: core/brain/decision/decision-engine
+  NO REFERENCE FOUND
+
+TARGET: core/customer-intelligence/memory/customer-memory
+  NO REFERENCE FOUND
+
+TARGET: core/customer/memory/storage/customer-memory
+  NO REFERENCE FOUND
+
+TARGET: core/customer-intelligence/models/customer-profile
+  NO REFERENCE FOUND
+
+TARGET: core/customer/profile/customer-profile
+  NO REFERENCE FOUND
+
+TARGET: core/sales-agent/customer-profile
+  NO REFERENCE FOUND
+
+============================================================
+ZERO-BYTE FILE REFERENCE CHECK
+============================================================
+
+REFERENCED ZERO-BYTE: core\database\customers.ts
+  -> core\ai-agent\customer-brain.ts
+  -> core\customer\scoring\customer-score-engine.ts
+  -> core\customer-intelligence\memory\customer-memory.ts
+  -> core\customer-intelligence\scoring\customer-scoring.ts
+  -> core\customer-intelligence\service\customer-service.ts
+  -> core\customer-intelligence\test-customer-intelligence.ts
+  -> core\database\repository\customer-repository.ts
+
+REFERENCED ZERO-BYTE: core\database\products.ts
+  -> agents\sales-agent\execution\sales-executor.ts
+  -> core\knowledge-base\knowledge-engine.ts
+  -> core\knowledge-base\product-kb.ts
+  -> core\product\brain\product-brain.ts
+  -> core\product\inventory\models\stock-status.ts
+  -> core\product\product-database.ts
+  -> core\product\ranking\product-ranking-engine.ts
+  -> core\product\recommendation\product-recommendation-engine.ts
+  -> core\product\repository\product-repository.ts
+  -> core\product\search\product-search-engine.ts
+  -> core\product\service\product-service.ts
+  -> core\rag\context\sales-context.ts
+  -> core\rag\loader\knowledge-loader.ts
+  -> core\rag\service\rag-service.ts
+  -> core\sales\offer\offer-engine.ts
+  -> integration-test.ts
+  -> product-test.ts
+  -> rag-service-test.ts
+
+============================================================
+GIT STATE
+============================================================

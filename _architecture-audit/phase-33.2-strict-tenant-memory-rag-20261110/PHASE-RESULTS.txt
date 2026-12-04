@@ -1,0 +1,24 @@
+PHASE 33.2 — STRICT TENANT SCOPING: MEMORY, VECTOR, RAG, KNOWLEDGE
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+Conversation memory, vector memory, semantic search, knowledge storage, and RAG retrieval accepted global or tenant-agnostic identifiers. Overlapping IDs or unscoped calls could cross tenant boundaries.
+
+IMPLEMENTATION
+- Required and runtime-validated tenant IDs for memory reads/writes, vector operations, semantic search, knowledge access, and RAG retrieval/loading.
+- Scoped memory and vector collections by tenant; returned copies to prevent mutation through read results.
+- Made KnowledgeItem tenant-owned and added checks for duplicate identity only within a tenant.
+- Expanded tenant-isolation coverage across memory, vectors, knowledge, and RAG.
+
+BACKUP
+Pre-phase copies of all 20 edited files plus STATUS-BEFORE.txt are stored in this directory.
+
+VALIDATION
+PASS — npm test (17 scripts, final-system-test PASS, exit code 0)
+PASS — npm run build (exit code 0)
+PASS — git diff --check has no new whitespace errors in phase files; repository still reports previously existing trailing blank lines in unrelated files.
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

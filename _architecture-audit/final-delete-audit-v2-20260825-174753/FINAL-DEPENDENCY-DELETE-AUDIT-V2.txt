@@ -1,0 +1,266 @@
+﻿GHALAM-AI FINAL DEPENDENCY DELETE AUDIT V2
+DATE: 08/25/2026 17:47:59
+SOURCE FILES: 132
+
+============================================================
+PROTECTED FILES
+============================================================
+PROTECTED: app.ts
+PROTECTED: apps\api\src\app.ts
+PROTECTED: apps\api\src\server.ts
+PROTECTED: core\customer\memory\storage\customer-memory.ts
+PROTECTED: core\customer-intelligence\memory\customer-memory.ts
+
+============================================================
+CANDIDATE: core\approval\approval-service.ts
+============================================================
+STATUS: PRESENT
+SIZE: 1249
+
+EXACT PATH REFERENCES: 0
+
+FILENAME IMPORT REFERENCES: 2
+  core\container\v2\application-container.ts
+  core\sales\offer\offer-workflow.ts
+
+DYNAMIC IMPORT REFERENCES: 0
+REQUIRE REFERENCES: 0
+RE-EXPORT REFERENCES: 0
+
+EXPORT SURFACE: 3
+  export type ApprovalStatus =
+  export interface ApprovalRequest {
+  export class ApprovalService {
+
+DECLARED SYMBOLS: 4
+  ApprovalRequest
+  ApprovalService
+  ApprovalStatus
+  request
+
+SYMBOL REFERENCES OUTSIDE FILE: 13
+  ApprovalRequest <= core\admin\approval\approval-engine.ts
+  ApprovalRequest <= core\admin\approval\approval-request.ts
+  ApprovalService <= _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts
+  ApprovalService <= core\admin\approval\service\approval-service.ts
+  ApprovalService <= core\container\v2\application-container.ts
+  ApprovalService <= core\sales\offer\offer-workflow.ts
+  request <= _finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts
+  request <= _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts
+  request <= apps\api\src\app.ts
+  request <= core\admin\approval\approval-engine.ts
+  request <= core\admin\approval\service\approval-service.ts
+  request <= final-system-test.ts
+  request <= system-test.ts
+
+SIDE-EFFECT SIGNALS: 0
+
+PRELIMINARY DECISION: REVIEW
+
+============================================================
+CANDIDATE: core\knowledge-base\knowledge-engine.ts
+============================================================
+STATUS: PRESENT
+SIZE: 388
+
+EXACT PATH REFERENCES: 0
+
+FILENAME IMPORT REFERENCES: 3
+  core\container\service-container.ts
+  final-system-test.ts
+  system-test.ts
+
+DYNAMIC IMPORT REFERENCES: 0
+REQUIRE REFERENCES: 0
+RE-EXPORT REFERENCES: 0
+
+EXPORT SURFACE: 1
+  export class KnowledgeEngine {
+
+DECLARED SYMBOLS: 1
+  KnowledgeEngine
+
+SYMBOL REFERENCES OUTSIDE FILE: 6
+  KnowledgeEngine <= _finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts
+  KnowledgeEngine <= _finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts
+  KnowledgeEngine <= core\container\service-container.ts
+  KnowledgeEngine <= core\knowledge\knowledge-engine.ts
+  KnowledgeEngine <= final-system-test.ts
+  KnowledgeEngine <= system-test.ts
+
+SIDE-EFFECT SIGNALS: 0
+
+PRELIMINARY DECISION: REVIEW
+
+============================================================
+CANDIDATE: core\sales-agent\customer-profile.ts
+============================================================
+STATUS: PRESENT
+SIZE: 87
+
+EXACT PATH REFERENCES: 0
+
+FILENAME IMPORT REFERENCES: 4
+  _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts
+  core\customer-intelligence\memory\customer-memory.ts
+  core\customer-intelligence\scoring\customer-scoring.ts
+  core\customer-intelligence\service\customer-service.ts
+
+DYNAMIC IMPORT REFERENCES: 0
+REQUIRE REFERENCES: 0
+RE-EXPORT REFERENCES: 0
+
+EXPORT SURFACE: 1
+  export interface CustomerProfile {
+
+DECLARED SYMBOLS: 1
+  CustomerProfile
+
+SYMBOL REFERENCES OUTSIDE FILE: 8
+  CustomerProfile <= _finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile.ts
+  CustomerProfile <= _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts
+  CustomerProfile <= _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\models\customer-profile.ts
+  CustomerProfile <= core\customer\profile\customer-profile.ts
+  CustomerProfile <= core\customer-intelligence\memory\customer-memory.ts
+  CustomerProfile <= core\customer-intelligence\models\customer-profile.ts
+  CustomerProfile <= core\customer-intelligence\scoring\customer-scoring.ts
+  CustomerProfile <= core\customer-intelligence\service\customer-service.ts
+
+SIDE-EFFECT SIGNALS: 0
+
+PRELIMINARY DECISION: REVIEW
+
+============================================================
+CANDIDATE: core\customer-intelligence\models\customer-profile.ts
+============================================================
+STATUS: PRESENT
+SIZE: 310
+
+EXACT PATH REFERENCES: 0
+
+FILENAME IMPORT REFERENCES: 4
+  _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts
+  core\customer-intelligence\memory\customer-memory.ts
+  core\customer-intelligence\scoring\customer-scoring.ts
+  core\customer-intelligence\service\customer-service.ts
+
+DYNAMIC IMPORT REFERENCES: 0
+REQUIRE REFERENCES: 0
+RE-EXPORT REFERENCES: 0
+
+EXPORT SURFACE: 1
+  export interface CustomerProfile {
+
+DECLARED SYMBOLS: 1
+  CustomerProfile
+
+SYMBOL REFERENCES OUTSIDE FILE: 8
+  CustomerProfile <= _finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile.ts
+  CustomerProfile <= _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts
+  CustomerProfile <= _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\models\customer-profile.ts
+  CustomerProfile <= core\customer\profile\customer-profile.ts
+  CustomerProfile <= core\customer-intelligence\memory\customer-memory.ts
+  CustomerProfile <= core\customer-intelligence\scoring\customer-scoring.ts
+  CustomerProfile <= core\customer-intelligence\service\customer-service.ts
+  CustomerProfile <= core\sales-agent\customer-profile.ts
+
+SIDE-EFFECT SIGNALS: 0
+
+PRELIMINARY DECISION: REVIEW
+
+============================================================
+CANDIDATE: core\memory\memory-store.ts
+============================================================
+STATUS: PRESENT
+SIZE: 234
+
+EXACT PATH REFERENCES: 0
+
+FILENAME IMPORT REFERENCES: 1
+  core\brain\ai-brain.ts
+
+DYNAMIC IMPORT REFERENCES: 0
+REQUIRE REFERENCES: 0
+RE-EXPORT REFERENCES: 0
+
+EXPORT SURFACE: 1
+  export async function executeSalesFlow(data: any) {
+
+DECLARED SYMBOLS: 1
+  executeSalesFlow
+
+SYMBOL REFERENCES OUTSIDE FILE: 0
+
+SIDE-EFFECT SIGNALS: 0
+
+PRELIMINARY DECISION: REVIEW
+
+============================================================
+FINAL DECISION SUMMARY
+============================================================
+
+FILE: core\approval\approval-service.ts
+  EXISTS                 : True
+  EXACT PATH REFERENCES  : 0
+  FILENAME REFERENCES    : 2
+  DYNAMIC IMPORTS        : 0
+  REQUIRE REFERENCES     : 0
+  RE-EXPORT REFERENCES   : 0
+  SYMBOL REFERENCES      : 13
+  SIDE EFFECT SIGNALS    : 0
+  DECISION               : REVIEW
+
+FILE: core\knowledge-base\knowledge-engine.ts
+  EXISTS                 : True
+  EXACT PATH REFERENCES  : 0
+  FILENAME REFERENCES    : 3
+  DYNAMIC IMPORTS        : 0
+  REQUIRE REFERENCES     : 0
+  RE-EXPORT REFERENCES   : 0
+  SYMBOL REFERENCES      : 6
+  SIDE EFFECT SIGNALS    : 0
+  DECISION               : REVIEW
+
+FILE: core\sales-agent\customer-profile.ts
+  EXISTS                 : True
+  EXACT PATH REFERENCES  : 0
+  FILENAME REFERENCES    : 4
+  DYNAMIC IMPORTS        : 0
+  REQUIRE REFERENCES     : 0
+  RE-EXPORT REFERENCES   : 0
+  SYMBOL REFERENCES      : 8
+  SIDE EFFECT SIGNALS    : 0
+  DECISION               : REVIEW
+
+FILE: core\customer-intelligence\models\customer-profile.ts
+  EXISTS                 : True
+  EXACT PATH REFERENCES  : 0
+  FILENAME REFERENCES    : 4
+  DYNAMIC IMPORTS        : 0
+  REQUIRE REFERENCES     : 0
+  RE-EXPORT REFERENCES   : 0
+  SYMBOL REFERENCES      : 8
+  SIDE EFFECT SIGNALS    : 0
+  DECISION               : REVIEW
+
+FILE: core\memory\memory-store.ts
+  EXISTS                 : True
+  EXACT PATH REFERENCES  : 0
+  FILENAME REFERENCES    : 1
+  DYNAMIC IMPORTS        : 0
+  REQUIRE REFERENCES     : 0
+  RE-EXPORT REFERENCES   : 0
+  SYMBOL REFERENCES      : 0
+  SIDE EFFECT SIGNALS    : 0
+  DECISION               : REVIEW
+
+============================================================
+COUNTS
+============================================================
+DELETE-CANDIDATE: 0
+REVIEW: 5
+PROTECTED: 0
+
+NO SOURCE FILE MODIFIED
+NO SOURCE FILE DELETED
+NO SOURCE FILE RESTORED

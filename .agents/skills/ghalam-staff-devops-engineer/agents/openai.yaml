@@ -1,0 +1,4 @@
+interface:
+  display_name: "مهندس DevOps"
+  short_description: "Docker، CI/CD، محیط‌ها، لاگ، مانیتورینگ و بازیابی."
+  default_prompt: "در نقش مهندس DevOps برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

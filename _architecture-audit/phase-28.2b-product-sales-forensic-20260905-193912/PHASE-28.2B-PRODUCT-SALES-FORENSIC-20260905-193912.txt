@@ -1,0 +1,1432 @@
+﻿============================================================
+PHASE 28.2B - PRODUCT / SALES FORENSIC
+READ ONLY - NO SOURCE MODIFICATION
+============================================================
+DATE: 2026-09-05 19:39:12
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+HEAD: a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+REPORT: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2b-product-sales-forensic-20260905-193912\PHASE-28.2B-PRODUCT-SALES-FORENSIC-20260905-193912.txt
+
+============================================================
+1. ACTIVE SOURCE INVENTORY
+============================================================
+ACTIVE TS/TSX FILES: 126
+
+============================================================
+2. PIPELINE FILE EXISTENCE
+============================================================
+PRESENT : core/product/repository/product-repository.ts | SIZE=1960 | LINES=93
+PRESENT : core/product/search/product-search-engine.ts | SIZE=282 | LINES=14
+PRESENT : core/product/filter/product-filter-engine.ts | SIZE=2 | LINES=1
+PRESENT : core/product/ranking/product-ranking-engine.ts | SIZE=412 | LINES=26
+PRESENT : core/product/recommendation/product-recommendation-engine.ts | SIZE=225 | LINES=26
+PRESENT : core/product/brain/product-brain.ts | SIZE=869 | LINES=65
+PRESENT : core/product/pricing/pricing-engine.ts | SIZE=220 | LINES=26
+PRESENT : core/sales/offer/offer-engine.ts | SIZE=234 | LINES=40
+PRESENT : core/sales/offer/offer-workflow.ts | SIZE=479 | LINES=45
+PRESENT : core/admin/approval/approval-engine.ts | SIZE=462 | LINES=64
+PRESENT : core/admin/approval/approval-request.ts | SIZE=105 | LINES=11
+PRESENT : core/admin/approval/service/approval-service.ts | SIZE=315 | LINES=29
+PRESENT : core/sales/engine/sales-engine.ts | SIZE=94 | LINES=17
+PRESENT : agents/sales-agent/execution/sales-executor.ts | SIZE=978 | LINES=47
+PRESENT : core/product/models/product-model.ts | SIZE=241 | LINES=13
+PRESENT : core/product/service/product-service.ts | SIZE=764 | LINES=47
+PRESENT : core/container/service-container.ts | SIZE=486 | LINES=23
+PRESENT : core/container/v2/application-container.ts | SIZE=1019 | LINES=43
+PRESENT : core/orchestrator/ai-orchestrator.ts | SIZE=919 | LINES=57
+PRESENT : core/brain/ai-brain.ts | SIZE=567 | LINES=67
+PRESENT : core/kernel/ai-kernel.ts | SIZE=2050 | LINES=86
+PRESENT : core/runtime/ghalam-runtime.ts | SIZE=743 | LINES=79
+
+============================================================
+3. EXACT RELATIVE IMPORT GRAPH
+============================================================
+_finalization-backup\FINAL-20260825-165146\apps\api\src\server.ts  -->  _finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts  [./app]
+_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts  -->  _finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts  [./core-adapter]
+_finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts  -->  _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\models\customer-profile.ts  [../models/customer-profile]
+_finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts  -->  _finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts  [../repository/product-repository]
+_finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts  -->  _finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts  [../repository/product-repository]
+agents\sales-agent\src\agent.ts  -->  agents\sales-agent\src\prompts.ts  [./prompts]
+agents\sales-agent\src\agent.ts  -->  agents\sales-agent\src\rules.ts  [./rules]
+apps\api\src\server.ts  -->  apps\api\src\app.ts  [./app]
+apps\api\src\app.ts  -->  apps\api\src\core-adapter.ts  [./core-adapter]
+core\admin\approval\service\approval-service.ts  -->  core\admin\approval\approval-engine.ts  [../approval-engine]
+core\container\service-container.ts  -->  core\admin\approval\approval-engine.ts  [../admin/approval/approval-engine]
+final-system-test.ts  -->  core\admin\approval\approval-engine.ts  [./core/admin/approval/approval-engine]
+system-test.ts  -->  core\admin\approval\approval-engine.ts  [./core/admin/approval/approval-engine]
+core\admin\approval\approval-engine.ts  -->  core\admin\approval\approval-request.ts  [./approval-request]
+core\container\v2\application-container.ts  -->  core\admin\approval\service\approval-service.ts  [../../admin/approval/service/approval-service]
+core\sales\offer\offer-workflow.ts  -->  core\admin\approval\service\approval-service.ts  [../../admin/approval/service/approval-service]
+core\container\v2\application-container.ts  -->  core\analytics\analytics-engine.ts  [../../analytics/analytics-engine]
+autobuilder-test.ts  -->  core\autobuilder\activation-engine.ts  [./core/autobuilder/activation-engine]
+core\runtime\ghalam-runtime.ts  -->  core\autobuilder\activation-engine.ts  [../autobuilder/activation-engine]
+core\autobuilder\activation-engine.ts  -->  core\autobuilder\generator\business-auto-builder.ts  [./generator/business-auto-builder]
+core\autobuilder\generator\business-auto-builder.ts  -->  core\autobuilder\registry\template-registry.ts  [../registry/template-registry]
+core\autobuilder\registry\template-registry.ts  -->  core\autobuilder\templates\business-template.ts  [../templates/business-template]
+brain-test.ts  -->  core\brain\ai-brain.ts  [./core/brain/ai-brain]
+core\kernel\ai-kernel.ts  -->  core\brain\ai-brain.ts  [../brain/ai-brain]
+core\runtime\ghalam-runtime.ts  -->  core\brain\ai-brain.ts  [../brain/ai-brain]
+final-system-test.ts  -->  core\brain\ai-brain.ts  [./core/brain/ai-brain]
+system-test.ts  -->  core\brain\ai-brain.ts  [./core/brain/ai-brain]
+core\brain\reasoning\reasoning-engine.ts  -->  core\brain\context\ai-context.ts  [../context/ai-context]
+core\brain\ai-brain.ts  -->  core\brain\decision\decision-engine.ts  [./decision/decision-engine]
+core\brain\memory\memory-store.ts  -->  core\brain\memory\memory-record.ts  [./memory-record]
+core\brain\ai-brain.ts  -->  core\brain\memory\memory-store.ts  [./memory/memory-store]
+core\brain\decision\decision-engine.ts  -->  core\brain\reasoning\reasoning-engine.ts  [../reasoning/reasoning-engine]
+core\business\tenant-manager.ts  -->  core\business\business-profile.ts  [./business-profile]
+business-test.ts  -->  core\business\business-service.ts  [./core/business/business-service]
+core\business\business-service.ts  -->  core\business\tenant-manager.ts  [./tenant-manager]
+core\orchestrator\ai-orchestrator.ts  -->  core\container\v2\application-container.ts  [../container/v2/application-container]
+core\container\v2\application-container.ts  -->  core\customer\profile\customer-profile-service.ts  [../../customer/profile/customer-profile-service]
+core\customer-intelligence\service\customer-service.ts  -->  core\customer-intelligence\memory\customer-memory.ts  [../memory/customer-memory]
+core\customer-intelligence\test-customer-intelligence.ts  -->  core\customer-intelligence\memory\customer-memory.ts  [./memory/customer-memory]
+core\customer-intelligence\memory\customer-memory.ts  -->  core\customer-intelligence\models\customer-profile.ts  [../models/customer-profile]
+core\customer-intelligence\scoring\customer-scoring.ts  -->  core\customer-intelligence\models\customer-profile.ts  [../models/customer-profile]
+core\customer-intelligence\service\customer-service.ts  -->  core\customer-intelligence\models\customer-profile.ts  [../models/customer-profile]
+core\customer\profile\customer-profile-service.ts  -->  core\database\repository\customer-repository.ts  [../../database/repository/customer-repository]
+core\container\service-container.ts  -->  core\events\event-bus.ts  [../events/event-bus]
+core\container\v2\application-container.ts  -->  core\events\event-bus.ts  [../../events/event-bus]
+core\sales\offer\offer-workflow.ts  -->  core\events\event-bus.ts  [../../events/event-bus]
+core\business\business-service.ts  -->  core\industry\industry-engine.ts  [../industry/industry-engine]
+core\industry\industry-engine.ts  -->  core\industry\industry-registry.ts  [./industry-registry]
+app.ts  -->  core\kernel\ai-kernel.ts  [./core/kernel/ai-kernel]
+apps\api\src\core-adapter.ts  -->  core\kernel\ai-kernel.ts  [../../../core/kernel/ai-kernel]
+core\container\service-container.ts  -->  core\knowledge\knowledge-engine.ts  [../knowledge/knowledge-engine]
+final-system-test.ts  -->  core\knowledge\knowledge-engine.ts  [./core/knowledge/knowledge-engine]
+system-test.ts  -->  core\knowledge\knowledge-engine.ts  [./core/knowledge/knowledge-engine]
+core\knowledge\knowledge-engine.ts  -->  core\knowledge\knowledge-item.ts  [./knowledge-item]
+core\rag\product\product-retriever.ts  -->  core\memory\semantic\semantic-search.ts  [../../memory/semantic/semantic-search]
+core\rag\retriever\context-retriever.ts  -->  core\memory\semantic\semantic-search.ts  [../../memory/semantic/semantic-search]
+vector-memory-test.ts  -->  core\memory\semantic\semantic-search.ts  [./core/memory/semantic/semantic-search]
+core\memory\semantic\semantic-search.ts  -->  core\memory\vector\embedding-engine.ts  [../vector/embedding-engine]
+core\memory\vector\vector-store.ts  -->  core\memory\vector\vector-document.ts  [./vector-document]
+core\memory\semantic\semantic-search.ts  -->  core\memory\vector\vector-store.ts  [../vector/vector-store]
+core\kernel\ai-kernel.ts  -->  core\orchestrator\ai-orchestrator.ts  [../orchestrator/ai-orchestrator]
+core\orchestrator\test-orchestrator.ts  -->  core\orchestrator\ai-orchestrator.ts  [./ai-orchestrator]
+final-system-test.ts  -->  core\orchestrator\ai-orchestrator.ts  [./core/orchestrator/ai-orchestrator]
+integration-test.ts  -->  core\orchestrator\ai-orchestrator.ts  [./core/orchestrator/ai-orchestrator]
+core\platform\agents\agent-factory.ts  -->  core\platform\agents\agent-definition.ts  [./agent-definition]
+core\platform\platform-core.ts  -->  core\platform\agents\agent-factory.ts  [./agents/agent-factory]
+core\runtime\ghalam-runtime.ts  -->  core\platform\platform-core.ts  [../platform/platform-core]
+platform-test.ts  -->  core\platform\platform-core.ts  [./core/platform/platform-core]
+core\platform\plugins\plugin-registry.ts  -->  core\platform\plugins\plugin.ts  [./plugin]
+core\platform\platform-core.ts  -->  core\platform\plugins\plugin-registry.ts  [./plugins/plugin-registry]
+core\platform\tenant\tenant-registry.ts  -->  core\platform\tenant\tenant.ts  [./tenant]
+core\platform\platform-core.ts  -->  core\platform\tenant\tenant-registry.ts  [./tenant/tenant-registry]
+core\platform\workflow\workflow-engine.ts  -->  core\platform\workflow\workflow.ts  [./workflow]
+core\platform\platform-core.ts  -->  core\platform\workflow\workflow-engine.ts  [./workflow/workflow-engine]
+core\product\intelligence\services\product-intelligence-service.ts  -->  core\product\intelligence\models\product-intelligence-model.ts  [../models/product-intelligence-model]
+core\product\brain\product-brain.ts  -->  core\product\intelligence\services\product-intelligence-service.ts  [../intelligence/services/product-intelligence-service]
+core\product\brain\product-brain.ts  -->  core\product\inventory\inventory-engine.ts  [../inventory/inventory-engine]
+core\product\inventory\models\stock-status.ts  -->  core\product\inventory\inventory-engine.ts  [../inventory-engine]
+core\product\brain\product-brain.ts  -->  core\product\models\product-model.ts  [../models/product-model]
+core\product\brain\product-decision.ts  -->  core\product\models\product-model.ts  [../models/product-model]
+core\product\intelligence\services\product-intelligence-service.ts  -->  core\product\models\product-model.ts  [../../models/product-model]
+core\product\inventory\inventory-engine.ts  -->  core\product\models\product-model.ts  [../models/product-model]
+core\product\pricing\pricing-engine.ts  -->  core\product\models\product-model.ts  [../models/product-model]
+core\product\ranking\product-ranking-engine.ts  -->  core\product\models\product-model.ts  [../models/product-model]
+core\product\recommendation\product-recommendation-engine.ts  -->  core\product\models\product-model.ts  [../models/product-model]
+core\product\repository\product-repository.ts  -->  core\product\models\product-model.ts  [../models/product-model]
+core\product\service\product-service.ts  -->  core\product\models\product-model.ts  [../models/product-model]
+core\product\brain\product-brain.ts  -->  core\product\pricing\pricing-engine.ts  [../pricing/pricing-engine]
+core\product\inventory\models\stock-status.ts  -->  core\product\pricing\pricing-engine.ts  [../../pricing/pricing-engine]
+core\product\brain\product-brain.ts  -->  core\product\recommendation\product-recommendation-engine.ts  [../recommendation/product-recommendation-engine]
+core\product\inventory\models\stock-status.ts  -->  core\product\recommendation\product-recommendation-engine.ts  [../../recommendation/product-recommendation-engine]
+core\product\inventory\models\stock-status.ts  -->  core\product\repository\product-repository.ts  [../../repository/product-repository]
+core\product\search\product-search-engine.ts  -->  core\product\repository\product-repository.ts  [../repository/product-repository]
+core\product\service\product-service.ts  -->  core\product\repository\product-repository.ts  [../repository/product-repository]
+core\product\inventory\models\stock-status.ts  -->  core\product\search\product-search-engine.ts  [../../search/product-search-engine]
+agents\sales-agent\execution\sales-executor.ts  -->  core\product\service\product-service.ts  [../../../core/product/service/product-service]
+final-system-test.ts  -->  core\product\service\product-service.ts  [./core/product/service/product-service]
+product-test.ts  -->  core\product\service\product-service.ts  [./core/product/service/product-service]
+rag-service-test.ts  -->  core\rag\controller\rag-controller.ts  [./core/rag/controller/rag-controller]
+final-system-test.ts  -->  core\rag\engine\rag-engine.ts  [./core/rag/engine/rag-engine]
+rag-test.ts  -->  core\rag\engine\rag-engine.ts  [./core/rag/engine/rag-engine]
+core\rag\engine\rag-engine.ts  -->  core\rag\generator\response-generator.ts  [../generator/response-generator]
+rag-service-test.ts  -->  core\rag\loader\knowledge-loader.ts  [./core/rag/loader/knowledge-loader]
+core\rag\service\rag-service.ts  -->  core\rag\product\product-retriever.ts  [../product/product-retriever]
+core\rag\engine\rag-engine.ts  -->  core\rag\retriever\context-retriever.ts  [../retriever/context-retriever]
+core\rag\controller\rag-controller.ts  -->  core\rag\service\rag-service.ts  [../service/rag-service]
+core\rag\loader\knowledge-loader.ts  -->  core\rag\service\rag-service.ts  [../service/rag-service]
+rag-service-test.ts  -->  core\rag\service\rag-service.ts  [./core/rag/service/rag-service]
+final-system-test.ts  -->  core\runtime\ghalam-runtime.ts  [./core/runtime/ghalam-runtime]
+runtime-test.ts  -->  core\runtime\ghalam-runtime.ts  [./core/runtime/ghalam-runtime]
+core\container\service-container.ts  -->  core\sales\engine\sales-engine.ts  [../sales/engine/sales-engine]
+core\container\v2\application-container.ts  -->  core\sales\engine\sales-engine.ts  [../../sales/engine/sales-engine]
+core\sales-agent\test-sales-engine.ts  -->  core\sales\engine\sales-engine.ts  [../sales/engine/sales-engine]
+core\container\service-container.ts  -->  core\sales\offer\offer-engine.ts  [../sales/offer/offer-engine]
+core\container\v2\application-container.ts  -->  core\sales\offer\offer-workflow.ts  [../../sales/offer/offer-workflow]
+core\sales\pipeline\sales-pipeline.ts  -->  core\sales\pipeline\sales-lead.ts  [./sales-lead]
+system-test.ts  -->  core\sales\pipeline\sales-pipeline.ts  [./core/sales/pipeline/sales-pipeline]
+core\container\v2\application-container.ts  -->  core\security\security-service.ts  [../../security/security-service]
+
+TOTAL RESOLVED RELATIVE IMPORT EDGES: 118
+
+============================================================
+4. PIPELINE DIRECT IMPORTERS - EXACT PATH RESOLUTION
+============================================================
+
+TARGET: core/product/repository/product-repository.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/product/search/product-search-engine.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/product/filter/product-filter-engine.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/product/ranking/product-ranking-engine.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/product/recommendation/product-recommendation-engine.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/product/brain/product-brain.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/product/pricing/pricing-engine.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/sales/offer/offer-engine.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/sales/offer/offer-workflow.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/admin/approval/approval-engine.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/admin/approval/approval-request.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/admin/approval/service/approval-service.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/sales/engine/sales-engine.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: agents/sales-agent/execution/sales-executor.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/product/models/product-model.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/product/service/product-service.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/container/service-container.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/container/v2/application-container.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/orchestrator/ai-orchestrator.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/brain/ai-brain.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/kernel/ai-kernel.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+TARGET: core/runtime/ghalam-runtime.ts
+IMPORTERS: 0
+STATUS: ZERO DIRECT IMPORTERS
+
+============================================================
+5. SYMBOL INSTANTIATION FORENSICS
+============================================================
+
+------------------------------------------------------------
+SYMBOL: ProductRepository
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 7
+ACTUAL 'new ProductRepository(...)' SITES: 2
+  NEW -> core\product\service\product-service.ts
+  NEW -> _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts
+  REF -> core\product\inventory\models\stock-status.ts | COUNT=1 | LINES=1
+  REF -> core\product\repository\product-repository.ts | COUNT=1 | LINES=31
+  REF -> core\product\search\product-search-engine.ts | COUNT=2 | LINES=1,6
+  REF -> core\product\service\product-service.ts | COUNT=2 | LINES=2,6
+  REF -> _finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts | COUNT=1 | LINES=31
+  REF -> _finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts | COUNT=2 | LINES=1,6
+  REF -> _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts | COUNT=2 | LINES=2,6
+
+------------------------------------------------------------
+SYMBOL: ProductSearchEngine
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 3
+ACTUAL 'new ProductSearchEngine(...)' SITES: 0
+  NEW -> NONE
+  REF -> core\product\inventory\models\stock-status.ts | COUNT=1 | LINES=2
+  REF -> core\product\search\product-search-engine.ts | COUNT=1 | LINES=3
+  REF -> _finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts | COUNT=1 | LINES=3
+
+------------------------------------------------------------
+SYMBOL: ProductFilterEngine
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 0
+ACTUAL 'new ProductFilterEngine(...)' SITES: 0
+  NEW -> NONE
+
+------------------------------------------------------------
+SYMBOL: ProductRankingEngine
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 1
+ACTUAL 'new ProductRankingEngine(...)' SITES: 0
+  NEW -> NONE
+  REF -> core\product\ranking\product-ranking-engine.ts | COUNT=1 | LINES=4
+
+------------------------------------------------------------
+SYMBOL: ProductRecommendationEngine
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 3
+ACTUAL 'new ProductRecommendationEngine(...)' SITES: 1
+  NEW -> core\product\brain\product-brain.ts
+  REF -> core\product\brain\product-brain.ts | COUNT=2 | LINES=9,28
+  REF -> core\product\inventory\models\stock-status.ts | COUNT=1 | LINES=3
+  REF -> core\product\recommendation\product-recommendation-engine.ts | COUNT=1 | LINES=4
+
+------------------------------------------------------------
+SYMBOL: ProductBrain
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 1
+ACTUAL 'new ProductBrain(...)' SITES: 0
+  NEW -> NONE
+  REF -> core\product\brain\product-brain.ts | COUNT=1 | LINES=16
+
+------------------------------------------------------------
+SYMBOL: PricingEngine
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 3
+ACTUAL 'new PricingEngine(...)' SITES: 1
+  NEW -> core\product\brain\product-brain.ts
+  REF -> core\product\brain\product-brain.ts | COUNT=2 | LINES=6,24
+  REF -> core\product\inventory\models\stock-status.ts | COUNT=1 | LINES=4
+  REF -> core\product\pricing\pricing-engine.ts | COUNT=1 | LINES=4
+
+------------------------------------------------------------
+SYMBOL: OfferEngine
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 2
+ACTUAL 'new OfferEngine(...)' SITES: 1
+  NEW -> core\container\service-container.ts
+  REF -> core\container\service-container.ts | COUNT=2 | LINES=2,13
+  REF -> core\sales\offer\offer-engine.ts | COUNT=1 | LINES=18
+
+------------------------------------------------------------
+SYMBOL: OfferWorkflow
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 2
+ACTUAL 'new OfferWorkflow(...)' SITES: 1
+  NEW -> core\container\v2\application-container.ts
+  REF -> core\container\v2\application-container.ts | COUNT=3 | LINES=2,14,27
+  REF -> core\sales\offer\offer-workflow.ts | COUNT=1 | LINES=5
+
+------------------------------------------------------------
+SYMBOL: ApprovalEngine
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 6
+ACTUAL 'new ApprovalEngine(...)' SITES: 5
+  NEW -> core\admin\approval\service\approval-service.ts
+  NEW -> core\container\service-container.ts
+  NEW -> _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts
+  NEW -> final-system-test.ts
+  NEW -> system-test.ts
+  REF -> core\admin\approval\service\approval-service.ts | COUNT=2 | LINES=1,6
+  REF -> core\admin\approval\approval-engine.ts | COUNT=1 | LINES=4
+  REF -> core\container\service-container.ts | COUNT=2 | LINES=4,17
+  REF -> _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts | COUNT=2 | LINES=1,6
+  REF -> final-system-test.ts | COUNT=2 | LINES=4,65
+  REF -> system-test.ts | COUNT=2 | LINES=4,13
+
+------------------------------------------------------------
+SYMBOL: ApprovalRequest
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 2
+ACTUAL 'new ApprovalRequest(...)' SITES: 0
+  NEW -> NONE
+  REF -> core\admin\approval\approval-engine.ts | COUNT=2 | LINES=1,7
+  REF -> core\admin\approval\approval-request.ts | COUNT=1 | LINES=1
+
+------------------------------------------------------------
+SYMBOL: ApprovalService
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 4
+ACTUAL 'new ApprovalService(...)' SITES: 1
+  NEW -> core\container\v2\application-container.ts
+  REF -> core\admin\approval\service\approval-service.ts | COUNT=1 | LINES=3
+  REF -> core\container\v2\application-container.ts | COUNT=3 | LINES=3,13,25
+  REF -> core\sales\offer\offer-workflow.ts | COUNT=2 | LINES=1,9
+  REF -> _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts | COUNT=1 | LINES=3
+
+------------------------------------------------------------
+SYMBOL: SalesEngine
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 4
+ACTUAL 'new SalesEngine(...)' SITES: 3
+  NEW -> core\container\v2\application-container.ts
+  NEW -> core\container\service-container.ts
+  NEW -> core\sales-agent\test-sales-engine.ts
+  REF -> core\container\v2\application-container.ts | COUNT=3 | LINES=1,12,32
+  REF -> core\container\service-container.ts | COUNT=2 | LINES=1,11
+  REF -> core\sales\engine\sales-engine.ts | COUNT=1 | LINES=1
+  REF -> core\sales-agent\test-sales-engine.ts | COUNT=2 | LINES=1,3
+
+------------------------------------------------------------
+SYMBOL: SalesExecutor
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 1
+ACTUAL 'new SalesExecutor(...)' SITES: 0
+  NEW -> NONE
+  REF -> agents\sales-agent\execution\sales-executor.ts | COUNT=1 | LINES=3
+
+------------------------------------------------------------
+SYMBOL: ProductService
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 5
+ACTUAL 'new ProductService(...)' SITES: 3
+  NEW -> agents\sales-agent\execution\sales-executor.ts
+  NEW -> final-system-test.ts
+  NEW -> product-test.ts
+  REF -> agents\sales-agent\execution\sales-executor.ts | COUNT=2 | LINES=1,4
+  REF -> core\product\service\product-service.ts | COUNT=1 | LINES=4
+  REF -> _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts | COUNT=1 | LINES=4
+  REF -> final-system-test.ts | COUNT=2 | LINES=1,22
+  REF -> product-test.ts | COUNT=2 | LINES=1,3
+
+------------------------------------------------------------
+SYMBOL: ServiceContainer
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 1
+ACTUAL 'new ServiceContainer(...)' SITES: 0
+  NEW -> NONE
+  REF -> core\container\service-container.ts | COUNT=1 | LINES=8
+
+------------------------------------------------------------
+SYMBOL: ApplicationContainer
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 2
+ACTUAL 'new ApplicationContainer(...)' SITES: 1
+  NEW -> core\orchestrator\ai-orchestrator.ts
+  REF -> core\container\v2\application-container.ts | COUNT=1 | LINES=10
+  REF -> core\orchestrator\ai-orchestrator.ts | COUNT=3 | LINES=1,5,10
+
+------------------------------------------------------------
+SYMBOL: AIOrchestrator
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 5
+ACTUAL 'new AIOrchestrator(...)' SITES: 4
+  NEW -> core\kernel\ai-kernel.ts
+  NEW -> core\orchestrator\test-orchestrator.ts
+  NEW -> final-system-test.ts
+  NEW -> integration-test.ts
+  REF -> core\kernel\ai-kernel.ts | COUNT=3 | LINES=1,14,19
+  REF -> core\orchestrator\ai-orchestrator.ts | COUNT=1 | LINES=3
+  REF -> core\orchestrator\test-orchestrator.ts | COUNT=2 | LINES=1,3
+  REF -> final-system-test.ts | COUNT=2 | LINES=6,116
+  REF -> integration-test.ts | COUNT=2 | LINES=1,4
+
+------------------------------------------------------------
+SYMBOL: AIBrain
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 6
+ACTUAL 'new AIBrain(...)' SITES: 5
+  NEW -> core\kernel\ai-kernel.ts
+  NEW -> core\runtime\ghalam-runtime.ts
+  NEW -> brain-test.ts
+  NEW -> final-system-test.ts
+  NEW -> system-test.ts
+  REF -> core\brain\ai-brain.ts | COUNT=1 | LINES=5
+  REF -> core\kernel\ai-kernel.ts | COUNT=3 | LINES=2,15,20
+  REF -> core\runtime\ghalam-runtime.ts | COUNT=2 | LINES=3,18
+  REF -> brain-test.ts | COUNT=2 | LINES=1,5
+  REF -> final-system-test.ts | COUNT=2 | LINES=2,38
+  REF -> system-test.ts | COUNT=2 | LINES=1,7
+
+------------------------------------------------------------
+SYMBOL: AIKernel
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 4
+ACTUAL 'new AIKernel(...)' SITES: 3
+  NEW -> apps\api\src\core-adapter.ts
+  NEW -> _finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts
+  NEW -> app.ts
+  REF -> apps\api\src\core-adapter.ts | COUNT=3 | LINES=1,13,16
+  REF -> core\kernel\ai-kernel.ts | COUNT=1 | LINES=12
+  REF -> _finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts | COUNT=3 | LINES=1,12,15
+  REF -> app.ts | COUNT=2 | LINES=1,4
+
+------------------------------------------------------------
+SYMBOL: GhalamRuntime
+------------------------------------------------------------
+TOTAL SOURCE FILES REFERENCING SYMBOL: 3
+ACTUAL 'new GhalamRuntime(...)' SITES: 2
+  NEW -> final-system-test.ts
+  NEW -> runtime-test.ts
+  REF -> core\runtime\ghalam-runtime.ts | COUNT=1 | LINES=6
+  REF -> final-system-test.ts | COUNT=4 | LINES=5,92,102,113
+  REF -> runtime-test.ts | COUNT=2 | LINES=1,5
+
+============================================================
+6. PIPELINE STAGE CLASSIFICATION
+============================================================
+PRODUCT REPOSITORY | ProductRepository | INSTANTIATED | REFS=7 | NEW=2
+PRODUCT SEARCH | ProductSearchEngine | REFERENCED-BUT-NOT-INSTANTIATED | REFS=3 | NEW=0
+PRODUCT FILTER | ProductFilterEngine | NO CLASS DEFINITION | REFS=0 | NEW=0
+PRODUCT RANKING | ProductRankingEngine | ORPHAN / SELF-ONLY | REFS=1 | NEW=0
+PRODUCT RECOMMENDATION | ProductRecommendationEngine | INSTANTIATED | REFS=3 | NEW=1
+PRODUCT BRAIN | ProductBrain | ORPHAN / SELF-ONLY | REFS=1 | NEW=0
+PRICING | PricingEngine | INSTANTIATED | REFS=3 | NEW=1
+OFFER | OfferEngine | INSTANTIATED | REFS=2 | NEW=1
+OFFER WORKFLOW | OfferWorkflow | INSTANTIATED | REFS=2 | NEW=1
+APPROVAL | ApprovalEngine | INSTANTIATED | REFS=6 | NEW=5
+SALES ENGINE | SalesEngine | INSTANTIATED | REFS=4 | NEW=3
+SALES EXECUTOR | SalesExecutor | ORPHAN / SELF-ONLY | REFS=1 | NEW=0
+
+============================================================
+7. CRITICAL SOURCE STRUCTURE
+============================================================
+
+------------------------------------------------------------
+FILE: core/product/filter/product-filter-engine.ts
+------------------------------------------------------------
+CLASSES: 
+EXPORTS: 
+METHODS: 
+LINES: 1
+
+SOURCE:
+
+
+
+------------------------------------------------------------
+FILE: core/product/ranking/product-ranking-engine.ts
+------------------------------------------------------------
+CLASSES: ProductRankingEngine
+EXPORTS: ProductRankingEngine
+METHODS: rank
+LINES: 26
+
+SOURCE:
+import { Product } from "../models/product-model";
+
+
+export class ProductRankingEngine {
+
+
+    rank(products:Product[]){
+
+        return products.sort(
+            (a,b)=>{
+
+                const scoreA =
+                a.stock + a.price;
+
+                const scoreB =
+                b.stock + b.price;
+
+
+                return scoreB-scoreA;
+
+            }
+        );
+
+    }
+
+}
+
+
+------------------------------------------------------------
+FILE: core/product/recommendation/product-recommendation-engine.ts
+------------------------------------------------------------
+CLASSES: ProductRecommendationEngine
+EXPORTS: ProductRecommendationEngine
+METHODS: recommend
+LINES: 26
+
+SOURCE:
+import { Product } from "../models/product-model";
+
+
+export class ProductRecommendationEngine {
+
+
+recommend(products:Product[]){
+
+
+return products
+
+.sort(
+(a,b)=>
+(b.sales ?? 0)
+-
+(a.sales ?? 0)
+)
+
+.slice(0,5);
+
+
+}
+
+
+}
+
+
+
+------------------------------------------------------------
+FILE: core/product/brain/product-brain.ts
+------------------------------------------------------------
+CLASSES: ProductBrain
+EXPORTS: ProductBrain
+METHODS: analyze, recommend
+LINES: 65
+
+SOURCE:
+import { Product } from "../models/product-model";
+
+import { InventoryEngine }
+from "../inventory/inventory-engine";
+
+import { PricingEngine }
+from "../pricing/pricing-engine";
+
+import { ProductRecommendationEngine }
+from "../recommendation/product-recommendation-engine";
+
+import { ProductIntelligenceService }
+from "../intelligence/services/product-intelligence-service";
+
+
+export class ProductBrain {
+
+
+inventory =
+new InventoryEngine();
+
+
+pricing =
+new PricingEngine();
+
+
+recommendation =
+new ProductRecommendationEngine();
+
+
+intelligence =
+new ProductIntelligenceService();
+
+
+analyze(product:Product){
+
+
+return {
+
+product,
+
+stock:
+this.inventory.checkStock(product),
+
+price:
+this.pricing.calculate(product),
+
+intelligence:
+this.intelligence.analyze(product)
+
+};
+
+
+}
+
+
+recommend(products:Product[]){
+
+return this.recommendation.recommend(products);
+
+}
+
+
+}
+
+
+
+------------------------------------------------------------
+FILE: core/product/pricing/pricing-engine.ts
+------------------------------------------------------------
+CLASSES: PricingEngine
+EXPORTS: PricingEngine
+METHODS: calculate
+LINES: 26
+
+SOURCE:
+import { Product } from "../models/product-model";
+
+
+export class PricingEngine {
+
+
+calculate(product:Product){
+
+
+return {
+
+productId:product.id,
+
+price:product.price,
+
+discount:0,
+
+finalPrice:product.price
+
+};
+
+
+}
+
+
+}
+
+
+------------------------------------------------------------
+FILE: core/sales/offer/offer-engine.ts
+------------------------------------------------------------
+CLASSES: OfferEngine
+EXPORTS: Offer, OfferEngine
+METHODS: create
+LINES: 40
+
+SOURCE:
+export interface Offer{
+
+
+id:string;
+
+customerId:string;
+
+products:string[];
+
+amount:number;
+
+status:string;
+
+
+}
+
+
+export class OfferEngine{
+
+
+create(
+offer:Offer
+){
+
+
+return {
+
+...offer,
+
+status:"PENDING_APPROVAL"
+
+
+};
+
+
+}
+
+
+}
+
+
+
+------------------------------------------------------------
+FILE: core/sales/offer/offer-workflow.ts
+------------------------------------------------------------
+CLASSES: OfferWorkflow
+EXPORTS: OfferWorkflow
+METHODS: createOffer
+LINES: 45
+
+SOURCE:
+import {ApprovalService} from "../../admin/approval/service/approval-service";
+import {EventBus} from "../../events/event-bus";
+
+
+export class OfferWorkflow{
+
+
+constructor(
+private approval:ApprovalService,
+private events:EventBus
+){}
+
+
+createOffer(data:any){
+
+const approval =
+this.approval.requestApproval(
+"CREATE_OFFER"
+);
+
+
+this.events.emit(
+"OFFER_WAITING_APPROVAL",
+{
+offer:data,
+approval
+}
+);
+
+
+return {
+
+status:"WAITING_APPROVAL",
+
+offer:data,
+
+approval
+
+};
+
+
+}
+
+
+}
+
+
+------------------------------------------------------------
+FILE: core/admin/approval/approval-engine.ts
+------------------------------------------------------------
+CLASSES: ApprovalEngine
+EXPORTS: ApprovalEngine
+METHODS: request, approve, list
+LINES: 64
+
+SOURCE:
+import {ApprovalRequest} from "./approval-request";
+
+
+export class ApprovalEngine{
+
+
+private requests:ApprovalRequest[]=[];
+
+
+
+request(
+action:string
+){
+
+const item={
+
+id:Date.now().toString(),
+
+action,
+
+approved:false,
+
+createdAt:new Date()
+
+};
+
+
+this.requests.push(item);
+
+
+return item;
+
+}
+
+
+
+approve(id:string){
+
+const item=this.requests.find(
+x=>x.id===id
+);
+
+
+if(item){
+
+item.approved=true;
+
+}
+
+
+return item;
+
+}
+
+
+
+list(){
+
+return this.requests;
+
+}
+
+
+}
+
+
+------------------------------------------------------------
+FILE: core/admin/approval/service/approval-service.ts
+------------------------------------------------------------
+CLASSES: ApprovalService
+EXPORTS: ApprovalService
+METHODS: requestApproval, approve, list
+LINES: 29
+
+SOURCE:
+import {ApprovalEngine} from "../approval-engine";
+
+export class ApprovalService{
+
+constructor(
+private engine=new ApprovalEngine()
+){}
+
+
+requestApproval(
+action:string
+){
+return this.engine.request(action);
+}
+
+
+approve(
+id:string
+){
+return this.engine.approve(id);
+}
+
+
+list(){
+return this.engine.list();
+}
+
+
+}
+
+
+------------------------------------------------------------
+FILE: core/sales/engine/sales-engine.ts
+------------------------------------------------------------
+CLASSES: SalesEngine
+EXPORTS: SalesEngine
+METHODS: process
+LINES: 17
+
+SOURCE:
+export class SalesEngine{
+
+
+process(intent:string){
+
+
+return {
+
+action:intent
+
+};
+
+
+}
+
+
+}
+
+
+------------------------------------------------------------
+FILE: agents/sales-agent/execution/sales-executor.ts
+------------------------------------------------------------
+CLASSES: SalesExecutor
+EXPORTS: SalesExecutor
+METHODS: execute
+LINES: 47
+
+SOURCE:
+import { ProductService } from "../../../core/product/service/product-service";
+
+export class SalesExecutor {
+  private productService = new ProductService();
+
+  async execute(input: any) {
+    const products = this.productService.searchProducts(
+      String(input?.message ?? "")
+    );
+
+    return {
+      agent: "sales-agent",
+      status: "EXECUTED",
+      action: "START_SALES_FLOW",
+      customer: input,
+      products,
+
+      message:
+        products.length > 0
+          ? `
+سلام 🌿
+
+محصول مورد نظر شما پیدا شد:
+
+${products[0].name}
+
+💰 قیمت:
+${products[0].price.toLocaleString()} تومان
+
+ویژگی‌ها:
+
+${products[0].features
+  .map((feature: string) => "✅ " + feature)
+  .join("\n")}
+
+موجودی:
+${products[0].stock} عدد
+
+آیا عکس محصول یا اطلاعات بیشتری ارسال کنم؟
+`
+          : "محصول مورد نظر موجود نیست.",
+
+      timestamp: new Date()
+    };
+  }
+}
+
+
+
+------------------------------------------------------------
+FILE: core/product/service/product-service.ts
+------------------------------------------------------------
+CLASSES: ProductService
+EXPORTS: ProductService
+METHODS: create, Products, Product, searchProducts, updateProduct, deleteProduct
+LINES: 47
+
+SOURCE:
+import { Product } from "../models/product-model";
+import { ProductRepository } from "../repository/product-repository";
+
+export class ProductService {
+
+    private repository = new ProductRepository();
+
+
+    create(product: Product){
+        return this.repository.add(product);
+    }
+
+
+    getProducts(){
+        return this.repository.getAll();
+    }
+
+
+    getProduct(id:string){
+        return this.repository.findById(id);
+    }
+
+
+    searchProducts(keyword:string){
+        return this.repository.search(keyword);
+    }
+
+
+    updateProduct(id:string,data:Partial<Product>){
+
+        return this.repository.update(
+            id,
+            data
+        );
+
+    }
+
+
+    deleteProduct(id:string){
+
+        return this.repository.remove(id);
+
+    }
+
+
+}
+
+
+
+------------------------------------------------------------
+FILE: core/container/service-container.ts
+------------------------------------------------------------
+CLASSES: ServiceContainer
+EXPORTS: ServiceContainer
+METHODS: 
+LINES: 23
+
+SOURCE:
+import { SalesEngine } from "../sales/engine/sales-engine";
+import { OfferEngine } from "../sales/offer/offer-engine";
+import { KnowledgeEngine } from "../knowledge/knowledge-engine";
+import { ApprovalEngine } from "../admin/approval/approval-engine";
+import { EventBus } from "../events/event-bus";
+
+
+export class ServiceContainer{
+
+
+sales=new SalesEngine();
+
+offer=new OfferEngine();
+
+knowledge=new KnowledgeEngine();
+
+approval=new ApprovalEngine();
+
+events=new EventBus();
+
+
+}
+
+
+
+------------------------------------------------------------
+FILE: core/container/v2/application-container.ts
+------------------------------------------------------------
+CLASSES: ApplicationContainer
+EXPORTS: ApplicationContainer
+METHODS: 
+LINES: 43
+
+SOURCE:
+import {SalesEngine} from "../../sales/engine/sales-engine";
+import {OfferWorkflow} from "../../sales/offer/offer-workflow";
+import {ApprovalService} from "../../admin/approval/service/approval-service";
+import {EventBus} from "../../events/event-bus";
+import {CustomerProfileService} from "../../customer/profile/customer-profile-service";
+import {AnalyticsEngine} from "../../analytics/analytics-engine";
+import {SecurityService} from "../../security/security-service";
+
+
+export class ApplicationContainer{
+
+sales:SalesEngine;
+approval:ApprovalService;
+offerWorkflow:OfferWorkflow;
+events:EventBus;
+customer:CustomerProfileService;
+analytics:AnalyticsEngine;
+security:SecurityService;
+
+
+constructor(){
+
+this.events = new EventBus();
+
+this.approval = new ApprovalService();
+
+this.offerWorkflow = new OfferWorkflow(
+this.approval,
+this.events
+);
+
+this.sales = new SalesEngine();
+
+this.customer = new CustomerProfileService();
+
+this.analytics = new AnalyticsEngine();
+
+this.security = new SecurityService();
+
+}
+
+}
+
+
+
+------------------------------------------------------------
+FILE: core/orchestrator/ai-orchestrator.ts
+------------------------------------------------------------
+CLASSES: AIOrchestrator
+EXPORTS: AIOrchestrator
+METHODS: execute, process
+LINES: 57
+
+SOURCE:
+import { ApplicationContainer } from "../container/v2/application-container";
+
+export class AIOrchestrator {
+
+    private readonly container: ApplicationContainer;
+
+    constructor() {
+
+        this.container =
+            new ApplicationContainer();
+
+    }
+
+    execute(
+        intent: string,
+        data: any
+    ) {
+
+        const decision =
+            this.container.sales.process(
+                intent
+            );
+
+        this.container.events.emit(
+            "AI_DECISION",
+            decision
+        );
+
+        if (
+            decision.action === "CREATE_OFFER"
+        ) {
+
+            return this.container.offerWorkflow.createOffer(
+                data
+            );
+
+        }
+
+        return decision;
+
+    }
+
+    process(input: any) {
+
+        return this.execute(
+
+            input.intent ??
+            "unknown",
+
+            input.data ??
+            input
+
+        );
+
+    }
+
+}
+
+============================================================
+8. PRODUCT FILTER HARD GATE
+============================================================
+FILE PRESENT: YES
+LINES: 1
+EXPORT TOKEN: False
+PRODUCT FILTER CLASS: False
+METHOD-LIKE STRUCTURE: False
+FILTER LOGIC TOKENS: False
+FILTER IMPLEMENTATION SIGNAL: MISSING / INCOMPLETE
+
+============================================================
+9. END-TO-END WIRING CHAIN
+============================================================
+LINK PRESENT : ProductRepository -> ProductSearchEngine
+LINK ABSENT  : ProductSearchEngine -> ProductFilterEngine
+LINK ABSENT  : ProductFilterEngine -> ProductRankingEngine
+LINK ABSENT  : ProductRankingEngine -> ProductRecommendationEngine
+LINK PRESENT : ProductRecommendationEngine -> ProductBrain
+LINK PRESENT : ProductBrain -> PricingEngine
+LINK ABSENT  : PricingEngine -> OfferEngine
+LINK ABSENT  : OfferEngine -> OfferWorkflow
+LINK ABSENT  : OfferWorkflow -> ApprovalEngine
+LINK PRESENT : ApprovalEngine -> SalesEngine
+LINK ABSENT  : SalesEngine -> SalesExecutor
+
+============================================================
+10. TYPESCRIPT TYPECHECK
+============================================================
+
+TSC EXIT CODE: 0
+TYPECHECK: PASS
+============================================================
+11. FINAL SYSTEM TEST
+============================================================
+
+> ghalam-ai@1.0.0 test
+> tsx final-system-test.ts
+
+
+============================================================
+ GHALAM-AI FINAL SYSTEM TEST
+============================================================
+PASS: Product repository contains initial products
+PASS: Product search finds office chair
+PASS: AI Brain processes customer message
+PASS: Knowledge engine accepts knowledge
+PASS: Approval engine processes request
+PASS: RAG engine retrieves product knowledge
+PASS: GhalamRuntime starts successfully
+PASS: GhalamRuntime processes customer message
+PASS: AI Orchestrator processes sales request
+
+============================================================
+ FINAL SYSTEM TEST: PASS
+============================================================
+
+NPM TEST EXIT CODE: 0
+FINAL SYSTEM TEST: PASS
+============================================================
+12. GIT STATE
+============================================================
+CHANGED PATH COUNT: 116
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/approval/approval-service.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/customer/memory/storage/customer-memory.ts
+ D core/customer/profile/customer-profile.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ D core/knowledge-base/faq-kb.ts
+ D core/knowledge-base/knowledge-engine.ts
+ D core/knowledge-base/pricing-kb.ts
+ D core/knowledge-base/product-kb.ts
+ D core/knowledge-base/sales-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/customer-profile.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+============================================================
+13. FINAL FORENSIC VERDICT
+============================================================
+PRODUCT FILTER IMPLEMENTATION SIGNAL: FAIL
+PRODUCT RANKING DIRECTLY WIRED: NO
+SALES ENGINE DIRECTLY WIRED: NO
+SALES EXECUTOR DIRECTLY WIRED: NO
+TYPECHECK: PASS
+FINAL SYSTEM TEST: PASS
+
+IMPORTANT:
+This audit did not modify, delete, restore, reset, checkout, commit, or rewrite any source file.
+The previous Find-SymbolReferences failure is intentionally bypassed.
+
+REPORT SAVED:
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2b-product-sales-forensic-20260905-193912\PHASE-28.2B-PRODUCT-SALES-FORENSIC-20260905-193912.txt
+
+============================================================
+PHASE 28.2B COMPLETE
+============================================================

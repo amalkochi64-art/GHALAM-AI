@@ -1,0 +1,775 @@
+﻿ M agents/sales-agent/execution/sales-executor.ts
+ M app.ts
+ M apps/api/src/app.ts
+ M brain-test.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/brain/memory/memory-store.ts
+ M core/brain/reasoning/reasoning-engine.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/customer/memory/storage/customer-memory.ts
+ D core/customer/profile/customer-profile.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ D core/knowledge-base/knowledge-engine.ts
+ D core/memory/memory-service.ts
+ M core/memory/memory-store.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ M core/orchestrator/test-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ M core/runtime/ghalam-runtime.ts
+ D core/sales-agent/customer-profile.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/engine/sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/20260813-115906/branch.txt
+?? _architecture-audit/20260813-115906/canonical-status.txt
+?? _architecture-audit/20260813-115906/core-content.txt
+?? _architecture-audit/20260813-115906/duplicate-families.csv
+?? _architecture-audit/20260813-115906/empty-files.txt
+?? _architecture-audit/20260813-115906/git-status.txt
+?? _architecture-audit/20260813-115906/import-graph.csv
+?? _architecture-audit/20260813-115906/last-commit.txt
+?? _architecture-audit/20260813-115906/legacy-references.csv
+?? _architecture-audit/20260813-115906/typescript-inventory.csv
+?? _architecture-audit/28.3-28.7-BATCH-COMPLETION-20260906-085313/git-status-before.txt
+?? _architecture-audit/ARCHITECTURE-DECISION-20260818-181629.txt
+?? _architecture-audit/ARCHITECTURE-DECISION-20260818-201329.txt
+?? _architecture-audit/CANONICAL-DEPENDENCY-20260818-182022.txt
+?? _architecture-audit/DUPLICATE-RESOLUTION-20260818-181806.txt
+?? _architecture-audit/FINAL-20260813-120455/APPROVAL-DECISION-HITS.csv
+?? _architecture-audit/FINAL-20260813-120455/APPROVAL-DECISION-HITS.txt
+?? _architecture-audit/FINAL-20260813-120455/CANONICAL.csv
+?? _architecture-audit/FINAL-20260813-120455/DUPLICATE-FAMILIES.csv
+?? _architecture-audit/FINAL-20260813-120455/DUPLICATE-FAMILIES.txt
+?? _architecture-audit/FINAL-20260813-120455/EMPTY-DOMAINS.txt
+?? _architecture-audit/FINAL-20260813-120455/EMPTY-FILES.csv
+?? _architecture-audit/FINAL-20260813-120455/ENTRYPOINTS.csv
+?? _architecture-audit/FINAL-20260813-120455/LEGACY-HITS.csv
+?? _architecture-audit/FINAL-20260813-120455/NONEMPTY-FILES.csv
+?? _architecture-audit/FINAL-20260813-120455/branch.txt
+?? _architecture-audit/FINAL-20260813-120455/build.txt
+?? _architecture-audit/FINAL-20260813-120455/git-status.txt
+?? _architecture-audit/FINAL-20260813-120455/package.json.snapshot
+?? _architecture-audit/FINAL-20260813-120455/recent-commits.txt
+?? _architecture-audit/FINAL-20260813-120455/tsconfig.json
+?? _architecture-audit/FINAL-ARCHITECTURE-DECISION-20260819-153351.txt
+?? _architecture-audit/FINAL-DEPENDENCY-AUDIT-20260818-201704.txt
+?? _architecture-audit/FINAL-DUPLICATE-CONTENT-20260818-200924.txt
+?? _architecture-audit/FINAL-ZERO-BYTE-ARCHITECTURAL-DECISION-20260819-151257.txt
+?? _architecture-audit/FORENSIC-20260813-120750/APPROVAL-DECISION-FORENSICS.csv
+?? _architecture-audit/FORENSIC-20260813-120750/CANONICAL.csv
+?? _architecture-audit/FORENSIC-20260813-120750/DUPLICATE-FAMILIES.csv
+?? _architecture-audit/FORENSIC-20260813-120750/DUPLICATE-REFERENCES.csv
+?? _architecture-audit/FORENSIC-20260813-120750/EMPTY-FILE-REFERENCES.csv
+?? _architecture-audit/FORENSIC-20260813-120750/POTENTIAL-ORPHANS.csv
+?? _architecture-audit/FORENSIC-20260813-120750/branch.txt
+?? _architecture-audit/FORENSIC-20260813-120750/build.txt
+?? _architecture-audit/FORENSIC-20260813-120750/git-status.txt
+?? _architecture-audit/FORENSIC-20260813-120750/recent-commits.txt
+?? _architecture-audit/PHASE-2.2-A-ARCHITECTURE-DECISION-20260818-204521.txt
+?? _architecture-audit/PHASE-2.2-AUDIT-20260818-203321.txt
+?? _architecture-audit/PHASE-2.2-B-PRE-CLEANUP-STATUS-20260818-211140.txt
+?? _architecture-audit/PHASE-2.2-B-SAFE-CLEANUP-20260818-211140.txt
+?? _architecture-audit/PHASE-2.2-C-FORENSIC-20260819-075503.txt
+?? _architecture-audit/PHASE-2.2-F-CLEAN-20260819-080453.txt
+?? _architecture-audit/PHASE-2.2-F-FORENSIC-20260819-081121.txt
+?? _architecture-audit/PHASE-2.2-G-IMPORT-FORENSIC-20260819-081323.txt
+?? _architecture-audit/PHASE-2.2-H-RESOLVED-IMPORT-20260819-081509.txt
+?? _architecture-audit/PHASE-2.2-I-COMPLETE-IMPORT-FORENSIC-20260819-081801.txt
+?? _architecture-audit/PHASE-2.2-J-EXACT-ZERO-BYTE-AUDIT-20260819-083101.txt
+?? _architecture-audit/PHASE-2.2-J-FINAL-ZERO-BYTE-CLEANUP-20260819-083340.txt
+?? _architecture-audit/PHASE-2.2-J-FINAL-ZERO-BYTE-CLEANUP-20260819-083427.txt
+?? _architecture-audit/PHASE-2.2-J-ZERO-BYTE-DISPOSITION-20260819-082426.txt
+?? _architecture-audit/PHASE-CLEANUP-20260818-181409.txt
+?? _architecture-audit/PRE-CLEANUP-FORENSIC-20260818-182230.txt
+?? _architecture-audit/PRE-CLEANUP-SNAPSHOT-20260818-181409.txt
+?? _architecture-audit/PRE-RESTORE-DECISION-20260819-153713.txt
+?? _architecture-audit/PRODUCT-DOMAIN-FINAL-AUDIT-20260819-154053.txt
+?? _architecture-audit/PRODUCT-SERVICE-CONTRACT-20260819-153916.txt
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/CONTENT-MANIFEST.csv
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__admin__approval__approval-engine.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__brain__decision__decision-engine.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__brain__memory__memory-store.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer-intelligence__memory__customer-memory.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer-intelligence__models__customer-profile.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer-intelligence__scoring__customer-scoring.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer__memory__storage__customer-memory.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer__profile__customer-profile-service.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer__profile__customer-profile.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer__scoring__customer-score-engine.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__knowledge-base__knowledge-engine.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__knowledge__knowledge-engine.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__memory__memory-store.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__product__repository__product-repository.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__product__service__product-service.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__sales-agent__customer-profile.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__sales__engine__sales-engine.ts
+?? _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__sales__offer__offer-engine.ts
+?? _architecture-audit/REMAINING-ZERO-BYTE-ARCHITECTURAL-AUDIT-20260819-151727.txt
+?? _architecture-audit/ZERO-BYTE-ARCHITECTURAL-AUDIT-V2-20260819-151910.txt
+?? _architecture-audit/ZERO-BYTE-CLASSIFICATION-20260819-092727.txt
+?? _architecture-audit/ZERO-BYTE-CLASSIFICATION-V2-20260819-092911.txt
+?? _architecture-audit/ZERO-BYTE-CRITICAL-ANALYSIS-20260819-150732.txt
+?? _architecture-audit/ZERO-BYTE-DATABASE-MIGRATION-AUDIT-20260819-094713.txt
+?? _architecture-audit/ZERO-BYTE-DATABASE-MIGRATION-AUDIT-20260819-150500.txt
+?? _architecture-audit/ZERO-BYTE-DECISION-V2-20260819-093235.txt
+?? _architecture-audit/ZERO-BYTE-DELETE-SNAPSHOT-20260819-153045.txt
+?? _architecture-audit/ZERO-BYTE-FINAL-DECISION-20260819-093058.txt
+?? _architecture-audit/ZERO-BYTE-GIT-HISTORY-20260819-093410.txt
+?? _architecture-audit/ZERO-BYTE-HISTORICAL-CONTENT-V3-20260819-093744.txt
+?? _architecture-audit/ZERO-BYTE-RESTORATION-DECISION-20260819-094028.txt
+?? _architecture-audit/architecture-lock-20260828-171237/ARCHITECTURE-LOCK-REPORT.txt
+?? _architecture-audit/corrected-final-20260825-173246/CORRECTED-FINAL-ARCHITECTURE-GATE.txt
+?? _architecture-audit/deletion-validation-20260828-172827/DELETION-VALIDATION-REPORT.txt
+?? _architecture-audit/duplicate-resolution-20260825-173517/DUPLICATE-DEPENDENCY-RESOLUTION.txt
+?? _architecture-audit/final-architecture-20260825-173122/FINAL-ARCHITECTURE-AUDIT.txt
+?? _architecture-audit/final-continuation-20260828-170755/FINAL-CONTINUATION-REPORT.txt
+?? _architecture-audit/final-delete-audit-20260825-174636/FINAL-DELETE-AUDIT.txt
+?? _architecture-audit/final-delete-audit-v2-20260825-174753/FINAL-DEPENDENCY-DELETE-AUDIT-V2.txt
+?? _architecture-audit/final-dependency-capability-20260828-173204/FINAL-DEPENDENCY-CAPABILITY-REPORT.txt
+?? _architecture-audit/legacy-closure-20260905-191638/LEGACY-CLOSURE-20260905-191638.txt
+?? _architecture-audit/phase-2-complete/01-branch.txt
+?? _architecture-audit/phase-2-complete/01-git-state.txt
+?? _architecture-audit/phase-2-complete/01-git-status.txt
+?? _architecture-audit/phase-2-complete/02-source-inventory.txt
+?? _architecture-audit/phase-2-complete/03-build.txt
+?? _architecture-audit/phase-2-complete/03-initial-source-hashes.csv
+?? _architecture-audit/phase-2-complete/04-source-inventory.txt
+?? _architecture-audit/phase-2-complete/05-build-output.txt
+?? _architecture-audit/phase-2-complete/05-duplicate-families.csv
+?? _architecture-audit/phase-2-complete/05-duplicate-filename-families.csv
+?? _architecture-audit/phase-2-complete/06-file-metadata.csv
+?? _architecture-audit/phase-2-complete/07-duplicate-comparison.csv
+?? _architecture-audit/phase-2-complete/07-duplicate-filename-families.csv
+?? _architecture-audit/phase-2-complete/08-architecture-references.csv
+?? _architecture-audit/phase-2-complete/08-import-export-analysis.csv
+?? _architecture-audit/phase-2-complete/08-import-export.csv
+?? _architecture-audit/phase-2-complete/08-source-references.csv
+?? _architecture-audit/phase-2-complete/08-target-references.csv
+?? _architecture-audit/phase-2-complete/09-architectural-hotspots.csv
+?? _architecture-audit/phase-2-complete/09-import-export.csv
+?? _architecture-audit/phase-2-complete/10-canonical-legacy-analysis.csv
+?? _architecture-audit/phase-2-complete/10-final-build.txt
+?? _architecture-audit/phase-2-complete/10-final-source-hashes.csv
+?? _architecture-audit/phase-2-complete/10-legacy-canonical-hotspots.csv
+?? _architecture-audit/phase-2-complete/11-final-build.txt
+?? _architecture-audit/phase-2-complete/11-final-source-hashes.csv
+?? _architecture-audit/phase-2-complete/11-source-integrity.txt
+?? _architecture-audit/phase-2-complete/PHASE-2-FINAL-REPORT.txt
+?? _architecture-audit/phase-2.1-repaired/01-file-metadata.csv
+?? _architecture-audit/phase-2.1-repaired/02-duplicate-families.csv
+?? _architecture-audit/phase-2.1-repaired/03-duplicate-comparison.csv
+?? _architecture-audit/phase-2.1-repaired/04-architecture-references.csv
+?? _architecture-audit/phase-2.1-repaired/05-import-export.csv
+?? _architecture-audit/phase-2.1-repaired/06-backup-files.csv
+?? _architecture-audit/phase-2.1-repaired/07-legacy-canonical-hotspots.csv
+?? _architecture-audit/phase-2.1-repaired/08-build.txt
+?? _architecture-audit/phase-2.1-repaired/PHASE-2.1-FINAL-REPORT.txt
+?? _architecture-audit/phase-2.1/PHASE-2.1-REPORT.txt
+?? _architecture-audit/phase-2.1/deleted-files-diff.txt
+?? _architecture-audit/phase-2.1/deleted-files-status.txt
+?? _architecture-audit/phase-2.1/duplicate-basename-report.csv
+?? _architecture-audit/phase-2.1/duplicate-classification.csv
+?? _architecture-audit/phase-2.1/duplicate-references.csv
+?? _architecture-audit/phase-2.2-dependency-audit/01-canonical-dependency-report.csv
+?? _architecture-audit/phase-2.2-dependency-audit/PHASE-2.2-SUMMARY.txt
+?? _architecture-audit/phase-2.2-dependency-authority/01-family-file-status.csv
+?? _architecture-audit/phase-2.2-dependency-authority/02-import-dependency-map.csv
+?? _architecture-audit/phase-2.2-dependency-authority/03-export-surface.csv
+?? _architecture-audit/phase-2.2-dependency-authority/04-family-decision-gate.csv
+?? _architecture-audit/phase-2.2-dependency-authority/06-build.txt
+?? _architecture-audit/phase-2.2-dependency-authority/PHASE-2.2-FINAL-REPORT.txt
+?? _architecture-audit/phase-2.2-dependency-resolution/01-external-dependency-references.csv
+?? _architecture-audit/phase-2.2-dependency-resolution/02-candidate-summary.csv
+?? _architecture-audit/phase-2.2-dependency-resolution/PHASE-2.2-FINAL-REPORT.txt
+?? _architecture-audit/phase-2.2/PHASE-2.2-REPORT.txt
+?? _architecture-audit/phase-2.2/duplicate-usage-report.csv
+?? _architecture-audit/phase-2.2/explicit-path-references.csv
+?? _architecture-audit/phase-2.2/resolved-import-graph.csv
+?? _architecture-audit/phase-2.2/unresolved-imports.csv
+?? _architecture-audit/phase-2.3-real-import-resolution/01-real-import-resolution.csv
+?? _architecture-audit/phase-2.3-real-import-resolution/02-target-real-dependency-summary.csv
+?? _architecture-audit/phase-2.3-real-import-resolution/03-family-real-dependency-summary.csv
+?? _architecture-audit/phase-2.3-real-import-resolution/04-unresolved-relative-imports.csv
+?? _architecture-audit/phase-2.3-real-import-resolution/PHASE-2.3-FINAL-REPORT.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/01-package-scripts.csv
+?? _architecture-audit/phase-2.4-canonical-architecture/02-tsconfig-report.csv
+?? _architecture-audit/phase-2.4-canonical-architecture/03-entrypoint-signals.csv
+?? _architecture-audit/phase-2.4-canonical-architecture/04-target-architecture-records.csv
+?? _architecture-audit/phase-2.4-canonical-architecture/05-git-history-signals.csv
+?? _architecture-audit/phase-2.4-canonical-architecture/PHASE-2.4-FINAL-REPORT.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/app.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/apps__api__src__app.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__admin__approval__service__approval-service.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__approval__approval-service.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__brain__memory__memory-store.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__customer-intelligence__memory__customer-memory.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__customer-intelligence__models__customer-profile.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__customer__memory__storage__customer-memory.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__customer__profile__customer-profile.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__knowledge-base__knowledge-engine.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__knowledge__knowledge-engine.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__memory__memory-store.ts.txt
+?? _architecture-audit/phase-2.4-canonical-architecture/core__sales-agent__customer-profile.ts.txt
+?? _architecture-audit/phase-2.5-canonical-selection/01-real-import-graph.csv
+?? _architecture-audit/phase-2.5-canonical-selection/02-target-real-usage.csv
+?? _architecture-audit/phase-2.5-canonical-selection/03-canonical-decision-matrix.csv
+?? _architecture-audit/phase-2.5-canonical-selection/04-unresolved-relative-imports.csv
+?? _architecture-audit/phase-2.5-canonical-selection/05-family-decision-summary.csv
+?? _architecture-audit/phase-2.5-canonical-selection/PHASE-2.5-FINAL-REPORT.txt
+?? _architecture-audit/phase-2.6-runtime-entrypoint-audit/01-package-runtime-surface.csv
+?? _architecture-audit/phase-2.6-runtime-entrypoint-audit/02-tsconfig-surface.csv
+?? _architecture-audit/phase-2.6-runtime-entrypoint-audit/03-non-relative-imports.csv
+?? _architecture-audit/phase-2.6-runtime-entrypoint-audit/04-dynamic-imports.csv
+?? _architecture-audit/phase-2.6-runtime-entrypoint-audit/05-entrypoint-candidates.csv
+?? _architecture-audit/phase-2.6-runtime-entrypoint-audit/06-export-surface.csv
+?? _architecture-audit/phase-2.6-runtime-entrypoint-audit/07-git-tracking.csv
+?? _architecture-audit/phase-2.6-runtime-entrypoint-audit/PHASE-2.6-FINAL-REPORT.txt
+?? _architecture-audit/phase-2/PHASE-2-REPORT.txt
+?? _architecture-audit/phase-2/branch.txt
+?? _architecture-audit/phase-2/canonical-inventory.txt
+?? _architecture-audit/phase-2/git-status.txt
+?? _architecture-audit/phase-2/import-graph.csv
+?? _architecture-audit/phase-2/typescript-count.txt
+?? _architecture-audit/phase-27.10-indirect-boot-trace/PHASE-27.10-INDIRECT-BOOT-TRACE-20260901-101731.txt
+?? _architecture-audit/phase-27.10-indirect-boot-trace/PHASE-27.10-INDIRECT-BOOT-TRACE-20260901-102058.txt
+?? _architecture-audit/phase-27.10-indirect-boot-trace/RUNTIME-STDERR-20260901-101731.txt
+?? _architecture-audit/phase-27.10-indirect-boot-trace/RUNTIME-STDERR-20260901-102058.txt
+?? _architecture-audit/phase-27.10-indirect-boot-trace/RUNTIME-STDOUT-20260901-101731.txt
+?? _architecture-audit/phase-27.10-indirect-boot-trace/RUNTIME-STDOUT-20260901-102058.txt
+?? _architecture-audit/phase-27.10-safe-boot-trace/PHASE-27.10-SAFE-BOOT-TRACE-20260901-102444.txt
+?? _architecture-audit/phase-27.12-boot-contract/BOOT-CONTRACT-20260901-103758.txt
+?? _architecture-audit/phase-27.12-boot-contract/build-20260901-103758.stderr.txt
+?? _architecture-audit/phase-27.12-boot-contract/build-20260901-103758.stdout.txt
+?? _architecture-audit/phase-27.12-boot-contract/typecheck-20260901-103758.stderr.txt
+?? _architecture-audit/phase-27.12-boot-contract/typecheck-20260901-103758.stdout.txt
+?? _architecture-audit/phase-27.13-dev-boot-migration-r1/build-20260901-104340.stderr.txt
+?? _architecture-audit/phase-27.13-dev-boot-migration-r1/build-20260901-104340.stdout.txt
+?? _architecture-audit/phase-27.13-dev-boot-migration-r1/runtime-20260901-104340.stderr.txt
+?? _architecture-audit/phase-27.13-dev-boot-migration-r1/runtime-20260901-104340.stdout.txt
+?? _architecture-audit/phase-27.13-dev-boot-migration-r1/test-20260901-104340.stderr.txt
+?? _architecture-audit/phase-27.13-dev-boot-migration-r1/test-20260901-104340.stdout.txt
+?? _architecture-audit/phase-27.13-dev-boot-migration-r1/typecheck-20260901-104340.stderr.txt
+?? _architecture-audit/phase-27.13-dev-boot-migration-r1/typecheck-20260901-104340.stdout.txt
+?? _architecture-audit/phase-27.13-r2/package.json.backup-20260901-115258
+?? _architecture-audit/phase-27.13-r3/MIGRATION_SUCCESS-20260901-193156.txt
+?? _architecture-audit/phase-27.13-r3/build-20260901-193156.stderr.txt
+?? _architecture-audit/phase-27.13-r3/build-20260901-193156.stdout.txt
+?? _architecture-audit/phase-27.13-r3/package.json.before-r3-20260901-193156.backup
+?? _architecture-audit/phase-27.13-r3/runtime-20260901-193156.stderr.txt
+?? _architecture-audit/phase-27.13-r3/runtime-20260901-193156.stdout.txt
+?? _architecture-audit/phase-27.13-r3/test-20260901-193156.stderr.txt
+?? _architecture-audit/phase-27.13-r3/test-20260901-193156.stdout.txt
+?? _architecture-audit/phase-27.13-r3/typecheck-20260901-193156.stderr.txt
+?? _architecture-audit/phase-27.13-r3/typecheck-20260901-193156.stdout.txt
+?? _architecture-audit/phase-27.13-r4-forensic-gate-20260901-193037/PHASE-27.13-R4-FORENSIC-GATE-20260901-193037.txt
+?? _architecture-audit/phase-27.13-r4-forensic-gate-20260901-201653/PHASE-27.13-R4-FORENSIC-GATE-20260901-201653.txt
+?? _architecture-audit/phase-27.14-api-equivalence-20260905-160519/PHASE-27.14-API-EQUIVALENCE-20260905-160519.txt
+?? _architecture-audit/phase-27.14-entry-gate-20260901-201901/PHASE-27.14-ENTRY-GATE-20260901-201901.txt
+?? _architecture-audit/phase-27.14-entry-gate-20260901-201901/build.stderr.txt
+?? _architecture-audit/phase-27.14-entry-gate-20260901-201901/build.stdout.txt
+?? _architecture-audit/phase-27.14-entry-gate-20260901-201901/system-test.stderr.txt
+?? _architecture-audit/phase-27.14-entry-gate-20260901-201901/system-test.stdout.txt
+?? _architecture-audit/phase-27.14-entry-gate-20260901-201901/typecheck.stderr.txt
+?? _architecture-audit/phase-27.14-entry-gate-20260901-201901/typecheck.stdout.txt
+?? _architecture-audit/phase-27.14-final-target-proof-20260905-160021/PHASE-27.14-FINAL-TARGET-PROOF-20260905-160021.txt
+?? _architecture-audit/phase-27.14-r10-semantic-runtime-20260905-185820/PHASE-27.14-R10-SEMANTIC-RUNTIME-20260905-185820.txt
+?? _architecture-audit/phase-27.14-r3-forensic-20260905-154030/PHASE-27.14-R3-FORENSIC-20260905-154030.txt
+?? _architecture-audit/phase-27.14-r5-clean-20260905-155119/PHASE-27.14-R5-CLEAN-20260905-155119.txt
+?? _architecture-audit/phase-27.14-r6-final-20260905-155750/PHASE-27.14-R6-FINAL-20260905-155750.txt
+?? _architecture-audit/phase-27.14-r7-consumer-proof-20260905-181314/PHASE-27.14-R7-CONSUMER-PROOF-20260905-181314.txt
+?? _architecture-audit/phase-27.14-r8-exact-consumer-20260905-181459/PHASE-27.14-R8-EXACT-CONSUMER-20260905-181459.txt
+?? _architecture-audit/phase-27.2-runtime-dependency-trace/PHASE-27.2-RUNTIME-DEPENDENCY-TRACE-20260828-195856.txt
+?? _architecture-audit/phase-27.2-runtime-dependency-trace/PHASE-27.2-RUNTIME-DEPENDENCY-TRACE-20260828-200122.txt
+?? _architecture-audit/phase-27.2-runtime-dependency-trace/RUNTIME-DEPENDENCY-TRACE-20260828-193725.txt
+?? _architecture-audit/phase-27.2-runtime-dependency-trace/RUNTIME-DEPENDENCY-TRACE-20260828-193954.txt
+?? _architecture-audit/phase-27.2-runtime-dependency-trace/RUNTIME-DEPENDENCY-TRACE-20260828-194322.txt
+?? _architecture-audit/phase-27.2-runtime-dependency-trace/RUNTIME-DEPENDENCY-TRACE-20260828-194406.txt
+?? _architecture-audit/phase-27.3-architecture-resolution/PHASE-27.3-ARCHITECTURE-RESOLUTION-20260828-201213.txt
+?? _architecture-audit/phase-27.4-entrypoint-resolution/PHASE-27.4-ENTRYPOINT-RESOLUTION-20260829-164024.txt
+?? _architecture-audit/phase-27.5-entrypoint-integration-validation/PHASE-27.5-ENTRYPOINT-INTEGRATION-VALIDATION-20260829-172454.txt
+?? _architecture-audit/phase-27.6-entrypoint-chain-forensic/PHASE-27.6-ENTRYPOINT-CHAIN-FORENSIC-20260829-182349.txt
+?? _architecture-audit/phase-27.7-entrypoint-runtime-parity/PHASE-27.7-ENTRYPOINT-RUNTIME-PARITY-20260829-190226.txt
+?? _architecture-audit/phase-27.8-runtime-boot-forensic/PHASE-27.8-RUNTIME-BOOT-FORENSIC-20260829-190912.txt
+?? _architecture-audit/phase-27.9-exact-startup-owner/PHASE-27.9-EXACT-STARTUP-OWNER-20260829-191600.txt
+?? _architecture-audit/phase-28-forensic-discovery-20260906-174121/PHASE-28-FORENSIC-DISCOVERY-20260906-174121.txt
+?? _architecture-audit/phase-28.1-capability-audit-20260905-192347/PHASE-28.1-CAPABILITY-AUDIT-20260905-192347.txt
+?? _architecture-audit/phase-28.2-product-sales-forensic-20260905-193120/PHASE-28.2-PRODUCT-SALES-FORENSIC-20260905-193120.txt
+?? _architecture-audit/phase-28.2b-product-sales-forensic-20260905-193912/PHASE-28.2B-PRODUCT-SALES-FORENSIC-20260905-193912.txt
+?? _architecture-audit/phase-28.2b-product-sales-forensic-20260905-193912/npm-test.txt
+?? _architecture-audit/phase-28.2c-contract-audit-20260905-194523/PHASE-28.2C-CONTRACT-AUDIT-20260905-194523.txt
+?? _architecture-audit/phase-28.2d-pipeline-design-20260905-195154/PHASE-28.2D-PIPELINE-DESIGN-20260905-195154.txt
+?? _architecture-audit/phase-28.2e.1-product-filter-20260905-195555/PHASE-28.2E.1-PRODUCT-FILTER-20260905-195555.txt
+?? _architecture-audit/phase-28.2e.1-product-filter-20260905-195748/PHASE-28.2E.1-PRODUCT-FILTER-20260905-195748.txt
+?? _architecture-audit/phase-28.2e.1-product-filter-20260905-195748/phase-28.2e.1-filter-behavior-test.ts
+?? _architecture-audit/phase-28.2e.1-product-filter-verification-20260905-200116/PHASE-28.2E.1-PRODUCT-FILTER-VERIFICATION-20260905-200116.txt
+?? _architecture-audit/phase-28.2e.2-closure-20260905-202128/PHASE-28.2E.2-CLOSURE-20260905-202128.txt
+?? _architecture-audit/phase-28.2e.2-closure-20260905-202128/phase-28.2e.2-runtime-test.ts
+?? _architecture-audit/phase-28.2e.2-contract-forensic-20260905-200906/PHASE-28.2E.2-CONTRACT-FORENSIC-20260905-200906.txt
+?? _architecture-audit/phase-28.2e.2-final-gate-20260905-201851/PHASE-28.2E.2-FINAL-GATE-20260905-201851.txt
+?? _architecture-audit/phase-28.2e.2-final-gate-20260905-201851/phase-28.2e.2-product-pipeline-e2e-test.ts
+?? _architecture-audit/phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237/phase-28.2e.2-product-pipeline-e2e-test.ts
+?? _architecture-audit/phase-28.2e.3-product-sales-forensic-20260905-202838/PHASE-28.2E.3-PRODUCT-SALES-FORENSIC-20260905-202838.txt
+?? _architecture-audit/phase-28.2e.3-product-sales-runtime-20260905-204337/PRE-SOURCE-HASHES.txt
+?? _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/DIRECT-E2E-OUTPUT.txt
+?? _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/NPM-TEST-OUTPUT.txt
+?? _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/PHASE-28.2E.3-R2-SEARCH-REPAIR-20260905-205737.txt
+?? _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/SEARCH-PROBE-OUTPUT.txt
+?? _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/search-probe.ts
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/FINAL-SYSTEM-TEST-INSPECTION.txt
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/NPM-TEST-OUTPUT.txt
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/PHASE-28.2E.3-R3-REAL-GATE-20260905-211348.txt
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/PRODUCT-SALES-PROBE-OUTPUT.txt
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/product-sales-probe.ts
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/FINAL-SYSTEM-TEST-INSPECTION.txt
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/NPM-TEST-OUTPUT.txt
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/PHASE-28.2E.3-R3-REAL-GATE-20260906-072719.txt
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/PRODUCT-SALES-PROBE-OUTPUT.txt
+?? _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/product-sales-probe.ts
+?? _architecture-audit/phase-28.2e.3-r4-20260906-073104/npm-test.txt
+?? _architecture-audit/phase-28.2e.3-repair-20260905-205030/PHASE-28.2E.3-REPAIR-20260905-205030.txt
+?? _architecture-audit/phase-28.2e.3-sales-contract-final-20260905-203501/PHASE-28.2E.3-SALES-CONTRACT-FINAL-20260905-203501.txt
+?? _architecture-audit/phase-28.2e.3-test-fixture-20260906-073840/PHASE-28.2E.3-FINAL-REAL-PASS-20260906-073840.txt
+?? _architecture-audit/phase-28.2e.3-test-fixture-20260906-073840/final-system-test.txt
+?? _architecture-audit/phase-28.2e.4-repair-20260906-075020/tsc-after-repair.txt
+?? _architecture-audit/phase-28.2e.4-runtime-forensic-20260906-074831/final-system-test-before-repair.txt
+?? _architecture-audit/phase-28.2e.4-runtime-forensic-20260906-074831/orchestrator-product-sales-e2e.txt
+?? _architecture-audit/phase-28.2e.4-runtime-forensic-20260906-074831/tsc-final.txt
+?? _architecture-audit/phase-28.2e.4-runtime-forensic-20260906-074831/tsc.txt
+?? _architecture-audit/phase-28.2e.5-formal-closure-20260906-082022/PHASE-28.2E.5-FORMAL-CLOSURE-20260906-082022.txt
+?? _architecture-audit/phase-28.3-28.7-20260910-153513/PHASE-28.3-28.7-GATE-20260910-153513.txt
+?? _architecture-audit/phase-28.3-28.7-contract-forensics-20260906-090009/PHASE-28.3-28.7-CONTRACT-FORENSICS-20260906-090009.txt
+?? _architecture-audit/phase-28.3-28.7-contract-forensics-20260906-090009/current-npm-test-20260906-090009.txt
+?? _architecture-audit/phase-28.5-authority-gate-20260910-155742/PHASE-28.5-AUTHORITY-GATE-20260910-155742.txt
+?? _architecture-audit/phase-28.5-authority-gate-fixed-20260910-155945/PHASE-28.5-AUTHORITY-GATE-FIXED-20260910-155945.txt
+?? _architecture-audit/phase-28.5-revalidation-20260910-160343/PHASE-28.5-REVALIDATION-20260910-160343.txt
+?? _architecture-audit/phase-28.5-to-28.7-20260910-163907/PHASE-28.5-TO-28.7-ENTRY-GATE-20260910-163907.txt
+?? _architecture-audit/phase-28.6-forensic-classification-20260910-164227/PHASE-28.6-FORENSIC-CLASSIFICATION-20260910-164227.txt
+?? _architecture-audit/phase-28.7-controlled-remediation-20260910-165156/PHASE-28.7-CONTROLLED-REMEDIATION-20260910-165156.txt
+?? _architecture-audit/phase-28.7-gate-revalidation-20260910-173256/PHASE-28.7-GATE-REVALIDATION-20260910-173256.txt
+?? _architecture-audit/phase-28.8-exact-recovery-20260910-175233/PHASE-28.8-EXACT-RECOVERY-20260910-175233.txt
+?? _architecture-audit/phase-29-identity-multitenancy-20260910-180324/PHASE-29-IDENTITY-MULTITENANCY-20260910-180324.txt
+?? _architecture-audit/phase-29-identity-multitenancy-20260910-180324/npm-test-output.txt
+?? _architecture-audit/phase-29-identity-multitenancy-20260910-180324/tenant-isolation-output.txt
+?? _architecture-audit/phase-29-identity-multitenancy-20260910-180324/tsc-output.txt
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185154/PHASE-30-TENANT-CONTEXT-INTEGRATION-20260910-185154.txt
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/apps/api/src/core-adapter.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/brain/ai-brain.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/kernel/ai-kernel.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/orchestrator/ai-orchestrator.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/runtime/ghalam-runtime.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/tenant/tenant-context.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185358/PHASE-30-TENANT-CONTEXT-INTEGRATION-20260910-185358.txt
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/apps/api/src/core-adapter.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/brain/ai-brain.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/kernel/ai-kernel.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/orchestrator/ai-orchestrator.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/runtime/ghalam-runtime.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/tenant/tenant-context.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/apps/api/src/core-adapter.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/brain/ai-brain.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/kernel/ai-kernel.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/orchestrator/ai-orchestrator.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/runtime/ghalam-runtime.ts
+?? _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/tenant/tenant-context.ts
+?? _architecture-audit/phase-30-test-type-narrowing-repair-20260910-202857/tenant-context-integration-test.ts
+?? _architecture-audit/phase-31-entry-forensic-20260911-164533/PHASE-31-ENTRY-FORENSIC-20260911-164533.txt
+?? _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/DELETED-FILES.txt
+?? _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/DIFF-NAME-ONLY.txt
+?? _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/DIFF-STAT.txt
+?? _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/PHASE-31.1-WORKTREE-FORENSIC-20260911-165735.txt
+?? _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/RENAME-COPY-DETECTION.txt
+?? _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/STATUS-RAW.txt
+?? _architecture-audit/phase-31.10-final-commit-gate-20260912-161040/PHASE-31.10-FINAL-COMMIT-GATE-20260912-161040.txt
+?? _architecture-audit/phase-31.11-controlled-commit-20260912-161249/PHASE-31.11-CONTROLLED-COMMIT-20260912-161249.txt
+?? _architecture-audit/phase-31.12-post-commit-verification-20260912-161801/PHASE-31.12-POST-COMMIT-VERIFICATION-20260912-161801.txt
+?? _architecture-audit/phase-31.12R2-post-commit-verification-20260912-163205/PHASE-31.12R2-POST-COMMIT-VERIFICATION-20260912-163205.txt
+?? _architecture-audit/phase-31.12R3-approval-forensic-20260912-163930/PHASE-31.12R3-APPROVAL-FORENSIC-20260912-163930.txt
+?? _architecture-audit/phase-31.12R4-post-commit-architecture-20260912-165456/PHASE-31.12R4-POST-COMMIT-ARCHITECTURE-20260912-165456.txt
+?? _architecture-audit/phase-31.12R5-graph-path-forensic-20260912-165810/PHASE-31.12R5-GRAPH-PATH-FORENSIC-20260912-165810.txt
+?? _architecture-audit/phase-31.12R6-graph-canonicalization-20260912-170108/PHASE-31.12R6-GRAPH-CANONICALIZATION-20260912-170108.txt
+?? _architecture-audit/phase-31.12R7-canonical-import-resolution-20260912-173457/PHASE-31.12R7-CANONICAL-IMPORT-RESOLUTION-20260912-173457.txt
+?? _architecture-audit/phase-31.12R8-post-commit-architecture-verification-20260912-173738/PHASE-31.12R8-POST-COMMIT-ARCHITECTURE-VERIFICATION-20260912-173738.txt
+?? _architecture-audit/phase-31.12R9-architecture-integrity-closure-20260912-173953/PHASE-31.12R9-ARCHITECTURE-INTEGRITY-CLOSURE-20260912-173953.txt
+?? _architecture-audit/phase-31.13-worktree-forensic-20260916-095806/PHASE-31.13-WORKTREE-FORENSIC-20260916-095806.txt
+?? _architecture-audit/phase-31.14R2-safe-staging-classification-20260916-104154/PHASE-31.14R2-SAFE-STAGING-CLASSIFICATION-20260916-104154.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/ACTIVE-SOURCE-INDEX.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/CANONICAL-REPLACEMENT-MATRIX.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/DIFF-NAME-STATUS.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/IMPORT-RESOLUTION.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/PHASE-31.2-CANONICAL-REPLACEMENT-FORENSIC-20260911-170629.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/STATUS-SNAPSHOT.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/ACTIVE-SOURCE-INDEX.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/CANONICAL-REPLACEMENT-MATRIX.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/DIFF-NAME-STATUS.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/IMPORT-RESOLUTION.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/PHASE-31.2-CANONICAL-REPLACEMENT-FORENSIC-20260911-170853.txt
+?? _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/STATUS-SNAPSHOT.txt
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/CANONICAL-SOURCE-SHA256.txt
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/PHASE-31.7R2-PRE-MUTATION-LOCK-20260912-124229.txt
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/admin/approval/approval-engine.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/admin/approval/approval-request.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/admin/approval/service/approval-service.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/brain/ai-brain.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/kernel/ai-kernel.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/knowledge/knowledge-engine.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/orchestrator/ai-orchestrator.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/product/models/product-model.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/product/repository/product-repository.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/product/service/product-service.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/runtime/ghalam-runtime.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/tenant/tenant-context.ts
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_approval_approval-service.ts.head.txt
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_knowledge-base_faq-kb.ts.head.txt
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_knowledge-base_pricing-kb.ts.head.txt
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_knowledge-base_product-kb.ts.head.txt
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_knowledge-base_sales-kb.ts.head.txt
+?? _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_product_product-database.ts.head.txt
+?? _architecture-audit/phase-31.8R5-final-deletion-proof-20260912-153813/PHASE-31.8R5-FINAL-DELETION-PROOF-20260912-153813.txt
+?? _architecture-audit/phase-31.9-master-commit-readiness-20260912-155432/PHASE-31.9-MASTER-COMMIT-READINESS-20260912-155432.txt
+?? _architecture-audit/phase-31.9-master-commit-readiness-20260912-160417/PHASE-31.9-MASTER-COMMIT-READINESS-20260912-160417.txt
+?? _architecture-audit/phase-31.9R2-exact-legacy-forensic-20260912-160732/PHASE-31.9R2-EXACT-LEGACY-FORENSIC-20260912-160732.txt
+?? _architecture-audit/phase-32.3-safe-mutation-design-20260918-185126/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-audit/phase-32.3-safe-mutation-design-20260918-185126/core/brain/ai-brain.ts
+?? _architecture-audit/phase-32.3-safe-mutation-design-20260918-185126/core/kernel/ai-kernel.ts
+?? _architecture-audit/phase-32.3-safe-mutation-design-20260918-185126/core/orchestrator/ai-orchestrator.ts
+?? _architecture-audit/phase-32.3-safe-mutation-design-20260918-185126/core/runtime/ghalam-runtime.ts
+?? _architecture-audit/phase-32.3-safe-mutation-design-20260918-185126/core/tenant/tenant-context.ts
+?? _architecture-audit/phase-32.4-C-controlled-tenant-contract-20260919-202909/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-audit/phase-32.4-C-controlled-tenant-contract-20260919-202909/core/orchestrator/ai-orchestrator.ts
+?? _architecture-audit/phase-32.4-C-controlled-tenant-contract-20260919-203005/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-audit/phase-32.4-C-controlled-tenant-contract-20260919-203005/core/orchestrator/ai-orchestrator.ts
+?? _architecture-audit/phase-32.5-r2-import-recovery-20260919-205810/core/brain/ai-brain.ts
+?? _architecture-audit/phase-32.5-r2-import-recovery-20260919-205810/core/kernel/ai-kernel.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-094451/app.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-094451/brain-test.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-094451/core/orchestrator/test-orchestrator.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-094451/final-system-test.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-094451/integration-test.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-094451/system-test.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-162153/app.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-162153/brain-test.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-162153/core/orchestrator/test-orchestrator.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-162153/final-system-test.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-162153/integration-test.ts
+?? _architecture-audit/phase-32.5-r4d-caller-migration-20261001-162153/system-test.ts
+?? _architecture-audit/phase-32.5-r4d-recovery-before-restore-20261001-160527/app.ts
+?? _architecture-audit/phase-32.5-r4d-recovery-before-restore-20261001-160527/brain-test.ts
+?? _architecture-audit/phase-32.5-r4d-recovery-before-restore-20261001-160527/core/orchestrator/test-orchestrator.ts
+?? _architecture-audit/phase-32.5-r4d-recovery-before-restore-20261001-160527/final-system-test.ts
+?? _architecture-audit/phase-32.5-r4d-recovery-before-restore-20261001-160527/integration-test.ts
+?? _architecture-audit/phase-32.5-r4d-recovery-before-restore-20261001-160527/system-test.ts
+?? _architecture-audit/phase-32.5-recovery-hardening-20260919-203820/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-audit/phase-32.5-recovery-hardening-20260919-203820/apps/api/src/core-adapter.ts
+?? _architecture-audit/phase-32.5-recovery-hardening-20260919-203820/core/brain/ai-brain.ts
+?? _architecture-audit/phase-32.5-recovery-hardening-20260919-203820/core/kernel/ai-kernel.ts
+?? _architecture-audit/phase-32.5-recovery-hardening-20260919-203820/core/orchestrator/ai-orchestrator.ts
+?? _architecture-audit/phase-32.5-tenant-isolation-hardening-20260919-203426/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-audit/phase-32.5-tenant-isolation-hardening-20260919-203426/apps/api/src/core-adapter.ts
+?? _architecture-audit/phase-32.5-tenant-isolation-hardening-20260919-203426/core/brain/ai-brain.ts
+?? _architecture-audit/phase-32.5-tenant-isolation-hardening-20260919-203426/core/kernel/ai-kernel.ts
+?? _architecture-audit/phase-32.5-tenant-isolation-hardening-20260919-203426/core/orchestrator/ai-orchestrator.ts
+?? _architecture-audit/phase-architecture-lock-20260828-173718/ARCHITECTURE-LOCK-REPORT.txt
+?? _architecture-audit/phase-final-capability-20260828-173459/PHASE-FINAL-CAPABILITY-REPORT.txt
+?? _architecture-audit/post-cleanup-20260905-192003/POST-CLEANUP-ARCHITECTURE-GATE-20260905-192003.txt
+?? _architecture-audit/product-migration-backup-20260819-154334/product-database.ts
+?? _architecture-audit/product-migration-backup-20260819-154334/product-model.ts
+?? _architecture-audit/product-migration-backup-20260819-154334/product-repository.ts
+?? _architecture-audit/product-migration-backup-20260819-154334/sales-executor.ts
+?? _architecture-audit/production-readiness-20260828-174234/ARCHITECTURE-MANIFEST.txt
+?? _architecture-audit/production-readiness-20260828-174234/PRODUCTION-READINESS-REPORT.txt
+?? _architecture-audit/sales-orchestrator-20260828-185610/SALES-ORCHESTRATOR-AUDIT-20260828-185610.txt
+?? _architecture-audit/sales-orchestrator-deep-20260828-190121/SALES-ORCHESTRATOR-DEEP-AUDIT-20260828-190121.txt
+?? _architecture-audit/tsconfig-pre-audit-fix-20260813-122705.json
+?? _architecture-audit/zero-capability-audit-20260905-190306/ZERO-CAPABILITY-AUDIT-20260905-190306.txt
+?? _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/.env.example
+?? _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/apps/api/src/app.ts
+?? _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/container/v2/application-container.ts
+?? _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/memory/semantic/semantic-search.ts
+?? _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/rag/product/product-retriever.ts
+?? _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/rag/retriever/context-retriever.ts
+?? _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/rag/service/rag-service.ts
+?? _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/security/security-service.ts
+?? _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/package.json
+?? _architecture-backup/api-kernel-integration-20260824-185056/app.ts
+?? _architecture-backup/api-kernel-integration-20260824-185056/server.ts
+?? _architecture-backup/legacy-closure-20260905-191638/core/approval/approval-service.ts
+?? _architecture-backup/legacy-closure-20260905-191638/core/customer/memory/storage/customer-memory.ts
+?? _architecture-backup/legacy-closure-20260905-191638/core/customer/profile/customer-profile.ts
+?? _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/faq-kb.ts
+?? _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/knowledge-engine.ts
+?? _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/pricing-kb.ts
+?? _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/product-kb.ts
+?? _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/sales-kb.ts
+?? _architecture-backup/legacy-closure-20260905-191638/core/sales-agent/customer-profile.ts
+?? _architecture-backup/phase-1.6.3-intent-routing-20260828-184205/apps/api/src/core-adapter.ts
+?? _architecture-backup/phase-1.6.3-intent-routing-20260828-184205/core/kernel/ai-kernel.ts
+?? _architecture-backup/phase-1.6.3-intent-routing-20260828-184205/core/orchestrator/ai-orchestrator.ts
+?? _architecture-backup/phase-1.6.4-build-repair-20260828-184413/core/sales-agent/test-sales-engine.ts
+?? _architecture-backup/phase-1.6.4-final-sales-test-20260828-185251/core/sales-agent/test-sales-engine.ts
+?? _architecture-backup/phase-28.2e.1-product-filter-20260905-195555/product-filter-engine.ts
+?? _architecture-backup/phase-28.2e.1-product-filter-20260905-195748/product-filter-engine.ts
+?? _architecture-backup/phase-28.2e.1-product-filter-20260905-200116/product-filter-engine.ts
+?? _architecture-backup/phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237/core/product/ranking/product-ranking-engine.ts
+?? _architecture-backup/phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237/core/product/recommendation/product-recommendation-engine.ts
+?? _architecture-backup/phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237/core/product/service/product-service.ts
+?? _architecture-backup/phase-28.2e.3-product-sales-runtime-20260905-204337/ai-orchestrator.ts
+?? _architecture-backup/phase-28.2e.3-product-sales-runtime-20260905-204337/application-container.ts
+?? _architecture-backup/phase-28.2e.3-product-sales-runtime-20260905-204337/final-system-test.ts
+?? _architecture-backup/phase-28.2e.3-product-sales-runtime-20260905-204337/sales-executor.ts
+?? _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/ai-orchestrator.ts
+?? _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/final-system-test.ts
+?? _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/product-repository.ts
+?? _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/product-search-engine.ts
+?? _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/product-service.ts
+?? _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/sales-executor.ts
+?? _architecture-backup/phase-28.2e.3-r4-20260906-073104/final-system-test.ts.before-r4
+?? _architecture-backup/phase-28.2e.3-repair-20260905-205030/agents__sales-agent__execution__sales-executor.ts
+?? _architecture-backup/phase-28.2e.3-repair-20260905-205030/core__orchestrator__ai-orchestrator.ts
+?? _architecture-backup/phase-28.2e.3-repair-20260905-205030/final-system-test.ts
+?? _architecture-backup/phase-28.2e.3-search-encoding-20260906-073227/final-system-test.ts.before-search-encoding-repair
+?? _architecture-backup/phase-28.2e.3-test-fixture-20260906-073840/final-system-test.ts.before-fix
+?? _architecture-backup/phase-28.2e.4-runtime-forensic-20260906-074831/final-system-test.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/app.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/apps/api/src/core-adapter.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/brain-test.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/core/brain/ai-brain.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/core/kernel/ai-kernel.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/core/orchestrator/ai-orchestrator.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/core/orchestrator/test-orchestrator.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/core/runtime/ghalam-runtime.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/core/tenant/tenant-context-integration-test.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/final-system-test.ts
+?? _architecture-backup/phase-32.6-r7-atomic-20261004-164237/system-test.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/app.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/apps/api/src/core-adapter.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/brain-test.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/core/brain/ai-brain.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/core/kernel/ai-kernel.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/core/orchestrator/ai-orchestrator.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/core/orchestrator/test-orchestrator.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/core/runtime/ghalam-runtime.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/core/tenant/tenant-context-integration-test.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/final-system-test.ts
+?? _architecture-backup/phase-32.6-r7-clean-20261003-164049/system-test.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/app.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/apps/api/src/core-adapter.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/brain-test.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/core/brain/ai-brain.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/core/kernel/ai-kernel.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/core/orchestrator/ai-orchestrator.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/core/orchestrator/test-orchestrator.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/core/runtime/ghalam-runtime.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/core/tenant/tenant-context-integration-test.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/final-system-test.ts
+?? _architecture-backup/phase-32.6-r7-single-source-20261002-194139/system-test.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/app.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/apps/api/src/app.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/apps/api/src/core-adapter.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/core/admin/approval/service/approval-service.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/core/brain/memory/memory-store.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/core/customer-intelligence/memory/customer-memory.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/core/knowledge/knowledge-engine.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/core/product/models/product-model.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/core/product/repository/product-repository.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/core/product/search/product-search-engine.ts
+?? _architecture-backup/phase-architecture-lock-20260828-173718/final-system-test.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/agents/sales-agent/execution/sales-executor.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/brain/ai-brain.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/container/service-container.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/container/v2/application-container.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/customer-intelligence/service/customer-service.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/customer-intelligence/test-customer-intelligence.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/knowledge-base/knowledge-engine.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/knowledge-base/product-kb.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/product/brain/product-brain.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/product/inventory/models/stock-status.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/product/ranking/product-ranking-engine.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/product/recommendation/product-recommendation-engine.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/product/search/product-search-engine.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/product/service/product-service.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/rag/context/sales-context.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/rag/loader/knowledge-loader.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/rag/service/rag-service.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/core/sales/offer/offer-engine.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/final-system-test.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/integration-test.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/product-test.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/rag-service-test.ts
+?? _architecture-backup/phase-final-capability-20260828-173459/system-test.ts
+?? _architecture-backup/pre-product-test-repair-20260820-194122/product-test.ts
+?? _architecture-backup/pre-product-test-repair-20260820-194122/tsconfig.json
+?? _architecture-backup/pre-product-test-repair-20260820-194803/product-test.ts
+?? _architecture-backup/pre-product-test-repair-20260820-194803/tsconfig.json
+?? _architecture-backup/product-canonicalization-20260819-162633/agents/sales-agent/src/agent.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/agents/sales-agent/src/prompts.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/agents/sales-agent/src/rules.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/app.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/core/knowledge-base/knowledge-engine.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/core/knowledge-base/product-kb.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/core/orchestrator/test-orchestrator.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/core/product/models/product-model.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/core/product/product-database.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/core/product/repository/product-repository.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/core/product/search/product-search-engine.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/core/product/service/product-service.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/core/rag/generator/response-generator.ts
+?? _architecture-backup/product-canonicalization-20260819-162633/product-test.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/agents/sales-agent/src/agent.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/agents/sales-agent/src/prompts.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/agents/sales-agent/src/rules.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/app.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/core/knowledge-base/knowledge-engine.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/core/knowledge-base/product-kb.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/core/orchestrator/test-orchestrator.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/core/product/models/product-model.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/core/product/product-database.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/core/product/repository/product-repository.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/core/product/search/product-search-engine.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/core/product/service/product-service.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/core/rag/generator/response-generator.ts
+?? _architecture-backup/product-canonicalization-20260819-163343/product-test.ts
+?? _architecture-backup/product-database-finalization-20260824-150538/product-database.ts
+?? _architecture-backup/product-database-finalization-20260824-150538/tsconfig.json
+?? _architecture-backup/repair-20260824-145651/product-test.ts
+?? _architecture-backup/repair-20260824-145651/tsconfig.json
+?? _finalization-backup/20260809-123401/.gitignore
+?? _finalization-backup/20260809-123401/SNAPSHOT.txt
+?? _finalization-backup/20260809-123401/core-files.csv
+?? _finalization-backup/20260809-123401/package.json
+?? _finalization-backup/20260809-123401/staged.diff
+?? _finalization-backup/20260809-123401/tsconfig.json
+?? _finalization-backup/20260809-123401/working-tree.diff
+?? _finalization-backup/20260812-181528/branch.txt
+?? _finalization-backup/20260812-181528/core/customer-intelligence/customer-memory.ts
+?? _finalization-backup/20260812-181528/core/customer-intelligence/customer-scoring.ts
+?? _finalization-backup/20260812-181528/core/product/product-service.ts
+?? _finalization-backup/20260812-181528/core/sales-agent/offer-engine.ts
+?? _finalization-backup/20260812-181528/git-status-before.txt
+?? _finalization-backup/FINAL-20260825-165146/apps/api/src/app.ts
+?? _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts
+?? _finalization-backup/FINAL-20260825-165146/apps/api/src/server.ts
+?? _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts
+?? _finalization-backup/FINAL-20260825-165146/core/brain/memory/memory-store.ts
+?? _finalization-backup/FINAL-20260825-165146/core/customer-intelligence/memory/customer-memory.ts
+?? _finalization-backup/FINAL-20260825-165146/core/customer-intelligence/models/customer-profile.ts
+?? _finalization-backup/FINAL-20260825-165146/core/customer/profile/customer-profile-service.ts
+?? _finalization-backup/FINAL-20260825-165146/core/customer/profile/customer-profile.ts
+?? _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts
+?? _finalization-backup/FINAL-20260825-165146/core/knowledge/knowledge-engine.ts
+?? _finalization-backup/FINAL-20260825-165146/core/product/repository/product-repository.ts
+?? _finalization-backup/FINAL-20260825-165146/core/product/search/product-search-engine.ts
+?? _finalization-backup/FINAL-20260825-165146/core/product/service/product-service.ts
+?? _finalization-backup/FINAL-20260825-165146/package.json
+?? _finalization-backup/FINAL-20260825-165146/tsconfig.json
+?? _finalization-backup/FINALIZATION-20260825-165146.txt
+?? _finalization-backup/phase-27.13-dev-boot-migration-20260901-104019/package.json.before-phase-27.13.json
+?? _finalization-backup/phase-27.13-r1-20260901-104340/package.json.before-phase-27.13-r1.json
+?? _finalization-backup/runtime-repair/package-20260825-172921.json
+?? apps/api/src/core-adapter.ts
+?? core/identity/identity-model.ts
+?? core/identity/identity-service.ts
+?? core/orchestrator/ai-orchestrator.ts.phase32.6-r14-backup
+?? core/tenant/tenant-context-integration-test.ts
+?? core/tenant/tenant-context.ts
+?? core/tenant/tenant-isolation-test.ts
+?? core/tenant/tenant-model.ts
+?? core/tenant/tenant-service.ts
+?? final-system-test.ts

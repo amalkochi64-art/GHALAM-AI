@@ -1,0 +1,1031 @@
+﻿======================================================================
+GHALAM-AI
+PHASE 28.2E.3
+FINAL SALES CONTRACT EXTRACTION
+======================================================================
+TIMESTAMP: 20260905-203501
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+HEAD: a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+
+======================================================================
+FILE: core\sales\pipeline\sales-lead.ts
+======================================================================
+SIZE: 115
+SHA256: 365C43B8718E66AF5D37ACF0CFEAFBB85C48ED42DF6D256137B0B51AF29A1A23
+
+export interface SalesLead {
+
+id:string;
+
+customerId:string;
+
+stage:string;
+
+value:number;
+
+createdAt:Date;
+
+}
+
+
+======================================================================
+FILE: core\sales\pipeline\sales-pipeline.ts
+======================================================================
+SIZE: 344
+SHA256: E1D639A7C48D4EF82A2901836619F8CD5A230F55FEED23E3B89C88EFB6B6C76D
+
+import {SalesLead} from "./sales-lead";
+
+
+export class SalesPipeline{
+
+
+private leads:SalesLead[]=[];
+
+
+create(
+lead:SalesLead
+){
+
+this.leads.push(lead);
+
+return lead;
+
+}
+
+
+move(
+id:string,
+stage:string
+){
+
+const lead=this.leads.find(
+x=>x.id===id
+);
+
+
+if(lead){
+
+lead.stage=stage;
+
+}
+
+
+return lead;
+
+}
+
+
+list(){
+
+return this.leads;
+
+}
+
+
+}
+
+
+======================================================================
+FILE: core\sales\engine\sales-engine.ts
+======================================================================
+SIZE: 94
+SHA256: F3E712804BBCB20182232C19AF2381FF07DE5EA86EE40B71E1A94881C1E45B84
+
+export class SalesEngine{
+
+
+process(intent:string){
+
+
+return {
+
+action:intent
+
+};
+
+
+}
+
+
+}
+
+
+======================================================================
+FILE: agents\sales-agent\execution\sales-executor.ts
+======================================================================
+SIZE: 978
+SHA256: 390FE33140D3A3BC7B08163222660DCCD5E8071370038AD5911D5E6AF04CDE6D
+
+import { ProductService } from "../../../core/product/service/product-service";
+
+export class SalesExecutor {
+  private productService = new ProductService();
+
+  async execute(input: any) {
+    const products = this.productService.searchProducts(
+      String(input?.message ?? "")
+    );
+
+    return {
+      agent: "sales-agent",
+      status: "EXECUTED",
+      action: "START_SALES_FLOW",
+      customer: input,
+      products,
+
+      message:
+        products.length > 0
+          ? `
+سلام 🌿
+
+محصول مورد نظر شما پیدا شد:
+
+${products[0].name}
+
+💰 قیمت:
+${products[0].price.toLocaleString()} تومان
+
+ویژگی‌ها:
+
+${products[0].features
+  .map((feature: string) => "✅ " + feature)
+  .join("\n")}
+
+موجودی:
+${products[0].stock} عدد
+
+آیا عکس محصول یا اطلاعات بیشتری ارسال کنم؟
+`
+          : "محصول مورد نظر موجود نیست.",
+
+      timestamp: new Date()
+    };
+  }
+}
+
+
+
+======================================================================
+FILE: agents\sales-agent\src\agent.ts
+======================================================================
+SIZE: 821
+SHA256: 7DD824A58F763E04CA9B901F81450119DDEF731F97575C36E4DFC32D16E6535B
+
+import { salesPrompt } from "./prompts";
+import { salesRules } from "./rules";
+
+
+interface SalesInput {
+
+    customerMessage: string;
+
+}
+
+
+function runSalesAgent(input: SalesInput) {
+
+
+    return {
+
+        agent: "GHALAM Sales Agent",
+
+        customerMessage:
+            input.customerMessage,
+
+
+        instructions:
+            salesPrompt,
+
+
+        rules:
+            salesRules,
+
+
+        response:
+            "ط³ظ„ط§ظ…طŒ ظ…ظ† ط¯ط³طھغŒط§ط± ظپط±ظˆط´ ظ‡ظˆط´ظ…ظ†ط¯ ظ‚ظ„ظ… ظ‡ط³طھظ…. ط¨ط±ط§غŒ ط§ظ†طھط®ط§ط¨ ط¨ظ‡طھط±غŒظ† طµظ†ط¯ظ„غŒ ظˆ طھط¬ظ‡غŒط²ط§طھ ط§ط¯ط§ط±غŒ ط¯ط± ط®ط¯ظ…طھ ط´ظ…ط§ ظ‡ط³طھظ…."
+
+    };
+
+}
+
+
+
+console.log(
+
+    runSalesAgent({
+
+        customerMessage:
+
+        "ط¨ط±ط§غŒ ط¯ظپطھط± ظ…ط¯غŒط±غŒطھ غŒع© طµظ†ط¯ظ„غŒ ط­ط±ظپظ‡â€Œط§غŒ ظ…غŒâ€Œط®ظˆط§ظ‡ظ…"
+
+    })
+
+);
+
+======================================================================
+FILE: agents\sales-agent\prompts.ts
+======================================================================
+MISSING
+
+======================================================================
+FILE: agents\sales-agent\rules.ts
+======================================================================
+MISSING
+
+======================================================================
+FILE: core\sales\offer\offer-engine.ts
+======================================================================
+SIZE: 234
+SHA256: A49685B6EE804C7C04E0A152E5B1E0973C09C4E8A20A62C164392CDBD049D58E
+
+export interface Offer{
+
+
+id:string;
+
+customerId:string;
+
+products:string[];
+
+amount:number;
+
+status:string;
+
+
+}
+
+
+export class OfferEngine{
+
+
+create(
+offer:Offer
+){
+
+
+return {
+
+...offer,
+
+status:"PENDING_APPROVAL"
+
+
+};
+
+
+}
+
+
+}
+
+
+
+======================================================================
+FILE: core\sales\offer\offer-workflow.ts
+======================================================================
+SIZE: 479
+SHA256: 0296790EE829976485C9B912B8B76036041A02736D99F624EAA1C5C360CE5FF8
+
+import {ApprovalService} from "../../admin/approval/service/approval-service";
+import {EventBus} from "../../events/event-bus";
+
+
+export class OfferWorkflow{
+
+
+constructor(
+private approval:ApprovalService,
+private events:EventBus
+){}
+
+
+createOffer(data:any){
+
+const approval =
+this.approval.requestApproval(
+"CREATE_OFFER"
+);
+
+
+this.events.emit(
+"OFFER_WAITING_APPROVAL",
+{
+offer:data,
+approval
+}
+);
+
+
+return {
+
+status:"WAITING_APPROVAL",
+
+offer:data,
+
+approval
+
+};
+
+
+}
+
+
+}
+
+
+======================================================================
+FILE: core\admin\approval\approval-request.ts
+======================================================================
+SIZE: 105
+SHA256: 1DBB2505B0194D32B271A4FAD8E742559B55FFADE9968CDA55B69AED3D33FA03
+
+export interface ApprovalRequest{
+
+id:string;
+
+action:string;
+
+approved:boolean;
+
+createdAt:Date;
+
+}
+
+
+======================================================================
+FILE: core\admin\approval\approval-engine.ts
+======================================================================
+SIZE: 462
+SHA256: 4453C2A09EC5480F043B4A8B7EF4A93BE36AE9E08998E0DB7E1170AF705A916F
+
+import {ApprovalRequest} from "./approval-request";
+
+
+export class ApprovalEngine{
+
+
+private requests:ApprovalRequest[]=[];
+
+
+
+request(
+action:string
+){
+
+const item={
+
+id:Date.now().toString(),
+
+action,
+
+approved:false,
+
+createdAt:new Date()
+
+};
+
+
+this.requests.push(item);
+
+
+return item;
+
+}
+
+
+
+approve(id:string){
+
+const item=this.requests.find(
+x=>x.id===id
+);
+
+
+if(item){
+
+item.approved=true;
+
+}
+
+
+return item;
+
+}
+
+
+
+list(){
+
+return this.requests;
+
+}
+
+
+}
+
+
+======================================================================
+FILE: core\admin\approval\service\approval-service.ts
+======================================================================
+SIZE: 315
+SHA256: 331939C6F3275B6409607539926C36FD6EF8704F8D01C8C1878471E165330FFD
+
+import {ApprovalEngine} from "../approval-engine";
+
+export class ApprovalService{
+
+constructor(
+private engine=new ApprovalEngine()
+){}
+
+
+requestApproval(
+action:string
+){
+return this.engine.request(action);
+}
+
+
+approve(
+id:string
+){
+return this.engine.approve(id);
+}
+
+
+list(){
+return this.engine.list();
+}
+
+
+}
+
+
+======================================================================
+FILE: core\sales-agent\test-sales-engine.ts
+======================================================================
+SIZE: 431
+SHA256: B7857C090CAA8BA3A10EF4F09C2008D78AAB48BA595A6827263D804A1DB6683F
+
+import { SalesEngine } from "../sales/engine/sales-engine";
+
+const salesEngine = new SalesEngine();
+
+console.log("SALES ENGINE TEST START");
+
+const result = salesEngine.process("START_SALES");
+
+console.log("SALES RESULT:");
+console.log(JSON.stringify(result, null, 2));
+
+if (result.action !== "START_SALES") {
+    throw new Error(
+        "SALES ENGINE ACTION CONTRACT FAILED"
+    );
+}
+
+console.log("SALES ENGINE TEST: PASS");
+
+
+======================================================================
+FILE: system-test.ts
+======================================================================
+SIZE: 832
+SHA256: BDABC8AD29D88601B69EC4316E7BE5D4A9B0E4D67C7CB7C34AC3E1BB6DDCD1B4
+
+import {AIBrain} from "./core/brain/ai-brain";
+import {SalesPipeline} from "./core/sales/pipeline/sales-pipeline";
+import {KnowledgeEngine} from "./core/knowledge/knowledge-engine";
+import {ApprovalEngine} from "./core/admin/approval/approval-engine";
+
+
+const brain=new AIBrain();
+
+const sales=new SalesPipeline();
+
+const knowledge=new KnowledgeEngine();
+
+const approval=new ApprovalEngine();
+
+
+console.log(
+brain.process(
+"GHALAM-001",
+"user-001",
+"قیمت میز مدیریت"
+)
+);
+
+
+console.log(
+sales.create({
+
+id:"lead-001",
+
+customerId:"user-001",
+
+stage:"new",
+
+value:50000000,
+
+createdAt:new Date()
+
+})
+);
+
+
+console.log(
+knowledge.add({
+
+id:"p1",
+
+category:"desk",
+
+title:"میز مدیریت",
+
+content:"میز مدیریت کلاسیک MDF"
+
+})
+);
+
+
+console.log(
+approval.request(
+"send quotation"
+)
+);
+
+
+
+======================================================================
+FILE: integration-test.ts
+======================================================================
+SIZE: 412
+SHA256: 3C646286F098FE066E2467E61E721E4F0C211574A3956D2535A31BC7480191D5
+
+import {AIOrchestrator} from "./core/orchestrator/ai-orchestrator";
+
+
+const ai = new AIOrchestrator();
+
+
+const result = ai.process({
+
+    intent:"sales",
+
+    data:{
+        id:"offer-001",
+        customerId:"customer-001",
+        products:[
+            "میز مدیریت"
+        ],
+        amount:50000000
+    }
+
+});
+
+
+console.log(
+    JSON.stringify(
+        result,
+        null,
+        2
+    )
+);
+
+
+======================================================================
+FILE: core\orchestrator\ai-orchestrator.ts
+======================================================================
+SIZE: 919
+SHA256: E44E27FBD249FCB0805EA6FF861BFC25F81A3A73952C63FC4EEE04DF604A9694
+
+import { ApplicationContainer } from "../container/v2/application-container";
+
+export class AIOrchestrator {
+
+    private readonly container: ApplicationContainer;
+
+    constructor() {
+
+        this.container =
+            new ApplicationContainer();
+
+    }
+
+    execute(
+        intent: string,
+        data: any
+    ) {
+
+        const decision =
+            this.container.sales.process(
+                intent
+            );
+
+        this.container.events.emit(
+            "AI_DECISION",
+            decision
+        );
+
+        if (
+            decision.action === "CREATE_OFFER"
+        ) {
+
+            return this.container.offerWorkflow.createOffer(
+                data
+            );
+
+        }
+
+        return decision;
+
+    }
+
+    process(input: any) {
+
+        return this.execute(
+
+            input.intent ??
+            "unknown",
+
+            input.data ??
+            input
+
+        );
+
+    }
+
+}
+
+
+======================================================================
+FILE: core\container\v2\application-container.ts
+======================================================================
+SIZE: 1019
+SHA256: FB304F8CCD977E21E59F08395410DACBADBE79AAF541255AF59C9F1175F140E4
+
+import {SalesEngine} from "../../sales/engine/sales-engine";
+import {OfferWorkflow} from "../../sales/offer/offer-workflow";
+import {ApprovalService} from "../../admin/approval/service/approval-service";
+import {EventBus} from "../../events/event-bus";
+import {CustomerProfileService} from "../../customer/profile/customer-profile-service";
+import {AnalyticsEngine} from "../../analytics/analytics-engine";
+import {SecurityService} from "../../security/security-service";
+
+
+export class ApplicationContainer{
+
+sales:SalesEngine;
+approval:ApprovalService;
+offerWorkflow:OfferWorkflow;
+events:EventBus;
+customer:CustomerProfileService;
+analytics:AnalyticsEngine;
+security:SecurityService;
+
+
+constructor(){
+
+this.events = new EventBus();
+
+this.approval = new ApprovalService();
+
+this.offerWorkflow = new OfferWorkflow(
+this.approval,
+this.events
+);
+
+this.sales = new SalesEngine();
+
+this.customer = new CustomerProfileService();
+
+this.analytics = new AnalyticsEngine();
+
+this.security = new SecurityService();
+
+}
+
+}
+
+
+
+======================================================================
+FILE: apps\api\src\core-adapter.ts
+======================================================================
+SIZE: 519
+SHA256: 94EFA3CE4606D095A0C2DF027812E31F70DC2692220B911C38D08FF829189422
+
+import { AIKernel, AIKernelInput } from "../../../core/kernel/ai-kernel";
+
+export interface AIRequest {
+    tenantId?: string;
+    userId?: string;
+    message?: string;
+    intent?: string;
+    data?: unknown;
+}
+
+export class CoreAdapter {
+
+    private readonly kernel: AIKernel;
+
+    constructor() {
+        this.kernel = new AIKernel();
+    }
+
+    process(input: AIRequest) {
+
+        return this.kernel.run(
+            input as AIKernelInput
+        );
+
+    }
+
+}
+
+export const coreAdapter = new CoreAdapter();
+
+
+======================================================================
+EXACT SALES SYMBOL MAP
+======================================================================
+
+PATTERN: process(
+MATCHES: 16
+apps\api\src\app.ts:24: const result = coreAdapter.process(input);
+apps\api\src\core-adapter.ts:19: process(input: AIRequest) {
+core\brain\ai-brain.ts:16: process(
+core\kernel\ai-kernel.ts:49: ? this.brain.process(
+core\orchestrator\ai-orchestrator.ts:20: this.container.sales.process(
+core\orchestrator\ai-orchestrator.ts:43: process(input: any) {
+core\orchestrator\test-orchestrator.ts:5: const result = ai.process({
+core\runtime\ghalam-runtime.ts:69: return this.brain.process(
+core\sales\engine\sales-engine.ts:4: process(intent:string){
+core\sales-agent\test-sales-engine.ts:7: const result = salesEngine.process("START_SALES");
+brain-test.ts:11: brain.process(
+brain-test.ts:27: brain.process(
+final-system-test.ts:40: const brainResult = brain.process(
+final-system-test.ts:118: const orchestration = orchestrator.process({
+integration-test.ts:7: const result = ai.process({
+system-test.ts:17: brain.process(
+
+PATTERN: execute(
+MATCHES: 4
+agents\sales-agent\execution\sales-executor.ts:6: async execute(input: any) {
+core\kernel\ai-kernel.ts:73: this.orchestrator.execute(
+core\orchestrator\ai-orchestrator.ts:14: execute(
+core\orchestrator\ai-orchestrator.ts:45: return this.execute(
+
+PATTERN: create(
+MATCHES: 9
+core\customer\profile\customer-profile-service.ts:16: return this.repo.create({
+core\customer-intelligence\service\customer-service.ts:18: create(profile:CustomerProfile){
+core\database\repository\customer-repository.ts:26: create(customer:Customer){
+core\platform\agents\agent-factory.ts:55: create(
+core\product\service\product-service.ts:28: create(product: Product){
+core\sales\offer\offer-engine.ts:21: create(
+core\sales\pipeline\sales-pipeline.ts:10: create(
+product-test.ts:5: service.create({
+system-test.ts:26: sales.create({
+
+PATTERN: move(
+MATCHES: 3
+core\product\repository\product-repository.ts:84: remove(id: string): boolean {
+core\product\service\product-service.ts:85: return this.repository.remove(id);
+core\sales\pipeline\sales-pipeline.ts:21: move(
+
+PATTERN: list(
+MATCHES: 17
+core\admin\approval\service\approval-service.ts:24: list(){
+core\admin\approval\service\approval-service.ts:25: return this.engine.list();
+core\admin\approval\approval-engine.ts:57: list(){
+core\autobuilder\registry\template-registry.ts:113: list(){
+core\brain\memory\memory-store.ts:50: list(){
+core\database\repository\customer-repository.ts:46: list(){
+core\events\event-bus.ts:28: list(){
+core\industry\industry-registry.ts:85: list(){
+core\knowledge\knowledge-engine.ts:33: list(){
+core\platform\agents\agent-factory.ts:67: list(){
+core\platform\plugins\plugin-registry.ts:68: list(){
+core\platform\tenant\tenant-registry.ts:37: list(){
+core\platform\workflow\workflow-engine.ts:53: list(){
+core\platform\platform-core.ts:68: this.plugins.list(),
+core\platform\platform-core.ts:72: this.agents.list(),
+core\platform\platform-core.ts:76: this.workflow.list()
+core\sales\pipeline\sales-pipeline.ts:43: list(){
+
+PATTERN: createOffer(
+MATCHES: 2
+core\orchestrator\ai-orchestrator.ts:33: return this.container.offerWorkflow.createOffer(
+core\sales\offer\offer-workflow.ts:14: createOffer(data:any){
+
+PATTERN: requestApproval(
+MATCHES: 2
+core\admin\approval\service\approval-service.ts:10: requestApproval(
+core\sales\offer\offer-workflow.ts:17: this.approval.requestApproval(
+
+PATTERN: approve(
+MATCHES: 3
+core\admin\approval\service\approval-service.ts:17: approve(
+core\admin\approval\service\approval-service.ts:20: return this.engine.approve(id);
+core\admin\approval\approval-engine.ts:37: approve(id:string){
+
+PATTERN: SalesLead
+MATCHES: 4
+core\sales\pipeline\sales-lead.ts:1: export interface SalesLead {
+core\sales\pipeline\sales-pipeline.ts:1: import {SalesLead} from "./sales-lead";
+core\sales\pipeline\sales-pipeline.ts:7: private leads:SalesLead[]=[];
+core\sales\pipeline\sales-pipeline.ts:11: lead:SalesLead
+
+PATTERN: SalesExecutor
+MATCHES: 1
+agents\sales-agent\execution\sales-executor.ts:3: export class SalesExecutor {
+
+PATTERN: SalesEngine
+MATCHES: 9
+core\container\v2\application-container.ts:1: import {SalesEngine} from "../../sales/engine/sales-engine";
+core\container\v2\application-container.ts:12: sales:SalesEngine;
+core\container\v2\application-container.ts:32: this.sales = new SalesEngine();
+core\container\service-container.ts:1: import { SalesEngine } from "../sales/engine/sales-engine";
+core\container\service-container.ts:11: sales=new SalesEngine();
+core\sales\engine\sales-engine.ts:1: export class SalesEngine{
+core\sales-agent\test-sales-engine.ts:1: import { SalesEngine } from "../sales/engine/sales-engine";
+core\sales-agent\test-sales-engine.ts:3: const salesEngine = new SalesEngine();
+core\sales-agent\test-sales-engine.ts:7: const result = salesEngine.process("START_SALES");
+
+PATTERN: SalesPipeline
+MATCHES: 3
+core\sales\pipeline\sales-pipeline.ts:4: export class SalesPipeline{
+system-test.ts:2: import {SalesPipeline} from "./core/sales/pipeline/sales-pipeline";
+system-test.ts:9: const sales=new SalesPipeline();
+
+PATTERN: OfferEngine
+MATCHES: 3
+core\container\service-container.ts:2: import { OfferEngine } from "../sales/offer/offer-engine";
+core\container\service-container.ts:13: offer=new OfferEngine();
+core\sales\offer\offer-engine.ts:18: export class OfferEngine{
+
+PATTERN: OfferWorkflow
+MATCHES: 5
+core\container\v2\application-container.ts:2: import {OfferWorkflow} from "../../sales/offer/offer-workflow";
+core\container\v2\application-container.ts:14: offerWorkflow:OfferWorkflow;
+core\container\v2\application-container.ts:27: this.offerWorkflow = new OfferWorkflow(
+core\orchestrator\ai-orchestrator.ts:33: return this.container.offerWorkflow.createOffer(
+core\sales\offer\offer-workflow.ts:5: export class OfferWorkflow{
+
+PATTERN: ApprovalService
+MATCHES: 6
+core\admin\approval\service\approval-service.ts:3: export class ApprovalService{
+core\container\v2\application-container.ts:3: import {ApprovalService} from "../../admin/approval/service/approval-service";
+core\container\v2\application-container.ts:13: approval:ApprovalService;
+core\container\v2\application-container.ts:25: this.approval = new ApprovalService();
+core\sales\offer\offer-workflow.ts:1: import {ApprovalService} from "../../admin/approval/service/approval-service";
+core\sales\offer\offer-workflow.ts:9: private approval:ApprovalService,
+
+======================================================================
+TYPECHECK
+======================================================================
+EXIT CODE: 0
+TYPECHECK: PASS
+
+======================================================================
+WORKTREE
+======================================================================
+STATUS COUNT: 116
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/approval/approval-service.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/customer/memory/storage/customer-memory.ts
+ D core/customer/profile/customer-profile.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ D core/knowledge-base/faq-kb.ts
+ D core/knowledge-base/knowledge-engine.ts
+ D core/knowledge-base/pricing-kb.ts
+ D core/knowledge-base/product-kb.ts
+ D core/knowledge-base/sales-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/customer-profile.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+======================================================================
+28.2E.3 IMPLEMENTATION GATE
+======================================================================
+ProductService: EXISTING
+Product Pipeline: VERIFIED IN 28.2E.2
+SalesEngine: REQUIRES RUNTIME INTEGRATION ANALYSIS
+SalesPipeline: REQUIRES RUNTIME INTEGRATION ANALYSIS
+SalesExecutor: CURRENTLY ORPHANED
+OfferWorkflow: EXISTING APPROVAL WORKFLOW
+ApprovalService: EXISTING CANONICAL APPROVAL BOUNDARY
+
+SOURCE MODIFICATION: NONE
+ROLLBACK: NONE
+RESET: NONE
+CHECKOUT: NONE
+
+FINAL STATUS: CONTRACT EXTRACTION COMPLETE

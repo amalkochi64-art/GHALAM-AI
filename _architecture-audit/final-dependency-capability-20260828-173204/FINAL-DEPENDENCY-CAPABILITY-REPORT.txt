@@ -1,0 +1,492 @@
+﻿============================================================
+ GHALAM-AI - FINAL DEPENDENCY + CAPABILITY AUDIT
+============================================================
+ROOT: C:\ayob\Projects\GHALAM-AI
+TIMESTAMP: 2026-08-28 17:32:04
+
+------------------------------------------------------------
+GIT STATE
+------------------------------------------------------------
+BRANCH: rag-engine-v1
+WORKTREE ENTRIES: 88
+
+------------------------------------------------------------
+SOURCE INVENTORY
+------------------------------------------------------------
+ACTIVE TS/TSX FILES: 114
+
+------------------------------------------------------------
+DELETED FILE DEPENDENCY ANALYSIS
+------------------------------------------------------------
+DELETED FILES: 75
+
+
+FILE: core/ai-agent/conversation-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/ai-agent/industry-selector.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/approval/approval-engine.ts
+DIRECT/PATH IMPORT MATCHES: 4
+  DIRECT: core\admin\approval\service\approval-service.ts
+  DIRECT: core\container\service-container.ts
+  DIRECT: final-system-test.ts
+  DIRECT: system-test.ts
+NAME MATCHES: 4
+  NAME: core\admin\approval\service\approval-service.ts
+  NAME: core\container\service-container.ts
+  NAME: final-system-test.ts
+  NAME: system-test.ts
+
+FILE: core/audit/audit-log.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/authentication/owner-auth.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/authentication/security-levels.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/backup/backup-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/backup/backup-policy.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/customer-intelligence/behavior-analysis.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/customer-intelligence/customer-memory.ts
+DIRECT/PATH IMPORT MATCHES: 2
+  DIRECT: core\customer-intelligence\service\customer-service.ts
+  DIRECT: core\customer-intelligence\test-customer-intelligence.ts
+NAME MATCHES: 2
+  NAME: core\customer-intelligence\service\customer-service.ts
+  NAME: core\customer-intelligence\test-customer-intelligence.ts
+
+FILE: core/customer-intelligence/customer-scoring.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/customer-intelligence/preference-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/database/customers.ts
+DIRECT/PATH IMPORT MATCHES: 7
+  DIRECT: core\ai-agent\customer-brain.ts
+  DIRECT: core\customer\scoring\customer-score-engine.ts
+  DIRECT: core\customer-intelligence\memory\customer-memory.ts
+  DIRECT: core\customer-intelligence\scoring\customer-scoring.ts
+  DIRECT: core\customer-intelligence\service\customer-service.ts
+  DIRECT: core\customer-intelligence\test-customer-intelligence.ts
+  DIRECT: core\database\repository\customer-repository.ts
+NAME MATCHES: 7
+  NAME: core\ai-agent\customer-brain.ts
+  NAME: core\customer\scoring\customer-score-engine.ts
+  NAME: core\customer-intelligence\memory\customer-memory.ts
+  NAME: core\customer-intelligence\scoring\customer-scoring.ts
+  NAME: core\customer-intelligence\service\customer-service.ts
+  NAME: core\customer-intelligence\test-customer-intelligence.ts
+  NAME: core\database\repository\customer-repository.ts
+
+FILE: core/database/logs.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/database/orders.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/database/prices.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/database/products.ts
+DIRECT/PATH IMPORT MATCHES: 18
+  DIRECT: agents\sales-agent\execution\sales-executor.ts
+  DIRECT: core\knowledge-base\knowledge-engine.ts
+  DIRECT: core\knowledge-base\product-kb.ts
+  DIRECT: core\product\brain\product-brain.ts
+  DIRECT: core\product\inventory\models\stock-status.ts
+  DIRECT: core\product\ranking\product-ranking-engine.ts
+  DIRECT: core\product\recommendation\product-recommendation-engine.ts
+  DIRECT: core\product\repository\product-repository.ts
+  DIRECT: core\product\search\product-search-engine.ts
+  DIRECT: core\product\service\product-service.ts
+  DIRECT: core\rag\context\sales-context.ts
+  DIRECT: core\rag\loader\knowledge-loader.ts
+  DIRECT: core\rag\service\rag-service.ts
+  DIRECT: core\sales\offer\offer-engine.ts
+  DIRECT: final-system-test.ts
+  DIRECT: integration-test.ts
+  DIRECT: product-test.ts
+  DIRECT: rag-service-test.ts
+NAME MATCHES: 18
+  NAME: agents\sales-agent\execution\sales-executor.ts
+  NAME: core\knowledge-base\knowledge-engine.ts
+  NAME: core\knowledge-base\product-kb.ts
+  NAME: core\product\brain\product-brain.ts
+  NAME: core\product\inventory\models\stock-status.ts
+  NAME: core\product\ranking\product-ranking-engine.ts
+  NAME: core\product\recommendation\product-recommendation-engine.ts
+  NAME: core\product\repository\product-repository.ts
+  NAME: core\product\search\product-search-engine.ts
+  NAME: core\product\service\product-service.ts
+  NAME: core\rag\context\sales-context.ts
+  NAME: core\rag\loader\knowledge-loader.ts
+  NAME: core\rag\service\rag-service.ts
+  NAME: core\sales\offer\offer-engine.ts
+  NAME: final-system-test.ts
+  NAME: integration-test.ts
+  NAME: product-test.ts
+  NAME: rag-service-test.ts
+
+FILE: core/database/repository/product-repository.ts
+DIRECT/PATH IMPORT MATCHES: 3
+  DIRECT: core\product\inventory\models\stock-status.ts
+  DIRECT: core\product\search\product-search-engine.ts
+  DIRECT: core\product\service\product-service.ts
+NAME MATCHES: 3
+  NAME: core\product\inventory\models\stock-status.ts
+  NAME: core\product\search\product-search-engine.ts
+  NAME: core\product\service\product-service.ts
+
+FILE: core/database/schema.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/database/users.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/decision-engine/decision-engine.ts
+DIRECT/PATH IMPORT MATCHES: 1
+  DIRECT: core\brain\ai-brain.ts
+NAME MATCHES: 1
+  NAME: core\brain\ai-brain.ts
+
+FILE: core/finance/asset-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/bank/bank-api.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/bank/bank-connector.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/bank/sms-reader.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/bank/transaction-sync.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/financial-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/matching/amount-check.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/matching/time-check.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/matching/tracking-check.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/matching/transaction-matcher.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/payment-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/receipt/fraud-detector.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/receipt/ocr-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/receipt/receipt-reader.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/receipt/receipt-validator.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/reports/finance-report.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/transaction-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/finance/wallet-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/industry-engine/bank-mode.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/industry-engine/gold-mode.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/industry-engine/government-mode.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/industry-engine/shop-mode.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/memory/memory-service.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/memory/models/memory-document.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/memory/repository/memory-repository.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/memory/vector/vector-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/permissions/access-control.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/permissions/permissions.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/permissions/roles.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/analytics/product-analytics.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/analytics/product-metrics-service.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/filter/product-filter-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/intelligence/models/product-score.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/intelligence/product-intelligence-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/intelligence/services/product-analysis-service.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/inventory/models/inventory-model.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/knowledge/product-knowledge-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/pricing/models/price-rule.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/pricing/models/pricing-model.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/product-database.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/product-service.ts
+DIRECT/PATH IMPORT MATCHES: 3
+  DIRECT: agents\sales-agent\execution\sales-executor.ts
+  DIRECT: final-system-test.ts
+  DIRECT: product-test.ts
+NAME MATCHES: 3
+  NAME: agents\sales-agent\execution\sales-executor.ts
+  NAME: final-system-test.ts
+  NAME: product-test.ts
+
+FILE: core/product/ranking/ranking-engine-service.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/recommendation/recommendation-service.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/product/tests/product-engine-test.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/sales-agent/negotiation-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/sales-agent/offer-engine.ts
+DIRECT/PATH IMPORT MATCHES: 1
+  DIRECT: core\container\service-container.ts
+NAME MATCHES: 1
+  NAME: core\container\service-container.ts
+
+FILE: core/sales-agent/sales-engine.ts
+DIRECT/PATH IMPORT MATCHES: 2
+  DIRECT: core\container\v2\application-container.ts
+  DIRECT: core\container\service-container.ts
+NAME MATCHES: 2
+  NAME: core\container\v2\application-container.ts
+  NAME: core\container\service-container.ts
+
+FILE: core/sales-agent/test-sales-engine.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/video-agent/camera-analysis.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/video-agent/video-call.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/vision-ai/image-analyzer.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/voice-engine/speech-to-text.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/voice-engine/text-to-speech.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+FILE: core/voice-engine/voice-call-manager.ts
+DIRECT/PATH IMPORT MATCHES: 0
+NAME MATCHES: 0
+
+------------------------------------------------------------
+LEGACY CANDIDATE ANALYSIS
+------------------------------------------------------------
+
+LEGACY: core\approval\approval-service.ts
+NAME MATCH COUNT: 2
+  -> core\container\v2\application-container.ts
+  -> core\sales\offer\offer-workflow.ts
+
+LEGACY: core\memory\memory-store.ts
+NAME MATCH COUNT: 1
+  -> core\brain\ai-brain.ts
+
+LEGACY: core\knowledge-base\knowledge-engine.ts
+NAME MATCH COUNT: 3
+  -> core\container\service-container.ts
+  -> final-system-test.ts
+  -> system-test.ts
+
+LEGACY: core\customer\memory\storage\customer-memory.ts
+NAME MATCH COUNT: 2
+  -> core\customer-intelligence\service\customer-service.ts
+  -> core\customer-intelligence\test-customer-intelligence.ts
+
+------------------------------------------------------------
+CANONICAL CORE
+------------------------------------------------------------
+PASS: core\product\repository\product-repository.ts
+PASS: core\product\search\product-search-engine.ts
+PASS: core\product\models\product-model.ts
+PASS: core\knowledge\knowledge-engine.ts
+PASS: core\brain\memory\memory-store.ts
+PASS: core\customer-intelligence\memory\customer-memory.ts
+PASS: core\admin\approval\service\approval-service.ts
+PASS: apps\api\src\core-adapter.ts
+PASS: apps\api\src\app.ts
+PASS: app.ts
+PASS: final-system-test.ts
+
+------------------------------------------------------------
+CAPABILITY STATUS
+------------------------------------------------------------
+AUTHENTICATION : DIRECTORY-ONLY
+PERMISSIONS : DIRECTORY-ONLY
+FINANCE : DIRECTORY-ONLY
+INDUSTRY : DIRECTORY-ONLY
+CUSTOMER-INTELLIGENCE : SOURCE-PRESENT (5)
+PRODUCT-INTELLIGENCE : SOURCE-PRESENT (2)
+PRODUCT-ANALYTICS : DIRECTORY-ONLY
+PRODUCT-RECOMMENDATION : SOURCE-PRESENT (1)
+PRODUCT-RANKING : SOURCE-PRESENT (1)
+VOICE : DIRECTORY-ONLY
+VISION : DIRECTORY-ONLY
+VIDEO : DIRECTORY-ONLY
+BACKUP : DIRECTORY-ONLY
+MEMORY : SOURCE-PRESENT (5)
+SALES : SOURCE-PRESENT (4)
+KNOWLEDGE : SOURCE-PRESENT (2)
+RAG : SOURCE-PRESENT (8)
+APPROVAL : SOURCE-PRESENT (3)
+
+------------------------------------------------------------
+TYPECHECK
+------------------------------------------------------------
+TYPECHECK EXIT: 0
+TYPECHECK: PASS
+
+------------------------------------------------------------
+BUILD
+------------------------------------------------------------
+BUILD EXIT: 0
+BUILD: PASS
+
+------------------------------------------------------------
+REAL SYSTEM TEST
+------------------------------------------------------------
+TEST EXIT: 0
+REAL SYSTEM TEST: PASS
+
+============================================================
+ FINAL DEPENDENCY + CAPABILITY STATUS
+============================================================
+CORE BASELINE: PASS
+DEPENDENCY AUDIT: COMPLETE
+CAPABILITY AUDIT: COMPLETE
+NO AUTOMATIC FILE MODIFICATION
+

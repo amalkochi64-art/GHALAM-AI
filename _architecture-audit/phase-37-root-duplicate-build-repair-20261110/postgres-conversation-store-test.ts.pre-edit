@@ -1,0 +1,52 @@
+import { PostgresConversationStore } from "./postgres-conversation-store";
+import { PostgresDatabase } from "./postgres-database";
+import { MemoryRecord } from "../brain/memory/memory-record";
+
+const calls: Array<{ sql: string; values: readonly unknown[] }> = [];
+const record: MemoryRecord = {
+    tenantId: "tenant-a",
+    userId: "user-a",
+    id: "message-1",
+    type: "conversation",
+    content: "private message",
+    metadata: {},
+    createdAt: new Date()
+};
+const fakeDatabase = {
+    transaction: async <T>(operation: (client: any) => Promise<T>) => operation({
+        query: async (sql: string, values: unknown[]) => {
+            calls.push({ sql, values });
+            return { rows: [], rowCount: 1 };
+        }
+    }),
+    ensureTenant: async (_client: unknown, tenantId: string) => {
+        if (!tenantId) throw new Error("MEMORY_TENANT_REQUIRED");
+    },
+    query: async (sql: string, values: readonly unknown[] = []) => {
+        calls.push({ sql, values });
+        return { rows: [{ payload: record }], rowCount: 1 };
+    }
+} as unknown as PostgresDatabase;
+
+async function run(): Promise<void> {
+    const store = new PostgresConversationStore(fakeDatabase);
+    await store.save(record);
+    const history = await store.getUserMemory("user-a", "tenant-a");
+    if (history.length !== 1 || history[0].tenantId !== "tenant-a" || history[0].userId !== "user-a") {
+        throw new Error("Persistent conversation history returned incorrect identity scope");
+    }
+    const query = calls.find(call => call.sql.includes("payload->>'userId'"));
+    if (!query || query.values[0] !== "tenant-a" || query.values[1] !== "user-a" || !query.sql.includes("LIMIT 50")) {
+        throw new Error("Conversation history query is missing tenant/user scope or a bounded history limit");
+    }
+    let missingTenantRejected = false;
+    try {
+        await store.list("");
+    } catch {
+        missingTenantRejected = true;
+    }
+    if (!missingTenantRejected) throw new Error("Persistent conversation listing accepted a missing tenant");
+    console.log("POSTGRES CONVERSATION STORE TEST: PASS");
+}
+
+void run().catch(error => { console.error(error); process.exitCode = 1; });

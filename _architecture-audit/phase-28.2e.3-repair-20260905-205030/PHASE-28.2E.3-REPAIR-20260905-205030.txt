@@ -1,0 +1,36 @@
+﻿GHALAM-AI
+PHASE 28.2E.3 - PRODUCT -> SALES RUNTIME REPAIR
+
+DATE: 2026-09-05 20:51:00
+
+BACKUP:
+.\_architecture-backup\phase-28.2e.3-repair-20260905-205030
+
+RESULT:
+TYPESCRIPT: PASS
+NPM TEST: PASS
+DIRECT PRODUCT -> SALES E2E: PASS
+CONTRACT VERIFICATION: PASS
+
+FILES:
+
+File                                             Size SHA256                            
+----                                             ---- ------                            
+.\agents\sales-agent\execution\sales-executor.ts 2381 16A6ED0FBBBC27022AFBDFF4FB69A02...
+.\core\orchestrator\ai-orchestrator.ts           1623 C5C2DAC532EE66D08AB087151E393AE...
+.\final-system-test.ts                           5593 3D1819B32BDEDB8C4855A189F7D7EE1...
+
+
+
+
+ARCHITECTURAL DECISION:
+- ProductService remains the product pipeline owner.
+- SalesExecutor consumes ProductService.
+- SalesExecutor creates SalesPipeline leads.
+- START_SALES remains the canonical sales action.
+- Public async SalesExecutor.execute() contract is preserved.
+- AIOrchestrator uses synchronous executeSync() for the current synchronous runtime boundary.
+- final-system-test uses runtime type narrowing rather than any-casting.
+- No legacy files were restored.
+- No ApprovalEngine duplicate was created.
+- No DecisionEngine duplicate was created.

@@ -1,0 +1,87 @@
+import { Product } from "./core/product/models/product-model";
+import { ProductRankingEngine } from "./core/product/ranking/product-ranking-engine";
+import { ProductService } from "./core/product/service/product-service";
+
+const service = new ProductService();
+
+console.log("PRODUCT TEST START");
+
+const products = service.getProducts();
+
+if (products.length < 2) {
+    throw new Error("Canonical product catalog is incomplete");
+}
+
+const chair = service.searchProducts("صندلی");
+const desk = service.searchProducts("میز");
+
+if (chair.length === 0) {
+    throw new Error("Office chair was not found in product catalog");
+}
+
+if (desk.length === 0) {
+    throw new Error("Management desk was not found in product catalog");
+}
+
+if (desk[0].id !== "desk-001") {
+    throw new Error("Canonical management desk id mismatch");
+}
+
+const managementResults = service.recommendProducts("مدیریت");
+
+if (managementResults[0]?.id !== "desk-001") {
+    throw new Error("Exact management term should rank before a suffix match");
+}
+
+const ranking = new ProductRankingEngine();
+const partialMatch: Product = {
+    id: "partial-match",
+    name: "Managementchairs chair",
+    category: "office-chair",
+    price: 10,
+    stock: 5,
+    features: []
+};
+const exactMatch: Product = {
+    id: "exact-match",
+    name: "Management desk",
+    category: "office-furniture",
+    price: 5,
+    stock: 0,
+    features: []
+};
+const relevanceResults = ranking.rank(
+    [partialMatch, exactMatch],
+    "management"
+);
+
+if (relevanceResults[0].id !== "exact-match") {
+    throw new Error("Exact text relevance must outrank a prefix match");
+}
+
+const sparseFirst: Product = {
+    id: "sparse-first",
+    name: "Standard widget",
+    category: "tools",
+    price: 1,
+    stock: 0,
+    features: []
+};
+const sparseAvailable: Product = {
+    id: "sparse-available",
+    name: "Standard widget",
+    category: "tools",
+    price: 1,
+    stock: 4,
+    features: []
+};
+const sparseResults = ranking.rank(
+    [sparseFirst, sparseAvailable],
+    "standard widget"
+);
+
+if (sparseResults[0].id !== "sparse-available") {
+    throw new Error("Missing ranking metadata must fall back safely to stock");
+}
+
+console.log("PRODUCT TEST: PASS");

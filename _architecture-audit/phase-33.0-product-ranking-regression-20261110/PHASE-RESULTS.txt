@@ -1,0 +1,37 @@
+PHASE 33.0 — PRODUCT RANKING REGRESSION
+Date: 2026-11-10
+Branch at phase start: work/ghalam-ai-completion-20261031
+HEAD at phase start: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+ROOT CAUSE
+The product search returns both exact and substring/prefix matches. ProductRankingEngine did not receive the query and therefore could not order results by relevance. Its previous committed behavior summed price and stock, which made the desk appear first by accident.
+
+IMPLEMENTATION
+- ProductRankingEngine now scores normalized query-token matches across name, category, brand, features, tags, and description.
+- Exact matches and exact name phrases rank above prefix/partial matches.
+- Availability, popularity, sales, then original order are tie-breakers.
+- ProductService passes the search query into the ranking engine.
+- product-test.ts includes regression cases for exact-vs-prefix relevance and missing optional ranking metadata.
+- package.json test script now runs all 17 discovered test scripts sequentially.
+
+FILES CHANGED IN THIS PHASE
+core/product/ranking/product-ranking-engine.ts
+core/product/service/product-service.ts
+product-test.ts
+package.json
+
+BACKUP
+The pre-phase versions of all four changed files and STATUS-BEFORE.txt are stored in this directory.
+
+VALIDATION
+PASS — npm exec -- tsx product-test.ts
+PASS — npm exec -- tsx final-system-test.ts
+PASS — npm test (all 17 discovered test scripts, exit code 0)
+PASS — npm run build (exit code 0)
+PASS — git diff --check on the four phase files (no whitespace errors)
+
+NOTE
+A repository-wide git diff --check also reports new blank lines at EOF in several files outside this phase. Those files were not modified by this phase and were left unchanged.
+
+GIT SAFETY
+No files were staged or committed. No existing changes were discarded.

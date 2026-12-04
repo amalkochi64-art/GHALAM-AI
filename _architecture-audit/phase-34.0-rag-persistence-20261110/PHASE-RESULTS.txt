@@ -1,0 +1,28 @@
+PHASE 34.0 — PERSISTENT, TENANT-SCOPED RAG
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+RAG and semantic search used process-local vector stores and exposed no authenticated API endpoints to query or maintain tenant knowledge.
+
+IMPLEMENTATION
+- Added PostgreSQL semantic storage backed by the versioned memory_documents schema, with tenant and collection scoping, persisted embeddings, cosine ranking, and duplicate protection.
+- ContextRetriever/ProductRetriever select PostgreSQL when DATABASE_URL is configured, otherwise retain in-memory dev/test behavior.
+- Converted RAG engine/service/loaders to async for persistent storage.
+- Added authenticated POST /api/rag/query and inventory/admin-only POST /api/rag/knowledge; tenant ownership comes from the signed token.
+- Added API and repository coverage for role enforcement, cross-tenant isolation, and tenant-scoped persistent query parameters.
+- Updated README contract.
+
+VALIDATION
+PASS — npm run build
+PASS — npm test (all project scripts)
+PASS — API loopback integration test
+PASS — semantic-search repository unit test
+NOT RUN — live PostgreSQL RAG integration; no Docker daemon or DATABASE_URL is available.
+
+BACKUP
+Pre-phase copies of 10 edited files and STATUS-BEFORE.txt are stored in this directory, with a pre-RAG API README copy.
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

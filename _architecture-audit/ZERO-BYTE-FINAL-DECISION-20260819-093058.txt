@@ -1,0 +1,72 @@
+﻿GHALAM-AI ZERO-BYTE FINAL DECISION AUDIT
+DATE: 2026-08-19 09:31:12
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+ACTIVE TS/TSX: 164
+ZERO-BYTE: 51
+
+CLASSIFICATION SUMMARY
+----------------------
+CORE-PLACEHOLDER-CANDIDATE       : 41
+NAME-REFERENCED                  : 2
+UNREFERENCED                     : 8
+
+DETAILED RESULTS
+----------------
+CORE-PLACEHOLDER-CANDIDATE | core\audit\audit-log.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\authentication\owner-auth.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\authentication\security-levels.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\backup\backup-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\backup\backup-policy.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\logs.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\orders.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\prices.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\schema.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\database\users.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\asset-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\bank\bank-api.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\bank\bank-connector.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\bank\sms-reader.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\bank\transaction-sync.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\financial-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\matching\amount-check.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\matching\time-check.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\matching\tracking-check.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\matching\transaction-matcher.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\payment-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\receipt\fraud-detector.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\receipt\ocr-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\receipt\receipt-reader.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\receipt\receipt-validator.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\reports\finance-report.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\transaction-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\finance\wallet-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\industry-engine\bank-mode.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\industry-engine\gold-mode.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\industry-engine\government-mode.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\industry-engine\shop-mode.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\permissions\access-control.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\permissions\permissions.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\permissions\roles.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\video-agent\camera-analysis.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\video-agent\video-call.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\vision-ai\image-analyzer.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\voice-engine\speech-to-text.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\voice-engine\text-to-speech.ts | IMPORTERS=0 | NAME_REFERENCES=0
+CORE-PLACEHOLDER-CANDIDATE | core\voice-engine\voice-call-manager.ts | IMPORTERS=0 | NAME_REFERENCES=0
+NAME-REFERENCED | core\database\customers.ts | IMPORTERS=0 | NAME_REFERENCES=4
+  NAME REFERENCES: core/customer-intelligence/memory/customer-memory.ts | core/customer-intelligence/test-customer-intelligence.ts | core/database/repository/customer-repository.ts | core/ai-agent/customer-brain.ts
+NAME-REFERENCED | core\database\products.ts | IMPORTERS=0 | NAME_REFERENCES=12
+  NAME REFERENCES: core/product/product-database.ts | core/rag/service/rag-service.ts | core/sales/offer/offer-engine.ts | core/knowledge-base/knowledge-engine.ts | core/product/ranking/product-ranking-engine.ts | core/rag/context/sales-context.ts | core/product/repository/product-repository.ts | core/product/brain/product-brain.ts | integration-test.ts | core/knowledge-base/product-kb.ts | core/product/recommendation/product-recommendation-engine.ts | agents/sales-agent/execution/sales-executor.ts
+UNREFERENCED | core\ai-agent\conversation-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+UNREFERENCED | core\ai-agent\industry-selector.ts | IMPORTERS=0 | NAME_REFERENCES=0
+UNREFERENCED | core\customer-intelligence\behavior-analysis.ts | IMPORTERS=0 | NAME_REFERENCES=0
+UNREFERENCED | core\customer-intelligence\preference-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+UNREFERENCED | core\product\inventory\models\inventory-model.ts | IMPORTERS=0 | NAME_REFERENCES=0
+UNREFERENCED | core\product\pricing\models\pricing-model.ts | IMPORTERS=0 | NAME_REFERENCES=0
+UNREFERENCED | core\product\tests\product-engine-test.ts | IMPORTERS=0 | NAME_REFERENCES=0
+UNREFERENCED | core\sales-agent\negotiation-engine.ts | IMPORTERS=0 | NAME_REFERENCES=0
+
+GIT-DELETED ZERO-BYTE FILES
+--------------------------
+NONE

@@ -1,0 +1,166 @@
+﻿====================================================================================================
+GHALAM-AI PHASE 27.3 - ARCHITECTURE RESOLUTION AUDIT
+READ-ONLY
+====================================================================================================
+
+[01] PROJECT STATE
+ROOT : C:\ayob\Projects\GHALAM-AI
+
+BRANCH : rag-engine-v1
+WORKTREE : MODIFIED
+
+[02] ENTRYPOINT ANALYSIS
+EXISTS : app.ts
+  SIZE : 247
+  LAST WRITE : 08/04/2026 17:09:50
+EXISTS : apps/api/src/app.ts
+  SIZE : 908
+  LAST WRITE : 08/24/2026 18:51:02
+
+ENTRYPOINT COUNT : 2
+
+[03] PACKAGE ENTRYPOINT SIGNALS
+PACKAGE.JSON : VALID
+SCRIPT [dev] : tsx app.ts
+SCRIPT [build] : tsc
+SCRIPT [test] : tsx final-system-test.ts
+
+[04] TSCONFIG ENTRYPOINT SIGNALS
+TSCONFIG.JSON : VALID
+ROOT DIR : .
+OUT DIR : ./dist
+EXCLUDE :
+  node_modules
+  dist
+  build
+  _architecture-audit
+  _architecture-backup
+  _finalization-backup
+
+[05] ENTRYPOINT CONTENT SIGNALS
+
+FILE : app.ts
+FIRST 30 NON-EMPTY LINES:
+  1: import { AIKernel } from "./core/kernel/ai-kernel";
+  2: const kernel = new AIKernel();
+  3: const result = kernel.run({
+  4: userId:"001",
+  5: message:
+  6: "قیمت صندلی مدیریتی چنده؟"
+  7: });
+  8: console.log(result);
+
+FILE : apps/api/src/app.ts
+SIGNAL : express\s*\( => 1
+SIGNAL : process\s*\( => 1
+SIGNAL : app\.post => 1
+SIGNAL : app\.get => 1
+SIGNAL : app\.use => 1
+SIGNAL : export\s+default => 1
+FIRST 30 NON-EMPTY LINES:
+  1: import express, { Request, Response } from "express";
+  2: import { coreAdapter } from "./core-adapter";
+  3: const app = express();
+  4: app.use(express.json());
+  5: app.get("/health", (_req: Request, res: Response) => {
+  6: res.json({
+  7: status: "ok",
+  8: system: "GHALAM-AI",
+  9: version: "1.0.0"
+ 10: });
+ 11: });
+ 12: app.post(
+ 13: "/api/ai/process",
+ 14: (req: Request, res: Response) => {
+ 15: try {
+ 16: const input = req.body ?? {};
+ 17: const result = coreAdapter.process(input);
+ 18: res.json({
+ 19: success: true,
+ 20: result
+ 21: });
+ 22: }
+ 23: catch (error) {
+ 24: console.error(
+ 25: "GHALAM-AI CORE ERROR:",
+ 26: error
+ 27: );
+ 28: res.status(500).json({
+ 29: success: false,
+ 30: error: "CORE_PROCESSING_ERROR"
+
+[06] PHASE 27.2 UNRESOLVED IMPORTS
+SOURCE REPORT : C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.2-runtime-dependency-trace\PHASE-27.2-RUNTIME-DEPENDENCY-TRACE-20260828-200122.txt
+
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts -> ../../../core/kernel/ai-kernel
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts -> ../approval-engine
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/brain/memory/memory-store.ts -> ./memory-record
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/customer/profile/customer-profile-service.ts -> ../../database/repository/customer-repository
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge/knowledge-engine.ts -> ./knowledge-item
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts -> ./product-kb
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts -> ./pricing-kb
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts -> ./faq-kb
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts -> ./sales-kb
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/product/repository/product-repository.ts -> ../models/product-model
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/product/service/product-service.ts -> ../models/product-model
+
+[07] PHASE 27.2 DUPLICATE FAMILIES
+FAMILY: app
+FAMILY: approval-service
+FAMILY: core-adapter
+FAMILY: customer-memory
+FAMILY: customer-profile
+FAMILY: customer-profile-service
+FAMILY: customer-scoring
+FAMILY: knowledge-engine
+FAMILY: memory-store
+FAMILY: offer-engine
+FAMILY: product-repository
+FAMILY: product-search-engine
+FAMILY: product-service
+FAMILY: server
+
+[08] CRITICAL ARCHITECTURE FILES
+EXISTS : core/brain/ai-brain.ts
+  LINES : 67
+  SHA256 : 3C7962F08B2648EDF6C1D44A3258BEB7601A97EDF3350C0048CFEE2E69587C0D
+EXISTS : core/brain/decision/decision-engine.ts
+  LINES : 76
+  SHA256 : 51BB2EE87B3D934876170E167FC34D7855C83BD32DBEA85058176DABE7546935
+EXISTS : core/brain/memory/memory-store.ts
+  LINES : 58
+  SHA256 : F377F5578D8CBB0DA40770C7FE13108B27FA052925A5FE1617BED58E36FEBB95
+EXISTS : core/knowledge/knowledge-engine.ts
+  LINES : 40
+  SHA256 : 11081714BB05AE60D051014FFF1DFD0F87AB1D9F8BB601232211ECF2D1B87DA4
+EXISTS : core/knowledge-base/knowledge-engine.ts
+  LINES : 22
+  SHA256 : 0E26B5AEC14CC4337D129792FC8B9BA8BD60A4FA19D6C74A37B65F6C329D361D
+EXISTS : core/product/repository/product-repository.ts
+  LINES : 93
+  SHA256 : 30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+MISSING : core/product/product-database.ts
+EXISTS : core/admin/approval/service/approval-service.ts
+  LINES : 29
+  SHA256 : 331939C6F3275B6409607539926C36FD6EF8704F8D01C8C1878471E165330FFD
+EXISTS : core/approval/approval-service.ts
+  LINES : 108
+  SHA256 : 86CADF90990F65D3DE2C1E754541F5568877B20D0FCC0FE334448932BDA30E23
+MISSING : agents/sales-agent/agent.ts
+MISSING : agents/sales-agent/sales-executor.ts
+EXISTS : core/brain/reasoning/reasoning-engine.ts
+  LINES : 67
+  SHA256 : 59C785C61B797A92CB175CB3F37ED593BE90CF8390248B8046BC85F1A41EC615
+
+[09] TYPECHECK
+TYPECHECK : PASS
+
+[10] FINAL RESOLUTION STATE
+ENTRYPOINT STATE : AMBIGUOUS
+REQUIRED ACTION : SELECT CANONICAL ENTRYPOINT
+
+NO SOURCE MODIFICATION PERFORMED.
+NO SOURCE DELETION PERFORMED.
+NO SOURCE RENAME PERFORMED.
+NO SOURCE MOVE PERFORMED.
+

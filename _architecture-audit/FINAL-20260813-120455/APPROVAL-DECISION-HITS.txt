@@ -1,0 +1,12 @@
+﻿
+File                                            Dependency    
+----                                            ----------    
+core\admin\approval\approval-engine.ts          ApprovalEngine
+core\admin\approval\service\approval-service.ts ApprovalEngine
+core\brain\ai-brain.ts                          DecisionEngine
+core\brain\decision\decision-engine.ts          DecisionEngine
+core\container\service-container.ts             ApprovalEngine
+core\product\brain\product-decision.ts          DecisionEngine
+system-test.ts                                  ApprovalEngine
+
+

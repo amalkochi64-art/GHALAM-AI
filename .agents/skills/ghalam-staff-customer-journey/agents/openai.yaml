@@ -1,0 +1,4 @@
+interface:
+  display_name: "طراح سفر مشتری"
+  short_description: "نقاط تماس، اصطکاک، تجربه مشاوره تا تحویل."
+  default_prompt: "در نقش طراح سفر مشتری برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

@@ -1,0 +1,7 @@
+﻿"Family","CandidateCount","HighestScore","LeadingCandidateCount","Status","LeadingCandidates"
+"app","2","240","1","LEADING_CANDIDATE","apps\api\src\app.ts"
+"approval-service","2","165","1","LEADING_CANDIDATE","core\admin\approval\service\approval-service.ts"
+"memory-store","2","165","1","LEADING_CANDIDATE","core\brain\memory\memory-store.ts"
+"customer-memory","2","165","1","LEADING_CANDIDATE","core\customer-intelligence\memory\customer-memory.ts"
+"customer-profile","3","162","1","LEADING_CANDIDATE","core\customer-intelligence\models\customer-profile.ts"
+"knowledge-engine","2","165","1","LEADING_CANDIDATE","core\knowledge\knowledge-engine.ts"

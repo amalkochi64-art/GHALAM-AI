@@ -1,0 +1,181 @@
+﻿
+################################################################
+# GHALAM-AI :: PHASE 31.9R2
+# EXACT LEGACY IMPORT FORENSIC + FINAL VALIDATION
+################################################################
+MODE             = READ-ONLY
+SOURCE MUTATION  = FORBIDDEN
+STAGE / UNSTAGE  = FORBIDDEN
+RESTORE          = FORBIDDEN
+RESET            = FORBIDDEN
+CLEAN            = FORBIDDEN
+COMMIT           = FORBIDDEN
+PUSH             = FORBIDDEN
+################################################################
+
+[GATE 01] BRANCH / HEAD
+BRANCH = rag-engine-v1
+HEAD   = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+[GATE 01] PASS
+
+[GATE 02] EXACT SIX STAGED TARGETS
+STAGED COUNT = 6
+STAGED = core/approval/approval-service.ts
+STAGED = core/knowledge-base/faq-kb.ts
+STAGED = core/knowledge-base/pricing-kb.ts
+STAGED = core/knowledge-base/product-kb.ts
+STAGED = core/knowledge-base/sales-kb.ts
+STAGED = core/product/product-database.ts
+[GATE 02] PASS
+
+[GATE 03] STAGED DELETION STATUS
+STATUS = D	core/approval/approval-service.ts
+STATUS = D	core/knowledge-base/faq-kb.ts
+STATUS = D	core/knowledge-base/pricing-kb.ts
+STATUS = D	core/knowledge-base/product-kb.ts
+STATUS = D	core/knowledge-base/sales-kb.ts
+STATUS = D	core/product/product-database.ts
+[GATE 03] PASS
+
+[GATE 04] HEAD PROVENANCE / WORKTREE ABSENCE
+
+TARGET = core/approval/approval-service.ts
+  CAT EXIT       = 0
+  TREE HITS      = 1
+  EXACT TREE HIT = 1
+  WORKTREE       = False
+
+TARGET = core/product/product-database.ts
+  CAT EXIT       = 0
+  TREE HITS      = 1
+  EXACT TREE HIT = 1
+  WORKTREE       = False
+
+TARGET = core/knowledge-base/product-kb.ts
+  CAT EXIT       = 0
+  TREE HITS      = 1
+  EXACT TREE HIT = 1
+  WORKTREE       = False
+
+TARGET = core/knowledge-base/faq-kb.ts
+  CAT EXIT       = 0
+  TREE HITS      = 1
+  EXACT TREE HIT = 1
+  WORKTREE       = False
+
+TARGET = core/knowledge-base/pricing-kb.ts
+  CAT EXIT       = 0
+  TREE HITS      = 1
+  EXACT TREE HIT = 1
+  WORKTREE       = False
+
+TARGET = core/knowledge-base/sales-kb.ts
+  CAT EXIT       = 0
+  TREE HITS      = 1
+  EXACT TREE HIT = 1
+  WORKTREE       = False
+[GATE 04] PASS
+
+[GATE 05] EXACT NUMSTAT
+TARGET  = core/approval/approval-service.ts
+STATUS  = D	core/approval/approval-service.ts
+NUMSTAT = 0	108	core/approval/approval-service.ts
+ADDITIONS = 0
+DELETIONS = 108
+TARGET  = core/product/product-database.ts
+STATUS  = D	core/product/product-database.ts
+NUMSTAT = 0	46	core/product/product-database.ts
+ADDITIONS = 0
+DELETIONS = 46
+TARGET  = core/knowledge-base/product-kb.ts
+STATUS  = D	core/knowledge-base/product-kb.ts
+NUMSTAT = 0	9	core/knowledge-base/product-kb.ts
+ADDITIONS = 0
+DELETIONS = 9
+TARGET  = core/knowledge-base/faq-kb.ts
+STATUS  = D	core/knowledge-base/faq-kb.ts
+NUMSTAT = 0	10	core/knowledge-base/faq-kb.ts
+ADDITIONS = 0
+DELETIONS = 10
+TARGET  = core/knowledge-base/pricing-kb.ts
+STATUS  = D	core/knowledge-base/pricing-kb.ts
+NUMSTAT = 0	4	core/knowledge-base/pricing-kb.ts
+ADDITIONS = 0
+DELETIONS = 4
+TARGET  = core/knowledge-base/sales-kb.ts
+STATUS  = D	core/knowledge-base/sales-kb.ts
+NUMSTAT = 0	7	core/knowledge-base/sales-kb.ts
+ADDITIONS = 0
+DELETIONS = 7
+[GATE 05] PASS
+
+[GATE 06] PRODUCTION INVENTORY
+PRODUCTION TS/TSX = 115
+ZERO-BYTE        = 0
+[GATE 06] PASS
+
+[GATE 07] EXACT MODULE-PATH LEGACY FORENSICS
+RULE = MATCH DELETED MODULE PATH, NOT BASENAME
+
+EXACT LEGACY IMPORT HITS = 0
+[GATE 07] PASS
+NO EXACT IMPORT TO SIX DELETED MODULE PATHS
+
+[GATE 08] FALSE-POSITIVE AUDIT
+FILE = core/container/v2/application-container.ts
+ADMIN/APPROVAL/SERVICE HITS = 1
+NON-LEGACY IMPORT = from "../../admin/approval/service/approval-service"
+FILE = core/sales/offer/offer-workflow.ts
+ADMIN/APPROVAL/SERVICE HITS = 1
+NON-LEGACY IMPORT = from "../../admin/approval/service/approval-service"
+[GATE 08] PASS
+KNOWN ADMIN/APPROVAL/SERVICE IMPORTS CLASSIFIED AS NON-TARGET
+
+[GATE 09] TYPESCRIPT
+TSC EXIT = 0
+[GATE 09] PASS
+
+[GATE 10] BUILD
+BUILD EXIT = 0
+[GATE 10] PASS
+
+[GATE 11] FULL TEST
+NPM TEST EXIT = 0
+[GATE 11] PASS
+
+[GATE 12] FINAL IMMUTABILITY
+BRANCH BEFORE = rag-engine-v1
+BRANCH AFTER  = rag-engine-v1
+HEAD BEFORE   = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+HEAD AFTER    = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+STAGED BEFORE = 6
+STAGED AFTER  = 6
+FINAL INDEX = D	core/approval/approval-service.ts
+FINAL INDEX = D	core/knowledge-base/faq-kb.ts
+FINAL INDEX = D	core/knowledge-base/pricing-kb.ts
+FINAL INDEX = D	core/knowledge-base/product-kb.ts
+FINAL INDEX = D	core/knowledge-base/sales-kb.ts
+FINAL INDEX = D	core/product/product-database.ts
+[GATE 12] PASS
+
+################################################################
+# PHASE 31.9R2 :: EXACT LEGACY FORENSIC COMPLETE
+################################################################
+BRANCH              = rag-engine-v1
+HEAD                = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+STAGED DELETIONS    = 6
+HEAD PROVENANCE     = 6/6
+WORKTREE ABSENT     = 6/6
+PRODUCTION TS/TSX   = 115
+ZERO-BYTE           = 0
+EXACT LEGACY IMPORT = 0
+TSC                 = PASS
+BUILD               = PASS
+NPM TEST            = PASS
+SOURCE MUTATION     = NONE
+INDEX MUTATION      = NONE
+COMMIT              = NONE
+PUSH                = NONE
+################################################################
+DECISION = READY FOR FINAL COMMIT GATE
+################################################################

@@ -1,0 +1,925 @@
+
+======================================================================
+GHALAM-AI PHASE 28.3 -> 28.7 CONTRACT FORENSIC RE-ANALYSIS
+======================================================================
+
+TIMESTAMP : 20260906-090009
+ROOT      : C:\ayob\Projects\GHALAM-AI
+
+
+======================================================================
+01. GIT BASELINE
+======================================================================
+
+BRANCH       : rag-engine-v1
+HEAD         : a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+STATUS COUNT : 116
+
+WORKTREE STATUS:
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/approval/approval-service.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/customer/memory/storage/customer-memory.ts
+ D core/customer/profile/customer-profile.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ D core/knowledge-base/faq-kb.ts
+ D core/knowledge-base/knowledge-engine.ts
+ D core/knowledge-base/pricing-kb.ts
+ D core/knowledge-base/product-kb.ts
+ D core/knowledge-base/sales-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/customer-profile.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+GIT BASELINE: PASS
+
+======================================================================
+02. PHASE 28.3-28.7 BATCH FILE
+======================================================================
+
+PATH   : C:\Users\ayob\Downloads\GHALAM-AI-PHASE-28.3-28.7-BATCH.ps1
+SIZE   : 55078
+SHA256 : EAAE722B1A59F1353F365068A8C9D3090D479FBB1BD1A1958F1B3D1227DFF520
+
+EXPECTED OBSERVED HASH FROM FAILED RUN:
+EAAE722B1A59F1353F365068A8C9D3090D479FBB1BD1A1958F1B3D1227DFF520
+
+BATCH HASH: MATCH
+
+======================================================================
+03. CURRENT PRODUCT SERVICE
+======================================================================
+
+PATH   : .\core\product\service\product-service.ts
+SIZE   : 1912
+SHA256 : 20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657
+
+EXPECTED PRE-28.3 HASH:
+20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657
+
+PRODUCT SERVICE ROLLBACK HASH: MATCH
+
+----- PRODUCT SERVICE SOURCE BEGIN -----
+import { Product } from "../models/product-model";
+import { ProductRepository } from "../repository/product-repository";
+import { ProductSearchEngine } from "../search/product-search-engine";
+import {
+    ProductFilterCriteria,
+    ProductFilterEngine
+} from "../filter/product-filter-engine";
+import { ProductRankingEngine } from "../ranking/product-ranking-engine";
+import { ProductRecommendationEngine } from "../recommendation/product-recommendation-engine";
+
+export class ProductService {
+
+    private repository = new ProductRepository();
+
+    private searchEngine =
+        new ProductSearchEngine(this.repository);
+
+    private filterEngine =
+        new ProductFilterEngine();
+
+    private rankingEngine =
+        new ProductRankingEngine();
+
+    private recommendationEngine =
+        new ProductRecommendationEngine();
+
+
+    create(product: Product){
+        return this.repository.add(product);
+    }
+
+
+    getProducts(){
+        return this.repository.getAll();
+    }
+
+
+    getProduct(id:string){
+        return this.repository.findById(id);
+    }
+
+
+    searchProducts(keyword:string){
+        return this.searchEngine.search(keyword);
+    }
+
+
+    recommendProducts(
+        keyword: string,
+        criteria: ProductFilterCriteria = {}
+    ): Product[] {
+
+        const searched =
+            this.searchEngine.search(keyword);
+
+        const filtered =
+            this.filterEngine.filter(
+                [...searched],
+                criteria
+            );
+
+        const ranked =
+            this.rankingEngine.rank(
+                [...filtered]
+            );
+
+        return this.recommendationEngine.recommend(
+            [...ranked]
+        );
+    }
+
+
+    updateProduct(id:string,data:Partial<Product>){
+
+        return this.repository.update(
+            id,
+            data
+        );
+
+    }
+
+
+    deleteProduct(id:string){
+
+        return this.repository.remove(id);
+
+    }
+
+}
+
+----- PRODUCT SERVICE SOURCE END -----
+
+======================================================================
+04. recommendForPreferences EXACT CONTRACT CHECK
+======================================================================
+
+ProductService.recommendForPreferences PRESENT : False
+
+DIRECT PRODUCT SERVICE MATCH COUNT: 0
+
+
+======================================================================
+05. ALL ACTIVE SOURCE REFERENCES TO recommendForPreferences
+======================================================================
+
+TOTAL ACTIVE SOURCE MATCHES: 0
+
+
+======================================================================
+06. phase-28-final-gate.ts
+======================================================================
+
+FINAL GATE CANDIDATE COUNT: 0
+
+
+======================================================================
+07. EXACT FAILURE CONTEXT
+======================================================================
+
+
+======================================================================
+08. PRODUCT RECOMMENDATION ENGINE
+======================================================================
+
+PATH   : .\core\product\recommendation\product-recommendation-engine.ts
+SIZE   : 196
+SHA256 : C9F8AFE956934269FB9C0C66B97910FA23A614347ECD5A90596BA9ADE0D534C2
+
+----- RECOMMENDATION ENGINE SOURCE BEGIN -----
+import { Product } from "../models/product-model";
+
+export class ProductRecommendationEngine {
+
+    recommend(products: Product[]): Product[] {
+
+        return products.slice(0, 5);
+
+    }
+
+}
+
+----- RECOMMENDATION ENGINE SOURCE END -----
+
+======================================================================
+09. ProductService USAGE / CALL GRAPH FORENSICS
+======================================================================
+
+TOTAL ProductService REFERENCES: 14
+
+C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts:1: import { ProductService } from "../../../core/product/service/product-service";
+C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts:18: private readonly productService: ProductService;
+C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts:22: productService = new ProductService(),
+C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts:25: this.productService = productService;
+C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts:35: this.productService.recommendProducts(
+C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts:8: import {ProductService} from "../../product/service/product-service";
+C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts:23: product:ProductService;
+C:\ayob\Projects\GHALAM-AI\core\container\v2\application-container.ts:41: this.product = new ProductService();
+C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:11: export class ProductService {
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:1: import { ProductService } from "./core/product/service/product-service";
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:22: const products = new ProductService();
+C:\ayob\Projects\GHALAM-AI\final-system-test.ts:187: "Sales flow receives real products from ProductService"
+C:\ayob\Projects\GHALAM-AI\product-test.ts:1: import { ProductService } from "./core/product/service/product-service";
+C:\ayob\Projects\GHALAM-AI\product-test.ts:3: const service = new ProductService();
+
+======================================================================
+10. ProductRecommendationEngine USAGE
+======================================================================
+
+TOTAL ProductRecommendationEngine REFERENCES: 6
+
+C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:9: import { ProductRecommendationEngine }
+C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:28: new ProductRecommendationEngine();
+C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\stock-status.ts:3: import { ProductRecommendationEngine } from "../../recommendation/product-recommendation-engine";
+C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts:3: export class ProductRecommendationEngine {
+C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:9: import { ProductRecommendationEngine } from "../recommendation/product-recommendation-engine";
+C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:25: new ProductRecommendationEngine();
+
+======================================================================
+11. ALL RECOMMENDATION-RELATED CONTRACT TERMS
+======================================================================
+
+TERM: recommendForPreferences
+COUNT: 0
+
+TERM: recommendProducts
+COUNT: 2
+  C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts:35: this.productService.recommendProducts(
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:48: recommendProducts(
+
+TERM: recommend(
+COUNT: 4
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:57: recommend(products:Product[]){
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:59: return this.recommendation.recommend(products);
+  C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts:5: recommend(products: Product[]): Product[] {
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:67: return this.recommendationEngine.recommend(
+
+TERM: recommendationEngine
+COUNT: 8
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:9: import { ProductRecommendationEngine }
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:28: new ProductRecommendationEngine();
+  C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\stock-status.ts:3: import { ProductRecommendationEngine } from "../../recommendation/product-recommendation-engine";
+  C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts:3: export class ProductRecommendationEngine {
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:9: import { ProductRecommendationEngine } from "../recommendation/product-recommendation-engine";
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:24: private recommendationEngine =
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:25: new ProductRecommendationEngine();
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:67: return this.recommendationEngine.recommend(
+
+TERM: ProductRecommendationEngine
+COUNT: 6
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:9: import { ProductRecommendationEngine }
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:28: new ProductRecommendationEngine();
+  C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\stock-status.ts:3: import { ProductRecommendationEngine } from "../../recommendation/product-recommendation-engine";
+  C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts:3: export class ProductRecommendationEngine {
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:9: import { ProductRecommendationEngine } from "../recommendation/product-recommendation-engine";
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:25: new ProductRecommendationEngine();
+
+TERM: maxBudget
+COUNT: 0
+
+TERM: interests
+COUNT: 3
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\models\customer-profile.ts:13: interests: string[];
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\scoring\customer-scoring.ts:12: if(customer.interests.length>0)
+  C:\ayob\Projects\GHALAM-AI\core\customer-intelligence\test-customer-intelligence.ts:20: interests: [
+
+TERM: preferences
+COUNT: 0
+
+TERM: recommend
+COUNT: 19
+  C:\ayob\Projects\GHALAM-AI\agents\sales-agent\execution\sales-executor.ts:35: this.productService.recommendProducts(
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:9: import { ProductRecommendationEngine }
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:10: from "../recommendation/product-recommendation-engine";
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:27: recommendation =
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:28: new ProductRecommendationEngine();
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:57: recommend(products:Product[]){
+  C:\ayob\Projects\GHALAM-AI\core\product\brain\product-brain.ts:59: return this.recommendation.recommend(products);
+  C:\ayob\Projects\GHALAM-AI\core\product\intelligence\models\product-intelligence-model.ts:11: recommendationScore:number;
+  C:\ayob\Projects\GHALAM-AI\core\product\intelligence\services\product-intelligence-service.ts:18: const recommendationScore = popularity * 0.3;
+  C:\ayob\Projects\GHALAM-AI\core\product\intelligence\services\product-intelligence-service.ts:31: recommendationScore,
+  C:\ayob\Projects\GHALAM-AI\core\product\intelligence\services\product-intelligence-service.ts:36: recommendationScore
+  C:\ayob\Projects\GHALAM-AI\core\product\inventory\models\stock-status.ts:3: import { ProductRecommendationEngine } from "../../recommendation/product-recommendation-engine";
+  C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts:3: export class ProductRecommendationEngine {
+  C:\ayob\Projects\GHALAM-AI\core\product\recommendation\product-recommendation-engine.ts:5: recommend(products: Product[]): Product[] {
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:9: import { ProductRecommendationEngine } from "../recommendation/product-recommendation-engine";
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:24: private recommendationEngine =
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:25: new ProductRecommendationEngine();
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:48: recommendProducts(
+  C:\ayob\Projects\GHALAM-AI\core\product\service\product-service.ts:67: return this.recommendationEngine.recommend(
+
+
+======================================================================
+12. RECENT PHASE 28 AUDIT DIRECTORIES
+======================================================================
+
+PHASE 28 AUDIT DIRECTORY COUNT: 42
+
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.3-28.7-contract-forensics-20260906-090009 | LASTWRITE=9/6/2026 9:00:09 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.3-28.7-contract-forensics-20260906-085758 | LASTWRITE=9/6/2026 8:57:58 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\28.3-28.7-BATCH-COMPLETION-20260906-085313 | LASTWRITE=9/6/2026 8:53:23 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.5-formal-closure-20260906-082022 | LASTWRITE=9/6/2026 8:20:23 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.5-corrected-closure-20260906-081927 | LASTWRITE=9/6/2026 8:19:27 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.4-repair-20260906-075020 | LASTWRITE=9/6/2026 7:50:20 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.4-runtime-forensic-20260906-074831 | LASTWRITE=9/6/2026 7:48:49 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.4-runtime-integration-20260906-074334 | LASTWRITE=9/6/2026 7:43:34 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-test-fixture-20260906-073840 | LASTWRITE=9/6/2026 7:39:06 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-search-encoding-20260906-073227 | LASTWRITE=9/6/2026 7:32:27 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-r4-20260906-073104 | LASTWRITE=9/6/2026 7:31:11 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-r3-real-gate-20260906-072719 | LASTWRITE=9/6/2026 7:27:36 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-r3-real-gate-20260905-211348 | LASTWRITE=9/5/2026 9:14:03 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-r2-search-repair-20260905-205737 | LASTWRITE=9/5/2026 8:58:59 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-repair-20260905-205030 | LASTWRITE=9/5/2026 8:51:00 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-product-sales-runtime-20260905-204337 | LASTWRITE=9/5/2026 8:43:37 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-sales-contract-final-20260905-203501 | LASTWRITE=9/5/2026 8:35:24 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.3-product-sales-forensic-20260905-202838 | LASTWRITE=9/5/2026 8:29:14 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.2-closure-20260905-202128 | LASTWRITE=9/5/2026 8:21:42 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.2-final-gate-20260905-201851 | LASTWRITE=9/5/2026 8:19:05 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237 | LASTWRITE=9/5/2026 8:12:44 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.2-contract-forensic-20260905-200906 | LASTWRITE=9/5/2026 8:09:24 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.1-product-filter-verification-20260905-200116 | LASTWRITE=9/5/2026 8:01:16 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.1-product-filter-20260905-195748 | LASTWRITE=9/5/2026 7:57:49 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2e.1-product-filter-20260905-195555 | LASTWRITE=9/5/2026 7:55:55 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2d-pipeline-design-20260905-195154 | LASTWRITE=9/5/2026 7:51:54 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2d-pipeline-design-20260905-195023 | LASTWRITE=9/5/2026 7:50:23 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2c-contract-audit-20260905-194523 | LASTWRITE=9/5/2026 7:45:23 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2b-product-sales-forensic-20260905-193912 | LASTWRITE=9/5/2026 7:40:28 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.2-product-sales-forensic-20260905-193120 | LASTWRITE=9/5/2026 7:31:20 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.1-capability-audit-20260905-192347 | LASTWRITE=9/5/2026 7:23:47 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\sales-orchestrator-deep-20260828-190150 | LASTWRITE=8/28/2026 7:01:51 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\sales-orchestrator-deep-20260828-190121 | LASTWRITE=8/28/2026 7:01:44 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\sales-orchestrator-20260828-185610 | LASTWRITE=8/28/2026 6:57:08 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\production-readiness-20260828-174234 | LASTWRITE=8/28/2026 5:43:00 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-architecture-lock-20260828-173718 | LASTWRITE=8/28/2026 5:37:40 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-final-capability-20260828-173459 | LASTWRITE=8/28/2026 5:35:23 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\final-dependency-capability-20260828-173204 | LASTWRITE=8/28/2026 5:32:52 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\deletion-validation-20260828-172827 | LASTWRITE=8/28/2026 5:29:41 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\deletion-validation-20260828-171807 | LASTWRITE=8/28/2026 5:18:07 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\architecture-lock-20260828-171237 | LASTWRITE=8/28/2026 5:13:01 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\final-continuation-20260828-170755 | LASTWRITE=8/28/2026 5:09:18 PM
+
+======================================================================
+13. RECENT BACKUP DIRECTORIES
+======================================================================
+
+ROOT: .\_architecture-backup
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\28.3-28.7-BATCH-COMPLETION-20260906-085313 | LASTWRITE=9/6/2026 8:53:23 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.4-runtime-forensic-20260906-074831 | LASTWRITE=9/6/2026 7:48:49 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.4-runtime-integration-20260906-074334 | LASTWRITE=9/6/2026 7:43:34 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.3-test-fixture-20260906-073840 | LASTWRITE=9/6/2026 7:38:42 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.3-search-encoding-20260906-073227 | LASTWRITE=9/6/2026 7:32:27 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.3-r4-20260906-073104 | LASTWRITE=9/6/2026 7:31:04 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.3-r3-real-gate-20260906-072719 | LASTWRITE=9/6/2026 7:27:19 AM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.3-r3-real-gate-20260905-211348 | LASTWRITE=9/5/2026 9:13:48 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.3-r2-search-repair-20260905-205737 | LASTWRITE=9/5/2026 8:57:45 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.3-repair-20260905-205030 | LASTWRITE=9/5/2026 8:50:35 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.3-product-sales-runtime-20260905-204337 | LASTWRITE=9/5/2026 8:43:37 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237 | LASTWRITE=9/5/2026 8:12:38 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.1-product-filter-20260905-200116 | LASTWRITE=9/5/2026 8:01:17 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.1-product-filter-20260905-195748 | LASTWRITE=9/5/2026 7:57:49 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-28.2e.1-product-filter-20260905-195555 | LASTWRITE=9/5/2026 7:55:56 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\legacy-closure-20260905-191638 | LASTWRITE=9/5/2026 7:17:00 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-1.6.4-final-sales-test-20260828-185251 | LASTWRITE=8/28/2026 6:52:53 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-1.6.4-build-repair-20260828-184413 | LASTWRITE=8/28/2026 6:44:14 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-1.6.3-intent-routing-20260828-184205 | LASTWRITE=8/28/2026 6:42:10 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\production-readiness-20260828-174234 | LASTWRITE=8/28/2026 5:42:34 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-architecture-lock-20260828-173718 | LASTWRITE=8/28/2026 5:37:18 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\phase-final-capability-20260828-173459 | LASTWRITE=8/28/2026 5:34:59 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\controlled-cleanup-20260825-174509 | LASTWRITE=8/25/2026 5:45:10 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\api-kernel-integration-20260824-185056 | LASTWRITE=8/24/2026 6:50:57 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\product-database-finalization-20260824-150538 | LASTWRITE=8/24/2026 3:05:38 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\repair-20260824-145651 | LASTWRITE=8/24/2026 2:56:52 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\pre-product-test-repair-20260820-194803 | LASTWRITE=8/20/2026 7:48:03 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\pre-product-test-repair-20260820-194122 | LASTWRITE=8/20/2026 7:41:22 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\product-canonicalization-20260819-163343 | LASTWRITE=8/19/2026 4:33:46 PM
+C:\ayob\Projects\GHALAM-AI\_architecture-backup\product-canonicalization-20260819-162633 | LASTWRITE=8/19/2026 4:26:36 PM
+
+ROOT: .\_finalization-backup
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\phase-27.13-r1-20260901-104340 | LASTWRITE=9/1/2026 10:43:40 AM
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\phase-27.13-dev-boot-migration-20260901-104019 | LASTWRITE=9/1/2026 10:40:20 AM
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\runtime-repair | LASTWRITE=8/25/2026 5:29:21 PM
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\FINAL-20260825-165146 | LASTWRITE=8/25/2026 4:51:49 PM
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\ZERO-BYTE-20260819-083427 | LASTWRITE=8/19/2026 8:34:28 AM
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\ZERO-BYTE-20260819-083340 | LASTWRITE=8/19/2026 8:33:41 AM
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260812-181528 | LASTWRITE=8/12/2026 6:15:39 PM
+C:\ayob\Projects\GHALAM-AI\_finalization-backup\20260809-123401 | LASTWRITE=8/9/2026 12:34:18 PM
+
+
+======================================================================
+14. CRITICAL SOURCE HASH SNAPSHOT
+======================================================================
+
+.\apps\api\src\core-adapter.ts | SIZE=519 | EXPECTED=94EFA3CE4606D095A0C2DF027812E31F70DC2692220B911C38D08FF829189422 | ACTUAL=94EFA3CE4606D095A0C2DF027812E31F70DC2692220B911C38D08FF829189422 | MATCH
+.\apps\api\src\app.ts | SIZE=908 | EXPECTED=51109FA481351CE7385F12DD9689716F0DAE2FA6AC2EF789661B895D8B62F02C | ACTUAL=51109FA481351CE7385F12DD9689716F0DAE2FA6AC2EF789661B895D8B62F02C | MATCH
+.\core\orchestrator\ai-orchestrator.ts | SIZE=1623 | EXPECTED=C5C2DAC532EE66D08AB087151E393AE286F55D5462B3EBD3432B6405EA04AA7C | ACTUAL=C5C2DAC532EE66D08AB087151E393AE286F55D5462B3EBD3432B6405EA04AA7C | MATCH
+.\core\kernel\ai-kernel.ts | SIZE=2050 | EXPECTED=EC3C012CF8AB8491DBC393907B996A5F7F69F7032BE59A67E50B85B7FF1405E3 | ACTUAL=EC3C012CF8AB8491DBC393907B996A5F7F69F7032BE59A67E50B85B7FF1405E3 | MATCH
+.\core\container\v2\application-container.ts | SIZE=1474 | EXPECTED=A1A927DB58AEDFE44E03B959DA8FF1353ADE8F77227747B3703EADAEA55246C6 | ACTUAL=A1A927DB58AEDFE44E03B959DA8FF1353ADE8F77227747B3703EADAEA55246C6 | MATCH
+.\agents\sales-agent\execution\sales-executor.ts | SIZE=2381 | EXPECTED=16A6ED0FBBBC27022AFBDFF4FB69A02E9B232AFB26D3FC5246B9A6C65ADD5625 | ACTUAL=16A6ED0FBBBC27022AFBDFF4FB69A02E9B232AFB26D3FC5246B9A6C65ADD5625 | MATCH
+.\core\product\service\product-service.ts | SIZE=1912 | EXPECTED=20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657 | ACTUAL=20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657 | MATCH
+.\core\product\search\product-search-engine.ts | SIZE=282 | EXPECTED=6CFA263A55656EF08F324685C246960276FA1727568CDFD609FDBB075B47D07D | ACTUAL=6CFA263A55656EF08F324685C246960276FA1727568CDFD609FDBB075B47D07D | MATCH
+.\core\product\filter\product-filter-engine.ts | SIZE=4157 | EXPECTED=9137E5737BA3F2A3188CDC111538713769EB8A54DE345C443C4F1ED357EEF10C | ACTUAL=9137E5737BA3F2A3188CDC111538713769EB8A54DE345C443C4F1ED357EEF10C | MATCH
+.\core\product\ranking\product-ranking-engine.ts | SIZE=410 | EXPECTED=A0176F31D633D100974F3B40E115D70646D2D3AC24F8795EC98BC641C4342230 | ACTUAL=A0176F31D633D100974F3B40E115D70646D2D3AC24F8795EC98BC641C4342230 | MATCH
+.\core\product\recommendation\product-recommendation-engine.ts | SIZE=196 | EXPECTED=C9F8AFE956934269FB9C0C66B97910FA23A614347ECD5A90596BA9ADE0D534C2 | ACTUAL=C9F8AFE956934269FB9C0C66B97910FA23A614347ECD5A90596BA9ADE0D534C2 | MATCH
+.\core\sales\pipeline\sales-pipeline.ts | SIZE=344 | EXPECTED=E1D639A7C48D4EF82A2901836619F8CD5A230F55FEED23E3B89C88EFB6B6C76D | ACTUAL=E1D639A7C48D4EF82A2901836619F8CD5A230F55FEED23E3B89C88EFB6B6C76D | MATCH
+.\core\sales\pipeline\sales-lead.ts | SIZE=115 | EXPECTED=365C43B8718E66AF5D37ACF0CFEAFBB85C48ED42DF6D256137B0B51AF29A1A23 | ACTUAL=365C43B8718E66AF5D37ACF0CFEAFBB85C48ED42DF6D256137B0B51AF29A1A23 | MATCH
+.\final-system-test.ts | SIZE=6328 | EXPECTED=4E25F02142A8AC284EA3AD8CD4E13EB5337BF120D3697B85BFA841EF39312E66 | ACTUAL=4E25F02142A8AC284EA3AD8CD4E13EB5337BF120D3697B85BFA841EF39312E66 | MATCH
+
+CRITICAL HASH MISMATCH COUNT: 0
+
+======================================================================
+15. CURRENT TYPECHECK
+======================================================================
+
+
+TSC EXIT CODE: 0
+CURRENT TYPECHECK: PASS
+
+======================================================================
+16. CURRENT NPM TEST
+======================================================================
+
+
+> ghalam-ai@1.0.0 test
+> tsx final-system-test.ts
+
+
+============================================================
+ GHALAM-AI FINAL SYSTEM TEST
+============================================================
+PASS: Product repository contains initial products
+PASS: Product search finds office chair
+PASS: AI Brain processes customer message
+PASS: Knowledge engine accepts knowledge
+PASS: Approval engine processes request
+PASS: RAG engine retrieves product knowledge
+PASS: GhalamRuntime starts successfully
+PASS: GhalamRuntime processes customer message
+PASS: AI Orchestrator processes sales request
+PASS: START_SALES reaches SalesExecutor
+PASS: SalesExecutor returns START_SALES action
+PASS: Sales flow receives real products from ProductService
+PASS: Sales flow receives canonical management desk
+PASS: SalesExecutor creates SalesPipeline lead
+PASS: SalesPipeline lead preserves customer identity
+PASS: SalesPipeline lead starts at new stage
+PASS: SalesPipeline lead value comes from real product price
+PASS: SalesPipeline lead contains runtime creation timestamp
+
+============================================================
+ PRODUCT -> SALES E2E: PASS
+============================================================
+
+============================================================
+ FINAL SYSTEM TEST: PASS
+============================================================
+
+NPM TEST EXIT CODE: 0
+CURRENT NPM TEST: PASS
+PRODUCT -> SALES E2E MARKER: PASS
+FINAL SYSTEM TEST MARKER: PASS
+
+======================================================================
+17. BATCH IMPLEMENTATION CONTRACT EXTRACTION
+======================================================================
+
+============================================================
+BATCH TERM: recommendForPreferences
+============================================================
+============================================================
+BATCH TERM: ProductService
+============================================================
+============================================================
+BATCH TERM: ProductRecommendationEngine
+============================================================
+============================================================
+BATCH TERM: phase-28-final-gate.ts
+============================================================
+   29 |     @{ Path = "core/rag/retriever/context-retriever.ts"; Data = "aW1wb3J0IHsgU2VtYW50aWNTZWFyY2ggfSBmcm9tICIuLi8uLi9tZW1vcnkvc2VtYW50aWMvc2VtYW50aWMtc2VhcmNoIjsKaW1wb3J0IHsgUmVsZXZhbmNlUmFua2VyIH0gZnJvbSAiLi9yZWxldmFuY2UtcmFua2VyIjsKCmV4cG9ydCBjbGFzcyBDb250ZXh0UmV0cmlldmVyIHsKCiAgICBwcml2YXRlIG1lbW9yeSA9IG5ldyBTZW1hbnRpY1NlYXJjaCgpOwogICAgcHJpdmF0ZSByZWxldmFuY2UgPSBuZXcgUmVsZXZhbmNlUmFua2VyKCk7CgogICAgYWRkQ29udGV4dChpZDogc3RyaW5nLCB0ZXh0OiBzdHJpbmcpIHsKICAgICAgICByZXR1cm4gdGhpcy5tZW1vcnkuaW5kZXgoaWQsIHRleHQpOwogICAgfQoKICAgIHJldHJpZXZlKHF1ZXJ5OiBzdHJpbmcpIHsKICAgICAgICBjb25zdCBjYW5kaWRhdGVzID0gdGhpcy5tZW1vcnkuc2VhcmNoKHF1ZXJ5LCAxMCk7CiAgICAgICAgcmV0dXJuIHRoaXMucmVsZXZhbmNlLnJhbmsoY2FuZGlkYXRlcywgcXVlcnksIDUsIDAuMDgpOwogICAgfQoKfQo=" }
+   30 |     @{ Path = "core/rag/service/rag-service.ts"; Data = "aW1wb3J0IHsgUHJvZHVjdFJldHJpZXZlciB9IGZyb20gIi4uL3Byb2R1Y3QvcHJvZHVjdC1yZXRyaWV2ZXIiOwoKCmV4cG9ydCBjbGFzcyBSQUdTZXJ2aWNlIHsKCgogICAgcHJpdmF0ZSByZXRyaWV2ZXI6IFByb2R1Y3RSZXRyaWV2ZXI7CgoKICAgIGNvbnN0cnVjdG9yKCl7CgogICAgICAgIHRoaXMucmV0cmlldmVyID0gbmV3IFByb2R1Y3RSZXRyaWV2ZXIoKTsKCiAgICB9CgoKICAgIGFkZEtub3dsZWRnZSgKICAgICAgICBpZDpzdHJpbmcsCiAgICAgICAgdGV4dDpzdHJpbmcKICAgICl7CgogICAgICAgIHJldHVybiB0aGlzLnJldHJpZXZlci5hZGRQcm9kdWN0KAogICAgICAgICAgICBpZCwKICAgICAgICAgICAgdGV4dAogICAgICAgICk7CgogICAgfQoKCiAgICBhbnN3ZXIoCiAgICAgICAgcXVlcnk6c3RyaW5nCiAgICApewoKICAgICAgICBjb25zdCBwcm9kdWN0cyA9CiAgICAgICAgICAgIHRoaXMucmV0cmlldmVyLnNlYXJjaChxdWVyeSk7CgoKICAgICAgICByZXR1cm4gewoKICAgICAgICAgICAgcXVlcnksCgogICAgICAgICAgICByZWxldmFudDogcHJvZHVjdHMubGVuZ3RoID4gMCwKCiAgICAgICAgICAgIHByb2R1Y3RzLAoKICAgICAgICAgICAgbWVzc2FnZToKICAgICAgICAgICAgICAgICLZhdit2LXZiNmE2KfYqiDZhdix2KrYqNi3OlxuXG4iICsKICAgICAgICAgICAgICAgIHByb2R1Y3RzCiAgICAgICAgICAgICAgICAubWFwKAogICAgICAgICAgICAgICAgICAgIHAgPT4gcC5kb2N1bWVudC50ZXh0CiAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICAuam9pbigiXG4iKQoKICAgICAgICB9OwoKCiAgICB9CgoKfQoK" }
+   31 |     @{ Path = "core/security/security-service.ts"; Data = "aW1wb3J0IHsgU2VjdXJpdHlSb2xlIH0gZnJvbSAiLi9hdXRoL2F1dGgtbW9kZWxzIjsKaW1wb3J0IHsgQXV0aG9yaXphdGlvblNlcnZpY2UgfSBmcm9tICIuL2F1dGhvcml6YXRpb24vYXV0aG9yaXphdGlvbi1zZXJ2aWNlIjsKCmV4cG9ydCBjbGFzcyBTZWN1cml0eVNlcnZpY2UgewogICAgcHJpdmF0ZSByZWFkb25seSBhdXRob3JpemF0aW9uID0gbmV3IEF1dGhvcml6YXRpb25TZXJ2aWNlKCk7CgogICAgY2hlY2tQZXJtaXNzaW9uKHJvbGU6IHN0cmluZywgYWN0aW9uOiBzdHJpbmcpOiBib29sZWFuIHsKICAgICAgICByZXR1cm4gdGhpcy5hdXRob3JpemF0aW9uLmNhbigKICAgICAgICAgICAgcm9sZSBhcyBTZWN1cml0eVJvbGUsCiAgICAgICAgICAgIGFjdGlvbgogICAgICAgICk7CiAgICB9Cn0K" }
+   32 |     @{ Path = "package.json"; Data = "ewogICAgIm5hbWUiOiAiZ2hhbGFtLWFpIiwKICAgICJ2ZXJzaW9uIjogIjEuMC4wIiwKICAgICJwcml2YXRlIjogdHJ1ZSwKICAgICJkZXNjcmlwdGlvbiI6ICJHSEFMQU0gQUkgQXV0b21hdGlvbiBQbGF0Zm9ybSIsCiAgICAic2NyaXB0cyI6IHsKICAgICAgICAiZGV2IjogInRzeCBhcHBzL2FwaS9zcmMvc2VydmVyLnRzIiwKICAgICAgICAiYnVpbGQiOiAidHNjIiwKICAgICAgICAidGVzdCI6ICJ0c3ggZmluYWwtc3lzdGVtLXRlc3QudHMgJiYgdHN4IHBoYXNlLTI4LWZpbmFsLWdhdGUudHMiCiAgICB9LAogICAgIndvcmtzcGFjZXMiOiBbCiAgICAgICAgImFwcHMvKiIsCiAgICAgICAgInBhY2thZ2VzLyoiLAogICAgICAgICJhZ2VudHMvKiIKICAgIF0sCiAgICAiZGV2RGVwZW5kZW5jaWVzIjogewogICAgICAgICJ0c3giOiAiXjQuMjIuNCIsCiAgICAgICAgInR5cGVzY3JpcHQiOiAiXjUuMC4wIgogICAgfQp9Cg==" }
+   33 |     @{ Path = "phase-28-final-gate.ts"; Data = "aW1wb3J0IHsgZXhpc3RzU3luYywgbWtkdGVtcFN5bmMsIHJlYWRGaWxlU3luYywgcm1TeW5jIH0gZnJvbSAiZnMiOwppbXBvcnQgeyB0bXBkaXIgfSBmcm9tICJvcyI7CmltcG9ydCB7IGpvaW4gfSBmcm9tICJwYXRoIjsKaW1wb3J0IHsgQXV0aFNlcnZpY2UgfSBmcm9tICIuL2NvcmUvc2VjdXJpdHkvYXV0aC9hdXRoLXNlcnZpY2UiOwppbXBvcnQgeyBBdXRob3JpemF0aW9uU2VydmljZSB9IGZyb20gIi4vY29yZS9zZWN1cml0eS9hdXRob3JpemF0aW9uL2F1dGhvcml6YXRpb24tc2VydmljZSI7CmltcG9ydCB7IEF1ZGl0TG9nU2VydmljZSB9IGZyb20gIi4vY29yZS9zZWN1cml0eS9hdWRpdC9hdWRpdC1sb2ctc2VydmljZSI7CmltcG9ydCB7IEJhY2t1cFNlcnZpY2UgfSBmcm9tICIuL2NvcmUvYmFja3VwL2JhY2t1cC1zZXJ2aWNlIjsKaW1wb3J0IHsgQ3VzdG9tZXJJbnRlbGxpZ2VuY2VTZXJ2aWNlIH0gZnJvbSAiLi9jb3JlL2N1c3RvbWVyLWludGVsbGlnZW5jZS9zZXJ2aWNlL2N1c3RvbWVyLWludGVsbGlnZW5jZS1zZXJ2aWNlIjsKaW1wb3J0IHsgUHJvZHVjdFNlcnZpY2UgfSBmcm9tICIuL2NvcmUvcHJvZHVjdC9zZXJ2aWNlL3Byb2R1Y3Qtc2VydmljZSI7CmltcG9ydCB7IFJBR0VuZ2luZSB9IGZyb20gIi4vY29yZS9yYWcvZW5naW5lL3JhZy1lbmdpbmUiOwppbXBvcnQgeyBDaGFubmVsU2VydmljZSB9IGZyb20gIi4vY29yZS9jaGFubmVscy9jaGFubmVsLXNlcnZpY2UiOwppbXBvcnQgeyBQcm9kdWN0UHJlZmVyZW5jZUVuZ2luZSB9IGZyb20gIi4vY29yZS9wcm9kdWN0L3ByZWZlcmVuY2UvcHJvZHVjdC1wcmVmZXJlbmNlLWVuZ2luZSI7CgpmdW5jdGlvbiBhc3NlcnQoY29uZGl0aW9uOiBib29sZWFuLCBtZXNzYWdlOiBzdHJpbmcpOiB2b2lkIHsKICAgIGlmICghY29uZGl0aW9uKSB0aHJvdyBuZXcgRXJyb3IoIkFTU0VSVElPTiBGQUlMRUQ6ICIgKyBtZXNzYWdlKTsKICAgIGNvbnNvbGUubG9nKCJQQVNTOiIsIG1lc3NhZ2UpOwp9Cgphc3luYyBmdW5jdGlvbiBtYWluKCk6IFByb21pc2U8dm9pZD4gewpjb25zb2xlLmxvZygiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Iik7CmNvbnNvbGUubG9nKCJHSEFMQU0tQUkgUEhBU0UgMjggRklOQUwgR0FURSIpOwpjb25zb2xlLmxvZygiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Iik7Cgpjb25zdCB0ZW1wID0gbWtkdGVtcFN5bmMoam9pbih0bXBkaXIoKSwgImdoYWxhbS1waGFzZTI4LSIpKTsKdHJ5IHsKICAgIGNvbnN0IHNlY3JldCA9ICJwaGFzZTI4LXRlc3Qtc2VjcmV0LTAxMjM0NTY3ODkiOwogICAgY29uc3QgYXV0aCA9IG5ldyBBdXRoU2VydmljZShzZWNyZXQsIDM2MDApOwogICAgY29uc3QgdXNlciA9IGF1dGgucmVnaXN0ZXIoInBoYXNlMjgtdXNlciIsICJTdHJvbmdQYXNzd29yZDEyMyEiLCAic2FsZXMiKTsKICAgIGNvbnN0IHRva2VuID0gYXV0aC5sb2dpbigicGhhc2UyOC11c2VyIiwgIlN0cm9uZ1Bhc3N3b3JkMTIzISIpOwogICAgY29uc3QgY2xhaW1zID0gYXV0aC52ZXJpZnkodG9rZW4pOwogICAgYXNzZXJ0KHVzZXIucm9sZSA9PT0gInNhbGVzIiwgIkF1dGhlbnRpY2F0aW9uIGNyZWF0ZXMgcm9sZS1ib3VuZCB1c2VyIik7CiAgICBhc3NlcnQoY2xhaW1zLnN1YiA9PT0gdXNlci5pZCwgIkF1dGhlbnRpY2F0aW9uIHRva2VuIHByZXNlcnZlcyBzdWJqZWN0Iik7CgogICAgY29uc3QgYXV0aG9yaXphdGlvbiA9IG5ldyBBdXRob3JpemF0aW9uU2VydmljZSgpOwogICAgYXNzZXJ0KGF1dGhvcml6YXRpb24uY2FuKCJzYWxlcyIsICJTVEFSVF9TQUxFUyIpLCAiQXV0aG9yaXphdGlvbiBhbGxvd3Mgc2FsZXMgYWN0aW9uIik7CiAgICBhc3NlcnQoIWF1dGhvcml6YXRpb24uY2FuKCJ2aWV3ZXIiLCAiU1RBUlRfU0FMRVMiKSwgIkF1dGhvcml6YXRpb24gZGVuaWVzIHZpZXdlciBhY3Rpb24iKTsKICAgIGFzc2VydChhdXRob3JpemF0aW9uLmNhbigiYWRtaW4iLCAiQU5ZVEhJTkciKSwgIkF1dGhvcml6YXRpb24gZ3JhbnRzIGFkbWluIHdpbGRjYXJkIik7CgogICAgY29uc3QgYXVkaXRQYXRoID0gam9pbih0ZW1wLCAiYXVkaXQiLCAiYXVkaXQubG9nIik7CiAgICBjb25zdCBhdWRpdCA9IG5ldyBBdWRpdExvZ1NlcnZpY2UoYXVkaXRQYXRoKTsKICAgIGNvbnN0IGF1ZGl0UmVjb3JkID0gYXVkaXQucmVjb3JkKHsgYWN0aW9uOiAiUEhBU0VfMjhfVEVTVCIsIGFjdG9ySWQ6IHVzZXIuaWQsIHJvbGU6IHVzZXIucm9sZSwgcmVzb3VyY2U6ICJnYXRlIiwgc3VjY2VzczogdHJ1ZSB9KTsKICAgIGFzc2VydChleGlzdHNTeW5jKGF1ZGl0UGF0aCksICJBdWRpdCBsb2dnaW5nIHBlcnNpc3RzIEpTT05MIHJlY29yZCIpOwogICAgYXNzZXJ0KHJlYWRGaWxlU3luYyhhdWRpdFBhdGgsICJ1dGY4IikuaW5jbHVkZXMoYXVkaXRSZWNvcmQuaWQpLCAiQXVkaXQgcmVjb3JkIGlzIHJlY292ZXJhYmxlIik7CgogICAgY29uc3QgYmFja3VwID0gbmV3IEJhY2t1cFNlcnZpY2UocHJvY2Vzcy5jd2QoKSwgam9pbih0ZW1wLCAiYmFja3VwIikpOwogICAgY29uc3Qgc25hcHNob3QgPSBiYWNrdXAuY3JlYXRlU25hcHNob3QoInBoYXNlMjgtZ2F0ZSIpOwogICAgYXNzZXJ0KGV4aXN0c1N5bmMoc25hcHNob3QucGF0aCksICJCYWNrdXAgc2VydmljZSBjcmVhdGVzIHNuYXBzaG90IGRpcmVjdG9yeSIpOwogICAgYXNzZXJ0KHNuYXBzaG90LmZpbGVzLmluY2x1ZGVzKCJjb3JlIiksICJCYWNrdXAgc25hcHNob3QgY29udGFpbnMgY29yZSBzb3VyY2UiKTsKICAgIGFzc2VydChzbmFwc2hvdC5maWxlcy5pbmNsdWRlcygicGFja2FnZS5qc29uIiksICJCYWNrdXAgc25hcHNob3QgY29udGFpbnMgcGFja2FnZSBtYW5pZmVzdCIpOwoKICAgIGNvbnN0IGludGVsbGlnZW5jZSA9IG5ldyBDdXN0b21lckludGVsbGlnZW5jZVNlcnZpY2UoKTsKICAgIGNvbnN0IGludGVsbGlnZW5jZVJlc3VsdCA9IGludGVsbGlnZW5jZS51cHNlcnQoewogICAgICAgIGlkOiAicGhhc2UyOC1jdXN0b21lciIsCiAgICAgICAgbmFtZTogIlBoYXNlIDI4IEN1c3RvbWVyIiwKICAgICAgICBidWRnZXQ6ICIyNTAwMDAwMCIsCiAgICAgICAgaW50ZXJlc3RzOiBbIm1hbmFnZW1lbnQtZGVzayIsICJvZmZpY2UtY2hhaXIiXSwKICAgICAgICBwdXJjaGFzZVN0YWdlOiAiSU5URVJFU1RFRCIKICAgIH0pOwogICAgYXNzZXJ0KGludGVsbGlnZW5jZVJlc3VsdC5zY29yZSA+IDAsICJDdXN0b21lciBpbnRlbGxpZ2VuY2UgY29tcHV0ZXMgc2NvcmUiKTsKICAgIGFzc2VydChpbnRlbGxpZ2VuY2VSZXN1bHQucHJlZmVyZW5jZVNpZ25hbHMuaW5jbHVkZXMoIm1hbmFnZW1lbnQtZGVzayIpLCAiQ3VzdG9tZXIgaW50ZWxsaWdlbmNlIHByZXNlcnZlcyBwcm9kdWN0IHByZWZlcmVuY2UiKTsKCiAgICBjb25zdCBwcmVmZXJlbmNlID0gbmV3IFByb2R1Y3RQcmVmZXJlbmNlRW5naW5lKCk7CiAgICBjb25zdCBwcm9kdWN0cyA9IG5ldyBQcm9kdWN0U2VydmljZSgpLmdldFByb2R1Y3RzKCk7CiAgICBjb25zdCByYW5rZWQgPSBwcmVmZXJlbmNlLnJhbmsocHJvZHVjdHMsIHsgaW50ZXJlc3RzOiBbIm1hbmFnZW1lbnQtZGVzayJdLCBtYXhCdWRnZXQ6IDMwMDAwMDAwIH0pOwogICAgYXNzZXJ0KHJhbmtlZFswXT8uaWQgPT09ICJkZXNrLTAwMSIsICJQcm9kdWN0IHByZWZlcmVuY2UgcmFua3MgbWF0Y2hpbmcgbWFuYWdlbWVudCBkZXNrIGZpcnN0Iik7CgogICAgY29uc3QgcHJvZHVjdFNlcnZpY2UgPSBuZXcgUHJvZHVjdFNlcnZpY2UoKTsKICAgIGNvbnN0IHByZWZlcnJlZCA9IHByb2R1Y3RTZXJ2aWNlLnJlY29tbWVuZEZvclByZWZlcmVuY2VzKHsgaW50ZXJlc3RzOiBbIm1hbmFnZW1lbnQtZGVzayJdLCBtYXhCdWRnZXQ6IDMwMDAwMDAwIH0pOwogICAgYXNzZXJ0KHByZWZlcnJlZFswXT8uaWQgPT09ICJkZXNrLTAwMSIsICJQcm9kdWN0U2VydmljZSBleHBvc2VzIHByZWZlcmVuY2UtYXdhcmUgcmVjb21tZW5kYXRpb24iKTsKCiAgICBjb25zdCByYWcgPSBuZXcgUkFHRW5naW5lKCk7CiAgICByYWcuYWRkS25vd2xlZGdlKCJyZWxldmFudCIsICJtYW5hZ2VtZW50IGRlc2sgd2FsbnV0IGNsYXNzaWMgb2ZmaWNlIGZ1cm5pdHVyZSIpOwogICAgcmFnLmFkZEtub3dsZWRnZSgiaXJyZWxldmFudCIsICJ3YXJlaG91c2UgbGlnaHRpbmcgaW5kdXN0cmlhbCBsYW1wIik7CiAgICBjb25zdCByYWdSZXN1bHQgPSByYWcuYXNrKCJtYW5hZ2VtZW50IGRlc2sgZnVybml0dXJlIik7CiAgICBhc3NlcnQocmFnUmVzdWx0LmNvbnRleHQubGVuZ3RoID4gMCwgIlJBRyByZXR1cm5zIHJlbGV2YW50IGNvbnRleHQiKTsKICAgIGFzc2VydChyYWdSZXN1bHQuY29udGV4dFswXS5kb2N1bWVudC5pZCA9PT0gInJlbGV2YW50IiwgIlJBRyByZWxldmFuY2UgcmFua3MgbWF0Y2hpbmcga25vd2xlZGdlIGZpcnN0Iik7CiAgICBhc3NlcnQocmFnUmVzdWx0LmNvbnRleHRbMF0uc2NvcmUgPj0gcmFnUmVzdWx0LmNvbnRleHQuYXQoLTEpIS5zY29yZSwgIlJBRyByZXN1bHRzIGFyZSBzY29yZSBvcmRlcmVkIik7CgogICAgY29uc3QgY2hhbm5lbHMgPSBuZXcgQ2hhbm5lbFNlcnZpY2UoKTsKICAgIGNvbnN0IGNoYW5uZWxTdGF0dXMgPSBjaGFubmVscy5zdGF0dXMoKTsKICAgIGFzc2VydCh0eXBlb2YgY2hhbm5lbFN0YXR1cy50ZWxlZ3JhbSA9PT0gImJvb2xlYW4iLCAiVGVsZWdyYW0gY2FwYWJpbGl0eSBleHBvc2VzIGNvbmZpZ3VyYXRpb24gc3RhdHVzIik7CiAgICBhc3NlcnQodHlwZW9mIGNoYW5uZWxTdGF0dXMuc21zID09PSAiYm9vbGVhbiIsICJTTVMgY2FwYWJpbGl0eSBleHBvc2VzIGNvbmZpZ3VyYXRpb24gc3RhdHVzIik7CiAgICBhc3NlcnQodHlwZW9mIGNoYW5uZWxTdGF0dXMudm9pY2UgPT09ICJib29sZWFuIiwgIlZvaWNlIGNhcGFiaWxpdHkgZXhwb3NlcyBjb25maWd1cmF0aW9uIHN0YXR1cyIpOwogICAgY29uc3QgdGVsZWdyYW1EcnlSdW4gPSBhd2FpdCBjaGFubmVscy50ZWxlZ3JhbS5zZW5kVGV4dCh7IHRvOiAicGhhc2UyOC10ZXN0IiwgdGV4dDogInRlc3QiIH0sIHRydWUpOwogICAgY29uc3Qgc21zRHJ5UnVuID0gYXdhaXQgY2hhbm5lbHMudHdpbGlvLnNlbmRTbXMoIisxMDAwMDAwMDAwMCIsICJ0ZXN0IiwgdHJ1ZSk7CiAgICBjb25zdCB2b2ljZURyeVJ1biA9IGF3YWl0IGNoYW5uZWxzLnR3aWxpby5jYWxsKCIrMTAwMDAwMDAwMDAiLCAiaHR0cHM6Ly9leGFtcGxlLmludmFsaWQvdHdpbWwiLCB0cnVlKTsKICAgIGFzc2VydCh0ZWxlZ3JhbURyeVJ1bi5zdGF0dXMgPT09ICJEUllfUlVOIiwgIlRlbGVncmFtIGFkYXB0ZXIgcGFzc2VzIGRyeS1ydW4gY29udHJhY3QiKTsKICAgIGFzc2VydChzbXNEcnlSdW4uc3RhdHVzID09PSAiRFJZX1JVTiIsICJTTVMgYWRhcHRlciBwYXNzZXMgZHJ5LXJ1biBjb250cmFjdCIpOwogICAgYXNzZXJ0KHZvaWNlRHJ5UnVuLnN0YXR1cyA9PT0gIkRSWV9SVU4iLCAiVm9pY2UgYWRhcHRlciBwYXNzZXMgZHJ5LXJ1biBjb250cmFjdCIpOwoKICAgIGNvbnNvbGUubG9nKCI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0iKTsKICAgIGNvbnNvbGUubG9nKCJQSEFTRSAyOCBGSU5BTCBHQVRFOiBQQVNTIik7CiAgICBjb25zb2xlLmxvZygiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Iik7Cn0gZmluYWxseSB7CiAgICBybVN5bmModGVtcCwgeyByZWN1cnNpdmU6IHRydWUsIGZvcmNlOiB0cnVlIH0pOwp9Cn0KCm1haW4oKS5jYXRjaCgoZXJyb3IpID0+IHsKICAgIGNvbnNvbGUuZXJyb3IoZXJyb3IpOwogICAgcHJvY2Vzcy5leGl0Q29kZSA9IDE7Cn0pOwo=" }
+   34 |     @{ Path = "core/backup/backup-service.ts"; Data = "aW1wb3J0IHsgY3BTeW5jLCBleGlzdHNTeW5jLCBta2RpclN5bmMgfSBmcm9tICJmcyI7CmltcG9ydCB7IGJhc2VuYW1lLCBqb2luLCByZXNvbHZlIH0gZnJvbSAicGF0aCI7CgpleHBvcnQgaW50ZXJmYWNlIEJhY2t1cFJlc3VsdCB7CiAgICBwYXRoOiBzdHJpbmc7CiAgICBjcmVhdGVkQXQ6IERhdGU7CiAgICBmaWxlczogc3RyaW5nW107Cn0KCmV4cG9ydCBjbGFzcyBCYWNrdXBTZXJ2aWNlIHsKICAgIGNvbnN0cnVjdG9yKAogICAgICAgIHByaXZhdGUgcmVhZG9ubHkgcHJvamVjdFJvb3QgPSBwcm9jZXNzLmN3ZCgpLAogICAgICAgIHByaXZhdGUgcmVhZG9ubHkgYmFja3VwUm9vdCA9IHByb2Nlc3MuZW52LkdIQUxBTV9CQUNLVVBfUk9PVCA/PyAiLi9fcnVudGltZS1iYWNrdXBzIgogICAgKSB7fQoKICAgIGNyZWF0ZVNuYXBzaG90KGxhYmVsID0gInNuYXBzaG90Iik6IEJhY2t1cFJlc3VsdCB7CiAgICAgICAgY29uc3Qgcm9vdCA9IHJlc29sdmUodGhpcy5wcm9qZWN0Um9vdCk7CiAgICAgICAgY29uc3QgdGFyZ2V0ID0gcmVzb2x2ZSgKICAgICAgICAgICAgcm9vdCwKICAgICAgICAgICAgdGhpcy5iYWNrdXBSb290LAogICAgICAgICAgICBgJHtuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCkucmVwbGFjZSgvWzouXS9nLCAiLSIpfS0ke2xhYmVsfWAKICAgICAgICApOwogICAgICAgIG1rZGlyU3luYyh0YXJnZXQsIHsgcmVjdXJzaXZlOiB0cnVlIH0pOwoKICAgICAgICBjb25zdCBlbnRyaWVzID0gWyJjb3JlIiwgImFnZW50cyIsICJhcHBzIiwgInBhY2thZ2UuanNvbiIsICJ0c2NvbmZpZy5qc29uIiwgIi5lbnYuZXhhbXBsZSJdOwogICAgICAgIGNvbnN0IGNvcGllZDogc3RyaW5nW10gPSBbXTsKICAgICAgICBmb3IgKGNvbnN0IGVudHJ5IG9mIGVudHJpZXMpIHsKICAgICAgICAgICAgY29uc3Qgc291cmNlID0gam9pbihyb290LCBlbnRyeSk7CiAgICAgICAgICAgIGlmICghZXhpc3RzU3luYyhzb3VyY2UpKSBjb250aW51ZTsKICAgICAgICAgICAgY29uc3QgZGVzdGluYXRpb24gPSBqb2luKHRhcmdldCwgYmFzZW5hbWUoZW50cnkpKTsKICAgICAgICAgICAgY3BTeW5jKHNvdXJjZSwgZGVzdGluYXRpb24sIHsgcmVjdXJzaXZlOiB0cnVlLCBmb3JjZTogdHJ1ZSB9KTsKICAgICAgICAgICAgY29waWVkLnB1c2goZW50cnkpOwogICAgICAgIH0KICAgICAgICByZXR1cm4geyBwYXRoOiB0YXJnZXQsIGNyZWF0ZWRBdDogbmV3IERhdGUoKSwgZmlsZXM6IGNvcGllZCB9OwogICAgfQp9Cg==" }
+   35 |     @{ Path = "core/channels/channel-types.ts"; Data = "ZXhwb3J0IHR5cGUgQ2hhbm5lbE5hbWUgPSAidGVsZWdyYW0iIHwgInNtcyIgfCAidm9pY2UiOwoKZXhwb3J0IGludGVyZmFjZSBDaGFubmVsU2VuZElucHV0IHsKICAgIHRvOiBzdHJpbmc7CiAgICB0ZXh0OiBzdHJpbmc7Cn0KCmV4cG9ydCBpbnRlcmZhY2UgQ2hhbm5lbFNlbmRSZXN1bHQgewogICAgY2hhbm5lbDogQ2hhbm5lbE5hbWU7CiAgICBzdGF0dXM6ICJTRU5UIiB8ICJEUllfUlVOIjsKICAgIHByb3ZpZGVySWQ/OiBzdHJpbmc7CiAgICBjb25maWd1cmVkOiBib29sZWFuOwp9Cg==" }
+   36 |     @{ Path = "core/channels/telegram-channel.ts"; Data = "aW1wb3J0IHsgQ2hhbm5lbFNlbmRJbnB1dCwgQ2hhbm5lbFNlbmRSZXN1bHQgfSBmcm9tICIuL2NoYW5uZWwtdHlwZXMiOwoKZXhwb3J0IGNsYXNzIFRlbGVncmFtQ2hhbm5lbCB7CiAgICByZWFkb25seSBuYW1lID0gInRlbGVncmFtIiBhcyBjb25zdDsKCiAgICBjb25zdHJ1Y3Rvcihwcml2YXRlIHJlYWRvbmx5IHRva2VuID0gcHJvY2Vzcy5lbnYuVEVMRUdSQU1fQk9UX1RPS0VOKSB7fQoKICAgIGlzQ29uZmlndXJlZCgpOiBib29sZWFuIHsKICAgICAgICByZXR1cm4gQm9vbGVhbih0aGlzLnRva2VuKTsKICAgIH0KCiAgICBhc3luYyBzZW5kVGV4dChpbnB1dDogQ2hhbm5lbFNlbmRJbnB1dCwgZHJ5UnVuID0gZmFsc2UpOiBQcm9taXNlPENoYW5uZWxTZW5kUmVzdWx0PiB7CiAgICAgICAgaWYgKGRyeVJ1bikgcmV0dXJuIHsgY2hhbm5lbDogdGhpcy5uYW1lLCBzdGF0dXM6ICJEUllfUlVOIiwgY29uZmlndXJlZDogdGhpcy5pc0NvbmZpZ3VyZWQoKSB9OwogICAgICAgIGlmICghdGhpcy50b2tlbikgdGhyb3cgbmV3IEVycm9yKCJURUxFR1JBTV9CT1RfVE9LRU5fTk9UX0NPTkZJR1VSRUQiKTsKICAgICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKGBodHRwczovL2FwaS50ZWxlZ3JhbS5vcmcvYm90JHt0aGlzLnRva2VufS9zZW5kTWVzc2FnZWAsIHsKICAgICAgICAgICAgbWV0aG9kOiAiUE9TVCIsCiAgICAgICAgICAgIGhlYWRlcnM6IHsgImNvbnRlbnQtdHlwZSI6ICJhcHBsaWNhdGlvbi9qc29uIiB9LAogICAgICAgICAgICBib2R5OiBKU09OLnN0cmluZ2lmeSh7IGNoYXRfaWQ6IGlucHV0LnRvLCB0ZXh0OiBpbnB1dC50ZXh0IH0pCiAgICAgICAgfSk7CiAgICAgICAgY29uc3QgYm9keSA9IGF3YWl0IHJlc3BvbnNlLmpzb24oKSBhcyB7IG9rPzogYm9vbGVhbjsgcmVzdWx0PzogeyBtZXNzYWdlX2lkPzogbnVtYmVyIH07IGRlc2NyaXB0aW9uPzogc3RyaW5nIH07CiAgICAgICAgaWYgKCFyZXNwb25zZS5vayB8fCBib2R5Lm9rICE9PSB0cnVlKSB0aHJvdyBuZXcgRXJyb3IoYFRFTEVHUkFNX1NFTkRfRkFJTEVEOiR7Ym9keS5kZXNjcmlwdGlvbiA/PyByZXNwb25zZS5zdGF0dXN9YCk7CiAgICAgICAgcmV0dXJuIHsgY2hhbm5lbDogdGhpcy5uYW1lLCBzdGF0dXM6ICJTRU5UIiwgY29uZmlndXJlZDogdHJ1ZSwgcHJvdmlkZXJJZDogU3RyaW5nKGJvZHkucmVzdWx0Py5tZXNzYWdlX2lkID8/ICIiKSB9OwogICAgfQp9Cg==" }
+   37 |     @{ Path = "core/channels/twilio-channel.ts"; Data = "aW1wb3J0IHsgQ2hhbm5lbFNlbmRSZXN1bHQgfSBmcm9tICIuL2NoYW5uZWwtdHlwZXMiOwoKZXhwb3J0IGNsYXNzIFR3aWxpb0NoYW5uZWwgewogICAgcmVhZG9ubHkgc21zTmFtZSA9ICJzbXMiIGFzIGNvbnN0OwogICAgcmVhZG9ubHkgdm9pY2VOYW1lID0gInZvaWNlIiBhcyBjb25zdDsKCiAgICBjb25zdHJ1Y3RvcigKICAgICAgICBwcml2YXRlIHJlYWRvbmx5IGFjY291bnRTaWQgPSBwcm9jZXNzLmVudi5UV0lMSU9fQUNDT1VOVF9TSUQsCiAgICAgICAgcHJpdmF0ZSByZWFkb25seSBhdXRoVG9rZW4gPSBwcm9jZXNzLmVudi5UV0lMSU9fQVVUSF9UT0tFTiwKICAgICAgICBwcml2YXRlIHJlYWRvbmx5IGZyb20gPSBwcm9jZXNzLmVudi5UV0lMSU9fRlJPTV9OVU1CRVIKICAgICkge30KCiAgICBpc0NvbmZpZ3VyZWQoKTogYm9vbGVhbiB7CiAgICAgICAgcmV0dXJuIEJvb2xlYW4odGhpcy5hY2NvdW50U2lkICYmIHRoaXMuYXV0aFRva2VuICYmIHRoaXMuZnJvbSk7CiAgICB9CgogICAgYXN5bmMgc2VuZFNtcyh0bzogc3RyaW5nLCB0ZXh0OiBzdHJpbmcsIGRyeVJ1biA9IGZhbHNlKTogUHJvbWlzZTxDaGFubmVsU2VuZFJlc3VsdD4gewogICAgICAgIGlmIChkcnlSdW4pIHJldHVybiB7IGNoYW5uZWw6IHRoaXMuc21zTmFtZSwgc3RhdHVzOiAiRFJZX1JVTiIsIGNvbmZpZ3VyZWQ6IHRoaXMuaXNDb25maWd1cmVkKCkgfTsKICAgICAgICB0aGlzLnJlcXVpcmVDb25maWd1cmVkKCk7CiAgICAgICAgY29uc3QgYm9keSA9IG5ldyBVUkxTZWFyY2hQYXJhbXMoeyBUbzogdG8sIEZyb206IHRoaXMuZnJvbSEsIEJvZHk6IHRleHQgfSk7CiAgICAgICAgY29uc3QgcmVzdWx0ID0gYXdhaXQgdGhpcy5yZXF1ZXN0KCJNZXNzYWdlcy5qc29uIiwgYm9keSk7CiAgICAgICAgcmV0dXJuIHsgY2hhbm5lbDogdGhpcy5zbXNOYW1lLCBzdGF0dXM6ICJTRU5UIiwgY29uZmlndXJlZDogdHJ1ZSwgcHJvdmlkZXJJZDogU3RyaW5nKHJlc3VsdC5zaWQgPz8gIiIpIH07CiAgICB9CgogICAgYXN5bmMgY2FsbCh0bzogc3RyaW5nLCB0d2ltbFVybDogc3RyaW5nLCBkcnlSdW4gPSBmYWxzZSk6IFByb21pc2U8Q2hhbm5lbFNlbmRSZXN1bHQ+IHsKICAgICAgICBpZiAoZHJ5UnVuKSByZXR1cm4geyBjaGFubmVsOiB0aGlzLnZvaWNlTmFtZSwgc3RhdHVzOiAiRFJZX1JVTiIsIGNvbmZpZ3VyZWQ6IHRoaXMuaXNDb25maWd1cmVkKCkgfTsKICAgICAgICB0aGlzLnJlcXVpcmVDb25maWd1cmVkKCk7CiAgICAgICAgY29uc3QgYm9keSA9IG5ldyBVUkxTZWFyY2hQYXJhbXMoeyBUbzogdG8sIEZyb206IHRoaXMuZnJvbSEsIFVybDogdHdpbWxVcmwgfSk7CiAgICAgICAgY29uc3QgcmVzdWx0ID0gYXdhaXQgdGhpcy5yZXF1ZXN0KCJDYWxscy5qc29uIiwgYm9keSk7CiAgICAgICAgcmV0dXJuIHsgY2hhbm5lbDogdGhpcy52b2ljZU5hbWUsIHN0YXR1czogIlNFTlQiLCBjb25maWd1cmVkOiB0cnVlLCBwcm92aWRlcklkOiBTdHJpbmcocmVzdWx0LnNpZCA/PyAiIikgfTsKICAgIH0KCiAgICBwcml2YXRlIHJlcXVpcmVDb25maWd1cmVkKCk6IHZvaWQgewogICAgICAgIGlmICghdGhpcy5hY2NvdW50U2lkIHx8ICF0aGlzLmF1dGhUb2tlbiB8fCAhdGhpcy5mcm9tKSB7CiAgICAgICAgICAgIHRocm93IG5ldyBFcnJvcigiVFdJTElPX0FDQ09VTlRfU0lEX0FVVEhfVE9LRU5fQU5EX0ZST01fQVJFX1JFUVVJUkVEIik7CiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgYXN5bmMgcmVxdWVzdChyZXNvdXJjZTogc3RyaW5nLCBib2R5OiBVUkxTZWFyY2hQYXJhbXMpOiBQcm9taXNlPFJlY29yZDxzdHJpbmcsIHVua25vd24+PiB7CiAgICAgICAgY29uc3QgYXV0aCA9IEJ1ZmZlci5mcm9tKGAke3RoaXMuYWNjb3VudFNpZH06JHt0aGlzLmF1dGhUb2tlbn1gKS50b1N0cmluZygiYmFzZTY0Iik7CiAgICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaCgKICAgICAgICAgICAgYGh0dHBzOi8vYXBpLnR3aWxpby5jb20vMjAxMC0wNC0wMS9BY2NvdW50cy8ke3RoaXMuYWNjb3VudFNpZH0vJHtyZXNvdXJjZX1gLAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBtZXRob2Q6ICJQT1NUIiwKICAgICAgICAgICAgICAgIGhlYWRlcnM6IHsKICAgICAgICAgICAgICAgICAgICBhdXRob3JpemF0aW9uOiBgQmFzaWMgJHthdXRofWAsCiAgICAgICAgICAgICAgICAgICAgImNvbnRlbnQtdHlwZSI6ICJhcHBsaWNhdGlvbi94LXd3dy1mb3JtLXVybGVuY29kZWQiCiAgICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICAgYm9keQogICAgICAgICAgICB9CiAgICAgICAgKTsKICAgICAgICBjb25zdCByZXN1bHQgPSBhd2FpdCByZXNwb25zZS5qc29uKCkgYXMgUmVjb3JkPHN0cmluZywgdW5rbm93bj47CiAgICAgICAgaWYgKCFyZXNwb25zZS5vaykgdGhyb3cgbmV3IEVycm9yKGBUV0lMSU9fUkVRVUVTVF9GQUlMRUQ6JHtTdHJpbmcocmVzdWx0Lm1lc3NhZ2UgPz8gcmVzcG9uc2Uuc3RhdHVzKX1gKTsKICAgICAgICByZXR1cm4gcmVzdWx0OwogICAgfQp9Cg==" }
+   38 |     @{ Path = "core/channels/channel-service.ts"; Data = "aW1wb3J0IHsgVGVsZWdyYW1DaGFubmVsIH0gZnJvbSAiLi90ZWxlZ3JhbS1jaGFubmVsIjsKaW1wb3J0IHsgVHdpbGlvQ2hhbm5lbCB9IGZyb20gIi4vdHdpbGlvLWNoYW5uZWwiOwoKZXhwb3J0IGNsYXNzIENoYW5uZWxTZXJ2aWNlIHsKICAgIHJlYWRvbmx5IHRlbGVncmFtID0gbmV3IFRlbGVncmFtQ2hhbm5lbCgpOwogICAgcmVhZG9ubHkgdHdpbGlvID0gbmV3IFR3aWxpb0NoYW5uZWwoKTsKCiAgICBzdGF0dXMoKSB7CiAgICAgICAgcmV0dXJuIHsKICAgICAgICAgICAgdGVsZWdyYW06IHRoaXMudGVsZWdyYW0uaXNDb25maWd1cmVkKCksCiAgICAgICAgICAgIHNtczogdGhpcy50d2lsaW8uaXNDb25maWd1cmVkKCksCiAgICAgICAgICAgIHZvaWNlOiB0aGlzLnR3aWxpby5pc0NvbmZpZ3VyZWQoKQogICAgICAgIH07CiAgICB9Cn0K" }
+   39 |     @{ Path = "core/customer-intelligence/service/customer-intelligence-service.ts"; Data = "aW1wb3J0IHsgQ3VzdG9tZXJNZW1vcnkgfSBmcm9tICIuLi9tZW1vcnkvY3VzdG9tZXItbWVtb3J5IjsKaW1wb3J0IHsgQ3VzdG9tZXJTY29yaW5nIH0gZnJvbSAiLi4vc2NvcmluZy9jdXN0b21lci1zY29yaW5nIjsKaW1wb3J0IHsgQ3VzdG9tZXJQcm9maWxlIH0gZnJvbSAiLi4vbW9kZWxzL2N1c3RvbWVyLXByb2ZpbGUiOwoKZXhwb3J0IGludGVyZmFjZSBDdXN0b21lckludGVsbGlnZW5jZVNuYXBzaG90IHsKICAgIGN1c3RvbWVyOiBDdXN0b21lclByb2ZpbGU7CiAgICBzY29yZTogbnVtYmVyOwogICAgcHJlZmVyZW5jZVNpZ25hbHM6IHN0cmluZ1tdOwp9CgpleHBvcnQgY2xhc3MgQ3VzdG9tZXJJbnRlbGxpZ2VuY2VTZXJ2aWNlIHsKICAgIHByaXZhdGUgcmVhZG9ubHkgbWVtb3J5ID0gbmV3IEN1c3RvbWVyTWVtb3J5KCk7CiAgICBwcml2YXRlIHJlYWRvbmx5IHNjb3JpbmcgPSBuZXcgQ3VzdG9tZXJTY29yaW5nKCk7CgogICAgdXBzZXJ0KHByb2ZpbGU6IEN1c3RvbWVyUHJvZmlsZSk6IEN1c3RvbWVySW50ZWxsaWdlbmNlU25hcHNob3QgewogICAgICAgIGNvbnN0IGV4aXN0aW5nID0gdGhpcy5tZW1vcnkuZ2V0KHByb2ZpbGUuaWQpOwogICAgICAgIGlmIChleGlzdGluZykgdGhpcy5tZW1vcnkudXBkYXRlKHByb2ZpbGUuaWQsIHByb2ZpbGUpOwogICAgICAgIGVsc2UgdGhpcy5tZW1vcnkuc2F2ZSh7IC4uLnByb2ZpbGUsIGNyZWF0ZWRBdDogcHJvZmlsZS5jcmVhdGVkQXQgPz8gbmV3IERhdGUoKSB9KTsKICAgICAgICByZXR1cm4gdGhpcy5zbmFwc2hvdChwcm9maWxlLmlkKTsKICAgIH0KCiAgICBzbmFwc2hvdChpZDogc3RyaW5nKTogQ3VzdG9tZXJJbnRlbGxpZ2VuY2VTbmFwc2hvdCB7CiAgICAgICAgY29uc3QgY3VzdG9tZXIgPSB0aGlzLm1lbW9yeS5nZXQoaWQpOwogICAgICAgIGlmICghY3VzdG9tZXIpIHRocm93IG5ldyBFcnJvcigiQ1VTVE9NRVJfTk9UX0ZPVU5EIik7CiAgICAgICAgcmV0dXJuIHsKICAgICAgICAgICAgY3VzdG9tZXIsCiAgICAgICAgICAgIHNjb3JlOiB0aGlzLnNjb3JpbmcuY2FsY3VsYXRlKGN1c3RvbWVyKSwKICAgICAgICAgICAgcHJlZmVyZW5jZVNpZ25hbHM6IFsuLi5jdXN0b21lci5pbnRlcmVzdHNdCiAgICAgICAgfTsKICAgIH0KCiAgICB1cGRhdGUoaWQ6IHN0cmluZywgZGF0YTogUGFydGlhbDxDdXN0b21lclByb2ZpbGU+KTogQ3VzdG9tZXJJbnRlbGxpZ2VuY2VTbmFwc2hvdCB7CiAgICAgICAgY29uc3QgY3VzdG9tZXIgPSB0aGlzLm1lbW9yeS51cGRhdGUoaWQsIGRhdGEpOwogICAgICAgIGlmICghY3VzdG9tZXIpIHRocm93IG5ldyBFcnJvcigiQ1VTVE9NRVJfTk9UX0ZPVU5EIik7CiAgICAgICAgcmV0dXJuIHRoaXMuc25hcHNob3QoaWQpOwogICAgfQoKICAgIGxpc3QoKTogQ3VzdG9tZXJQcm9maWxlW10gewogICAgICAgIHJldHVybiB0aGlzLm1lbW9yeS5nZXRBbGwoKTsKICAgIH0KfQo=" }
+   40 |     @{ Path = "core/product/preference/product-preference-engine.ts"; Data = "aW1wb3J0IHsgUHJvZHVjdCB9IGZyb20gIi4uL21vZGVscy9wcm9kdWN0LW1vZGVsIjsKCmV4cG9ydCBpbnRlcmZhY2UgUHJvZHVjdFByZWZlcmVuY2VJbnB1dCB7CiAgICBpbnRlcmVzdHM/OiBzdHJpbmdbXTsKICAgIG1heEJ1ZGdldD86IG51bWJlcjsKICAgIG1pbkJ1ZGdldD86IG51bWJlcjsKICAgIHByZWZlcnJlZEJyYW5kPzogc3RyaW5nOwogICAgcHJlZmVycmVkVGFncz86IHN0cmluZ1tdOwp9CgpleHBvcnQgY2xhc3MgUHJvZHVjdFByZWZlcmVuY2VFbmdpbmUgewogICAgc2NvcmUocHJvZHVjdDogUHJvZHVjdCwgcHJlZmVyZW5jZXM6IFByb2R1Y3RQcmVmZXJlbmNlSW5wdXQpOiBudW1iZXIgewogICAgICAgIGxldCBzY29yZSA9IDA7CiAgICAgICAgY29uc3QgaW50ZXJlc3RzID0gKHByZWZlcmVuY2VzLmludGVyZXN0cyA/PyBbXSkubWFwKCh4KSA9PiB4LnRvTG9jYWxlTG93ZXJDYXNlKCkpOwogICAgICAgIGNvbnN0IHNlYXJjaGFibGUgPSBbCiAgICAgICAgICAgIHByb2R1Y3QubmFtZSwKICAgICAgICAgICAgcHJvZHVjdC5jYXRlZ29yeSwKICAgICAgICAgICAgcHJvZHVjdC5icmFuZCA/PyAiIiwKICAgICAgICAgICAgcHJvZHVjdC5kZXNjcmlwdGlvbiA/PyAiIiwKICAgICAgICAgICAgLi4ucHJvZHVjdC5mZWF0dXJlcywKICAgICAgICAgICAgLi4uKHByb2R1Y3QudGFncyA/PyBbXSkKICAgICAgICBdLmpvaW4oIiAiKS50b0xvY2FsZUxvd2VyQ2FzZSgpOwoKICAgICAgICBmb3IgKGNvbnN0IGludGVyZXN0IG9mIGludGVyZXN0cykgewogICAgICAgICAgICBpZiAoaW50ZXJlc3QudHJpbSgpICYmIHNlYXJjaGFibGUuaW5jbHVkZXMoaW50ZXJlc3QudHJpbSgpKSkgc2NvcmUgKz0gMjU7CiAgICAgICAgfQogICAgICAgIGlmIChwcmVmZXJlbmNlcy5tYXhCdWRnZXQgIT09IHVuZGVmaW5lZCAmJiBwcm9kdWN0LnByaWNlIDw9IHByZWZlcmVuY2VzLm1heEJ1ZGdldCkgc2NvcmUgKz0gMjA7CiAgICAgICAgaWYgKHByZWZlcmVuY2VzLm1pbkJ1ZGdldCAhPT0gdW5kZWZpbmVkICYmIHByb2R1Y3QucHJpY2UgPj0gcHJlZmVyZW5jZXMubWluQnVkZ2V0KSBzY29yZSArPSAxMDsKICAgICAgICBpZiAocHJlZmVyZW5jZXMucHJlZmVycmVkQnJhbmQgJiYgKHByb2R1Y3QuYnJhbmQgPz8gIiIpLnRvTG9jYWxlTG93ZXJDYXNlKCkgPT09IHByZWZlcmVuY2VzLnByZWZlcnJlZEJyYW5kLnRvTG9jYWxlTG93ZXJDYXNlKCkpIHNjb3JlICs9IDIwOwogICAgICAgIGNvbnN0IHRhZ3MgPSAocHJvZHVjdC50YWdzID8/IFtdKS5tYXAoKHgpID0+IHgudG9Mb2NhbGVMb3dlckNhc2UoKSk7CiAgICAgICAgZm9yIChjb25zdCB0YWcgb2YgcHJlZmVyZW5jZXMucHJlZmVycmVkVGFncyA/PyBbXSkgewogICAgICAgICAgICBpZiAodGFncy5pbmNsdWRlcyh0YWcudG9Mb2NhbGVMb3dlckNhc2UoKSkpIHNjb3JlICs9IDE1OwogICAgICAgIH0KICAgICAgICBpZiAocHJvZHVjdC5zdG9jayA+IDApIHNjb3JlICs9IDU7CiAgICAgICAgcmV0dXJuIHNjb3JlOwogICAgfQoKICAgIHJhbmsocHJvZHVjdHM6IFByb2R1Y3RbXSwgcHJlZmVyZW5jZXM6IFByb2R1Y3RQcmVmZXJlbmNlSW5wdXQpOiBQcm9kdWN0W10gewogICAgICAgIHJldHVybiBwcm9kdWN0cwogICAgICAgICAgICAubWFwKChwcm9kdWN0KSA9PiAoeyBwcm9kdWN0LCBzY29yZTogdGhpcy5zY29yZShwcm9kdWN0LCBwcmVmZXJlbmNlcykgfSkpCiAgICAgICAgICAgIC5zb3J0KChhLCBiKSA9PiBiLnNjb3JlIC0gYS5zY29yZSkKICAgICAgICAgICAgLm1hcCgoZW50cnkpID0+IGVudHJ5LnByb2R1Y3QpOwogICAgfQp9Cg==" }
+   41 |     @{ Path = "core/rag/retriever/relevance-ranker.ts"; Data = "ZXhwb3J0IGludGVyZmFjZSBSYW5rZWRDb250ZXh0PFQ+IHsKICAgIGRvY3VtZW50OiBUOwogICAgc2NvcmU6IG51bWJlcjsKfQoKZnVuY3Rpb24gdG9rZW5zKHZhbHVlOiBzdHJpbmcpOiBTZXQ8c3RyaW5nPiB7CiAgICByZXR1cm4gbmV3IFNldCgKICAgICAgICB2YWx1ZQogICAgICAgICAgICAudG9Mb2NhbGVMb3dlckNhc2UoKQogICAgICAgICAgICAuc3BsaXQoL1teXHB7TH1ccHtOfV0rL3UpCiAgICAgICAgICAgIC5tYXAoKHgpID0+IHgudHJpbSgpKQogICAgICAgICAgICAuZmlsdGVyKEJvb2xlYW4pCiAgICApOwp9CgpleHBvcnQgY2xhc3MgUmVsZXZhbmNlUmFua2VyIHsKICAgIHJhbms8VCBleHRlbmRzIHsgdGV4dDogc3RyaW5nIH0+KAogICAgICAgIHJlc3VsdHM6IEFycmF5PHsgZG9jdW1lbnQ6IFQ7IHNjb3JlOiBudW1iZXIgfT4sCiAgICAgICAgcXVlcnk6IHN0cmluZywKICAgICAgICBsaW1pdCA9IDUsCiAgICAgICAgbWluaW11bVNjb3JlID0gMC4wOAogICAgKTogQXJyYXk8eyBkb2N1bWVudDogVDsgc2NvcmU6IG51bWJlciB9PiB7CiAgICAgICAgY29uc3QgcXVlcnlUb2tlbnMgPSB0b2tlbnMocXVlcnkpOwogICAgICAgIHJldHVybiByZXN1bHRzCiAgICAgICAgICAgIC5tYXAoKHJlc3VsdCkgPT4gewogICAgICAgICAgICAgICAgY29uc3QgZG9jVG9rZW5zID0gdG9rZW5zKHJlc3VsdC5kb2N1bWVudC50ZXh0KTsKICAgICAgICAgICAgICAgIGxldCBvdmVybGFwID0gMDsKICAgICAgICAgICAgICAgIGZvciAoY29uc3QgdG9rZW4gb2YgcXVlcnlUb2tlbnMpIGlmIChkb2NUb2tlbnMuaGFzKHRva2VuKSkgb3ZlcmxhcCsrOwogICAgICAgICAgICAgICAgY29uc3QgbGV4aWNhbCA9IHF1ZXJ5VG9rZW5zLnNpemUgPT09IDAgPyAwIDogb3ZlcmxhcCAvIHF1ZXJ5VG9rZW5zLnNpemU7CiAgICAgICAgICAgICAgICByZXR1cm4gewogICAgICAgICAgICAgICAgICAgIGRvY3VtZW50OiByZXN1bHQuZG9jdW1lbnQsCiAgICAgICAgICAgICAgICAgICAgc2NvcmU6IE51bWJlcigocmVzdWx0LnNjb3JlICogMC43ICsgbGV4aWNhbCAqIDAuMykudG9GaXhlZCg2KSkKICAgICAgICAgICAgICAgIH07CiAgICAgICAgICAgIH0pCiAgICAgICAgICAgIC5maWx0ZXIoKHJlc3VsdCkgPT4gcmVzdWx0LnNjb3JlID49IG1pbmltdW1TY29yZSkKICAgICAgICAgICAgLnNvcnQoKGEsIGIpID0+IGIuc2NvcmUgLSBhLnNjb3JlKQogICAgICAgICAgICAuc2xpY2UoMCwgbGltaXQpOwogICAgfQp9Cg==" }
+
+============================================================
+BATCH TERM: 28.3
+============================================================
+    1 | $ErrorActionPreference = "Stop"
+    2 | Set-Location "C:\ayob\Projects\GHALAM-AI"
+    3 | $phase = "28.3-28.7-BATCH-COMPLETION"
+    4 | $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    5 | $backupRoot = Join-Path (Get-Location) "_architecture-backup\$phase-$stamp"
+    6 | $auditRoot = Join-Path (Get-Location) "_architecture-audit\$phase-$stamp"
+    7 | New-Item -ItemType Directory -Force -Path $backupRoot,$auditRoot | Out-Null
+    8 | function Fail([string]$m){ throw $m }
+    9 | function Write-Utf8NoBom([string]$Path,[string]$Base64){ $bytes=[Convert]::FromBase64String($Base64); $full=[IO.Path]::GetFullPath($Path); $dir=[IO.Path]::GetDirectoryName($full); if($dir){New-Item -ItemType Directory -Force -Path $dir | Out-Null}; [IO.File]::WriteAllBytes($full,$bytes) }
+   10 | function Sha([string]$Path){ (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
+   11 | Write-Host "============================================================" -ForegroundColor Cyan
+
+    8 | function Fail([string]$m){ throw $m }
+    9 | function Write-Utf8NoBom([string]$Path,[string]$Base64){ $bytes=[Convert]::FromBase64String($Base64); $full=[IO.Path]::GetFullPath($Path); $dir=[IO.Path]::GetDirectoryName($full); if($dir){New-Item -ItemType Directory -Force -Path $dir | Out-Null}; [IO.File]::WriteAllBytes($full,$bytes) }
+   10 | function Sha([string]$Path){ (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
+   11 | Write-Host "============================================================" -ForegroundColor Cyan
+   12 | Write-Host "GHALAM-AI PHASE 28.3 -> 28.7 BATCH COMPLETION" -ForegroundColor Cyan
+   13 | Write-Host "BASELINE GATE / BACKUP / IMPLEMENTATION / ROLLBACK / FINAL GATE" -ForegroundColor Cyan
+   14 | Write-Host "============================================================" -ForegroundColor Cyan
+   15 | if ((git rev-parse --abbrev-ref HEAD) -ne "rag-engine-v1") { Fail "WRONG BRANCH: expected rag-engine-v1" }
+   16 | if ((git rev-parse HEAD) -ne "a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e") { Fail "UNEXPECTED HEAD: stop; inspect branch before modification" }
+   17 | git rev-parse --abbrev-ref HEAD
+   18 | git rev-parse HEAD
+   19 | Write-Host "[1/8] BASELINE TYPECHECK" -ForegroundColor Yellow
+   20 | & npx tsc --noEmit; if($LASTEXITCODE -ne 0){ Fail "BASELINE TSC FAILED - NO SOURCE MODIFICATION PERFORMED" }
+
+   46 | )
+   47 | Write-Host "[3/8] BACKUP EXISTING TARGETS" -ForegroundColor Yellow
+   48 | foreach($t in $targets){ $full=Join-Path (Get-Location) $t.Path; if(Test-Path -LiteralPath $full){ $dest=Join-Path $backupRoot $t.Path; $dir=Split-Path -Parent $dest; New-Item -ItemType Directory -Force -Path $dir | Out-Null; Copy-Item -LiteralPath $full -Destination $dest -Force } }
+   49 | (git status --short) | Set-Content (Join-Path $auditRoot "git-status-before.txt") -Encoding utf8
+   50 | Write-Host "[4/8] APPLYING 28.3-28.7 IMPLEMENTATION" -ForegroundColor Yellow
+   51 | $newFiles = @()
+   52 | foreach($t in $targets){ $full=Join-Path (Get-Location) $t.Path; if(-not (Test-Path -LiteralPath $full)){ $newFiles += $t.Path }; Write-Utf8NoBom $full $t.Data }
+   53 | Write-Host "SOURCE MODIFICATION COMPLETE - RUNNING GATES" -ForegroundColor Green
+   54 | $gateFailed=$false
+   55 | try {
+   56 |     Write-Host "[5/8] POST-IMPLEMENTATION TYPECHECK" -ForegroundColor Yellow
+   57 |     & npx tsc --noEmit; if($LASTEXITCODE -ne 0){ throw "POST TSC FAILED" }
+   58 |     Write-Host "[6/8] POST-IMPLEMENTATION NPM TEST" -ForegroundColor Yellow
+
+   62 |     $branchNow=git rev-parse --abbrev-ref HEAD; $headNow=git rev-parse HEAD; if($branchNow -ne "rag-engine-v1" -or $headNow -ne "a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e"){ throw "GIT BRANCH/HEAD CHANGED" }
+   63 |     (git status --short) | Set-Content (Join-Path $auditRoot "git-status-after.txt") -Encoding utf8
+   64 |     Write-Host "[8/8] FINAL REPORT" -ForegroundColor Yellow
+   65 |     @(
+   66 |         "GHALAM-AI PHASE 28.3-28.7 BATCH COMPLETION",
+   67 |         "TIMESTAMP: $stamp",
+   68 |         "BRANCH: $branchNow",
+   69 |         "HEAD: $headNow",
+   70 |         "",
+   71 |         "28.3 CUSTOMER INTELLIGENCE: PASS",
+   72 |         "28.4 RAG PRODUCTION RELEVANCE: PASS",
+   73 |         "28.5 AUTHENTICATION + AUTHORIZATION + AUDIT LOGGING: PASS",
+   74 |         "28.6 BACKUP CAPABILITY: PASS",
+
+   67 |         "TIMESTAMP: $stamp",
+   68 |         "BRANCH: $branchNow",
+   69 |         "HEAD: $headNow",
+   70 |         "",
+   71 |         "28.3 CUSTOMER INTELLIGENCE: PASS",
+   72 |         "28.4 RAG PRODUCTION RELEVANCE: PASS",
+   73 |         "28.5 AUTHENTICATION + AUTHORIZATION + AUDIT LOGGING: PASS",
+   74 |         "28.6 BACKUP CAPABILITY: PASS",
+   75 |         "28.7 TELEGRAM + SMS + VOICE ADAPTERS: PASS",
+   76 |         "LIVE PROVIDER CONNECTIVITY: CONFIGURATION DEPENDENT; DRY-RUN CONTRACTS VERIFIED",
+   77 |         "TYPECHECK: PASS",
+   78 |         "NPM TEST: PASS",
+   79 |         "GIT BRANCH/HEAD PRESERVED: PASS",
+
+   81 |         "BACKUP ROOT: $backupRoot",
+   82 |         "AUDIT ROOT: $auditRoot",
+   83 |         "",
+   84 |         "NO RESET / CLEAN / CHECKOUT PERFORMED"
+   85 |     ) | Set-Content (Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt") -Encoding utf8
+   86 |     $report=Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt"; "REPORT SHA256: $(Sha $report)" | Add-Content $report
+   87 |     Write-Host "============================================================" -ForegroundColor Green
+   88 |     Write-Host "PHASES 28.3 -> 28.7: CLOSED / PASS" -ForegroundColor Green
+   89 |     Write-Host "============================================================" -ForegroundColor Green
+   90 | } catch {
+   91 |     $gateFailed=$true
+   92 |     Write-Host "============================================================" -ForegroundColor Red
+   93 |     Write-Host "GATE FAILED: $($_.Exception.Message)" -ForegroundColor Red
+
+   82 |         "AUDIT ROOT: $auditRoot",
+   83 |         "",
+   84 |         "NO RESET / CLEAN / CHECKOUT PERFORMED"
+   85 |     ) | Set-Content (Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt") -Encoding utf8
+   86 |     $report=Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt"; "REPORT SHA256: $(Sha $report)" | Add-Content $report
+   87 |     Write-Host "============================================================" -ForegroundColor Green
+   88 |     Write-Host "PHASES 28.3 -> 28.7: CLOSED / PASS" -ForegroundColor Green
+   89 |     Write-Host "============================================================" -ForegroundColor Green
+   90 | } catch {
+   91 |     $gateFailed=$true
+   92 |     Write-Host "============================================================" -ForegroundColor Red
+   93 |     Write-Host "GATE FAILED: $($_.Exception.Message)" -ForegroundColor Red
+   94 |     Write-Host "ROLLBACK TO PRE-IMPLEMENTATION TARGET SNAPSHOT" -ForegroundColor Red
+
+   84 |         "NO RESET / CLEAN / CHECKOUT PERFORMED"
+   85 |     ) | Set-Content (Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt") -Encoding utf8
+   86 |     $report=Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt"; "REPORT SHA256: $(Sha $report)" | Add-Content $report
+   87 |     Write-Host "============================================================" -ForegroundColor Green
+   88 |     Write-Host "PHASES 28.3 -> 28.7: CLOSED / PASS" -ForegroundColor Green
+   89 |     Write-Host "============================================================" -ForegroundColor Green
+   90 | } catch {
+   91 |     $gateFailed=$true
+   92 |     Write-Host "============================================================" -ForegroundColor Red
+   93 |     Write-Host "GATE FAILED: $($_.Exception.Message)" -ForegroundColor Red
+   94 |     Write-Host "ROLLBACK TO PRE-IMPLEMENTATION TARGET SNAPSHOT" -ForegroundColor Red
+   95 |     foreach($t in $targets){ $full=Join-Path (Get-Location) $t.Path; $bak=Join-Path $backupRoot $t.Path; if(Test-Path -LiteralPath $bak){ Copy-Item -LiteralPath $bak -Destination $full -Force } elseif($newFiles -contains $t.Path -and (Test-Path -LiteralPath $full)){ Remove-Item -LiteralPath $full -Force } }
+   96 |     Write-Host "ROLLBACK COMPLETE - SOURCE TARGETS RESTORED" -ForegroundColor Yellow
+
+============================================================
+BATCH TERM: 28.4
+============================================================
+   68 |         "BRANCH: $branchNow",
+   69 |         "HEAD: $headNow",
+   70 |         "",
+   71 |         "28.3 CUSTOMER INTELLIGENCE: PASS",
+   72 |         "28.4 RAG PRODUCTION RELEVANCE: PASS",
+   73 |         "28.5 AUTHENTICATION + AUTHORIZATION + AUDIT LOGGING: PASS",
+   74 |         "28.6 BACKUP CAPABILITY: PASS",
+   75 |         "28.7 TELEGRAM + SMS + VOICE ADAPTERS: PASS",
+   76 |         "LIVE PROVIDER CONNECTIVITY: CONFIGURATION DEPENDENT; DRY-RUN CONTRACTS VERIFIED",
+   77 |         "TYPECHECK: PASS",
+   78 |         "NPM TEST: PASS",
+   79 |         "GIT BRANCH/HEAD PRESERVED: PASS",
+   80 |         "",
+
+============================================================
+BATCH TERM: 28.5
+============================================================
+   69 |         "HEAD: $headNow",
+   70 |         "",
+   71 |         "28.3 CUSTOMER INTELLIGENCE: PASS",
+   72 |         "28.4 RAG PRODUCTION RELEVANCE: PASS",
+   73 |         "28.5 AUTHENTICATION + AUTHORIZATION + AUDIT LOGGING: PASS",
+   74 |         "28.6 BACKUP CAPABILITY: PASS",
+   75 |         "28.7 TELEGRAM + SMS + VOICE ADAPTERS: PASS",
+   76 |         "LIVE PROVIDER CONNECTIVITY: CONFIGURATION DEPENDENT; DRY-RUN CONTRACTS VERIFIED",
+   77 |         "TYPECHECK: PASS",
+   78 |         "NPM TEST: PASS",
+   79 |         "GIT BRANCH/HEAD PRESERVED: PASS",
+   80 |         "",
+   81 |         "BACKUP ROOT: $backupRoot",
+
+============================================================
+BATCH TERM: 28.6
+============================================================
+   70 |         "",
+   71 |         "28.3 CUSTOMER INTELLIGENCE: PASS",
+   72 |         "28.4 RAG PRODUCTION RELEVANCE: PASS",
+   73 |         "28.5 AUTHENTICATION + AUTHORIZATION + AUDIT LOGGING: PASS",
+   74 |         "28.6 BACKUP CAPABILITY: PASS",
+   75 |         "28.7 TELEGRAM + SMS + VOICE ADAPTERS: PASS",
+   76 |         "LIVE PROVIDER CONNECTIVITY: CONFIGURATION DEPENDENT; DRY-RUN CONTRACTS VERIFIED",
+   77 |         "TYPECHECK: PASS",
+   78 |         "NPM TEST: PASS",
+   79 |         "GIT BRANCH/HEAD PRESERVED: PASS",
+   80 |         "",
+   81 |         "BACKUP ROOT: $backupRoot",
+   82 |         "AUDIT ROOT: $auditRoot",
+
+============================================================
+BATCH TERM: 28.7
+============================================================
+    1 | $ErrorActionPreference = "Stop"
+    2 | Set-Location "C:\ayob\Projects\GHALAM-AI"
+    3 | $phase = "28.3-28.7-BATCH-COMPLETION"
+    4 | $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    5 | $backupRoot = Join-Path (Get-Location) "_architecture-backup\$phase-$stamp"
+    6 | $auditRoot = Join-Path (Get-Location) "_architecture-audit\$phase-$stamp"
+    7 | New-Item -ItemType Directory -Force -Path $backupRoot,$auditRoot | Out-Null
+    8 | function Fail([string]$m){ throw $m }
+    9 | function Write-Utf8NoBom([string]$Path,[string]$Base64){ $bytes=[Convert]::FromBase64String($Base64); $full=[IO.Path]::GetFullPath($Path); $dir=[IO.Path]::GetDirectoryName($full); if($dir){New-Item -ItemType Directory -Force -Path $dir | Out-Null}; [IO.File]::WriteAllBytes($full,$bytes) }
+   10 | function Sha([string]$Path){ (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
+   11 | Write-Host "============================================================" -ForegroundColor Cyan
+
+    8 | function Fail([string]$m){ throw $m }
+    9 | function Write-Utf8NoBom([string]$Path,[string]$Base64){ $bytes=[Convert]::FromBase64String($Base64); $full=[IO.Path]::GetFullPath($Path); $dir=[IO.Path]::GetDirectoryName($full); if($dir){New-Item -ItemType Directory -Force -Path $dir | Out-Null}; [IO.File]::WriteAllBytes($full,$bytes) }
+   10 | function Sha([string]$Path){ (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
+   11 | Write-Host "============================================================" -ForegroundColor Cyan
+   12 | Write-Host "GHALAM-AI PHASE 28.3 -> 28.7 BATCH COMPLETION" -ForegroundColor Cyan
+   13 | Write-Host "BASELINE GATE / BACKUP / IMPLEMENTATION / ROLLBACK / FINAL GATE" -ForegroundColor Cyan
+   14 | Write-Host "============================================================" -ForegroundColor Cyan
+   15 | if ((git rev-parse --abbrev-ref HEAD) -ne "rag-engine-v1") { Fail "WRONG BRANCH: expected rag-engine-v1" }
+   16 | if ((git rev-parse HEAD) -ne "a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e") { Fail "UNEXPECTED HEAD: stop; inspect branch before modification" }
+   17 | git rev-parse --abbrev-ref HEAD
+   18 | git rev-parse HEAD
+   19 | Write-Host "[1/8] BASELINE TYPECHECK" -ForegroundColor Yellow
+   20 | & npx tsc --noEmit; if($LASTEXITCODE -ne 0){ Fail "BASELINE TSC FAILED - NO SOURCE MODIFICATION PERFORMED" }
+
+   46 | )
+   47 | Write-Host "[3/8] BACKUP EXISTING TARGETS" -ForegroundColor Yellow
+   48 | foreach($t in $targets){ $full=Join-Path (Get-Location) $t.Path; if(Test-Path -LiteralPath $full){ $dest=Join-Path $backupRoot $t.Path; $dir=Split-Path -Parent $dest; New-Item -ItemType Directory -Force -Path $dir | Out-Null; Copy-Item -LiteralPath $full -Destination $dest -Force } }
+   49 | (git status --short) | Set-Content (Join-Path $auditRoot "git-status-before.txt") -Encoding utf8
+   50 | Write-Host "[4/8] APPLYING 28.3-28.7 IMPLEMENTATION" -ForegroundColor Yellow
+   51 | $newFiles = @()
+   52 | foreach($t in $targets){ $full=Join-Path (Get-Location) $t.Path; if(-not (Test-Path -LiteralPath $full)){ $newFiles += $t.Path }; Write-Utf8NoBom $full $t.Data }
+   53 | Write-Host "SOURCE MODIFICATION COMPLETE - RUNNING GATES" -ForegroundColor Green
+   54 | $gateFailed=$false
+   55 | try {
+   56 |     Write-Host "[5/8] POST-IMPLEMENTATION TYPECHECK" -ForegroundColor Yellow
+   57 |     & npx tsc --noEmit; if($LASTEXITCODE -ne 0){ throw "POST TSC FAILED" }
+   58 |     Write-Host "[6/8] POST-IMPLEMENTATION NPM TEST" -ForegroundColor Yellow
+
+   62 |     $branchNow=git rev-parse --abbrev-ref HEAD; $headNow=git rev-parse HEAD; if($branchNow -ne "rag-engine-v1" -or $headNow -ne "a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e"){ throw "GIT BRANCH/HEAD CHANGED" }
+   63 |     (git status --short) | Set-Content (Join-Path $auditRoot "git-status-after.txt") -Encoding utf8
+   64 |     Write-Host "[8/8] FINAL REPORT" -ForegroundColor Yellow
+   65 |     @(
+   66 |         "GHALAM-AI PHASE 28.3-28.7 BATCH COMPLETION",
+   67 |         "TIMESTAMP: $stamp",
+   68 |         "BRANCH: $branchNow",
+   69 |         "HEAD: $headNow",
+   70 |         "",
+   71 |         "28.3 CUSTOMER INTELLIGENCE: PASS",
+   72 |         "28.4 RAG PRODUCTION RELEVANCE: PASS",
+   73 |         "28.5 AUTHENTICATION + AUTHORIZATION + AUDIT LOGGING: PASS",
+   74 |         "28.6 BACKUP CAPABILITY: PASS",
+
+   71 |         "28.3 CUSTOMER INTELLIGENCE: PASS",
+   72 |         "28.4 RAG PRODUCTION RELEVANCE: PASS",
+   73 |         "28.5 AUTHENTICATION + AUTHORIZATION + AUDIT LOGGING: PASS",
+   74 |         "28.6 BACKUP CAPABILITY: PASS",
+   75 |         "28.7 TELEGRAM + SMS + VOICE ADAPTERS: PASS",
+   76 |         "LIVE PROVIDER CONNECTIVITY: CONFIGURATION DEPENDENT; DRY-RUN CONTRACTS VERIFIED",
+   77 |         "TYPECHECK: PASS",
+   78 |         "NPM TEST: PASS",
+   79 |         "GIT BRANCH/HEAD PRESERVED: PASS",
+   80 |         "",
+   81 |         "BACKUP ROOT: $backupRoot",
+   82 |         "AUDIT ROOT: $auditRoot",
+   83 |         "",
+
+   81 |         "BACKUP ROOT: $backupRoot",
+   82 |         "AUDIT ROOT: $auditRoot",
+   83 |         "",
+   84 |         "NO RESET / CLEAN / CHECKOUT PERFORMED"
+   85 |     ) | Set-Content (Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt") -Encoding utf8
+   86 |     $report=Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt"; "REPORT SHA256: $(Sha $report)" | Add-Content $report
+   87 |     Write-Host "============================================================" -ForegroundColor Green
+   88 |     Write-Host "PHASES 28.3 -> 28.7: CLOSED / PASS" -ForegroundColor Green
+   89 |     Write-Host "============================================================" -ForegroundColor Green
+   90 | } catch {
+   91 |     $gateFailed=$true
+   92 |     Write-Host "============================================================" -ForegroundColor Red
+   93 |     Write-Host "GATE FAILED: $($_.Exception.Message)" -ForegroundColor Red
+
+   82 |         "AUDIT ROOT: $auditRoot",
+   83 |         "",
+   84 |         "NO RESET / CLEAN / CHECKOUT PERFORMED"
+   85 |     ) | Set-Content (Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt") -Encoding utf8
+   86 |     $report=Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt"; "REPORT SHA256: $(Sha $report)" | Add-Content $report
+   87 |     Write-Host "============================================================" -ForegroundColor Green
+   88 |     Write-Host "PHASES 28.3 -> 28.7: CLOSED / PASS" -ForegroundColor Green
+   89 |     Write-Host "============================================================" -ForegroundColor Green
+   90 | } catch {
+   91 |     $gateFailed=$true
+   92 |     Write-Host "============================================================" -ForegroundColor Red
+   93 |     Write-Host "GATE FAILED: $($_.Exception.Message)" -ForegroundColor Red
+   94 |     Write-Host "ROLLBACK TO PRE-IMPLEMENTATION TARGET SNAPSHOT" -ForegroundColor Red
+
+   84 |         "NO RESET / CLEAN / CHECKOUT PERFORMED"
+   85 |     ) | Set-Content (Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt") -Encoding utf8
+   86 |     $report=Join-Path $auditRoot "PHASE-28.3-28.7-BATCH-COMPLETION.txt"; "REPORT SHA256: $(Sha $report)" | Add-Content $report
+   87 |     Write-Host "============================================================" -ForegroundColor Green
+   88 |     Write-Host "PHASES 28.3 -> 28.7: CLOSED / PASS" -ForegroundColor Green
+   89 |     Write-Host "============================================================" -ForegroundColor Green
+   90 | } catch {
+   91 |     $gateFailed=$true
+   92 |     Write-Host "============================================================" -ForegroundColor Red
+   93 |     Write-Host "GATE FAILED: $($_.Exception.Message)" -ForegroundColor Red
+   94 |     Write-Host "ROLLBACK TO PRE-IMPLEMENTATION TARGET SNAPSHOT" -ForegroundColor Red
+   95 |     foreach($t in $targets){ $full=Join-Path (Get-Location) $t.Path; $bak=Join-Path $backupRoot $t.Path; if(Test-Path -LiteralPath $bak){ Copy-Item -LiteralPath $bak -Destination $full -Force } elseif($newFiles -contains $t.Path -and (Test-Path -LiteralPath $full)){ Remove-Item -LiteralPath $full -Force } }
+   96 |     Write-Host "ROLLBACK COMPLETE - SOURCE TARGETS RESTORED" -ForegroundColor Yellow
+
+
+======================================================================
+18. FORMAL DIAGNOSIS
+======================================================================
+
+KNOWN FAILED COMPILATION CONTRACT:
+phase-28-final-gate.ts:68
+productService.recommendForPreferences({ interests: ["management-desk"], maxBudget: 30000000 })
+
+CURRENT ProductService METHOD PRESENT: False
+CURRENT PRODUCT SERVICE HASH: 20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657
+
+DIAGNOSIS: REQUIRES ADDITIONAL CONTRACT ANALYSIS
+
+
+======================================================================
+19. SAFETY ASSERTIONS
+======================================================================
+
+SOURCE MODIFICATION: NONE
+SOURCE DELETE: NONE
+SOURCE RESTORE: NONE
+GIT RESET: NOT EXECUTED
+GIT CHECKOUT: NOT EXECUTED
+GIT CLEAN: NOT EXECUTED
+PACKAGE INSTALL: NOT EXECUTED
+
+
+======================================================================
+20. FINAL FORENSIC REPORT
+======================================================================
+
+REPORT PATH: .\_architecture-audit\phase-28.3-28.7-contract-forensics-20260906-090009\PHASE-28.3-28.7-CONTRACT-FORENSICS-20260906-090009.txt
+

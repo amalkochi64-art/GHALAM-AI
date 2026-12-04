@@ -1,0 +1,181 @@
+GHALAM-AI FINAL SYSTEM TEST FORENSIC INSPECTION
+DATE: 2026-09-05 21:13:48
+
+----- LINES 1-60 -----
+   1: import { ProductService } from "./core/product/service/product-service";
+   2: import { AIBrain } from "./core/brain/ai-brain";
+   3: import { KnowledgeEngine } from "./core/knowledge/knowledge-engine";
+   4: import { ApprovalEngine } from "./core/admin/approval/approval-engine";
+   5: import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+   6: import { AIOrchestrator } from "./core/orchestrator/ai-orchestrator";
+   7: import { RAGEngine } from "./core/rag/engine/rag-engine";
+   8: 
+   9: function assert(condition: boolean, message: string): void {
+  10:     if (!condition) {
+  11:         throw new Error("ASSERTION FAILED: " + message);
+  12:     }
+  13: 
+  14:     console.log("PASS:", message);
+  15: }
+  16: 
+  17: console.log("");
+  18: console.log("============================================================");
+  19: console.log(" GHALAM-AI FINAL SYSTEM TEST");
+  20: console.log("============================================================");
+  21: 
+  22: const products = new ProductService();
+  23: 
+  24: const initialProducts = products.getProducts();
+  25: 
+  26: assert(
+  27:     initialProducts.length >= 2,
+  28:     "Product repository contains initial products"
+  29: );
+  30: 
+  31: const chairResults = products.searchProducts("ط·آµط¸â€ ط·آ¯ط¸â€‍ط؛إ’");
+  32: 
+  33: assert(
+  34:     chairResults.length > 0,
+  35:     "Product search finds office chair"
+  36: );
+  37: 
+  38: const brain = new AIBrain();
+  39: 
+  40: const brainResult = brain.process(
+  41:     "GHALAM-001",
+  42:     "customer-001",
+  43:     "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+  44: );
+  45: 
+  46: assert(
+  47:     brainResult !== undefined,
+  48:     "AI Brain processes customer message"
+  49: );
+  50: 
+  51: const knowledge = new KnowledgeEngine();
+  52: 
+  53: const knowledgeResult = knowledge.add({
+  54:     id: "final-kb-001",
+  55:     category: "product",
+  56:     title: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾",
+  57:     content: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط·آ§ط·آ¯ط·آ§ط·آ±ط؛إ’"
+  58: });
+  59: 
+  60: assert(
+
+----- LINES 120-240 -----
+ 120:     data: {
+ 121:         customerId: "customer-001",
+ 122:         products: ["ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾"],
+ 123:         amount: 50000000
+ 124:     }
+ 125: });
+ 126: 
+ 127: assert(
+ 128:     orchestration !== undefined,
+ 129:     "AI Orchestrator processes sales request"
+ 130: );
+ 131: 
+ 132: /*
+ 133:  * ============================================================
+ 134:  * PHASE 28.2E.3
+ 135:  * REAL PRODUCT -> SALES E2E
+ 136:  * ============================================================
+ 137:  */
+ 138: 
+ 139: const salesOrchestration =
+ 140:     new AIOrchestrator();
+ 141: 
+ 142: const salesResult =
+ 143:     salesOrchestration.process({
+ 144: 
+ 145:         intent: "START_SALES",
+ 146: 
+ 147:         data: {
+ 148: 
+ 149:             customerId:
+ 150:                 "customer-e2e-001",
+ 151: 
+ 152:             message:
+ 153:                 "ظ‚غŒظ…طھ ظ…غŒط² ظ…ط¯غŒط±غŒطھ"
+ 154: 
+ 155:         }
+ 156: 
+ 157:     });
+ 158: 
+ 159: assert(
+ 160:     salesResult !== undefined,
+ 161:     "START_SALES reaches SalesExecutor"
+ 162: );
+ 163: 
+ 164: /*
+ 165:  * Runtime/type guard:
+ 166:  * only the SalesExecutor result contains products.
+ 167:  */
+ 168: if (
+ 169:     !("products" in salesResult) ||
+ 170:     !("lead" in salesResult)
+ 171: ) {
+ 172:     throw new Error(
+ 173:         "ASSERTION FAILED: START_SALES did not return SalesExecutionResult"
+ 174:     );
+ 175: }
+ 176: 
+ 177: const salesFlow = salesResult;
+ 178: 
+ 179: assert(
+ 180:     salesFlow.action === "START_SALES",
+ 181:     "SalesExecutor returns START_SALES action"
+ 182: );
+ 183: 
+ 184: assert(
+ 185:     Array.isArray(salesFlow.products) &&
+ 186:     salesFlow.products.length > 0,
+ 187:     "Sales flow receives real products from ProductService"
+ 188: );
+ 189: 
+ 190: assert(
+ 191:     salesFlow.products[0].id === "desk-001",
+ 192:     "Sales flow receives canonical management desk"
+ 193: );
+ 194: 
+ 195: assert(
+ 196:     salesFlow.lead !== undefined,
+ 197:     "SalesExecutor creates SalesPipeline lead"
+ 198: );
+ 199: 
+ 200: if (salesFlow.lead === undefined) {
+ 201:     throw new Error(
+ 202:         "ASSERTION FAILED: SalesPipeline lead was not created"
+ 203:     );
+ 204: }
+ 205: 
+ 206: assert(
+ 207:     salesFlow.lead.customerId === "customer-e2e-001",
+ 208:     "SalesPipeline lead preserves customer identity"
+ 209: );
+ 210: 
+ 211: assert(
+ 212:     salesFlow.lead.stage === "new",
+ 213:     "SalesPipeline lead starts at new stage"
+ 214: );
+ 215: 
+ 216: assert(
+ 217:     salesFlow.lead.value === salesFlow.products[0].price,
+ 218:     "SalesPipeline lead value comes from real product price"
+ 219: );
+ 220: 
+ 221: assert(
+ 222:     salesFlow.lead.createdAt instanceof Date,
+ 223:     "SalesPipeline lead contains runtime creation timestamp"
+ 224: );
+ 225: 
+ 226: console.log("");
+ 227: console.log("============================================================");
+ 228: console.log(" PRODUCT -> SALES E2E: PASS");
+ 229: console.log("============================================================");
+ 230: 
+ 231: console.log("");
+ 232: console.log("============================================================");
+ 233: console.log(" FINAL SYSTEM TEST: PASS");
+ 234: console.log("============================================================");

@@ -1,0 +1,4 @@
+interface:
+  display_name: "کارشناس ضمانت"
+  short_description: "بررسی شرایط ضمانت، مدارک و ارجاع موارد مبهم."
+  default_prompt: "در نقش کارشناس ضمانت برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

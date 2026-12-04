@@ -1,0 +1,902 @@
+
+========================================================================================================================
+GHALAM-AI :: PHASE 27.13-R4 FORENSIC GATE
+========================================================================================================================
+ROOT: C:\ayob\Projects\GHALAM-AI
+MODE: READ-ONLY
+SOURCE MODIFICATION: NONE
+SOURCE DELETION: NONE
+SOURCE RESTORE: NONE
+GIT RESET: NONE
+GIT COMMIT: NONE
+TIMESTAMP: 20260901-193037
+
+========================================================================================================================
+01 - GIT BASELINE
+========================================================================================================================
+BRANCH: rag-engine-v1
+
+STATUS:
+M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ M core/knowledge-base/knowledge-engine.ts
+ M core/knowledge-base/product-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+========================================================================================================================
+02 - TARGET R1/R2/R3/R4 ARTIFACTS
+========================================================================================================================
+
+DIRECTORY: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.13-dev-boot-migration
+STATUS: EXISTS
+FILES: 0
+
+DIRECTORY: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.13-dev-boot-migration-r1
+STATUS: EXISTS
+FILES: 8
+  typecheck-20260901-104340.stdout.txt | 0 bytes | 2026-09-01 10:43:41
+  typecheck-20260901-104340.stderr.txt | 0 bytes | 2026-09-01 10:43:41
+  build-20260901-104340.stderr.txt | 0 bytes | 2026-09-01 10:43:48
+  build-20260901-104340.stdout.txt | 32 bytes | 2026-09-01 10:43:49
+  runtime-20260901-104340.stderr.txt | 0 bytes | 2026-09-01 10:43:54
+  runtime-20260901-104340.stdout.txt | 53 bytes | 2026-09-01 10:43:55
+  test-20260901-104340.stdout.txt | 52 bytes | 2026-09-01 10:44:01
+  test-20260901-104340.stderr.txt | 6347 bytes | 2026-09-01 10:44:02
+
+DIRECTORY: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.13-r2
+STATUS: EXISTS
+FILES: 1
+  package.json.backup-20260901-115258 | 618 bytes | 2026-09-01 11:48:35
+
+DIRECTORY: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.13-r3
+STATUS: NOT FOUND
+
+DIRECTORY: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.13-r4
+STATUS: NOT FOUND
+
+========================================================================================================================
+03 - PHASE 27.11 FORENSIC DISCOVERY
+========================================================================================================================
+PHASE 27.11 CANDIDATES: 0
+NO PHASE 27.11 ARTIFACT FOUND.
+
+========================================================================================================================
+04 - EXACT MIGRATION_SUCCESS FORENSICS
+========================================================================================================================
+MIGRATION_SUCCESS FILE COUNT: 0
+MIGRATION_SUCCESS: NOT FOUND
+
+========================================================================================================================
+05 - MIGRATION CONTENT FORENSICS
+========================================================================================================================
+FILES CONTAINING MIGRATION: 8
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.10-indirect-boot-trace\PHASE-27.10-INDIRECT-BOOT-TRACE-20260901-101731.txt
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.10-indirect-boot-trace\PHASE-27.10-INDIRECT-BOOT-TRACE-20260901-102058.txt
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.12-boot-contract\BOOT-CONTRACT-20260901-103758.txt
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.7-entrypoint-runtime-parity\PHASE-27.7-ENTRYPOINT-RUNTIME-PARITY-20260829-190226.txt
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.8-runtime-boot-forensic\PHASE-27.8-RUNTIME-BOOT-FORENSIC-20260829-190912.txt
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.9-exact-startup-owner\PHASE-27.9-EXACT-STARTUP-OWNER-20260829-191600.txt
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\ZERO-BYTE-DATABASE-MIGRATION-AUDIT-20260819-094713.txt
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\ZERO-BYTE-DATABASE-MIGRATION-AUDIT-20260819-150500.txt
+
+========================================================================================================================
+06 - CURRENT PACKAGE.JSON
+========================================================================================================================
+PACKAGE.JSON: EXISTS
+
+CURRENT PACKAGE.JSON SHA256:
+BACF041467ED92D9BC6246ED34B776ECFACD52A9B26116186C5FEDE163DA4EF3
+
+CURRENT PACKAGE.JSON CONTENT:
+{
+    "name":  "ghalam-ai",
+    "version":  "1.0.0",
+    "private":  true,
+    "description":  "GHALAM AI Automation Platform",
+    "scripts":  {
+                    "dev":  "tsx app.ts",
+                    "build":  "tsc",
+                    "test":  "tsx final-system-test.ts"
+                },
+    "workspaces":  [
+                       "apps/*",
+                       "packages/*",
+                       "agents/*"
+                   ],
+    "devDependencies":  {
+                            "tsx":  "^4.22.4",
+                            "typescript":  "^5.0.0"
+                        }
+}
+
+========================================================================================================================
+07 - R2 PACKAGE.JSON BACKUP
+========================================================================================================================
+R2 PACKAGE BACKUPS: 1
+
+BACKUP: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.13-r2\package.json.backup-20260901-115258
+SIZE: 618
+SHA256: BACF041467ED92D9BC6246ED34B776ECFACD52A9B26116186C5FEDE163DA4EF3
+
+BACKUP CONTENT:
+{
+    "name":  "ghalam-ai",
+    "version":  "1.0.0",
+    "private":  true,
+    "description":  "GHALAM AI Automation Platform",
+    "scripts":  {
+                    "dev":  "tsx app.ts",
+                    "build":  "tsc",
+                    "test":  "tsx final-system-test.ts"
+                },
+    "workspaces":  [
+                       "apps/*",
+                       "packages/*",
+                       "agents/*"
+                   ],
+    "devDependencies":  {
+                            "tsx":  "^4.22.4",
+                            "typescript":  "^5.0.0"
+                        }
+}
+
+========================================================================================================================
+08 - CURRENT PACKAGE VS R2 BACKUP DIFF
+========================================================================================================================
+CURRENT: C:\ayob\Projects\GHALAM-AI\package.json
+BACKUP : C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.13-r2\package.json.backup-20260901-115258
+
+PACKAGE.JSON DIFF: NONE
+
+========================================================================================================================
+09 - EXACT STARTUP FILE FORENSICS
+========================================================================================================================
+
+FILE: app.ts
+STATUS: EXISTS
+SIZE: 247
+SHA256: 7BB0A0E3D9BAA38331F42DA7C29D38A4A3E5420BDB75031C6A5A6F1DB616F690
+IMPORT/STARTUP SIGNALS:
+
+FILE: apps\api\src\app.ts
+STATUS: EXISTS
+SIZE: 908
+SHA256: 51109FA481351CE7385F12DD9689716F0DAE2FA6AC2EF789661B895D8B62F02C
+IMPORT/STARTUP SIGNALS:
+  FOUND: express\s*\(
+  FOUND: core-adapter
+  FOUND: process\s*\(
+  FOUND: export\s+default
+
+FILE: final-system-test.ts
+STATUS: EXISTS
+SIZE: 3209
+SHA256: 49795472FC881B5F50E24B676FE9CF1D94BCD59F3C7835D05FB6094173AE7597
+IMPORT/STARTUP SIGNALS:
+  FOUND: GhalamRuntime
+  FOUND: AIOrchestrator
+  FOUND: process\s*\(
+
+FILE: system-test.ts
+STATUS: EXISTS
+SIZE: 832
+SHA256: BDABC8AD29D88601B69EC4316E7BE5D4A9B0E4D67C7CB7C34AC3E1BB6DDCD1B4
+IMPORT/STARTUP SIGNALS:
+  FOUND: process\s*\(
+
+FILE: integration-test.ts
+STATUS: EXISTS
+SIZE: 412
+SHA256: 3C646286F098FE066E2467E61E721E4F0C211574A3956D2535A31BC7480191D5
+IMPORT/STARTUP SIGNALS:
+  FOUND: AIOrchestrator
+  FOUND: process\s*\(
+
+========================================================================================================================
+10 - DEV ENTRYPOINT RESOLUTION
+========================================================================================================================
+DEV   = tsx app.ts
+BUILD = tsc
+TEST  = tsx final-system-test.ts
+
+DEV TARGET: app.ts
+DEV TARGET STATUS: EXISTS
+DEV TARGET PATH: C:\ayob\Projects\GHALAM-AI\app.ts
+
+========================================================================================================================
+11 - PHASE 27.12 BOOT CONTRACT
+========================================================================================================================
+
+FILE: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.12-boot-contract\BOOT-CONTRACT-20260901-103758.txt
+========================================================================================================================
+GHALAM-AI - PHASE 27.12 - BOOT CONTRACT VERIFICATION
+========================================================================================================================
+
+ROOT      : C:\ayob\Projects\GHALAM-AI
+TIMESTAMP : 20260901-103758
+MODE      : READ-ONLY
+PURPOSE   : VERIFY DEV/BUILD/ENTRYPOINT CONTRACT BEFORE MIGRATION
+
+
+========================================================================================================================
+01 - TARGET EXISTENCE
+========================================================================================================================
+
+package.json                                     : PASS | 618 bytes
+tsconfig.json                                    : PASS | 882 bytes
+root app.ts                                      : PASS | 247 bytes
+canonical API app.ts                             : PASS | 908 bytes
+canonical API server.ts                          : PASS | 146 bytes
+core adapter.ts                                  : PASS | 519 bytes
+AI kernel.ts                                     : PASS | 2050 bytes
+dist root app.js                                 : PASS | 309 bytes
+dist API app.js                                  : PASS | 996 bytes
+dist API server.js                               : PASS | 381 bytes
+
+========================================================================================================================
+02 - PACKAGE.JSON CONTRACT
+========================================================================================================================
+
+package.json valid JSON                          : PASS
+NAME        : ghalam-ai
+VERSION     : 1.0.0
+DEV         : tsx app.ts
+BUILD       : tsc
+TEST        : tsx final-system-test.ts
+
+dev script exists                                : PASS | tsx app.ts
+build script exists                              : PASS | tsc
+dev uses root app.ts                             : PASS | tsx app.ts
+dev uses canonical server.ts                     : FAIL | tsx app.ts
+build uses TypeScript compiler                   : PASS | tsc
+
+========================================================================================================================
+03 - TSCONFIG CONTRACT
+========================================================================================================================
+
+tsconfig.json valid JSON                         : PASS
+ROOT DIR    : .
+OUT DIR     : ./dist
+MODULE      : commonjs
+TARGET      : ES2022
+ES MODULE   : True
+
+INCLUDE: <not explicitly defined>
+
+EXCLUDE:
+  node_modules
+  dist
+  build
+  _architecture-audit
+  _architecture-backup
+  _finalization-backup
+
+========================================================================================================================
+04 - SOURCE ENTRYPOINT CONTENT
+========================================================================================================================
+
+------------------------------------------------------------------------------------------------------------------------
+FILE : app.ts
+------------------------------------------------------------------------------------------------------------------------
+LINES : 19
+
+app.ts -> AIKernel import                        : PASS
+app.ts -> kernel.run call                        : PASS
+app.ts -> Express import/use                     : FAIL
+app.ts -> app.listen                             : FAIL
+app.ts -> HTTP createServer                      : FAIL
+app.ts -> process.env.PORT                       : FAIL
+app.ts -> export default                         : FAIL
+app.ts -> CoreAdapter                            : FAIL
+
+SELECTED SOURCE LINES:
+     1: import { AIKernel } from "./core/kernel/ai-kernel";
+     4: const kernel = new AIKernel();
+     8: const result = kernel.run({
+------------------------------------------------------------------------------------------------------------------------
+FILE : apps\api\src\app.ts
+------------------------------------------------------------------------------------------------------------------------
+LINES : 50
+
+apps\api\src\app.ts -> AIKernel import           : FAIL
+apps\api\src\app.ts -> kernel.run call           : FAIL
+apps\api\src\app.ts -> Express import/use        : PASS
+apps\api\src\app.ts -> app.listen                : FAIL
+apps\api\src\app.ts -> HTTP createServer         : FAIL
+apps\api\src\app.ts -> process.env.PORT          : FAIL
+apps\api\src\app.ts -> export default            : PASS
+apps\api\src\app.ts -> CoreAdapter               : PASS
+
+SELECTED SOURCE LINES:
+     1: import express, { Request, Response } from "express";
+     2: import { coreAdapter } from "./core-adapter";
+     4: const app = express();
+     6: app.use(express.json());
+    24:             const result = coreAdapter.process(input);
+    49: export default app;
+------------------------------------------------------------------------------------------------------------------------
+FILE : apps\api\src\server.ts
+------------------------------------------------------------------------------------------------------------------------
+LINES : 9
+
+apps\api\src\server.ts -> AIKernel import        : FAIL
+apps\api\src\server.ts -> kernel.run call        : FAIL
+apps\api\src\server.ts -> Express import/use     : FAIL
+apps\api\src\server.ts -> app.listen             : PASS
+apps\api\src\server.ts -> HTTP createServer      : FAIL
+apps\api\src\server.ts -> process.env.PORT       : FAIL
+apps\api\src\server.ts -> export default         : FAIL
+apps\api\src\server.ts -> CoreAdapter            : FAIL
+
+SELECTED SOURCE LINES:
+     5: app.listen(PORT, () => {
+------------------------------------------------------------------------------------------------------------------------
+FILE : apps\api\src\core-adapter.ts
+------------------------------------------------------------------------------------------------------------------------
+LINES : 30
+
+apps\api\src\core-adapter.ts -> AIKernel import  : PASS
+apps\api\src\core-adapter.ts -> kernel.run call  : PASS
+apps\api\src\core-adapter.ts -> Express import/use : FAIL
+apps\api\src\core-adapter.ts -> app.listen       : FAIL
+apps\api\src\core-adapter.ts -> HTTP createServer : FAIL
+apps\api\src\core-adapter.ts -> process.env.PORT : FAIL
+apps\api\src\core-adapter.ts -> export default   : FAIL
+apps\api\src\core-adapter.ts -> CoreAdapter      : PASS
+
+SELECTED SOURCE LINES:
+     1: import { AIKernel, AIKernelInput } from "../../../core/kernel/ai-kernel";
+    11: export class CoreAdapter {
+    13:     private readonly kernel: AIKernel;
+    16:         this.kernel = new AIKernel();
+    21:         return this.kernel.run(
+    22:             input as AIKernelInput
+    29: export const coreAdapter = new CoreAdapter();
+
+========================================================================================================================
+05 - SOURCE DEPENDENCY CHAIN
+========================================================================================================================
+
+server -> app import                             : PASS
+server -> app.listen                             : PASS
+app -> CoreAdapter import                        : PASS
+app -> default export                            : PASS
+CoreAdapter -> AIKernel import                   : PASS
+CoreAdapter -> kernel.run                        : PASS
+AIKernel -> AIOrchestrator reference             : PASS
+AIKernel -> AIBrain reference                    : PASS
+
+EXPECTED CANONICAL CHAIN:
+  apps/api/src/server.ts
+       -> apps/api/src/app.ts
+       -> apps/api/src/core-adapter.ts
+       -> core/kernel/ai-kernel.ts
+       -> Core execution graph
+
+========================================================================================================================
+06 - ROOT APP.TS ROLE
+========================================================================================================================
+
+ROOT app.ts EXISTS : YES
+
+imports AIKernel                                 : PASS
+instantiates AIKernel                            : PASS
+calls kernel.run                                 : PASS
+contains express                                 : FAIL
+contains app.listen                              : FAIL
+contains createServer                            : FAIL
+contains process.env.PORT                        : FAIL
+imports API server                               : FAIL
+imports API app                                  : FAIL
+imports CoreAdapter                              : FAIL
+contains console.log                             : PASS
+
+ROOT APP SOURCE:
+import { AIKernel } from "./core/kernel/ai-kernel";
+
+
+const kernel = new AIKernel();
+
+
+
+const result = kernel.run({
+
+    userId:"001",
+
+    message:
+    "قیمت صندلی مدیریتی چنده؟"
+
+});
+
+
+
+console.log(result);
+
+========================================================================================================================
+07 - ROOT APP.TS REFERENCE GRAPH
+========================================================================================================================
+
+apps\api\src\server.ts:1 -> from "./app"
+apps\api\src\server.ts:1 -> from "./app"
+
+ROOT app.ts REFERENCE COUNT : 2
+root app.ts has source importers                 : PASS | 2 references
+
+========================================================================================================================
+08 - CANONICAL SERVER REFERENCE GRAPH
+========================================================================================================================
+
+
+CANONICAL SERVER REFERENCE COUNT : 0
+
+========================================================================================================================
+09 - DIST ARTIFACT VERIFICATION
+========================================================================================================================
+
+------------------------------------------------------------------------------------------------------------------------
+DIST FILE : dist\app.js
+EXISTS : YES
+SIZE   : 309 bytes
+WRITE  : 08/28/2026 19:02:29
+
+dist\app.js -> AIKernel                          : PASS
+dist\app.js -> kernel.run                        : PASS
+dist\app.js -> express                           : FAIL
+dist\app.js -> listen                            : FAIL
+dist\app.js -> CoreAdapter                       : FAIL
+------------------------------------------------------------------------------------------------------------------------
+DIST FILE : dist\apps\api\src\app.js
+EXISTS : YES
+SIZE   : 996 bytes
+WRITE  : 08/28/2026 19:02:29
+
+dist\apps\api\src\app.js -> AIKernel             : FAIL
+dist\apps\api\src\app.js -> kernel.run           : FAIL
+dist\apps\api\src\app.js -> express              : PASS
+dist\apps\api\src\app.js -> listen               : FAIL
+dist\apps\api\src\app.js -> CoreAdapter          : PASS
+------------------------------------------------------------------------------------------------------------------------
+DIST FILE : dist\apps\api\src\server.js
+EXISTS : YES
+SIZE   : 381 bytes
+WRITE  : 08/28/2026 19:02:29
+
+dist\apps\api\src\server.js -> AIKernel          : FAIL
+dist\apps\api\src\server.js -> kernel.run        : FAIL
+dist\apps\api\src\server.js -> express           : FAIL
+dist\apps\api\src\server.js -> listen            : PASS
+dist\apps\api\src\server.js -> CoreAdapter       : FAIL
+------------------------------------------------------------------------------------------------------------------------
+DIST FILE : dist\apps\api\src\core-adapter.js
+EXISTS : YES
+SIZE   : 444 bytes
+WRITE  : 08/28/2026 19:02:29
+
+dist\apps\api\src\core-adapter.js -> AIKernel    : PASS
+dist\apps\api\src\core-adapter.js -> kernel.run  : PASS
+dist\apps\api\src\core-adapter.js -> express     : FAIL
+dist\apps\api\src\core-adapter.js -> listen      : FAIL
+dist\apps\api\src\core-adapter.js -> CoreAdapter : PASS
+
+========================================================================================================================
+10 - SOURCE VS DIST TIMESTAMP RELATION
+========================================================================================================================
+
+------------------------------------------------------------------------------------------------------------------------
+SOURCE : app.ts
+DIST   : dist\app.js
+SOURCE LAST WRITE : 08/04/2026 17:09:50
+DIST LAST WRITE   : 08/28/2026 19:02:29
+app.ts -> dist freshness                         : PASS | DIST >= SOURCE
+------------------------------------------------------------------------------------------------------------------------
+SOURCE : apps\api\src\app.ts
+DIST   : dist\apps\api\src\app.js
+SOURCE LAST WRITE : 08/24/2026 18:51:02
+DIST LAST WRITE   : 08/28/2026 19:02:29
+apps\api\src\app.ts -> dist freshness            : PASS | DIST >= SOURCE
+------------------------------------------------------------------------------------------------------------------------
+SOURCE : apps\api\src\server.ts
+DIST   : dist\apps\api\src\server.js
+SOURCE LAST WRITE : 06/29/2026 10:17:52
+DIST LAST WRITE   : 08/28/2026 19:02:29
+apps\api\src\server.ts -> dist freshness         : PASS | DIST >= SOURCE
+------------------------------------------------------------------------------------------------------------------------
+SOURCE : apps\api\src\core-adapter.ts
+DIST   : dist\apps\api\src\core-adapter.js
+SOURCE LAST WRITE : 08/28/2026 18:42:11
+DIST LAST WRITE   : 08/28/2026 19:02:29
+apps\api\src\core-adapter.ts -> dist freshness   : PASS | DIST >= SOURCE
+
+========================================================================================================================
+11 - RUNTIME TOOLCHAIN
+========================================================================================================================
+
+NODE : v24.17.0
+NPM  : 11.13.0
+TSX  : tsx v4.22.4 node v24.17.0
+TSC  : Version 5.9.3
+
+========================================================================================================================
+12 - TYPECHECK VERIFICATION
+========================================================================================================================
+
+COMMAND : npx tsc --noEmit
+
+EXIT CODE : 0
+
+STDOUT: EMPTY
+STDERR: EMPTY
+TypeScript typecheck                             : PASS | exit=0
+
+========================================================================================================================
+13 - BUILD VERIFICATION
+========================================================================================================================
+
+COMMAND : npm run build
+
+EXIT CODE : 0
+
+STDOUT:
+
+> ghalam-ai@1.0.0 build
+> tsc
+
+
+STDERR: EMPTY
+npm run build                                    : PASS | exit=0
+
+========================================================================================================================
+14 - POST-BUILD DIST ENTRYPOINTS
+========================================================================================================================
+
+POST-BUILD dist\app.js                           : PASS
+POST-BUILD dist\apps\api\src\app.js              : PASS
+POST-BUILD dist\apps\api\src\server.js           : PASS
+POST-BUILD dist\apps\api\src\core-adapter.js     : PASS
+
+========================================================================================================================
+15 - DEV TARGET VS BUILD OUTPUT
+========================================================================================================================
+
+dev contract targets root app.ts                 : PASS
+dev contract targets canonical server            : FAIL
+root app build artifact exists                   : PASS
+canonical server build artifact exists           : PASS
+
+CURRENT DEV CONTRACT:
+  tsx app.ts
+
+CURRENT API BOOT CONTRACT:
+  apps/api/src/server.ts
+  -> apps/api/src/app.ts
+  -> CoreAdapter
+  -> AIKernel
+
+========================================================================================================================
+16 - RUNTIME OWNERSHIP SIGNALS
+========================================================================================================================
+
+core\runtime\ghalam-runtime.ts                   : BRAIN_CONSTRUCTION
+core\kernel\ai-kernel.ts                         : ORCHESTRATOR_CONSTRUCTION, BRAIN_CONSTRUCTION
+core\orchestrator\ai-orchestrator.ts             : NONE
+core\brain\ai-brain.ts                           : NONE
+apps\api\src\server.ts                           : HTTP_LISTENER
+apps\api\src\app.ts                              : EXPRESS
+apps\api\src\core-adapter.ts                     : AI_KERNEL_CONSTRUCTION, KERNEL_RUN
+app.ts                                           : AI_KERNEL_CONSTRUCTION, KERNEL_RUN
+
+========================================================================================================================
+17 - ARCHITECTURAL CONSISTENCY TESTS
+========================================================================================================================
+
+canonical HTTP chain structurally valid          : PASS
+root app.ts is CLI-like rather than HTTP         : PASS
+root app.ts has zero source importers            : FAIL
+package dev contract mismatches HTTP owner       : PASS
+
+========================================================================================================================
+18 - MIGRATION SAFETY MATRIX
+========================================================================================================================
+
+IMPORTANT:
+Root app.ts is NOT marked safe for deletion in this phase.
+This phase only verifies the boot contract.
+
+root app.ts SAFE TO DELETE NOW                   : FAIL | INTENTIONALLY BLOCKED UNTIL MIGRATION
+package.json migration required                  : PASS | dev contract currently points to root app.ts
+canonical server structurally build-ready        : PASS
+
+========================================================================================================================
+19 - PHASE 27.12 FINAL VERDICT
+========================================================================================================================
+
+VERDICT : MIGRATION_REQUIRED
+
+BLOCKING CONDITIONS: NONE
+
+ARCHITECTURAL INTERPRETATION:
+
+1. HTTP OWNER:
+   apps/api/src/server.ts
+
+2. EXPRESS APP OWNER:
+   apps/api/src/app.ts
+
+3. API -> CORE BOUNDARY:
+   apps/api/src/core-adapter.ts
+
+4. CORE ENTRY:
+   core/kernel/ai-kernel.ts
+
+5. ROOT app.ts:
+   Legacy/CLI-like execution path.
+   NOT HTTP owner.
+
+6. CURRENT npm run dev:
+   Still targets root app.ts.
+
+7. NEXT ARCHITECTURAL ACTION:
+   Migrate dev boot contract to canonical API server.
+   DO NOT DELETE root app.ts in this phase.
+
+
+========================================================================================================================
+20 - CHANGE CONTROL
+========================================================================================================================
+
+SOURCE MODIFICATION : NONE BY DESIGN
+SOURCE DELETION     : NONE BY DESIGN
+PACKAGE MODIFICATION: NONE BY DESIGN
+TSCONFIG MODIFICATION: NONE BY DESIGN
+
+PHASE 27.12 IS READ-ONLY.
+NO MIGRATION WAS PERFORMED.
+
+REPORT FILE:
+C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.12-boot-contract\BOOT-CONTRACT-20260901-103758.txt
+
+========================================================================================================================
+PHASE 27.12 COMPLETE
+========================================================================================================================
+
+
+FILE: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.12-boot-contract\build-20260901-103758.stdout.txt
+
+> ghalam-ai@1.0.0 build
+> tsc
+
+
+
+FILE: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.12-boot-contract\build-20260901-103758.stderr.txt
+
+
+FILE: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.12-boot-contract\typecheck-20260901-103758.stderr.txt
+
+
+FILE: C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.12-boot-contract\typecheck-20260901-103758.stdout.txt
+
+
+========================================================================================================================
+12 - PHASE 27.13-R1 OUTPUT FORENSICS
+========================================================================================================================
+
+FILE: build-20260901-104340.stderr.txt
+SIZE: 0
+----- BEGIN -----
+
+----- END -----
+
+FILE: build-20260901-104340.stdout.txt
+SIZE: 32
+----- BEGIN -----
+
+> ghalam-ai@1.0.0 build
+> tsc
+
+
+----- END -----
+
+FILE: runtime-20260901-104340.stderr.txt
+SIZE: 0
+----- BEGIN -----
+
+----- END -----
+
+FILE: runtime-20260901-104340.stdout.txt
+SIZE: 53
+----- BEGIN -----
+
+> ghalam-ai@1.0.0 dev
+> tsx apps/api/src/server.ts
+
+
+----- END -----
+
+FILE: test-20260901-104340.stderr.txt
+SIZE: 6347
+----- BEGIN -----
+file:///C:/ayob/Projects/GHALAM-AI/node_modules/tsx/dist/register-BnTWPeIB.mjs:9
+`)},"createLog"),V=lt(At($t(" CJS "))),Un=lt(Pt(" ESM ")),F=new Map,Fn=u(async e=>{if(F.has(e))return F.get(e);if(!await R.promises.access(e).then(()=>!0,()=>!1)){F.set(e,void 0);return}const r=await R.promises.readFile(e,"utf8");try{const n=JSON.parse(r);return F.set(e,n),n}catch{throw new Error(`Error parsing: ${e}`)}},"readPackageJson"),Rn=u(e=>{if(F.has(e))return F.get(e);if(!R.existsSync(e)){F.set(e,void 0);return}const t=R.readFileSync(e,"utf8");try{const r=JSON.parse(t);return F.set(e,r),r}catch{throw new Error(`Error parsing: ${e}`)}},"readPackageJsonSync"),In=u(async e=>{let t=new URL("package.json",e);for(;!t.pathname.endsWith("/node_modules/package.json");){const r=q(t),n=await Fn(r);if(n)return n;const s=t;if(t=new URL("../package.json",t),t.pathname===s.pathname)break}},"findPackageJson"),pt=u(e=>{let t=new URL("package.json",e);for(;!t.pathname.endsWith("/node_modules/package.json");){const r=q(t),n=Rn(r);if(n)return n;const s=t;if(t=new URL("../package.json",t),t.pathname===s.pathname)break}},"findPackageJsonSync"),Nn=u(async e=>(await In(e))?.type??"commonjs","getPackageType"),Bn=u(e=>pt(e)?.type??"commonjs","getPackageTypeSync"),Wn=u(e=>pt(e)?.type,"getNearestPackageTypeSync"),ut=[".js",".json"],ft=[".ts",".tsx",".jsx"],Mn=[...ft,...ut],Jn=[...ut,...ft],X=Object.create(null);X[".js"]=[".ts",".tsx",".js",".jsx"],X[".jsx"]=[".tsx",".ts",".jsx",".js"],X[".cjs"]=[".cts"],X[".mjs"]=[".mts"];const dt=u(e=>{const t=e.split("?"),r=t[1]?`?${t[1]}`:"",[n]=t,s=h.extname(n),o=[],a=X[s];if(a){const d=n.slice(0,-s.length);o.push(...a.map(p=>d+p+r))}const i=!(e.startsWith(ie)||H(n))||n.includes(ct)||n.includes("/node_modules/")?Jn:Mn;return o.push(...i.map(d=>n+d+r)),o},"mapTsExtensions"),je=u(e=>Array.from(e).length>0?`?${e.toString()}`:"","urlSearchParamsStringify"),Vn=[".cts",".mts",".ts",".tsx",".jsx"],Gn=[".js",".cjs",".mjs"],mt=[".ts",".tsx",".jsx"],ht="module.exports",Qn=u(e=>{const t=h.extname(e);return t===".mjs"||t===".mts"||(t===".js"||t===".ts")&&Wn(xt(e).toString())!=="commonjs"},"isRequireEsmCandidate"),Te=u((e,t,r,n)=>{const s=Object.getOwnPropertyDescriptor(e,t);s?.set?e[t]=r:(!s||s.configurable)&&Object.defineProperty(e,t,{value:r,enumerable:s?.enumerable||n?.enumerable,writable:n?.writable??(s?s.writable:!0),configurable:n?.configurable??(s?s.configurable:!0)})},"safeSet"),Kn=u((e,t,r,n)=>{const s=t[".js"],o=_t(Lt),a=u((i,d)=>{if(e.enabled===!1)return s(i,d);const[p,k]=d.split("?");if((new URLSearchParams(k).get("namespace")??void 0)!==n)return s(i,d);V(2,"load",{filePath:d}),i.id.startsWith("data:text/javascript,")&&(i.path=h.dirname(p)),Ae?.send&&Ae.send({type:"dependency",path:p});const v=Vn.some(l=>p.endsWith(l)),w=Gn.some(l=>p.endsWith(l));if(!v&&!w)return s(i,p);let b=R.readFileSync(p,"utf8");const E=w&&!p.endsWith(".cjs")&&!p.endsWith(".cts")&&jt(b),f=(v||E)&&r&&Ee(r,p)?r.config:void 0;if(p.endsWith(".cjs")){const l=Tt(d,b);l&&(b=ot()?Ce(l):l.code)}else if(v||E){const l=St(b,d,{tsconfigRaw:f});b=ot()?Ce(l):l.code}V(1,"loaded",{filePath:p}),i._compile(b,p),k&&$._cache[p]===i&&($._cache[d]=i,delete $._cache[p]);const{exports:g}=i;(o&&g&&(typeof g=="object"||typeof g=="function")?Object.getOwnPropertyDescriptor(g,ht):void 0)?.get&&Qn(p)&&(i.exports=g[ht])},"transformer");Te(t,".js",a);for(const i of mt)Te(t,i,a,{enumerable:!n,writable:!0,configurable:!0});return Te(t,".mjs",a,{writable:!0,configurable:!0}),()=>{t[".js"]===a&&(t[".js"]=s);for(const i of[...mt,".mjs"])t[i]===a&&delete t[i]}},"createExtensions"),zn=u(e=>t=>{if((t==="."||t===".."||t.endsWith("/.."))&&(t+="/"),ce.test(t)){let r=h.join(t,"index");t.startsWith("./")&&(r=`./${r}`);try{return e(r)}catch{}}try{return e(t)}catch(r){const n=r;if(n.code==="MODULE_NOT_FOUND")try{return e(`${t}${h.sep}index`)}catch{}throw n}},"createImplicitResolver"),pe=u((e,t,r,n)=>{if(V(3,"resolveTsFilename",{request:t,isDirectory:ce.test(t),isTsParent:r,allowJs:n}),ce.test(t)||!r&&!n)return;const s=dt(t);if(s)for(const o of s)try{return e(o)}catch(a){const{code:i}=a;if(i!=="MODULE_NOT_FOUND"&&i!=="ERR_PACKAGE_PATH_NOT_EXPORTED")throw a}},"resolveTsFilename"),Hn=u((e,t,r)=>n=>{if(V(3,"resolveTsFilename",{request:n,isTsParent:t,isFilePath:H(n)}),H(n)){const s=pe(e,n,t,r);if(s)return s}try{return e(n)}catch(s){const o=s;if(o.code==="MODULE_NOT_FOUND"){if(o.path){const i=o.message.match(/^Cannot find module '([^']+)'$/);if(i){const p=i[1],k=pe(e,p,t,r);if(k)return k}const d=o.message.match(/^Cannot find module '([^']+)'. Please verify that the package.json has a valid "main" entry$/);if(d){const p=d[1],k=pe(e,p,t,r);if(k)return k}}const a=pe(e,n,t,r);if(a)return a}throw o}},"createTsExtensionResolver"),gt="at cjsPreparseModuleExports (node:internal",Xn=u(e=>{const t=e.stack.split(`
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^
+
+Error: Error parsing: C:\ayob\Projects\GHALAM-AI\package.json
+    at readPackageJsonSync (file:///C:/ayob/Projects/GHALAM-AI/node_modules/tsx/dist/register-BnTWPeIB.mjs:9:515)
+    at findPackageJsonSync (file:///C:/ayob/Projects/GHALAM-AI/node_modules/tsx/dist/register-BnTWPeIB.mjs:9:928)
+    at getPackageTypeSync (file:///C:/ayob/Projects/GHALAM-AI/node_modules/tsx/dist/register-BnTWPeIB.mjs:9:1119)
+    at getFormatFromFileUrlSync (file:///C:/ayob/Projects/GHALAM-AI/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:704)
+    at resolve2 (file:///C:/ayob/Projects/GHALAM-AI/node_modules/tsx/dist/register-CqMfTiWi.mjs:2:13161)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:417:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:730:14)
+    at #resolve (node:internal/modules/esm/loader:673:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+
+Node.js v24.17.0
+
+----- END -----
+
+FILE: test-20260901-104340.stdout.txt
+SIZE: 52
+----- BEGIN -----
+
+> ghalam-ai@1.0.0 test
+> tsx final-system-test.ts
+
+
+----- END -----
+
+FILE: typecheck-20260901-104340.stderr.txt
+SIZE: 0
+----- BEGIN -----
+
+----- END -----
+
+FILE: typecheck-20260901-104340.stdout.txt
+SIZE: 0
+----- BEGIN -----
+
+----- END -----
+
+========================================================================================================================
+13 - PHASE 27.13-R2 FORENSIC OUTPUT
+========================================================================================================================
+
+FILE: package.json.backup-20260901-115258
+SIZE: 618
+
+========================================================================================================================
+14 - PHASE 27.14 DEPENDENCY REFERENCES
+========================================================================================================================
+FILES REFERENCING 27.14: 0
+
+========================================================================================================================
+15 - R3 GATE CONDITIONS
+========================================================================================================================
+MIGRATION_SUCCESS PRESENT : False
+PHASE 27.11 EVIDENCE       : False
+PACKAGE.JSON PRESENT      : True
+DEV TARGET PRESENT        : True
+
+========================================================================================================================
+16 - FINAL FORENSIC VERDICT
+========================================================================================================================
+MIGRATION EVIDENCE: NOT FOUND
+PHASE 27.11: EVIDENCE NOT FOUND
+
+R3 FORENSIC RESULT: BLOCKED
+PHASE 27.14 MUST REMAIN BLOCKED.
+
+========================================================================================================================
+17 - HARD SAFETY LOCK
+========================================================================================================================
+SOURCE MODIFICATION : NONE
+SOURCE DELETION     : NONE
+SOURCE RESTORE      : NONE
+GIT RESET           : NONE
+GIT COMMIT          : NONE
+
+PHASE 27.14 AUTHORIZATION: NOT GRANTED

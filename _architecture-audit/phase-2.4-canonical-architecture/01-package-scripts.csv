@@ -1,0 +1,4 @@
+﻿"Script","Command"
+"dev","tsx app.ts"
+"build","tsc"
+"test","echo Running tests..."

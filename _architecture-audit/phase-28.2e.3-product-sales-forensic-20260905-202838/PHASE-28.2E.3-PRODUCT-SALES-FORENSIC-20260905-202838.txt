@@ -1,0 +1,1537 @@
+﻿
+======================================================================
+1. ENVIRONMENT
+======================================================================
+TIMESTAMP: 20260905-202838
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+HEAD: a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+NODE: v24.17.0
+TSX: tsx v4.22.4 node v24.17.0
+TYPESCRIPT: Version 5.9.3
+
+======================================================================
+2. CANONICAL PRODUCT BOUNDARY
+======================================================================
+PRESENT: core\product\models\product-model.ts
+SIZE: 241
+SHA256: 25B6A147897D9398D022F09DCC325369F1C737ECC1FA8CC65C33407FF53FF0F1
+PRESENT: core\product\repository\product-repository.ts
+SIZE: 1960
+SHA256: 30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+PRESENT: core\product\search\product-search-engine.ts
+SIZE: 282
+SHA256: 6CFA263A55656EF08F324685C246960276FA1727568CDFD609FDBB075B47D07D
+PRESENT: core\product\filter\product-filter-engine.ts
+SIZE: 4157
+SHA256: 9137E5737BA3F2A3188CDC111538713769EB8A54DE345C443C4F1ED357EEF10C
+PRESENT: core\product\ranking\product-ranking-engine.ts
+SIZE: 410
+SHA256: A0176F31D633D100974F3B40E115D70646D2D3AC24F8795EC98BC641C4342230
+PRESENT: core\product\recommendation\product-recommendation-engine.ts
+SIZE: 196
+SHA256: C9F8AFE956934269FB9C0C66B97910FA23A614347ECD5A90596BA9ADE0D534C2
+PRESENT: core\product\service\product-service.ts
+SIZE: 1912
+SHA256: 20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657
+
+======================================================================
+3. CANONICAL SALES BOUNDARY
+======================================================================
+PRESENT: core\sales\engine\sales-engine.ts
+SIZE: 94
+SHA256: F3E712804BBCB20182232C19AF2381FF07DE5EA86EE40B71E1A94881C1E45B84
+PRESENT: core\sales\pipeline\sales-pipeline.ts
+SIZE: 344
+SHA256: E1D639A7C48D4EF82A2901836619F8CD5A230F55FEED23E3B89C88EFB6B6C76D
+PRESENT: core\sales\pipeline\sales-lead.ts
+SIZE: 115
+SHA256: 365C43B8718E66AF5D37ACF0CFEAFBB85C48ED42DF6D256137B0B51AF29A1A23
+PRESENT: core\sales\offer\offer-engine.ts
+SIZE: 234
+SHA256: A49685B6EE804C7C04E0A152E5B1E0973C09C4E8A20A62C164392CDBD049D58E
+PRESENT: core\sales\offer\offer-workflow.ts
+SIZE: 479
+SHA256: 0296790EE829976485C9B912B8B76036041A02736D99F624EAA1C5C360CE5FF8
+PRESENT: agents\sales-agent\execution\sales-executor.ts
+SIZE: 978
+SHA256: 390FE33140D3A3BC7B08163222660DCCD5E8071370038AD5911D5E6AF04CDE6D
+PRESENT: core\admin\approval\approval-engine.ts
+SIZE: 462
+SHA256: 4453C2A09EC5480F043B4A8B7EF4A93BE36AE9E08998E0DB7E1170AF705A916F
+PRESENT: core\admin\approval\service\approval-service.ts
+SIZE: 315
+SHA256: 331939C6F3275B6409607539926C36FD6EF8704F8D01C8C1878471E165330FFD
+
+======================================================================
+FILE: core\product\service\product-service.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 1912
+LAST WRITE: 09/05/2026 20:12:38
+SHA256: 20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657
+
+import { Product } from "../models/product-model";
+import { ProductRepository } from "../repository/product-repository";
+import { ProductSearchEngine } from "../search/product-search-engine";
+import {
+    ProductFilterCriteria,
+    ProductFilterEngine
+} from "../filter/product-filter-engine";
+import { ProductRankingEngine } from "../ranking/product-ranking-engine";
+import { ProductRecommendationEngine } from "../recommendation/product-recommendation-engine";
+
+export class ProductService {
+
+    private repository = new ProductRepository();
+
+    private searchEngine =
+        new ProductSearchEngine(this.repository);
+
+    private filterEngine =
+        new ProductFilterEngine();
+
+    private rankingEngine =
+        new ProductRankingEngine();
+
+    private recommendationEngine =
+        new ProductRecommendationEngine();
+
+
+    create(product: Product){
+        return this.repository.add(product);
+    }
+
+
+    getProducts(){
+        return this.repository.getAll();
+    }
+
+
+    getProduct(id:string){
+        return this.repository.findById(id);
+    }
+
+
+    searchProducts(keyword:string){
+        return this.searchEngine.search(keyword);
+    }
+
+
+    recommendProducts(
+        keyword: string,
+        criteria: ProductFilterCriteria = {}
+    ): Product[] {
+
+        const searched =
+            this.searchEngine.search(keyword);
+
+        const filtered =
+            this.filterEngine.filter(
+                [...searched],
+                criteria
+            );
+
+        const ranked =
+            this.rankingEngine.rank(
+                [...filtered]
+            );
+
+        return this.recommendationEngine.recommend(
+            [...ranked]
+        );
+    }
+
+
+    updateProduct(id:string,data:Partial<Product>){
+
+        return this.repository.update(
+            id,
+            data
+        );
+
+    }
+
+
+    deleteProduct(id:string){
+
+        return this.repository.remove(id);
+
+    }
+
+}
+
+
+======================================================================
+FILE: core\product\search\product-search-engine.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 282
+LAST WRITE: 08/28/2026 17:34:59
+SHA256: 6CFA263A55656EF08F324685C246960276FA1727568CDFD609FDBB075B47D07D
+
+import { ProductRepository } from "../repository/product-repository";
+
+export class ProductSearchEngine {
+
+    constructor(
+        private readonly repository: ProductRepository
+    ) {}
+
+    search(keyword: string) {
+        return this.repository.search(keyword);
+    }
+
+}
+
+
+
+======================================================================
+FILE: core\product\filter\product-filter-engine.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 4157
+LAST WRITE: 09/05/2026 19:55:56
+SHA256: 9137E5737BA3F2A3188CDC111538713769EB8A54DE345C443C4F1ED357EEF10C
+
+import { Product } from "../models/product-model";
+
+export interface ProductFilterCriteria {
+    category?: string;
+    brand?: string;
+    tags?: string[];
+    features?: string[];
+    minPrice?: number;
+    maxPrice?: number;
+    minStock?: number;
+    inStock?: boolean;
+    search?: string;
+}
+
+export class ProductFilterEngine {
+
+    filter(
+        products: Product[],
+        criteria: ProductFilterCriteria = {}
+    ): Product[] {
+
+        return products.filter((product) => {
+
+            if (
+                criteria.category !== undefined &&
+                product.category.toLocaleLowerCase() !==
+                criteria.category.toLocaleLowerCase()
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.brand !== undefined &&
+                (product.brand ?? "").toLocaleLowerCase() !==
+                criteria.brand.toLocaleLowerCase()
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.minPrice !== undefined &&
+                product.price < criteria.minPrice
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.maxPrice !== undefined &&
+                product.price > criteria.maxPrice
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.minStock !== undefined &&
+                product.stock < criteria.minStock
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.inStock === true &&
+                product.stock <= 0
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.inStock === false &&
+                product.stock > 0
+            ) {
+                return false;
+            }
+
+            if (
+                criteria.tags !== undefined &&
+                criteria.tags.length > 0
+            ) {
+
+                const productTags =
+                    (product.tags ?? [])
+                        .map((tag) => tag.toLocaleLowerCase());
+
+                const requiredTags =
+                    criteria.tags.map((tag) =>
+                        tag.toLocaleLowerCase()
+                    );
+
+                const hasAllTags =
+                    requiredTags.every((tag) =>
+                        productTags.includes(tag)
+                    );
+
+                if (!hasAllTags) {
+                    return false;
+                }
+            }
+
+            if (
+                criteria.features !== undefined &&
+                criteria.features.length > 0
+            ) {
+
+                const productFeatures =
+                    product.features.map((feature) =>
+                        feature.toLocaleLowerCase()
+                    );
+
+                const requiredFeatures =
+                    criteria.features.map((feature) =>
+                        feature.toLocaleLowerCase()
+                    );
+
+                const hasAllFeatures =
+                    requiredFeatures.every((feature) =>
+                        productFeatures.some((item) =>
+                            item.includes(feature)
+                        )
+                    );
+
+                if (!hasAllFeatures) {
+                    return false;
+                }
+            }
+
+            if (
+                criteria.search !== undefined &&
+                criteria.search.trim().length > 0
+            ) {
+
+                const query =
+                    criteria.search
+                        .trim()
+                        .toLocaleLowerCase();
+
+                const searchableText = [
+                    product.name,
+                    product.category,
+                    product.brand ?? "",
+                    product.description ?? "",
+                    ...(product.features ?? []),
+                    ...(product.tags ?? [])
+                ]
+                    .join(" ")
+                    .toLocaleLowerCase();
+
+                if (!searchableText.includes(query)) {
+                    return false;
+                }
+            }
+
+            return true;
+        });
+    }
+}
+
+======================================================================
+FILE: core\product\ranking\product-ranking-engine.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 410
+LAST WRITE: 09/05/2026 20:12:38
+SHA256: A0176F31D633D100974F3B40E115D70646D2D3AC24F8795EC98BC641C4342230
+
+import { Product } from "../models/product-model";
+
+export class ProductRankingEngine {
+
+    rank(products: Product[]): Product[] {
+
+        return products.sort(
+            (a, b) => {
+
+                const scoreA =
+                    a.stock + a.price;
+
+                const scoreB =
+                    b.stock + b.price;
+
+                return scoreB - scoreA;
+
+            }
+        );
+
+    }
+
+}
+
+
+======================================================================
+FILE: core\product\recommendation\product-recommendation-engine.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 196
+LAST WRITE: 09/05/2026 20:12:38
+SHA256: C9F8AFE956934269FB9C0C66B97910FA23A614347ECD5A90596BA9ADE0D534C2
+
+import { Product } from "../models/product-model";
+
+export class ProductRecommendationEngine {
+
+    recommend(products: Product[]): Product[] {
+
+        return products.slice(0, 5);
+
+    }
+
+}
+
+
+======================================================================
+FILE: core\sales\engine\sales-engine.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 94
+LAST WRITE: 08/05/2026 12:05:22
+SHA256: F3E712804BBCB20182232C19AF2381FF07DE5EA86EE40B71E1A94881C1E45B84
+
+export class SalesEngine{
+
+
+process(intent:string){
+
+
+return {
+
+action:intent
+
+};
+
+
+}
+
+
+}
+
+
+======================================================================
+FILE: core\sales\pipeline\sales-pipeline.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 344
+LAST WRITE: 08/05/2026 09:36:46
+SHA256: E1D639A7C48D4EF82A2901836619F8CD5A230F55FEED23E3B89C88EFB6B6C76D
+
+import {SalesLead} from "./sales-lead";
+
+
+export class SalesPipeline{
+
+
+private leads:SalesLead[]=[];
+
+
+create(
+lead:SalesLead
+){
+
+this.leads.push(lead);
+
+return lead;
+
+}
+
+
+move(
+id:string,
+stage:string
+){
+
+const lead=this.leads.find(
+x=>x.id===id
+);
+
+
+if(lead){
+
+lead.stage=stage;
+
+}
+
+
+return lead;
+
+}
+
+
+list(){
+
+return this.leads;
+
+}
+
+
+}
+
+
+======================================================================
+FILE: core\sales\pipeline\sales-lead.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 115
+LAST WRITE: 08/05/2026 09:36:42
+SHA256: 365C43B8718E66AF5D37ACF0CFEAFBB85C48ED42DF6D256137B0B51AF29A1A23
+
+export interface SalesLead {
+
+id:string;
+
+customerId:string;
+
+stage:string;
+
+value:number;
+
+createdAt:Date;
+
+}
+
+
+======================================================================
+FILE: agents\sales-agent\execution\sales-executor.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 978
+LAST WRITE: 08/28/2026 17:34:59
+SHA256: 390FE33140D3A3BC7B08163222660DCCD5E8071370038AD5911D5E6AF04CDE6D
+
+import { ProductService } from "../../../core/product/service/product-service";
+
+export class SalesExecutor {
+  private productService = new ProductService();
+
+  async execute(input: any) {
+    const products = this.productService.searchProducts(
+      String(input?.message ?? "")
+    );
+
+    return {
+      agent: "sales-agent",
+      status: "EXECUTED",
+      action: "START_SALES_FLOW",
+      customer: input,
+      products,
+
+      message:
+        products.length > 0
+          ? `
+سلام 🌿
+
+محصول مورد نظر شما پیدا شد:
+
+${products[0].name}
+
+💰 قیمت:
+${products[0].price.toLocaleString()} تومان
+
+ویژگی‌ها:
+
+${products[0].features
+  .map((feature: string) => "✅ " + feature)
+  .join("\n")}
+
+موجودی:
+${products[0].stock} عدد
+
+آیا عکس محصول یا اطلاعات بیشتری ارسال کنم؟
+`
+          : "محصول مورد نظر موجود نیست.",
+
+      timestamp: new Date()
+    };
+  }
+}
+
+
+
+======================================================================
+FILE: core\sales\offer\offer-engine.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 234
+LAST WRITE: 08/28/2026 17:34:59
+SHA256: A49685B6EE804C7C04E0A152E5B1E0973C09C4E8A20A62C164392CDBD049D58E
+
+export interface Offer{
+
+
+id:string;
+
+customerId:string;
+
+products:string[];
+
+amount:number;
+
+status:string;
+
+
+}
+
+
+export class OfferEngine{
+
+
+create(
+offer:Offer
+){
+
+
+return {
+
+...offer,
+
+status:"PENDING_APPROVAL"
+
+
+};
+
+
+}
+
+
+}
+
+
+
+======================================================================
+FILE: core\sales\offer\offer-workflow.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 479
+LAST WRITE: 08/05/2026 12:16:24
+SHA256: 0296790EE829976485C9B912B8B76036041A02736D99F624EAA1C5C360CE5FF8
+
+import {ApprovalService} from "../../admin/approval/service/approval-service";
+import {EventBus} from "../../events/event-bus";
+
+
+export class OfferWorkflow{
+
+
+constructor(
+private approval:ApprovalService,
+private events:EventBus
+){}
+
+
+createOffer(data:any){
+
+const approval =
+this.approval.requestApproval(
+"CREATE_OFFER"
+);
+
+
+this.events.emit(
+"OFFER_WAITING_APPROVAL",
+{
+offer:data,
+approval
+}
+);
+
+
+return {
+
+status:"WAITING_APPROVAL",
+
+offer:data,
+
+approval
+
+};
+
+
+}
+
+
+}
+
+
+======================================================================
+FILE: core\admin\approval\service\approval-service.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 315
+LAST WRITE: 08/05/2026 10:44:07
+SHA256: 331939C6F3275B6409607539926C36FD6EF8704F8D01C8C1878471E165330FFD
+
+import {ApprovalEngine} from "../approval-engine";
+
+export class ApprovalService{
+
+constructor(
+private engine=new ApprovalEngine()
+){}
+
+
+requestApproval(
+action:string
+){
+return this.engine.request(action);
+}
+
+
+approve(
+id:string
+){
+return this.engine.approve(id);
+}
+
+
+list(){
+return this.engine.list();
+}
+
+
+}
+
+
+======================================================================
+FILE: core\admin\approval\approval-engine.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 462
+LAST WRITE: 08/05/2026 09:37:52
+SHA256: 4453C2A09EC5480F043B4A8B7EF4A93BE36AE9E08998E0DB7E1170AF705A916F
+
+import {ApprovalRequest} from "./approval-request";
+
+
+export class ApprovalEngine{
+
+
+private requests:ApprovalRequest[]=[];
+
+
+
+request(
+action:string
+){
+
+const item={
+
+id:Date.now().toString(),
+
+action,
+
+approved:false,
+
+createdAt:new Date()
+
+};
+
+
+this.requests.push(item);
+
+
+return item;
+
+}
+
+
+
+approve(id:string){
+
+const item=this.requests.find(
+x=>x.id===id
+);
+
+
+if(item){
+
+item.approved=true;
+
+}
+
+
+return item;
+
+}
+
+
+
+list(){
+
+return this.requests;
+
+}
+
+
+}
+
+
+======================================================================
+SEARCH: ProductService consumers
+======================================================================
+PATTERN: ProductService
+MATCH COUNT: 8
+agents\sales-agent\execution\sales-executor.ts:1: import { ProductService } from "../../../core/product/service/product-service";
+agents\sales-agent\execution\sales-executor.ts:4: private productService = new ProductService();
+agents\sales-agent\execution\sales-executor.ts:7: const products = this.productService.searchProducts(
+core\product\service\product-service.ts:11: export class ProductService {
+final-system-test.ts:1: import { ProductService } from "./core/product/service/product-service";
+final-system-test.ts:22: const products = new ProductService();
+product-test.ts:1: import { ProductService } from "./core/product/service/product-service";
+product-test.ts:3: const service = new ProductService();
+
+======================================================================
+SEARCH: SalesEngine instantiations
+======================================================================
+PATTERN: new SalesEngine
+MATCH COUNT: 3
+core\container\v2\application-container.ts:32: this.sales = new SalesEngine();
+core\container\service-container.ts:11: sales=new SalesEngine();
+core\sales-agent\test-sales-engine.ts:3: const salesEngine = new SalesEngine();
+
+======================================================================
+SEARCH: sales.process consumers
+======================================================================
+PATTERN: sales\.process
+MATCH COUNT: 0
+NO MATCHES
+
+======================================================================
+SEARCH: SalesPipeline references
+======================================================================
+PATTERN: SalesPipeline
+MATCH COUNT: 3
+core\sales\pipeline\sales-pipeline.ts:4: export class SalesPipeline{
+system-test.ts:2: import {SalesPipeline} from "./core/sales/pipeline/sales-pipeline";
+system-test.ts:9: const sales=new SalesPipeline();
+
+======================================================================
+SEARCH: SalesPipeline instantiations
+======================================================================
+PATTERN: new SalesPipeline
+MATCH COUNT: 1
+system-test.ts:9: const sales=new SalesPipeline();
+
+======================================================================
+SEARCH: SalesExecutor references
+======================================================================
+PATTERN: SalesExecutor
+MATCH COUNT: 1
+agents\sales-agent\execution\sales-executor.ts:3: export class SalesExecutor {
+
+======================================================================
+SEARCH: SalesExecutor instantiations
+======================================================================
+PATTERN: new SalesExecutor
+MATCH COUNT: 0
+NO MATCHES
+
+======================================================================
+SEARCH: execute calls
+======================================================================
+PATTERN: \.execute(
+MATCH COUNT: 0
+NO MATCHES
+
+======================================================================
+SEARCH: OfferEngine references
+======================================================================
+PATTERN: OfferEngine
+MATCH COUNT: 3
+core\container\service-container.ts:2: import { OfferEngine } from "../sales/offer/offer-engine";
+core\container\service-container.ts:13: offer=new OfferEngine();
+core\sales\offer\offer-engine.ts:18: export class OfferEngine{
+
+======================================================================
+SEARCH: OfferEngine instantiations
+======================================================================
+PATTERN: new OfferEngine
+MATCH COUNT: 1
+core\container\service-container.ts:13: offer=new OfferEngine();
+
+======================================================================
+SEARCH: OfferWorkflow references
+======================================================================
+PATTERN: OfferWorkflow
+MATCH COUNT: 5
+core\container\v2\application-container.ts:2: import {OfferWorkflow} from "../../sales/offer/offer-workflow";
+core\container\v2\application-container.ts:14: offerWorkflow:OfferWorkflow;
+core\container\v2\application-container.ts:27: this.offerWorkflow = new OfferWorkflow(
+core\orchestrator\ai-orchestrator.ts:33: return this.container.offerWorkflow.createOffer(
+core\sales\offer\offer-workflow.ts:5: export class OfferWorkflow{
+
+======================================================================
+SEARCH: OfferWorkflow instantiations
+======================================================================
+PATTERN: new OfferWorkflow
+MATCH COUNT: 1
+core\container\v2\application-container.ts:27: this.offerWorkflow = new OfferWorkflow(
+
+======================================================================
+SEARCH: createOffer calls
+======================================================================
+PATTERN: createOffer
+MATCH COUNT: 2
+core\orchestrator\ai-orchestrator.ts:33: return this.container.offerWorkflow.createOffer(
+core\sales\offer\offer-workflow.ts:14: createOffer(data:any){
+
+======================================================================
+SEARCH: ApprovalService references
+======================================================================
+PATTERN: ApprovalService
+MATCH COUNT: 6
+core\admin\approval\service\approval-service.ts:3: export class ApprovalService{
+core\container\v2\application-container.ts:3: import {ApprovalService} from "../../admin/approval/service/approval-service";
+core\container\v2\application-container.ts:13: approval:ApprovalService;
+core\container\v2\application-container.ts:25: this.approval = new ApprovalService();
+core\sales\offer\offer-workflow.ts:1: import {ApprovalService} from "../../admin/approval/service/approval-service";
+core\sales\offer\offer-workflow.ts:9: private approval:ApprovalService,
+
+======================================================================
+SEARCH: ApprovalService instantiations
+======================================================================
+PATTERN: new ApprovalService
+MATCH COUNT: 1
+core\container\v2\application-container.ts:25: this.approval = new ApprovalService();
+
+======================================================================
+SEARCH: ApprovalEngine references
+======================================================================
+PATTERN: ApprovalEngine
+MATCH COUNT: 9
+core\admin\approval\service\approval-service.ts:1: import {ApprovalEngine} from "../approval-engine";
+core\admin\approval\service\approval-service.ts:6: private engine=new ApprovalEngine()
+core\admin\approval\approval-engine.ts:4: export class ApprovalEngine{
+core\container\service-container.ts:4: import { ApprovalEngine } from "../admin/approval/approval-engine";
+core\container\service-container.ts:17: approval=new ApprovalEngine();
+final-system-test.ts:4: import { ApprovalEngine } from "./core/admin/approval/approval-engine";
+final-system-test.ts:65: const approval = new ApprovalEngine();
+system-test.ts:4: import {ApprovalEngine} from "./core/admin/approval/approval-engine";
+system-test.ts:13: const approval=new ApprovalEngine();
+
+======================================================================
+SEARCH: ApprovalEngine instantiations
+======================================================================
+PATTERN: new ApprovalEngine
+MATCH COUNT: 4
+core\admin\approval\service\approval-service.ts:6: private engine=new ApprovalEngine()
+core\container\service-container.ts:17: approval=new ApprovalEngine();
+final-system-test.ts:65: const approval = new ApprovalEngine();
+system-test.ts:13: const approval=new ApprovalEngine();
+
+======================================================================
+SEARCH: Product recommendation calls
+======================================================================
+PATTERN: recommendProducts
+MATCH COUNT: 1
+core\product\service\product-service.ts:48: recommendProducts(
+
+======================================================================
+SEARCH: Product search calls
+======================================================================
+PATTERN: searchProducts
+MATCH COUNT: 4
+agents\sales-agent\execution\sales-executor.ts:7: const products = this.productService.searchProducts(
+core\product\service\product-service.ts:43: searchProducts(keyword:string){
+final-system-test.ts:31: const chairResults = products.searchProducts("صندلی");
+product-test.ts:23: service.searchProducts("chair")
+
+======================================================================
+SEARCH: Sales flow action references
+======================================================================
+PATTERN: START_SALES_FLOW
+MATCH COUNT: 1
+agents\sales-agent\execution\sales-executor.ts:14: action: "START_SALES_FLOW",
+
+======================================================================
+SEARCH: START_SALES references
+======================================================================
+PATTERN: START_SALES
+MATCH COUNT: 5
+agents\sales-agent\execution\sales-executor.ts:14: action: "START_SALES_FLOW",
+core\brain\decision\decision-engine.ts:57: return "START_SALES";
+core\kernel\ai-kernel.ts:70: * action = START_SALES
+core\sales-agent\test-sales-engine.ts:7: const result = salesEngine.process("START_SALES");
+core\sales-agent\test-sales-engine.ts:12: if (result.action !== "START_SALES") {
+
+======================================================================
+SEARCH: Sales agent references
+======================================================================
+PATTERN: sales-agent
+MATCH COUNT: 6
+agents\sales-agent\execution\sales-executor.ts:12: agent: "sales-agent",
+core\autobuilder\registry\template-registry.ts:26: "sales-agent",
+core\industry\industry-registry.ts:15: "sales-agent",
+core\industry\industry-registry.ts:46: "sales-agent"
+core\memory\memory-store.ts:4: agent: "sales-agent",
+core\platform\agents\agent-factory.ts:12: id:"sales-agent",
+
+======================================================================
+SEARCH: message input references
+======================================================================
+PATTERN: message
+MATCH COUNT: 37
+agents\sales-agent\execution\sales-executor.ts:8: String(input?.message ?? "")
+agents\sales-agent\execution\sales-executor.ts:18: message:
+agents\sales-agent\src\agent.ts:7: customerMessage: string;
+agents\sales-agent\src\agent.ts:19: customerMessage:
+agents\sales-agent\src\agent.ts:20: input.customerMessage,
+agents\sales-agent\src\agent.ts:44: customerMessage:
+apps\api\src\core-adapter.ts:6: message?: string;
+core\ai-agent\customer-brain.ts:49: message:
+core\brain\context\ai-context.ts:8: message:string;
+core\brain\reasoning\reasoning-engine.ts:21: context.message;
+core\brain\ai-brain.ts:22: message:string
+core\brain\ai-brain.ts:38: content:message,
+core\brain\ai-brain.ts:54: message,
+core\kernel\ai-kernel.ts:7: message?: string;
+core\kernel\ai-kernel.ts:38: const message =
+core\kernel\ai-kernel.ts:39: input.message ??
+core\kernel\ai-kernel.ts:48: message.trim().length > 0
+core\kernel\ai-kernel.ts:52: message
+core\kernel\ai-kernel.ts:62: * message into a canonical business action.
+core\logging\logger.ts:4: info(message:string){
+core\logging\logger.ts:8: message
+core\logging\logger.ts:14: error(message:string){
+core\logging\logger.ts:18: message
+core\orchestrator\test-orchestrator.ts:9: message: "قیمت میز مدیریت چنده؟"
+core\rag\controller\rag-controller.ts:14: message:string
+core\rag\controller\rag-controller.ts:18: message
+core\rag\service\rag-service.ts:44: message:
+core\runtime\ghalam-runtime.ts:63: message(
+app.ts:12: message:
+final-system-test.ts:9: function assert(condition: boolean, message: string): void {
+final-system-test.ts:11: throw new Error("ASSERTION FAILED: " + message);
+final-system-test.ts:14: console.log("PASS:", message);
+final-system-test.ts:48: "AI Brain processes customer message"
+final-system-test.ts:105: const runtimeMessage = runtime.message(
+final-system-test.ts:112: runtimeMessage !== undefined,
+final-system-test.ts:113: "GhalamRuntime processes customer message"
+runtime-test.ts:27: runtime.message(
+
+======================================================================
+SEARCH: customer input references
+======================================================================
+PATTERN: customer
+MATCH COUNT: 98
+agents\sales-agent\execution\sales-executor.ts:15: customer: input,
+agents\sales-agent\src\agent.ts:7: customerMessage: string;
+agents\sales-agent\src\agent.ts:19: customerMessage:
+agents\sales-agent\src\agent.ts:20: input.customerMessage,
+agents\sales-agent\src\agent.ts:44: customerMessage:
+core\ai-agent\customer-brain.ts:1: export class CustomerBrain {
+core\ai-agent\customer-brain.ts:3: private customers: Map<string, any>;
+core\ai-agent\customer-brain.ts:6: this.customers = new Map();
+core\ai-agent\customer-brain.ts:11: customerId: string,
+core\ai-agent\customer-brain.ts:15: this.customers.set(
+core\ai-agent\customer-brain.ts:16: customerId,
+core\ai-agent\customer-brain.ts:22: customerId
+core\ai-agent\customer-brain.ts:28: customerId: string
+core\ai-agent\customer-brain.ts:32: this.customers.get(customerId)
+core\ai-agent\customer-brain.ts:39: customerId: string
+core\ai-agent\customer-brain.ts:42: const customer =
+core\ai-agent\customer-brain.ts:43: this.recall(customerId);
+core\ai-agent\customer-brain.ts:46: if (!customer) {
+core\ai-agent\customer-brain.ts:50: "Customer profile not found"
+core\ai-agent\customer-brain.ts:57: customer
+core\autobuilder\registry\template-registry.ts:21: "customer-brain",
+core\autobuilder\registry\template-registry.ts:27: "customer-agent",
+core\autobuilder\registry\template-registry.ts:53: "customer-support"
+core\autobuilder\registry\template-registry.ts:64: "customer-care",
+core\container\v2\application-container.ts:5: import {CustomerProfileService} from "../../customer/profile/customer-profile-service";
+core\container\v2\application-container.ts:16: customer:CustomerProfileService;
+core\container\v2\application-container.ts:34: this.customer = new CustomerProfileService();
+core\customer\profile\customer-profile-service.ts:1: import {CustomerRepository} from "../../database/repository/customer-repository";
+core\customer\profile\customer-profile-service.ts:4: export class CustomerProfileService{
+core\customer\profile\customer-profile-service.ts:8: private repo=new CustomerRepository()
+core\customer\scoring\customer-score-engine.ts:1: export class CustomerScoreEngine{
+core\customer-intelligence\memory\customer-memory.ts:1: import { CustomerProfile } from "../models/customer-profile";
+core\customer-intelligence\memory\customer-memory.ts:4: export class CustomerMemory {
+core\customer-intelligence\memory\customer-memory.ts:6: private customers: CustomerProfile[] = [];
+core\customer-intelligence\memory\customer-memory.ts:9: save(customer: CustomerProfile){
+core\customer-intelligence\memory\customer-memory.ts:11: this.customers.push(customer);
+core\customer-intelligence\memory\customer-memory.ts:13: return customer;
+core\customer-intelligence\memory\customer-memory.ts:21: return this.customers.find(
+core\customer-intelligence\memory\customer-memory.ts:22: customer => customer.id === id
+core\customer-intelligence\memory\customer-memory.ts:37: update(id:string,data:Partial<CustomerProfile>){
+core\customer-intelligence\memory\customer-memory.ts:39: const customer = this.find(id);
+core\customer-intelligence\memory\customer-memory.ts:42: if(!customer){
+core\customer-intelligence\memory\customer-memory.ts:49: Object.assign(customer,data);
+core\customer-intelligence\memory\customer-memory.ts:52: return customer;
+core\customer-intelligence\memory\customer-memory.ts:60: return this.customers;
+core\customer-intelligence\memory\customer-memory.ts:68: this.customers=[];
+core\customer-intelligence\models\customer-profile.ts:1: export interface CustomerProfile {
+core\customer-intelligence\models\customer-profile.ts:19: | "CUSTOMER";
+core\customer-intelligence\scoring\customer-scoring.ts:1: import { CustomerProfile } from "../models/customer-profile";
+core\customer-intelligence\scoring\customer-scoring.ts:4: export class CustomerScoring {
+core\customer-intelligence\scoring\customer-scoring.ts:7: calculate(customer:CustomerProfile){
+core\customer-intelligence\scoring\customer-scoring.ts:12: if(customer.interests.length>0)
+core\customer-intelligence\scoring\customer-scoring.ts:16: if(customer.budget)
+core\customer-intelligence\scoring\customer-scoring.ts:20: if(customer.purchaseStage==="INTERESTED")
+core\customer-intelligence\scoring\customer-scoring.ts:24: if(customer.purchaseStage==="HOT_LEAD")
+core\customer-intelligence\service\customer-service.ts:1: import { CustomerMemory } from "../memory/customer-memory";
+core\customer-intelligence\service\customer-service.ts:2: import { CustomerProfile } from "../models/customer-profile";
+core\customer-intelligence\service\customer-service.ts:5: export class CustomerService {
+core\customer-intelligence\service\customer-service.ts:8: private memory:CustomerMemory;
+core\customer-intelligence\service\customer-service.ts:13: this.memory = new CustomerMemory();
+core\customer-intelligence\service\customer-service.ts:18: create(profile:CustomerProfile){
+core\customer-intelligence\service\customer-service.ts:25: getCustomer(id:string){
+core\customer-intelligence\service\customer-service.ts:32: updateCustomer(id:string,data:any){
+core\customer-intelligence\test-customer-intelligence.ts:1: import { CustomerMemory } from "./memory/customer-memory";
+core\customer-intelligence\test-customer-intelligence.ts:4: const memory = new CustomerMemory();
+core\customer-intelligence\test-customer-intelligence.ts:7: console.log("ًں§  CUSTOMER MEMORY TEST START");
+core\customer-intelligence\test-customer-intelligence.ts:52: "ALL CUSTOMERS:",
+core\database\repository\customer-repository.ts:1: export interface Customer{
+core\database\repository\customer-repository.ts:19: export class CustomerRepository{
+core\database\repository\customer-repository.ts:22: private customers:Customer[]=[];
+core\database\repository\customer-repository.ts:26: create(customer:Customer){
+core\database\repository\customer-repository.ts:28: this.customers.push(customer);
+core\database\repository\customer-repository.ts:30: return customer;
+core\database\repository\customer-repository.ts:38: return this.customers.find(
+core\database\repository\customer-repository.ts:48: return this.customers;
+core\industry\industry-registry.ts:16: "customer-agent"
+core\industry\industry-registry.ts:31: "customer-agent"
+core\kernel\system-context.ts:12: "Customer Intelligence",
+core\knowledge-base\company-kb.ts:7: "GHALAM is an AI-powered office furniture brand specializing in ergonomic chairs, office desks, and intelligent customer service.",
+core\knowledge-base\company-kb.ts:19: "Customer Support",
+core\platform\agents\agent-factory.ts:32: "customer-care"
+core\platform\plugins\plugin-registry.ts:39: id:"customer-brain",
+core\platform\plugins\plugin-registry.ts:40: name:"Customer Brain",
+core\platform\workflow\workflow-engine.ts:25: id:"customer-support",
+core\platform\workflow\workflow-engine.ts:26: name:"Customer Support",
+core\rag\context\sales-context.ts:3: customer:string;
+core\sales\offer\offer-engine.ts:6: customerId:string;
+core\sales\pipeline\sales-lead.ts:5: customerId:string;
+brain-test.ts:15: "customer-001",
+brain-test.ts:31: "customer-001",
+final-system-test.ts:42: "customer-001",
+final-system-test.ts:48: "AI Brain processes customer message"
+final-system-test.ts:107: "customer-001",
+final-system-test.ts:113: "GhalamRuntime processes customer message"
+final-system-test.ts:121: customerId: "customer-001",
+integration-test.ts:13: customerId:"customer-001",
+runtime-test.ts:31: "customer-001",
+system-test.ts:30: customerId:"user-001",
+
+======================================================================
+SEARCH: intent references
+======================================================================
+PATTERN: intent
+MATCH COUNT: 27
+apps\api\src\core-adapter.ts:7: intent?: string;
+core\brain\context\ai-context.ts:12: intent?:string;
+core\brain\decision\decision-engine.ts:29: result.intent
+core\brain\decision\decision-engine.ts:37: intent:
+core\brain\decision\decision-engine.ts:38: result.intent
+core\brain\decision\decision-engine.ts:49: intent:string
+core\brain\decision\decision-engine.ts:53: switch(intent){
+core\brain\reasoning\reasoning-engine.ts:14: let intent="unknown";
+core\brain\reasoning\reasoning-engine.ts:30: intent="sales";
+core\brain\reasoning\reasoning-engine.ts:42: intent="support";
+core\brain\reasoning\reasoning-engine.ts:53: intent,
+core\kernel\ai-kernel.ts:8: intent?: string;
+core\kernel\ai-kernel.ts:43: * Explicit intent remains supported.
+core\kernel\ai-kernel.ts:44: * If no intent is supplied, the Brain becomes
+core\kernel\ai-kernel.ts:45: * the canonical intent-routing layer.
+core\kernel\ai-kernel.ts:55: action: input.intent ?? "GENERAL_RESPONSE",
+core\kernel\ai-kernel.ts:57: intent: input.intent ?? "unknown"
+core\kernel\ai-kernel.ts:68: * intent = sales
+core\kernel\ai-kernel.ts:80: intent: brainResult.intent,
+core\orchestrator\ai-orchestrator.ts:15: intent: string,
+core\orchestrator\ai-orchestrator.ts:21: intent
+core\orchestrator\ai-orchestrator.ts:47: input.intent ??
+core\sales\engine\sales-engine.ts:4: process(intent:string){
+core\sales\engine\sales-engine.ts:9: action:intent
+core\types\ai-types.ts:1: export type Intent =
+final-system-test.ts:119: intent: "sales",
+integration-test.ts:9: intent:"sales",
+
+======================================================================
+FILE: core\orchestrator\ai-orchestrator.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 919
+LAST WRITE: 08/28/2026 18:42:11
+SHA256: E44E27FBD249FCB0805EA6FF861BFC25F81A3A73952C63FC4EEE04DF604A9694
+
+import { ApplicationContainer } from "../container/v2/application-container";
+
+export class AIOrchestrator {
+
+    private readonly container: ApplicationContainer;
+
+    constructor() {
+
+        this.container =
+            new ApplicationContainer();
+
+    }
+
+    execute(
+        intent: string,
+        data: any
+    ) {
+
+        const decision =
+            this.container.sales.process(
+                intent
+            );
+
+        this.container.events.emit(
+            "AI_DECISION",
+            decision
+        );
+
+        if (
+            decision.action === "CREATE_OFFER"
+        ) {
+
+            return this.container.offerWorkflow.createOffer(
+                data
+            );
+
+        }
+
+        return decision;
+
+    }
+
+    process(input: any) {
+
+        return this.execute(
+
+            input.intent ??
+            "unknown",
+
+            input.data ??
+            input
+
+        );
+
+    }
+
+}
+
+
+======================================================================
+FILE: core\container\v2\application-container.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 1019
+LAST WRITE: 08/28/2026 17:34:59
+SHA256: FB304F8CCD977E21E59F08395410DACBADBE79AAF541255AF59C9F1175F140E4
+
+import {SalesEngine} from "../../sales/engine/sales-engine";
+import {OfferWorkflow} from "../../sales/offer/offer-workflow";
+import {ApprovalService} from "../../admin/approval/service/approval-service";
+import {EventBus} from "../../events/event-bus";
+import {CustomerProfileService} from "../../customer/profile/customer-profile-service";
+import {AnalyticsEngine} from "../../analytics/analytics-engine";
+import {SecurityService} from "../../security/security-service";
+
+
+export class ApplicationContainer{
+
+sales:SalesEngine;
+approval:ApprovalService;
+offerWorkflow:OfferWorkflow;
+events:EventBus;
+customer:CustomerProfileService;
+analytics:AnalyticsEngine;
+security:SecurityService;
+
+
+constructor(){
+
+this.events = new EventBus();
+
+this.approval = new ApprovalService();
+
+this.offerWorkflow = new OfferWorkflow(
+this.approval,
+this.events
+);
+
+this.sales = new SalesEngine();
+
+this.customer = new CustomerProfileService();
+
+this.analytics = new AnalyticsEngine();
+
+this.security = new SecurityService();
+
+}
+
+}
+
+
+
+======================================================================
+FILE: core\container\service-container.ts
+======================================================================
+STATUS: PRESENT
+SIZE: 486
+LAST WRITE: 08/28/2026 17:34:59
+SHA256: 121BEAE30E55CF9F3ACA7FD1CE98328BBA9049D2F13C7A2DD81ABC8E3564B80C
+
+import { SalesEngine } from "../sales/engine/sales-engine";
+import { OfferEngine } from "../sales/offer/offer-engine";
+import { KnowledgeEngine } from "../knowledge/knowledge-engine";
+import { ApprovalEngine } from "../admin/approval/approval-engine";
+import { EventBus } from "../events/event-bus";
+
+
+export class ServiceContainer{
+
+
+sales=new SalesEngine();
+
+offer=new OfferEngine();
+
+knowledge=new KnowledgeEngine();
+
+approval=new ApprovalEngine();
+
+events=new EventBus();
+
+
+}
+
+
+
+======================================================================
+27. SALES TEST FILE DISCOVERY
+======================================================================
+SALES TEST COUNT: 0
+
+======================================================================
+28. PRODUCT TEST DISCOVERY
+======================================================================
+PRODUCT TEST COUNT: 1
+TEST: product-test.ts
+
+======================================================================
+29. LEGACY SALES PATH PROTECTION
+======================================================================
+ABSENT: core\sales-agent\sales-engine.ts
+ABSENT: core\sales-agent\offer-engine.ts
+ABSENT: core\sales-agent\customer-profile.ts
+ABSENT: core\sales-agent\negotiation-engine.ts
+
+======================================================================
+30. LEGACY APPROVAL / DECISION PROTECTION
+======================================================================
+ABSENT: core\approval\approval-engine.ts
+ABSENT: core\approval\approval-service.ts
+ABSENT: core\decision-engine\decision-engine.ts
+
+======================================================================
+31. TYPESCRIPT TYPECHECK
+======================================================================
+EXIT CODE: 0
+TYPECHECK: PASS
+
+======================================================================
+32. EXISTING SYSTEM TEST
+======================================================================
+EXIT CODE: 0
+
+> ghalam-ai@1.0.0 test
+> tsx final-system-test.ts
+
+
+============================================================
+ GHALAM-AI FINAL SYSTEM TEST
+============================================================
+PASS: Product repository contains initial products
+PASS: Product search finds office chair
+PASS: AI Brain processes customer message
+PASS: Knowledge engine accepts knowledge
+PASS: Approval engine processes request
+PASS: RAG engine retrieves product knowledge
+PASS: GhalamRuntime starts successfully
+PASS: GhalamRuntime processes customer message
+PASS: AI Orchestrator processes sales request
+
+============================================================
+ FINAL SYSTEM TEST: PASS
+============================================================
+NPM TEST: PASS
+
+======================================================================
+33. WORKTREE INFORMATION
+======================================================================
+STATUS COUNT: 116
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/approval/approval-service.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/customer/memory/storage/customer-memory.ts
+ D core/customer/profile/customer-profile.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ D core/knowledge-base/faq-kb.ts
+ D core/knowledge-base/knowledge-engine.ts
+ D core/knowledge-base/pricing-kb.ts
+ D core/knowledge-base/product-kb.ts
+ D core/knowledge-base/sales-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/customer-profile.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+POLICY:
+Clean tree required: NO
+Rollback: NO
+Reset: NO
+Checkout: NO
+Source modification: NO
+
+======================================================================
+34. PHASE 28.2E.3 FORENSIC DECISION
+======================================================================
+Product side:
+  ProductService = EXISTING PIPELINE OWNER
+  Search = EXISTING
+  Filter = EXISTING
+  Ranking = EXISTING
+  Recommendation = EXISTING
+
+Sales side:
+  SalesEngine = CONTRACT INSPECTED
+  SalesPipeline = CONTRACT INSPECTED
+  SalesExecutor = CONTRACT INSPECTED
+  OfferEngine = CONTRACT INSPECTED
+  OfferWorkflow = CONTRACT INSPECTED
+  ApprovalService = CONTRACT INSPECTED
+
+Required implementation decision:
+  Product result must have a real path into Sales.
+  Existing public contracts must be preserved unless forensic evidence proves otherwise.
+  No legacy architecture may be restored.
+  No duplicate ApprovalEngine/DecisionEngine may be introduced.
+  No speculative API may be invented.
+
+PHASE 28.2E.3 FORENSIC AUDIT: COMPLETE

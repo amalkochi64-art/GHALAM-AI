@@ -1,0 +1,859 @@
+﻿====================================================================================================
+GHALAM-AI PHASE 27.2 - RUNTIME DEPENDENCY TRACE
+====================================================================================================
+TIMESTAMP : 2026-08-28 19:43:22
+ROOT      : C:\ayob\Projects\GHALAM-AI
+MODE      : READ-ONLY
+PURPOSE   : Runtime / entrypoint / import / architectural dependency tracing
+
+
+----------------------------------------------------------------------------------------------------
+[01] ACTIVE TYPESCRIPT SOURCE DISCOVERY
+----------------------------------------------------------------------------------------------------
+ACTIVE SOURCE FILES : 135
+
+----------------------------------------------------------------------------------------------------
+[02] PACKAGE
+----------------------------------------------------------------------------------------------------
+PACKAGE : FOUND
+NAME    : ghalam-ai
+VERSION : 1.0.0
+SCRIPTS :
+  dev = tsx app.ts
+  build = tsc
+  test = tsx final-system-test.ts
+
+----------------------------------------------------------------------------------------------------
+[03] ENTRYPOINT CANDIDATES
+----------------------------------------------------------------------------------------------------
+FOUND : _finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts | SIZE=908 | LAST_WRITE=8/24/2026 6:51:02 PM
+FOUND : app.ts | SIZE=247 | LAST_WRITE=8/4/2026 5:09:50 PM
+FOUND : apps\api\src\app.ts | SIZE=908 | LAST_WRITE=8/24/2026 6:51:02 PM
+FOUND : _finalization-backup\FINAL-20260825-165146\apps\api\src\server.ts | SIZE=146 | LAST_WRITE=6/29/2026 10:17:52 AM
+FOUND : apps\api\src\server.ts | SIZE=146 | LAST_WRITE=6/29/2026 10:17:52 AM
+FOUND : final-system-test.ts | SIZE=3209 | LAST_WRITE=8/28/2026 5:34:59 PM
+
+----------------------------------------------------------------------------------------------------
+[04] PACKAGE RUNTIME SIGNALS
+----------------------------------------------------------------------------------------------------
+RUNTIME PACKAGE SCRIPTS : 2
+  dev=tsx app.ts
+  test=tsx final-system-test.ts
+
+----------------------------------------------------------------------------------------------------
+[05] RUNTIME DEPENDENCY SIGNALS
+----------------------------------------------------------------------------------------------------
+RUNTIME SIGNAL COUNT : 378
+_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:1 | import express, { Request, Response } from "express";
+_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:2 | import { coreAdapter } from "./core-adapter";
+_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:4 | const app = express();
+_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:24 | const result = coreAdapter.process(input);
+_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:49 | export default app;
+_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:1 | import { AIKernel } from "../../../core/kernel/ai-kernel";
+_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:3 | export interface AIRequest {
+_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:10 | export class CoreAdapter {
+_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:15 | this.kernel = new AIKernel();
+_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:18 | process(input: AIRequest) {
+_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:24 | export const coreAdapter = new CoreAdapter();
+_finalization-backup\FINAL-20260825-165146\apps\api\src\server.ts:1 | import app from "./app";
+_finalization-backup\FINAL-20260825-165146\apps\api\src\server.ts:5 | app.listen(PORT, () => {
+_finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts:1 | import {ApprovalEngine} from "../approval-engine";
+_finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts:3 | export class ApprovalService{
+_finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts:6 | private engine=new ApprovalEngine()
+_finalization-backup\FINAL-20260825-165146\core\brain\memory\memory-store.ts:1 | import { MemoryRecord } from "./memory-record";
+_finalization-backup\FINAL-20260825-165146\core\brain\memory\memory-store.ts:4 | export class MemoryStore {
+_finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile.ts:1 | export interface CustomerProfile {
+_finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile-service.ts:1 | import {CustomerRepository} from "../../database/repository/customer-repository";
+_finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile-service.ts:4 | export class CustomerProfileService{
+_finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile-service.ts:8 | private repo=new CustomerRepository()
+_finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile-service.ts:22 | createdAt:new Date()
+_finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts:1 | import { CustomerProfile } from "../models/customer-profile";
+_finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts:4 | export class CustomerMemory {
+_finalization-backup\FINAL-20260825-165146\core\customer-intelligence\models\customer-profile.ts:1 | export interface CustomerProfile {
+_finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts:1 | import {KnowledgeItem} from "./knowledge-item";
+_finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts:4 | export class KnowledgeEngine{
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:1 | import { Products } from "./product-kb";
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:2 | import { PricingRules } from "./pricing-kb";
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:3 | import { FAQs } from "./faq-kb";
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:4 | import { SalesRules } from "./sales-kb";
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:6 | export class KnowledgeEngine {
+_finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts:1 | import { Product } from "../models/product-model";
+_finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts:31 | export class ProductRepository {
+_finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts:1 | import { ProductRepository } from "../repository/product-repository";
+_finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts:3 | export class ProductSearchEngine {
+_finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts:1 | import { Product } from "../models/product-model";
+_finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts:2 | import { ProductRepository } from "../repository/product-repository";
+_finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts:4 | export class ProductService {
+_finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts:6 | private repository = new ProductRepository();
+agents\sales-agent\execution\sales-executor.ts:1 | import { ProductService } from "../../../core/product/service/product-service";
+agents\sales-agent\execution\sales-executor.ts:3 | export class SalesExecutor {
+agents\sales-agent\execution\sales-executor.ts:4 | private productService = new ProductService();
+agents\sales-agent\execution\sales-executor.ts:43 | timestamp: new Date()
+agents\sales-agent\src\agent.ts:1 | import { salesPrompt } from "./prompts";
+agents\sales-agent\src\agent.ts:2 | import { salesRules } from "./rules";
+agents\sales-agent\src\prompts.ts:1 | export const salesPrompt = `
+agents\sales-agent\src\rules.ts:1 | export const salesRules = {
+app.ts:1 | import { AIKernel } from "./core/kernel/ai-kernel";
+app.ts:4 | const kernel = new AIKernel();
+apps\api\src\app.ts:1 | import express, { Request, Response } from "express";
+apps\api\src\app.ts:2 | import { coreAdapter } from "./core-adapter";
+apps\api\src\app.ts:4 | const app = express();
+apps\api\src\app.ts:24 | const result = coreAdapter.process(input);
+apps\api\src\app.ts:49 | export default app;
+apps\api\src\core-adapter.ts:1 | import { AIKernel, AIKernelInput } from "../../../core/kernel/ai-kernel";
+apps\api\src\core-adapter.ts:3 | export interface AIRequest {
+apps\api\src\core-adapter.ts:11 | export class CoreAdapter {
+apps\api\src\core-adapter.ts:16 | this.kernel = new AIKernel();
+apps\api\src\core-adapter.ts:19 | process(input: AIRequest) {
+apps\api\src\core-adapter.ts:29 | export const coreAdapter = new CoreAdapter();
+apps\api\src\server.ts:1 | import app from "./app";
+apps\api\src\server.ts:5 | app.listen(PORT, () => {
+autobuilder-test.ts:1 | import { ActivationEngine } from "./core/autobuilder/activation-engine";
+autobuilder-test.ts:5 | new ActivationEngine();
+brain-test.ts:1 | import { AIBrain } from "./core/brain/ai-brain";
+brain-test.ts:5 | new AIBrain();
+brain-test.ts:11 | brain.process(
+brain-test.ts:27 | brain.process(
+business-test.ts:1 | import { BusinessService } from "./core/business/business-service";
+business-test.ts:5 | new BusinessService();
+core\admin\approval\approval-engine.ts:1 | import {ApprovalRequest} from "./approval-request";
+core\admin\approval\approval-engine.ts:4 | export class ApprovalEngine{
+core\admin\approval\approval-engine.ts:23 | createdAt:new Date()
+core\admin\approval\approval-request.ts:1 | export interface ApprovalRequest{
+core\admin\approval\service\approval-service.ts:1 | import {ApprovalEngine} from "../approval-engine";
+core\admin\approval\service\approval-service.ts:3 | export class ApprovalService{
+core\admin\approval\service\approval-service.ts:6 | private engine=new ApprovalEngine()
+core\ai-agent\customer-brain.ts:1 | export class CustomerBrain {
+core\ai-agent\customer-brain.ts:6 | this.customers = new Map();
+core\analytics\analytics-engine.ts:1 | export class AnalyticsEngine{
+core\analytics\analytics-engine.ts:20 | time:new Date()
+core\approval\approval-service.ts:1 | export type ApprovalStatus =
+core\approval\approval-service.ts:7 | export interface ApprovalRequest {
+core\approval\approval-service.ts:21 | export class ApprovalService {
+core\approval\approval-service.ts:39 | createdAt:new Date().toISOString()
+core\autobuilder\activation-engine.ts:1 | import { BusinessAutoBuilder } from "./generator/business-auto-builder";
+core\autobuilder\activation-engine.ts:4 | export class ActivationEngine {
+core\autobuilder\activation-engine.ts:9 | new BusinessAutoBuilder();
+core\autobuilder\activation-engine.ts:45 | throw new Error(
+core\autobuilder\generator\business-auto-builder.ts:1 | import { TemplateRegistry } from "../registry/template-registry";
+core\autobuilder\generator\business-auto-builder.ts:4 | export class BusinessAutoBuilder {
+core\autobuilder\generator\business-auto-builder.ts:8 | new TemplateRegistry();
+core\autobuilder\generator\business-auto-builder.ts:25 | throw new Error(
+core\autobuilder\generator\business-auto-builder.ts:58 | new Date()
+core\autobuilder\registry\template-registry.ts:1 | import { BusinessTemplate } from "../templates/business-template";
+core\autobuilder\registry\template-registry.ts:4 | export class TemplateRegistry {
+core\autobuilder\templates\business-template.ts:1 | export interface BusinessTemplate {
+core\brain\ai-brain.ts:1 | import { MemoryStore } from "./memory/memory-store";
+core\brain\ai-brain.ts:2 | import { DecisionEngine } from "./decision/decision-engine";
+core\brain\ai-brain.ts:5 | export class AIBrain {
+core\brain\ai-brain.ts:9 | new MemoryStore();
+core\brain\ai-brain.ts:13 | new DecisionEngine();
+core\brain\ai-brain.ts:16 | process(
+core\brain\ai-brain.ts:42 | createdAt:new Date()
+core\brain\context\ai-context.ts:1 | export interface AIContext {
+core\brain\decision\decision-engine.ts:1 | import { ReasoningEngine } from "../reasoning/reasoning-engine";
+core\brain\decision\decision-engine.ts:4 | export class DecisionEngine {
+core\brain\decision\decision-engine.ts:8 | new ReasoningEngine();
+core\brain\memory\memory-record.ts:1 | export interface MemoryRecord {
+core\brain\memory\memory-store.ts:1 | import { MemoryRecord } from "./memory-record";
+core\brain\memory\memory-store.ts:4 | export class MemoryStore {
+core\brain\reasoning\reasoning-engine.ts:1 | import { AIContext } from "../context/ai-context";
+core\brain\reasoning\reasoning-engine.ts:4 | export class ReasoningEngine {
+core\business\business-config.ts:1 | export interface BusinessConfig {
+core\business\business-profile.ts:1 | export interface BusinessProfile {
+core\business\business-service.ts:1 | import { TenantManager } from "./tenant-manager";
+core\business\business-service.ts:2 | import { IndustryEngine } from "../industry/industry-engine";
+core\business\business-service.ts:5 | export class BusinessService {
+core\business\business-service.ts:10 | new TenantManager();
+core\business\business-service.ts:15 | new IndustryEngine();
+core\business\tenant-manager.ts:1 | import { BusinessProfile } from "./business-profile";
+core\business\tenant-manager.ts:4 | export class TenantManager {
+core\config\config.ts:1 | export interface AppConfig {
+core\config\config.ts:11 | export const config:AppConfig={
+core\container\service-container.ts:1 | import { SalesEngine } from "../sales/engine/sales-engine";
+core\container\service-container.ts:2 | import { OfferEngine } from "../sales/offer/offer-engine";
+core\container\service-container.ts:3 | import { KnowledgeEngine } from "../knowledge/knowledge-engine";
+core\container\service-container.ts:4 | import { ApprovalEngine } from "../admin/approval/approval-engine";
+core\container\service-container.ts:5 | import { EventBus } from "../events/event-bus";
+core\container\service-container.ts:8 | export class ServiceContainer{
+core\container\service-container.ts:11 | sales=new SalesEngine();
+core\container\service-container.ts:13 | offer=new OfferEngine();
+core\container\service-container.ts:15 | knowledge=new KnowledgeEngine();
+core\container\service-container.ts:17 | approval=new ApprovalEngine();
+core\container\service-container.ts:19 | events=new EventBus();
+core\container\v2\application-container.ts:1 | import {SalesEngine} from "../../sales/engine/sales-engine";
+core\container\v2\application-container.ts:2 | import {OfferWorkflow} from "../../sales/offer/offer-workflow";
+core\container\v2\application-container.ts:3 | import {ApprovalService} from "../../admin/approval/service/approval-service";
+core\container\v2\application-container.ts:4 | import {EventBus} from "../../events/event-bus";
+core\container\v2\application-container.ts:5 | import {CustomerProfileService} from "../../customer/profile/customer-profile-service";
+core\container\v2\application-container.ts:6 | import {AnalyticsEngine} from "../../analytics/analytics-engine";
+core\container\v2\application-container.ts:7 | import {SecurityService} from "../../security/security-service";
+core\container\v2\application-container.ts:10 | export class ApplicationContainer{
+core\container\v2\application-container.ts:23 | this.events = new EventBus();
+core\container\v2\application-container.ts:25 | this.approval = new ApprovalService();
+core\container\v2\application-container.ts:27 | this.offerWorkflow = new OfferWorkflow(
+core\container\v2\application-container.ts:32 | this.sales = new SalesEngine();
+core\container\v2\application-container.ts:34 | this.customer = new CustomerProfileService();
+core\container\v2\application-container.ts:36 | this.analytics = new AnalyticsEngine();
+core\container\v2\application-container.ts:38 | this.security = new SecurityService();
+core\customer\memory\storage\customer-memory.ts:1 | export interface CustomerMemory{
+core\customer\profile\customer-profile.ts:1 | export interface CustomerProfile {
+core\customer\profile\customer-profile-service.ts:1 | import {CustomerRepository} from "../../database/repository/customer-repository";
+core\customer\profile\customer-profile-service.ts:4 | export class CustomerProfileService{
+core\customer\profile\customer-profile-service.ts:8 | private repo=new CustomerRepository()
+core\customer\profile\customer-profile-service.ts:22 | createdAt:new Date()
+core\customer\scoring\customer-score-engine.ts:1 | export class CustomerScoreEngine{
+core\customer-intelligence\memory\customer-memory.ts:1 | import { CustomerProfile } from "../models/customer-profile";
+core\customer-intelligence\memory\customer-memory.ts:4 | export class CustomerMemory {
+core\customer-intelligence\models\customer-profile.ts:1 | export interface CustomerProfile {
+core\customer-intelligence\scoring\customer-scoring.ts:1 | import { CustomerProfile } from "../models/customer-profile";
+core\customer-intelligence\scoring\customer-scoring.ts:4 | export class CustomerScoring {
+core\customer-intelligence\service\customer-service.ts:1 | import { CustomerMemory } from "../memory/customer-memory";
+core\customer-intelligence\service\customer-service.ts:2 | import { CustomerProfile } from "../models/customer-profile";
+core\customer-intelligence\service\customer-service.ts:5 | export class CustomerService {
+core\customer-intelligence\service\customer-service.ts:13 | this.memory = new CustomerMemory();
+core\customer-intelligence\test-customer-intelligence.ts:1 | import { CustomerMemory } from "./memory/customer-memory";
+core\customer-intelligence\test-customer-intelligence.ts:4 | const memory = new CustomerMemory();
+core\database\repository\customer-repository.ts:1 | export interface Customer{
+core\database\repository\customer-repository.ts:19 | export class CustomerRepository{
+core\events\event-bus.ts:1 | export class EventBus{
+core\events\event-bus.ts:19 | time:new Date()
+core\industry\industry-engine.ts:1 | import { IndustryRegistry } from "./industry-registry";
+core\industry\industry-engine.ts:4 | export class IndustryEngine {
+core\industry\industry-engine.ts:9 | new IndustryRegistry();
+core\industry\industry-engine.ts:29 | throw new Error(
+core\industry\industry-registry.ts:1 | export class IndustryRegistry {
+core\kernel\ai-kernel.ts:1 | import { AIOrchestrator } from "../orchestrator/ai-orchestrator";
+core\kernel\ai-kernel.ts:2 | import { AIBrain } from "../brain/ai-brain";
+core\kernel\ai-kernel.ts:4 | export interface AIKernelInput {
+core\kernel\ai-kernel.ts:12 | export class AIKernel {
+core\kernel\ai-kernel.ts:19 | this.orchestrator = new AIOrchestrator();
+core\kernel\ai-kernel.ts:20 | this.brain = new AIBrain();
+core\kernel\ai-kernel.ts:49 | ? this.brain.process(
+core\kernel\system-context.ts:1 | export const SystemContext = {
+core\knowledge\knowledge-engine.ts:1 | import {KnowledgeItem} from "./knowledge-item";
+core\knowledge\knowledge-engine.ts:4 | export class KnowledgeEngine{
+core\knowledge\knowledge-item.ts:1 | export interface KnowledgeItem{
+core\knowledge-base\company-kb.ts:1 | export const CompanyKB = {
+core\knowledge-base\faq-kb.ts:1 | export interface FAQ {
+core\knowledge-base\faq-kb.ts:5 | export interface FAQ {
+core\knowledge-base\faq-kb.ts:10 | export const FAQs: FAQ[] = [];
+core\knowledge-base\knowledge-engine.ts:1 | import { Products } from "./product-kb";
+core\knowledge-base\knowledge-engine.ts:2 | import { PricingRules } from "./pricing-kb";
+core\knowledge-base\knowledge-engine.ts:3 | import { FAQs } from "./faq-kb";
+core\knowledge-base\knowledge-engine.ts:4 | import { SalesRules } from "./sales-kb";
+core\knowledge-base\knowledge-engine.ts:6 | export class KnowledgeEngine {
+core\knowledge-base\pricing-kb.ts:1 | export const PricingRules = {
+core\knowledge-base\product-kb.ts:1 | export interface Product {
+core\knowledge-base\product-kb.ts:9 | export const Products: Product[] = [];
+core\knowledge-base\prompt-library.ts:1 | export const PromptLibrary = {
+core\knowledge-base\sales-kb.ts:1 | export interface SalesRule {
+core\knowledge-base\sales-kb.ts:7 | export const SalesRules: SalesRule[] = [];
+core\logging\logger.ts:1 | export class Logger{
+core\memory\memory-store.ts:1 | export async function executeSalesFlow(data: any) {
+core\memory\memory-store.ts:8 | timestamp: new Date()
+core\memory\semantic\semantic-search.ts:1 | import { VectorStore } from "../vector/vector-store";
+core\memory\semantic\semantic-search.ts:2 | import { EmbeddingEngine } from "../vector/embedding-engine";
+core\memory\semantic\semantic-search.ts:4 | export class SemanticSearch {
+core\memory\semantic\semantic-search.ts:6 | private store = new VectorStore();
+core\memory\semantic\semantic-search.ts:7 | private embedding = new EmbeddingEngine();
+core\memory\vector\embedding-engine.ts:1 | export class EmbeddingEngine {
+core\memory\vector\vector-document.ts:1 | export interface VectorDocument {
+core\memory\vector\vector-store.ts:1 | import { VectorDocument } from "./vector-document";
+core\memory\vector\vector-store.ts:3 | export class VectorStore {
+core\orchestrator\ai-orchestrator.ts:1 | import { ApplicationContainer } from "../container/v2/application-container";
+core\orchestrator\ai-orchestrator.ts:3 | export class AIOrchestrator {
+core\orchestrator\ai-orchestrator.ts:10 | new ApplicationContainer();
+core\orchestrator\ai-orchestrator.ts:20 | this.container.sales.process(
+core\orchestrator\ai-orchestrator.ts:43 | process(input: any) {
+core\orchestrator\test-orchestrator.ts:1 | import { AIOrchestrator } from "./ai-orchestrator";
+core\orchestrator\test-orchestrator.ts:3 | const ai = new AIOrchestrator();
+core\orchestrator\test-orchestrator.ts:5 | const result = ai.process({
+core\platform\agents\agent-definition.ts:1 | export interface AgentDefinition {
+core\platform\agents\agent-factory.ts:1 | import { AgentDefinition } from "./agent-definition";
+core\platform\agents\agent-factory.ts:4 | export class AgentFactory {
+core\platform\platform-core.ts:1 | import { TenantRegistry } from "./tenant/tenant-registry";
+core\platform\platform-core.ts:2 | import { PluginRegistry } from "./plugins/plugin-registry";
+core\platform\platform-core.ts:3 | import { AgentFactory } from "./agents/agent-factory";
+core\platform\platform-core.ts:4 | import { WorkflowEngine } from "./workflow/workflow-engine";
+core\platform\platform-core.ts:7 | export class PlatformCore {
+core\platform\platform-core.ts:12 | new TenantRegistry();
+core\platform\platform-core.ts:16 | new PluginRegistry();
+core\platform\platform-core.ts:21 | new AgentFactory();
+core\platform\platform-core.ts:26 | new WorkflowEngine();
+core\platform\platform-core.ts:55 | createdAt:new Date()
+core\platform\plugins\plugin.ts:1 | export interface Plugin {
+core\platform\plugins\plugin-registry.ts:1 | import { Plugin } from "./plugin";
+core\platform\plugins\plugin-registry.ts:4 | export class PluginRegistry {
+core\platform\tenant\tenant.ts:1 | export interface Tenant {
+core\platform\tenant\tenant-registry.ts:1 | import { Tenant } from "./tenant";
+core\platform\tenant\tenant-registry.ts:3 | export class TenantRegistry {
+core\platform\workflow\workflow.ts:1 | export interface Workflow {
+core\platform\workflow\workflow-engine.ts:1 | import { Workflow } from "./workflow";
+core\platform\workflow\workflow-engine.ts:4 | export class WorkflowEngine {
+core\product\brain\product-brain.ts:1 | import { Product } from "../models/product-model";
+core\product\brain\product-brain.ts:3 | import { InventoryEngine }
+core\product\brain\product-brain.ts:6 | import { PricingEngine }
+core\product\brain\product-brain.ts:9 | import { ProductRecommendationEngine }
+core\product\brain\product-brain.ts:12 | import { ProductIntelligenceService }
+core\product\brain\product-brain.ts:16 | export class ProductBrain {
+core\product\brain\product-brain.ts:20 | new InventoryEngine();
+core\product\brain\product-brain.ts:24 | new PricingEngine();
+core\product\brain\product-brain.ts:28 | new ProductRecommendationEngine();
+core\product\brain\product-brain.ts:32 | new ProductIntelligenceService();
+core\product\brain\product-decision.ts:1 | import { Product } from "../models/product-model";
+core\product\brain\product-decision.ts:4 | export interface ProductDecision {
+core\product\brain\product-decision.ts:26 | export class ProductDecisionEngine {
+core\product\intelligence\models\product-intelligence-model.ts:1 | export interface ProductIntelligence {
+core\product\intelligence\services\product-intelligence-service.ts:1 | import { ProductIntelligence } from "../models/product-intelligence-model";
+core\product\intelligence\services\product-intelligence-service.ts:2 | import { Product } from "../../models/product-model";
+core\product\intelligence\services\product-intelligence-service.ts:5 | export class ProductIntelligenceService {
+core\product\inventory\inventory-engine.ts:1 | import { Product } from "../models/product-model";
+core\product\inventory\inventory-engine.ts:4 | export class InventoryEngine {
+core\product\inventory\models\stock-status.ts:1 | import { ProductRepository } from "../../repository/product-repository";
+core\product\inventory\models\stock-status.ts:2 | import { ProductSearchEngine } from "../../search/product-search-engine";
+core\product\inventory\models\stock-status.ts:3 | import { ProductRecommendationEngine } from "../../recommendation/product-recommendation-engine";
+core\product\inventory\models\stock-status.ts:4 | import { PricingEngine } from "../../pricing/pricing-engine";
+core\product\inventory\models\stock-status.ts:5 | import { InventoryEngine } from "../inventory-engine";
+core\product\models\product-model.ts:1 | export interface Product {
+core\product\pricing\pricing-engine.ts:1 | import { Product } from "../models/product-model";
+core\product\pricing\pricing-engine.ts:4 | export class PricingEngine {
+core\product\ranking\product-ranking-engine.ts:1 | import { Product } from "../models/product-model";
+core\product\ranking\product-ranking-engine.ts:4 | export class ProductRankingEngine {
+core\product\recommendation\product-recommendation-engine.ts:1 | import { Product } from "../models/product-model";
+core\product\recommendation\product-recommendation-engine.ts:4 | export class ProductRecommendationEngine {
+core\product\repository\product-repository.ts:1 | import { Product } from "../models/product-model";
+core\product\repository\product-repository.ts:31 | export class ProductRepository {
+core\product\search\product-search-engine.ts:1 | import { ProductRepository } from "../repository/product-repository";
+core\product\search\product-search-engine.ts:3 | export class ProductSearchEngine {
+core\product\service\product-service.ts:1 | import { Product } from "../models/product-model";
+core\product\service\product-service.ts:2 | import { ProductRepository } from "../repository/product-repository";
+core\product\service\product-service.ts:4 | export class ProductService {
+core\product\service\product-service.ts:6 | private repository = new ProductRepository();
+core\rag\context\sales-context.ts:1 | export interface SalesContext {
+core\rag\controller\rag-controller.ts:1 | import { RAGService } from "../service/rag-service";
+core\rag\controller\rag-controller.ts:4 | export class RAGController{
+core\rag\engine\rag-engine.ts:1 | import { ContextRetriever } from "../retriever/context-retriever";
+core\rag\engine\rag-engine.ts:2 | import { ResponseGenerator } from "../generator/response-generator";
+core\rag\engine\rag-engine.ts:5 | export class RAGEngine {
+core\rag\engine\rag-engine.ts:9 | new ContextRetriever();
+core\rag\engine\rag-engine.ts:13 | new ResponseGenerator();
+core\rag\generator\response-generator.ts:1 | export class ResponseGenerator {
+core\rag\loader\knowledge-loader.ts:1 | import { RAGService } from "../service/rag-service";
+core\rag\loader\knowledge-loader.ts:4 | export class KnowledgeLoader {
+core\rag\product\product-retriever.ts:1 | import { SemanticSearch } from "../../memory/semantic/semantic-search";
+core\rag\product\product-retriever.ts:4 | export class ProductRetriever {
+core\rag\product\product-retriever.ts:8 | new SemanticSearch();
+core\rag\retriever\context-retriever.ts:1 | import { SemanticSearch } from "../../memory/semantic/semantic-search";
+core\rag\retriever\context-retriever.ts:3 | export class ContextRetriever {
+core\rag\retriever\context-retriever.ts:5 | private memory = new SemanticSearch();
+core\rag\service\rag-service.ts:1 | import { ProductRetriever } from "../product/product-retriever";
+core\rag\service\rag-service.ts:4 | export class RAGService {
+core\rag\service\rag-service.ts:12 | this.retriever = new ProductRetriever();
+core\runtime\ghalam-runtime.ts:1 | import { ActivationEngine } from "../autobuilder/activation-engine";
+core\runtime\ghalam-runtime.ts:2 | import { PlatformCore } from "../platform/platform-core";
+core\runtime\ghalam-runtime.ts:3 | import { AIBrain } from "../brain/ai-brain";
+core\runtime\ghalam-runtime.ts:6 | export class GhalamRuntime {
+core\runtime\ghalam-runtime.ts:10 | new ActivationEngine();
+core\runtime\ghalam-runtime.ts:14 | new PlatformCore();
+core\runtime\ghalam-runtime.ts:18 | new AIBrain();
+core\runtime\ghalam-runtime.ts:69 | return this.brain.process(
+core\sales\engine\sales-engine.ts:1 | export class SalesEngine{
+core\sales\engine\sales-engine.ts:4 | process(intent:string){
+core\sales\offer\offer-engine.ts:1 | export interface Offer{
+core\sales\offer\offer-engine.ts:18 | export class OfferEngine{
+core\sales\offer\offer-workflow.ts:1 | import {ApprovalService} from "../../admin/approval/service/approval-service";
+core\sales\offer\offer-workflow.ts:2 | import {EventBus} from "../../events/event-bus";
+core\sales\offer\offer-workflow.ts:5 | export class OfferWorkflow{
+core\sales\pipeline\sales-lead.ts:1 | export interface SalesLead {
+core\sales\pipeline\sales-pipeline.ts:1 | import {SalesLead} from "./sales-lead";
+core\sales\pipeline\sales-pipeline.ts:4 | export class SalesPipeline{
+core\sales-agent\customer-profile.ts:1 | export interface CustomerProfile {
+core\sales-agent\test-sales-engine.ts:1 | import { SalesEngine } from "../sales/engine/sales-engine";
+core\sales-agent\test-sales-engine.ts:3 | const salesEngine = new SalesEngine();
+core\sales-agent\test-sales-engine.ts:7 | const result = salesEngine.process("START_SALES");
+core\sales-agent\test-sales-engine.ts:13 | throw new Error(
+core\security\security-service.ts:1 | export class SecurityService{
+core\types\ai-types.ts:1 | export type Intent =
+core\types\ai-types.ts:8 | export interface AIResponse{
+final-system-test.ts:1 | import { ProductService } from "./core/product/service/product-service";
+final-system-test.ts:2 | import { AIBrain } from "./core/brain/ai-brain";
+final-system-test.ts:3 | import { KnowledgeEngine } from "./core/knowledge/knowledge-engine";
+final-system-test.ts:4 | import { ApprovalEngine } from "./core/admin/approval/approval-engine";
+final-system-test.ts:5 | import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+final-system-test.ts:6 | import { AIOrchestrator } from "./core/orchestrator/ai-orchestrator";
+final-system-test.ts:7 | import { RAGEngine } from "./core/rag/engine/rag-engine";
+final-system-test.ts:11 | throw new Error("ASSERTION FAILED: " + message);
+final-system-test.ts:22 | const products = new ProductService();
+final-system-test.ts:38 | const brain = new AIBrain();
+final-system-test.ts:40 | const brainResult = brain.process(
+final-system-test.ts:51 | const knowledge = new KnowledgeEngine();
+final-system-test.ts:65 | const approval = new ApprovalEngine();
+final-system-test.ts:76 | const rag = new RAGEngine();
+final-system-test.ts:92 | const runtime = new GhalamRuntime();
+final-system-test.ts:116 | const orchestrator = new AIOrchestrator();
+final-system-test.ts:118 | const orchestration = orchestrator.process({
+integration-test.ts:1 | import {AIOrchestrator} from "./core/orchestrator/ai-orchestrator";
+integration-test.ts:4 | const ai = new AIOrchestrator();
+integration-test.ts:7 | const result = ai.process({
+platform-test.ts:1 | import { PlatformCore } from "./core/platform/platform-core";
+platform-test.ts:5 | new PlatformCore();
+product-test.ts:1 | import { ProductService } from "./core/product/service/product-service";
+product-test.ts:3 | const service = new ProductService();
+rag-service-test.ts:1 | import { RAGService } from "./core/rag/service/rag-service";
+rag-service-test.ts:2 | import { KnowledgeLoader } from "./core/rag/loader/knowledge-loader";
+rag-service-test.ts:3 | import { RAGController } from "./core/rag/controller/rag-controller";
+rag-service-test.ts:7 | new RAGService();
+rag-service-test.ts:11 | new KnowledgeLoader(rag);
+rag-service-test.ts:18 | new RAGController(rag);
+rag-test.ts:1 | import { RAGEngine } from "./core/rag/engine/rag-engine";
+rag-test.ts:5 | new RAGEngine();
+runtime-test.ts:1 | import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+runtime-test.ts:5 | new GhalamRuntime();
+system-test.ts:1 | import {AIBrain} from "./core/brain/ai-brain";
+system-test.ts:2 | import {SalesPipeline} from "./core/sales/pipeline/sales-pipeline";
+system-test.ts:3 | import {KnowledgeEngine} from "./core/knowledge/knowledge-engine";
+system-test.ts:4 | import {ApprovalEngine} from "./core/admin/approval/approval-engine";
+system-test.ts:7 | const brain=new AIBrain();
+system-test.ts:9 | const sales=new SalesPipeline();
+system-test.ts:11 | const knowledge=new KnowledgeEngine();
+system-test.ts:13 | const approval=new ApprovalEngine();
+system-test.ts:17 | brain.process(
+system-test.ts:36 | createdAt:new Date()
+vector-memory-test.ts:1 | import { SemanticSearch } from "./core/memory/semantic/semantic-search";
+vector-memory-test.ts:3 | const memory = new SemanticSearch();
+
+----------------------------------------------------------------------------------------------------
+[06] IMPORT GRAPH
+----------------------------------------------------------------------------------------------------
+IMPORT / REQUIRE RECORDS : 131
+_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:1 -> express
+_finalization-backup\FINAL-20260825-165146\apps\api\src\app.ts:2 -> ./core-adapter
+_finalization-backup\FINAL-20260825-165146\apps\api\src\core-adapter.ts:1 -> ../../../core/kernel/ai-kernel
+_finalization-backup\FINAL-20260825-165146\apps\api\src\server.ts:1 -> ./app
+_finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts:1 -> ../approval-engine
+_finalization-backup\FINAL-20260825-165146\core\brain\memory\memory-store.ts:1 -> ./memory-record
+_finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile-service.ts:1 -> ../../database/repository/customer-repository
+_finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts:1 -> ../models/customer-profile
+_finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts:1 -> ./knowledge-item
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:1 -> ./product-kb
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:2 -> ./pricing-kb
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:3 -> ./faq-kb
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:4 -> ./sales-kb
+_finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts:1 -> ../models/product-model
+_finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts:1 -> ../repository/product-repository
+_finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts:1 -> ../models/product-model
+_finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts:2 -> ../repository/product-repository
+agents\sales-agent\execution\sales-executor.ts:1 -> ../../../core/product/service/product-service
+agents\sales-agent\src\agent.ts:1 -> ./prompts
+agents\sales-agent\src\agent.ts:2 -> ./rules
+app.ts:1 -> ./core/kernel/ai-kernel
+apps\api\src\app.ts:1 -> express
+apps\api\src\app.ts:2 -> ./core-adapter
+apps\api\src\core-adapter.ts:1 -> ../../../core/kernel/ai-kernel
+apps\api\src\server.ts:1 -> ./app
+autobuilder-test.ts:1 -> ./core/autobuilder/activation-engine
+brain-test.ts:1 -> ./core/brain/ai-brain
+business-test.ts:1 -> ./core/business/business-service
+core\admin\approval\approval-engine.ts:1 -> ./approval-request
+core\admin\approval\service\approval-service.ts:1 -> ../approval-engine
+core\autobuilder\activation-engine.ts:1 -> ./generator/business-auto-builder
+core\autobuilder\generator\business-auto-builder.ts:1 -> ../registry/template-registry
+core\autobuilder\registry\template-registry.ts:1 -> ../templates/business-template
+core\brain\ai-brain.ts:1 -> ./memory/memory-store
+core\brain\ai-brain.ts:2 -> ./decision/decision-engine
+core\brain\decision\decision-engine.ts:1 -> ../reasoning/reasoning-engine
+core\brain\memory\memory-store.ts:1 -> ./memory-record
+core\brain\reasoning\reasoning-engine.ts:1 -> ../context/ai-context
+core\business\business-service.ts:1 -> ./tenant-manager
+core\business\business-service.ts:2 -> ../industry/industry-engine
+core\business\tenant-manager.ts:1 -> ./business-profile
+core\container\service-container.ts:1 -> ../sales/engine/sales-engine
+core\container\service-container.ts:2 -> ../sales/offer/offer-engine
+core\container\service-container.ts:3 -> ../knowledge/knowledge-engine
+core\container\service-container.ts:4 -> ../admin/approval/approval-engine
+core\container\service-container.ts:5 -> ../events/event-bus
+core\container\v2\application-container.ts:1 -> ../../sales/engine/sales-engine
+core\container\v2\application-container.ts:2 -> ../../sales/offer/offer-workflow
+core\container\v2\application-container.ts:3 -> ../../admin/approval/service/approval-service
+core\container\v2\application-container.ts:4 -> ../../events/event-bus
+core\container\v2\application-container.ts:5 -> ../../customer/profile/customer-profile-service
+core\container\v2\application-container.ts:6 -> ../../analytics/analytics-engine
+core\container\v2\application-container.ts:7 -> ../../security/security-service
+core\customer\profile\customer-profile-service.ts:1 -> ../../database/repository/customer-repository
+core\customer-intelligence\memory\customer-memory.ts:1 -> ../models/customer-profile
+core\customer-intelligence\scoring\customer-scoring.ts:1 -> ../models/customer-profile
+core\customer-intelligence\service\customer-service.ts:1 -> ../memory/customer-memory
+core\customer-intelligence\service\customer-service.ts:2 -> ../models/customer-profile
+core\customer-intelligence\test-customer-intelligence.ts:1 -> ./memory/customer-memory
+core\industry\industry-engine.ts:1 -> ./industry-registry
+core\kernel\ai-kernel.ts:1 -> ../orchestrator/ai-orchestrator
+core\kernel\ai-kernel.ts:2 -> ../brain/ai-brain
+core\knowledge\knowledge-engine.ts:1 -> ./knowledge-item
+core\knowledge-base\knowledge-engine.ts:1 -> ./product-kb
+core\knowledge-base\knowledge-engine.ts:2 -> ./pricing-kb
+core\knowledge-base\knowledge-engine.ts:3 -> ./faq-kb
+core\knowledge-base\knowledge-engine.ts:4 -> ./sales-kb
+core\memory\semantic\semantic-search.ts:1 -> ../vector/vector-store
+core\memory\semantic\semantic-search.ts:2 -> ../vector/embedding-engine
+core\memory\vector\vector-store.ts:1 -> ./vector-document
+core\orchestrator\ai-orchestrator.ts:1 -> ../container/v2/application-container
+core\orchestrator\test-orchestrator.ts:1 -> ./ai-orchestrator
+core\platform\agents\agent-factory.ts:1 -> ./agent-definition
+core\platform\platform-core.ts:1 -> ./tenant/tenant-registry
+core\platform\platform-core.ts:2 -> ./plugins/plugin-registry
+core\platform\platform-core.ts:3 -> ./agents/agent-factory
+core\platform\platform-core.ts:4 -> ./workflow/workflow-engine
+core\platform\plugins\plugin-registry.ts:1 -> ./plugin
+core\platform\tenant\tenant-registry.ts:1 -> ./tenant
+core\platform\workflow\workflow-engine.ts:1 -> ./workflow
+core\product\brain\product-brain.ts:1 -> ../models/product-model
+core\product\brain\product-decision.ts:1 -> ../models/product-model
+core\product\intelligence\services\product-intelligence-service.ts:1 -> ../models/product-intelligence-model
+core\product\intelligence\services\product-intelligence-service.ts:2 -> ../../models/product-model
+core\product\inventory\inventory-engine.ts:1 -> ../models/product-model
+core\product\inventory\models\stock-status.ts:1 -> ../../repository/product-repository
+core\product\inventory\models\stock-status.ts:2 -> ../../search/product-search-engine
+core\product\inventory\models\stock-status.ts:3 -> ../../recommendation/product-recommendation-engine
+core\product\inventory\models\stock-status.ts:4 -> ../../pricing/pricing-engine
+core\product\inventory\models\stock-status.ts:5 -> ../inventory-engine
+core\product\pricing\pricing-engine.ts:1 -> ../models/product-model
+core\product\ranking\product-ranking-engine.ts:1 -> ../models/product-model
+core\product\recommendation\product-recommendation-engine.ts:1 -> ../models/product-model
+core\product\repository\product-repository.ts:1 -> ../models/product-model
+core\product\search\product-search-engine.ts:1 -> ../repository/product-repository
+core\product\service\product-service.ts:1 -> ../models/product-model
+core\product\service\product-service.ts:2 -> ../repository/product-repository
+core\rag\controller\rag-controller.ts:1 -> ../service/rag-service
+core\rag\engine\rag-engine.ts:1 -> ../retriever/context-retriever
+core\rag\engine\rag-engine.ts:2 -> ../generator/response-generator
+core\rag\loader\knowledge-loader.ts:1 -> ../service/rag-service
+core\rag\product\product-retriever.ts:1 -> ../../memory/semantic/semantic-search
+core\rag\retriever\context-retriever.ts:1 -> ../../memory/semantic/semantic-search
+core\rag\service\rag-service.ts:1 -> ../product/product-retriever
+core\runtime\ghalam-runtime.ts:1 -> ../autobuilder/activation-engine
+core\runtime\ghalam-runtime.ts:2 -> ../platform/platform-core
+core\runtime\ghalam-runtime.ts:3 -> ../brain/ai-brain
+core\sales\offer\offer-workflow.ts:1 -> ../../admin/approval/service/approval-service
+core\sales\offer\offer-workflow.ts:2 -> ../../events/event-bus
+core\sales\pipeline\sales-pipeline.ts:1 -> ./sales-lead
+core\sales-agent\test-sales-engine.ts:1 -> ../sales/engine/sales-engine
+final-system-test.ts:1 -> ./core/product/service/product-service
+final-system-test.ts:2 -> ./core/brain/ai-brain
+final-system-test.ts:3 -> ./core/knowledge/knowledge-engine
+final-system-test.ts:4 -> ./core/admin/approval/approval-engine
+final-system-test.ts:5 -> ./core/runtime/ghalam-runtime
+final-system-test.ts:6 -> ./core/orchestrator/ai-orchestrator
+final-system-test.ts:7 -> ./core/rag/engine/rag-engine
+integration-test.ts:1 -> ./core/orchestrator/ai-orchestrator
+platform-test.ts:1 -> ./core/platform/platform-core
+product-test.ts:1 -> ./core/product/service/product-service
+rag-service-test.ts:1 -> ./core/rag/service/rag-service
+rag-service-test.ts:2 -> ./core/rag/loader/knowledge-loader
+rag-service-test.ts:3 -> ./core/rag/controller/rag-controller
+rag-test.ts:1 -> ./core/rag/engine/rag-engine
+runtime-test.ts:1 -> ./core/runtime/ghalam-runtime
+system-test.ts:1 -> ./core/brain/ai-brain
+system-test.ts:2 -> ./core/sales/pipeline/sales-pipeline
+system-test.ts:3 -> ./core/knowledge/knowledge-engine
+system-test.ts:4 -> ./core/admin/approval/approval-engine
+vector-memory-test.ts:1 -> ./core/memory/semantic/semantic-search
+
+----------------------------------------------------------------------------------------------------
+[07] CRITICAL ARCHITECTURAL NAMES
+----------------------------------------------------------------------------------------------------
+ApprovalEngine : 11 references
+  _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts:1 | import {ApprovalEngine} from "../approval-engine";
+  _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts:6 | private engine=new ApprovalEngine()
+  core\admin\approval\approval-engine.ts:4 | export class ApprovalEngine{
+  core\admin\approval\service\approval-service.ts:1 | import {ApprovalEngine} from "../approval-engine";
+  core\admin\approval\service\approval-service.ts:6 | private engine=new ApprovalEngine()
+  core\container\service-container.ts:4 | import { ApprovalEngine } from "../admin/approval/approval-engine";
+  core\container\service-container.ts:17 | approval=new ApprovalEngine();
+  final-system-test.ts:4 | import { ApprovalEngine } from "./core/admin/approval/approval-engine";
+  final-system-test.ts:65 | const approval = new ApprovalEngine();
+  system-test.ts:4 | import {ApprovalEngine} from "./core/admin/approval/approval-engine";
+  system-test.ts:13 | const approval=new ApprovalEngine();
+DecisionEngine : 3 references
+  core\brain\ai-brain.ts:2 | import { DecisionEngine } from "./decision/decision-engine";
+  core\brain\ai-brain.ts:13 | new DecisionEngine();
+  core\brain\decision\decision-engine.ts:4 | export class DecisionEngine {
+MemoryStore : 4 references
+  _finalization-backup\FINAL-20260825-165146\core\brain\memory\memory-store.ts:4 | export class MemoryStore {
+  core\brain\ai-brain.ts:1 | import { MemoryStore } from "./memory/memory-store";
+  core\brain\ai-brain.ts:9 | new MemoryStore();
+  core\brain\memory\memory-store.ts:4 | export class MemoryStore {
+KnowledgeEngine : 10 references
+  _finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts:4 | export class KnowledgeEngine{
+  _finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts:6 | export class KnowledgeEngine {
+  core\container\service-container.ts:3 | import { KnowledgeEngine } from "../knowledge/knowledge-engine";
+  core\container\service-container.ts:15 | knowledge=new KnowledgeEngine();
+  core\knowledge\knowledge-engine.ts:4 | export class KnowledgeEngine{
+  core\knowledge-base\knowledge-engine.ts:6 | export class KnowledgeEngine {
+  final-system-test.ts:3 | import { KnowledgeEngine } from "./core/knowledge/knowledge-engine";
+  final-system-test.ts:51 | const knowledge = new KnowledgeEngine();
+  system-test.ts:3 | import {KnowledgeEngine} from "./core/knowledge/knowledge-engine";
+  system-test.ts:11 | const knowledge=new KnowledgeEngine();
+CustomerBrain : 1 references
+  core\ai-agent\customer-brain.ts:1 | export class CustomerBrain {
+ProductRepository : 11 references
+  _finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts:31 | export class ProductRepository {
+  _finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts:1 | import { ProductRepository } from "../repository/product-repository";
+  _finalization-backup\FINAL-20260825-165146\core\product\search\product-search-engine.ts:6 | private repository: ProductRepository
+  _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts:2 | import { ProductRepository } from "../repository/product-repository";
+  _finalization-backup\FINAL-20260825-165146\core\product\service\product-service.ts:6 | private repository = new ProductRepository();
+  core\product\inventory\models\stock-status.ts:1 | import { ProductRepository } from "../../repository/product-repository";
+  core\product\repository\product-repository.ts:31 | export class ProductRepository {
+  core\product\search\product-search-engine.ts:1 | import { ProductRepository } from "../repository/product-repository";
+  core\product\search\product-search-engine.ts:6 | private readonly repository: ProductRepository
+  core\product\service\product-service.ts:2 | import { ProductRepository } from "../repository/product-repository";
+  core\product\service\product-service.ts:6 | private repository = new ProductRepository();
+SalesExecutor : 1 references
+  agents\sales-agent\execution\sales-executor.ts:3 | export class SalesExecutor {
+AIOrchestrator : 10 references
+  core\kernel\ai-kernel.ts:1 | import { AIOrchestrator } from "../orchestrator/ai-orchestrator";
+  core\kernel\ai-kernel.ts:14 | private readonly orchestrator: AIOrchestrator;
+  core\kernel\ai-kernel.ts:19 | this.orchestrator = new AIOrchestrator();
+  core\orchestrator\ai-orchestrator.ts:3 | export class AIOrchestrator {
+  core\orchestrator\test-orchestrator.ts:1 | import { AIOrchestrator } from "./ai-orchestrator";
+  core\orchestrator\test-orchestrator.ts:3 | const ai = new AIOrchestrator();
+  final-system-test.ts:6 | import { AIOrchestrator } from "./core/orchestrator/ai-orchestrator";
+  final-system-test.ts:116 | const orchestrator = new AIOrchestrator();
+  integration-test.ts:1 | import {AIOrchestrator} from "./core/orchestrator/ai-orchestrator";
+  integration-test.ts:4 | const ai = new AIOrchestrator();
+GhalamRuntime : 7 references
+  core\runtime\ghalam-runtime.ts:6 | export class GhalamRuntime {
+  final-system-test.ts:5 | import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+  final-system-test.ts:92 | const runtime = new GhalamRuntime();
+  final-system-test.ts:102 | "GhalamRuntime starts successfully"
+  final-system-test.ts:113 | "GhalamRuntime processes customer message"
+  runtime-test.ts:1 | import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+  runtime-test.ts:5 | new GhalamRuntime();
+
+----------------------------------------------------------------------------------------------------
+[08] DUPLICATE ARCHITECTURAL FILE NAMES
+----------------------------------------------------------------------------------------------------
+DUPLICATE FAMILY : approval-service.ts | COUNT=3
+  _finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts
+  core\admin\approval\service\approval-service.ts
+  core\approval\approval-service.ts
+DUPLICATE FAMILY : memory-store.ts | COUNT=3
+  _finalization-backup\FINAL-20260825-165146\core\brain\memory\memory-store.ts
+  core\brain\memory\memory-store.ts
+  core\memory\memory-store.ts
+DUPLICATE FAMILY : customer-memory.ts | COUNT=4
+  _finalization-backup\20260812-181528\core\customer-intelligence\customer-memory.ts
+  _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts
+  core\customer\memory\storage\customer-memory.ts
+  core\customer-intelligence\memory\customer-memory.ts
+DUPLICATE FAMILY : customer-profile.ts | COUNT=5
+  _finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile.ts
+  _finalization-backup\FINAL-20260825-165146\core\customer-intelligence\models\customer-profile.ts
+  core\customer\profile\customer-profile.ts
+  core\customer-intelligence\models\customer-profile.ts
+  core\sales-agent\customer-profile.ts
+DUPLICATE FAMILY : knowledge-engine.ts | COUNT=4
+  _finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts
+  _finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts
+  core\knowledge\knowledge-engine.ts
+  core\knowledge-base\knowledge-engine.ts
+DUPLICATE FAMILY : product-repository.ts | COUNT=2
+  _finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts
+  core\product\repository\product-repository.ts
+DUPLICATE ARCHITECTURAL FAMILIES : 6
+WARNING : Duplicate architectural file families detected: 6
+
+----------------------------------------------------------------------------------------------------
+[09] ZERO-REFERENCE ARCHITECTURAL FILE SIGNAL
+----------------------------------------------------------------------------------------------------
+_finalization-backup\FINAL-20260825-165146\core\admin\approval\service\approval-service.ts | IMPORT SIGNALS MATCHING STEM=2
+core\admin\approval\service\approval-service.ts | IMPORT SIGNALS MATCHING STEM=2
+core\approval\approval-service.ts | IMPORT SIGNALS MATCHING STEM=2
+_finalization-backup\FINAL-20260825-165146\core\brain\memory\memory-store.ts | IMPORT SIGNALS MATCHING STEM=1
+core\brain\memory\memory-store.ts | IMPORT SIGNALS MATCHING STEM=1
+core\memory\memory-store.ts | IMPORT SIGNALS MATCHING STEM=1
+_finalization-backup\20260812-181528\core\customer-intelligence\customer-memory.ts | IMPORT SIGNALS MATCHING STEM=2
+_finalization-backup\FINAL-20260825-165146\core\customer-intelligence\memory\customer-memory.ts | IMPORT SIGNALS MATCHING STEM=2
+core\customer\memory\storage\customer-memory.ts | IMPORT SIGNALS MATCHING STEM=2
+core\customer-intelligence\memory\customer-memory.ts | IMPORT SIGNALS MATCHING STEM=2
+_finalization-backup\FINAL-20260825-165146\core\customer\profile\customer-profile.ts | IMPORT SIGNALS MATCHING STEM=4
+_finalization-backup\FINAL-20260825-165146\core\customer-intelligence\models\customer-profile.ts | IMPORT SIGNALS MATCHING STEM=4
+core\customer\profile\customer-profile.ts | IMPORT SIGNALS MATCHING STEM=4
+core\customer-intelligence\models\customer-profile.ts | IMPORT SIGNALS MATCHING STEM=4
+core\sales-agent\customer-profile.ts | IMPORT SIGNALS MATCHING STEM=4
+_finalization-backup\FINAL-20260825-165146\core\knowledge\knowledge-engine.ts | IMPORT SIGNALS MATCHING STEM=3
+_finalization-backup\FINAL-20260825-165146\core\knowledge-base\knowledge-engine.ts | IMPORT SIGNALS MATCHING STEM=3
+core\knowledge\knowledge-engine.ts | IMPORT SIGNALS MATCHING STEM=3
+core\knowledge-base\knowledge-engine.ts | IMPORT SIGNALS MATCHING STEM=3
+_finalization-backup\FINAL-20260825-165146\core\product\repository\product-repository.ts | IMPORT SIGNALS MATCHING STEM=5
+core\product\repository\product-repository.ts | IMPORT SIGNALS MATCHING STEM=5
+core\brain\decision\decision-engine.ts | IMPORT SIGNALS MATCHING STEM=1
+core\admin\approval\approval-engine.ts | IMPORT SIGNALS MATCHING STEM=5
+
+----------------------------------------------------------------------------------------------------
+[10] TYPESCRIPT TOOLING
+----------------------------------------------------------------------------------------------------
+TSC : NOT DIRECTLY FOUND
+NPX : FOUND
+VALIDATION COMMAND : npx tsc --noEmit
+
+----------------------------------------------------------------------------------------------------
+[11] GIT WORKTREE
+----------------------------------------------------------------------------------------------------
+WORKTREE : MODIFIED
+MODIFIED FILE COUNT : 109
+   M agents/sales-agent/execution/sales-executor.ts
+   M apps/api/src/app.ts
+   D core/ai-agent/conversation-engine.ts
+   D core/ai-agent/industry-selector.ts
+   D core/approval/approval-engine.ts
+   D core/audit/audit-log.ts
+   D core/authentication/owner-auth.ts
+   D core/authentication/security-levels.ts
+   D core/backup/backup-engine.ts
+   D core/backup/backup-policy.ts
+   M core/brain/ai-brain.ts
+   M core/container/service-container.ts
+   M core/container/v2/application-container.ts
+   D core/customer-intelligence/behavior-analysis.ts
+   D core/customer-intelligence/customer-memory.ts
+   D core/customer-intelligence/customer-scoring.ts
+   D core/customer-intelligence/preference-engine.ts
+   M core/customer-intelligence/service/customer-service.ts
+   M core/customer-intelligence/test-customer-intelligence.ts
+   D core/database/customers.ts
+   D core/database/logs.ts
+   D core/database/orders.ts
+   D core/database/prices.ts
+   D core/database/products.ts
+   D core/database/repository/product-repository.ts
+   D core/database/schema.ts
+   D core/database/users.ts
+   D core/decision-engine/decision-engine.ts
+   D core/finance/asset-engine.ts
+   D core/finance/bank/bank-api.ts
+   D core/finance/bank/bank-connector.ts
+   D core/finance/bank/sms-reader.ts
+   D core/finance/bank/transaction-sync.ts
+   D core/finance/financial-engine.ts
+   D core/finance/matching/amount-check.ts
+   D core/finance/matching/time-check.ts
+   D core/finance/matching/tracking-check.ts
+   D core/finance/matching/transaction-matcher.ts
+   D core/finance/payment-engine.ts
+   D core/finance/receipt/fraud-detector.ts
+   D core/finance/receipt/ocr-engine.ts
+   D core/finance/receipt/receipt-reader.ts
+   D core/finance/receipt/receipt-validator.ts
+   D core/finance/reports/finance-report.ts
+   D core/finance/transaction-engine.ts
+   D core/finance/wallet-engine.ts
+   D core/industry-engine/bank-mode.ts
+   D core/industry-engine/gold-mode.ts
+   D core/industry-engine/government-mode.ts
+   D core/industry-engine/shop-mode.ts
+   M core/kernel/ai-kernel.ts
+   M core/knowledge-base/knowledge-engine.ts
+   M core/knowledge-base/product-kb.ts
+   D core/memory/memory-service.ts
+   D core/memory/models/memory-document.ts
+   D core/memory/repository/memory-repository.ts
+   D core/memory/vector/vector-engine.ts
+   M core/orchestrator/ai-orchestrator.ts
+   D core/permissions/access-control.ts
+   D core/permissions/permissions.ts
+   D core/permissions/roles.ts
+   D core/product/analytics/product-analytics.ts
+   D core/product/analytics/product-metrics-service.ts
+   M core/product/brain/product-brain.ts
+   M core/product/filter/product-filter-engine.ts
+   D core/product/intelligence/models/product-score.ts
+   D core/product/intelligence/product-intelligence-engine.ts
+   M core/product/intelligence/services/product-analysis-service.ts
+   D core/product/inventory/models/inventory-model.ts
+   M core/product/inventory/models/stock-status.ts
+   D core/product/knowledge/product-knowledge-engine.ts
+   M core/product/models/product-model.ts
+   D core/product/pricing/models/price-rule.ts
+   D core/product/pricing/models/pricing-model.ts
+   D core/product/product-database.ts
+   D core/product/product-service.ts
+   M core/product/ranking/product-ranking-engine.ts
+   D core/product/ranking/ranking-engine-service.ts
+   M core/product/recommendation/product-recommendation-engine.ts
+   D core/product/recommendation/recommendation-service.ts
+   M core/product/repository/product-repository.ts
+   M core/product/search/product-search-engine.ts
+   M core/product/service/product-service.ts
+   D core/product/tests/product-engine-test.ts
+   M core/rag/context/sales-context.ts
+   M core/rag/loader/knowledge-loader.ts
+   M core/rag/service/rag-service.ts
+   D core/sales-agent/negotiation-engine.ts
+   D core/sales-agent/offer-engine.ts
+   D core/sales-agent/sales-engine.ts
+   M core/sales-agent/test-sales-engine.ts
+   M core/sales/offer/offer-engine.ts
+   D core/video-agent/camera-analysis.ts
+   D core/video-agent/video-call.ts
+   D core/vision-ai/image-analyzer.ts
+   D core/voice-engine/speech-to-text.ts
+   D core/voice-engine/text-to-speech.ts
+   D core/voice-engine/voice-call-manager.ts
+   M integration-test.ts
+   M package.json
+   M product-test.ts
+   M rag-service-test.ts
+   M system-test.ts
+   M tsconfig.json
+  ?? _architecture-audit/
+  ?? _architecture-backup/
+  ?? _finalization-backup/
+  ?? apps/api/src/core-adapter.ts
+  ?? final-system-test.ts
+WARNING : Git worktree contains 109 modified/untracked entries.
+
+----------------------------------------------------------------------------------------------------
+[12] READ-ONLY INTEGRITY
+----------------------------------------------------------------------------------------------------
+SOURCE MODIFICATION : NONE
+SOURCE DELETION     : NONE
+SOURCE RENAME       : NONE
+SOURCE MOVE         : NONE
+SOURCE RESTORE      : NONE
+
+----------------------------------------------------------------------------------------------------
+[13] FINAL AUDIT DECISION
+----------------------------------------------------------------------------------------------------
+FAILURES : 0
+WARNINGS : 2
+STATUS : PASS_WITH_WARNINGS
+RUNTIME DEPENDENCY TRACE : REVIEW REQUIRED
+ARCHITECTURAL OWNERSHIP : REQUIRES REVIEW
+CLEANUP GATE : NO
+WARNINGS:
+  WARNING : Duplicate architectural file families detected: 6
+  WARNING : Git worktree contains 109 modified/untracked entries.
+
+----------------------------------------------------------------------------------------------------
+[14] FINAL SUMMARY
+----------------------------------------------------------------------------------------------------
+FINAL STATUS       : PASS WITH WARNINGS
+OWNERSHIP DECISION : REQUIRES REVIEW
+CLEANUP GATE       : NO
+FAILURES           : 0
+WARNINGS           : 2
+SOURCE FILES       : 135
+IMPORT RECORDS     : 131
+RUNTIME SIGNALS    : 378
+DUPLICATE FAMILIES : 6
+
+----------------------------------------------------------------------------------------------------
+[15] REPORT
+----------------------------------------------------------------------------------------------------
+REPORT PATH : C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.2-runtime-dependency-trace\RUNTIME-DEPENDENCY-TRACE-20260828-194322.txt
+READ-ONLY  : YES
+SOURCE MODIFIED : NO
+SOURCE DELETED  : NO
+SOURCE RENAMED  : NO
+SOURCE MOVED    : NO

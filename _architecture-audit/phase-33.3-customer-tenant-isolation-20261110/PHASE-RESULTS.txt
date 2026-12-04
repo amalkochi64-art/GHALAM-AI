@@ -1,0 +1,24 @@
+PHASE 33.3 — STRICT TENANT SCOPING: CUSTOMER PROFILES
+Date: 2026-11-10
+Branch: work/ghalam-ai-completion-20261031
+HEAD: 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+
+FINDING
+Customer intelligence memory and the legacy customer repository used customer ID alone. Two tenants with the same ID could collide, and list operations returned all customers.
+
+IMPLEMENTATION
+- Added required tenant ownership to CustomerProfile.
+- Required explicit tenant IDs for CustomerMemory lookups, updates, and list operations; added runtime validation, tenant-local duplicate checks, defensive copies, and prevention of tenant/id changes via update payload.
+- Scoped CustomerRepository and CustomerProfileService create/read/list operations by explicit tenant.
+- Added regression coverage for overlapping customer IDs and scoped lists in both memory and repository.
+
+BACKUP
+Pre-phase copies of four edited customer-intelligence files plus STATUS-BEFORE.txt are stored in this directory. Legacy repository/service contents were inspected before replacement; they were already present in the pre-existing workspace state.
+
+VALIDATION
+PASS — targeted customer-intelligence test, including memory and repository isolation
+PASS — npm test (all 17 scripts; final-system-test PASS; exit code 0)
+PASS — npm run build (exit code 0)
+
+GIT SAFETY
+No staging, commits, resets, cleanup, or existing-change discards.

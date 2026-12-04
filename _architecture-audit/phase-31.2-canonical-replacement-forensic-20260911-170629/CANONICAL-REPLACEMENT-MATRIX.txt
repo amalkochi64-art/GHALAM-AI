@@ -1,0 +1,90 @@
+LEGACY_UNREFERENCED :: core/ai-agent/conversation-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/ai-agent/industry-selector.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+CANONICAL_REPLACEMENT_EXISTS :: core/approval/approval-engine.ts :: HEAD_BYTES=765 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=ApprovalEngine
+    CANONICAL_CANDIDATE -> core\admin\approval\approval-engine.ts
+CANONICAL_REPLACEMENT_EXISTS :: core/approval/approval-service.ts :: HEAD_BYTES=1249 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=ApprovalStatus,ApprovalRequest,ApprovalService
+    CANONICAL_CANDIDATE -> core\admin\approval\service\approval-service.ts
+LEGACY_UNREFERENCED :: core/audit/audit-log.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/authentication/owner-auth.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/authentication/security-levels.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/backup/backup-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/backup/backup-policy.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/customer-intelligence/behavior-analysis.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+UNKNOWN :: core/customer-intelligence/customer-memory.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=
+UNKNOWN :: core/customer-intelligence/customer-scoring.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/customer-intelligence/preference-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+CANONICAL_REPLACEMENT_EXISTS :: core/customer/memory/storage/customer-memory.ts :: HEAD_BYTES=126 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=CustomerMemory
+    CANONICAL_CANDIDATE -> core\customer-intelligence\memory\customer-memory.ts
+CANONICAL_REPLACEMENT_EXISTS :: core/customer/profile/customer-profile.ts :: HEAD_BYTES=166 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=CustomerProfile
+    CANONICAL_CANDIDATE -> core\customer-intelligence\models\customer-profile.ts
+LEGACY_UNREFERENCED :: core/database/customers.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/database/logs.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/database/orders.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/database/prices.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/database/products.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+CANONICAL_REPLACEMENT_EXISTS :: core/database/repository/product-repository.ts :: HEAD_BYTES=406 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=Product,ProductRepository
+    CANONICAL_CANDIDATE -> core\product\repository\product-repository.ts
+LEGACY_UNREFERENCED :: core/database/schema.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/database/users.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+CANONICAL_REPLACEMENT_EXISTS :: core/decision-engine/decision-engine.ts :: HEAD_BYTES=709 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=DecisionEngine
+    CANONICAL_CANDIDATE -> core\brain\decision\decision-engine.ts
+LEGACY_UNREFERENCED :: core/finance/asset-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/bank/bank-api.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/bank/bank-connector.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/bank/sms-reader.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/bank/transaction-sync.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/financial-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/matching/amount-check.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/matching/time-check.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/matching/tracking-check.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/matching/transaction-matcher.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/payment-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/receipt/fraud-detector.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/receipt/ocr-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/receipt/receipt-reader.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/receipt/receipt-validator.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/reports/finance-report.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/transaction-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/finance/wallet-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/industry-engine/bank-mode.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/industry-engine/gold-mode.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/industry-engine/government-mode.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/industry-engine/shop-mode.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+ARCHITECTURE_MIGRATION :: core/knowledge-base/faq-kb.ts :: HEAD_BYTES=166 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=FAQ,FAQ,FAQs
+CANONICAL_REPLACEMENT_EXISTS :: core/knowledge-base/knowledge-engine.ts :: HEAD_BYTES=388 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=KnowledgeEngine
+    CANONICAL_CANDIDATE -> core\knowledge\knowledge-engine.ts
+ARCHITECTURE_MIGRATION :: core/knowledge-base/pricing-kb.ts :: HEAD_BYTES=60 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=PricingRules
+ARCHITECTURE_MIGRATION :: core/knowledge-base/product-kb.ts :: HEAD_BYTES=166 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=Product,Products
+ARCHITECTURE_MIGRATION :: core/knowledge-base/sales-kb.ts :: HEAD_BYTES=134 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=SalesRule,SalesRules
+LEGACY_UNREFERENCED :: core/memory/memory-service.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/memory/models/memory-document.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/memory/repository/memory-repository.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/memory/vector/vector-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/permissions/access-control.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/permissions/permissions.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/permissions/roles.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/analytics/product-analytics.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/analytics/product-metrics-service.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/intelligence/models/product-score.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/intelligence/product-intelligence-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/inventory/models/inventory-model.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/knowledge/product-knowledge-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/pricing/models/price-rule.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/pricing/models/pricing-model.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+ARCHITECTURE_MIGRATION :: core/product/product-database.ts :: HEAD_BYTES=1373 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=Product,products,searchProduct
+UNKNOWN :: core/product/product-service.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/ranking/ranking-engine-service.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/recommendation/recommendation-service.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/product/tests/product-engine-test.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+CANONICAL_REPLACEMENT_EXISTS :: core/sales-agent/customer-profile.ts :: HEAD_BYTES=87 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=CustomerProfile
+    CANONICAL_CANDIDATE -> core\customer-intelligence\models\customer-profile.ts
+LEGACY_UNREFERENCED :: core/sales-agent/negotiation-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+UNKNOWN :: core/sales-agent/offer-engine.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=
+CANONICAL_REPLACEMENT_EXISTS :: core/sales-agent/sales-engine.ts :: HEAD_BYTES=1394 :: SAME_BASENAME_CANDIDATES=1 :: EXPORTS=SalesEngine
+    CANONICAL_CANDIDATE -> core\sales\engine\sales-engine.ts
+LEGACY_UNREFERENCED :: core/video-agent/camera-analysis.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/video-agent/video-call.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/vision-ai/image-analyzer.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/voice-engine/speech-to-text.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/voice-engine/text-to-speech.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=
+LEGACY_UNREFERENCED :: core/voice-engine/voice-call-manager.ts :: HEAD_BYTES=0 :: SAME_BASENAME_CANDIDATES=0 :: EXPORTS=

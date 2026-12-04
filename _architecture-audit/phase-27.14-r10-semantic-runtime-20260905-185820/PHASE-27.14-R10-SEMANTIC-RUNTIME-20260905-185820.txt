@@ -1,0 +1,307 @@
+============================================================
+GHALAM-AI PHASE 27.14 R10
+SEMANTIC CANONICAL WIRING + RUNTIME GATE
+============================================================
+DATE: 2026-09-05 18:58:20
+ROOT: C:\ayob\Projects\GHALAM-AI
+BRANCH: rag-engine-v1
+HEAD: a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+
+============================================================
+TARGET EXISTENCE
+============================================================
+CANONICAL APPROVAL : True : core\admin\approval\approval-engine.ts
+CANONICAL DECISION : True : core\brain\decision\decision-engine.ts
+CANONICAL PRODUCT_REPOSITORY : True : core\product\repository\product-repository.ts
+CANONICAL SALES_ENGINE : True : core\sales\engine\sales-engine.ts
+
+LEGACY APPROVAL CURRENTLY EXISTS : False : core\approval\approval-engine.ts
+LEGACY DECISION CURRENTLY EXISTS : False : core\decision-engine\decision-engine.ts
+LEGACY PRODUCT_REPOSITORY CURRENTLY EXISTS : False : core\database\repository\product-repository.ts
+LEGACY PRODUCT_DATABASE CURRENTLY EXISTS : False : core\product\product-database.ts
+LEGACY SALES_ENGINE CURRENTLY EXISTS : False : core\sales-agent\sales-engine.ts
+
+============================================================
+TRACKED TYPESCRIPT SOURCE
+============================================================
+ACTIVE TRACKED TS/TSX FILES: 115
+
+============================================================
+SEMANTIC IMPORT RESOLUTION
+============================================================
+
+============================================================
+LEGACY SEMANTIC CONSUMERS
+============================================================
+APPROVAL : 0
+DECISION : 0
+PRODUCT_REPOSITORY : 0
+PRODUCT_DATABASE : 0
+SALES_ENGINE : 0
+
+============================================================
+CANONICAL SEMANTIC CONSUMERS
+============================================================
+APPROVAL : 3
+  core/admin/approval/service/approval-service.ts -> ../approval-engine -> core/admin/approval/approval-engine
+  core/container/service-container.ts -> ../admin/approval/approval-engine -> core/admin/approval/approval-engine
+  system-test.ts -> ./core/admin/approval/approval-engine -> core/admin/approval/approval-engine
+DECISION : 1
+  core/brain/ai-brain.ts -> ./decision/decision-engine -> core/brain/decision/decision-engine
+PRODUCT_REPOSITORY : 3
+  core/product/inventory/models/stock-status.ts -> ../../repository/product-repository -> core/product/repository/product-repository
+  core/product/search/product-search-engine.ts -> ../repository/product-repository -> core/product/repository/product-repository
+  core/product/service/product-service.ts -> ../repository/product-repository -> core/product/repository/product-repository
+SALES_ENGINE : 3
+  core/container/service-container.ts -> ../sales/engine/sales-engine -> core/sales/engine/sales-engine
+  core/container/v2/application-container.ts -> ../../sales/engine/sales-engine -> core/sales/engine/sales-engine
+  core/sales-agent/test-sales-engine.ts -> ../sales/engine/sales-engine -> core/sales/engine/sales-engine
+
+============================================================
+LEGACY SYMBOL/API CONSUMERS
+============================================================
+OLD Product / ProductRepository IMPORTS: 0
+OLD ApprovalEngine IMPORTS: 0
+OLD DecisionEngine IMPORTS: 0
+OLD SalesEngine IMPORTS: 0
+OLD products IMPORTS: 0
+EXACT searchProduct() CALLS: 0
+
+============================================================
+CANONICAL SYMBOL CONSUMERS
+============================================================
+CANONICAL ApprovalEngine IMPORTS: 3
+  core/admin/approval/service/approval-service.ts -> ApprovalEngine -> ../approval-engine -> core/admin/approval/approval-engine
+  core/container/service-container.ts -> ApprovalEngine -> ../admin/approval/approval-engine -> core/admin/approval/approval-engine
+  system-test.ts -> ApprovalEngine -> ./core/admin/approval/approval-engine -> core/admin/approval/approval-engine
+CANONICAL DecisionEngine IMPORTS: 1
+  core/brain/ai-brain.ts -> DecisionEngine -> ./decision/decision-engine -> core/brain/decision/decision-engine
+CANONICAL ProductRepository IMPORTS: 3
+  core/product/inventory/models/stock-status.ts -> ProductRepository -> ../../repository/product-repository -> core/product/repository/product-repository
+  core/product/search/product-search-engine.ts -> ProductRepository -> ../repository/product-repository -> core/product/repository/product-repository
+  core/product/service/product-service.ts -> ProductRepository -> ../repository/product-repository -> core/product/repository/product-repository
+CANONICAL SalesEngine IMPORTS: 3
+  core/container/service-container.ts -> SalesEngine -> ../sales/engine/sales-engine -> core/sales/engine/sales-engine
+  core/container/v2/application-container.ts -> SalesEngine -> ../../sales/engine/sales-engine -> core/sales/engine/sales-engine
+  core/sales-agent/test-sales-engine.ts -> SalesEngine -> ../sales/engine/sales-engine -> core/sales/engine/sales-engine
+
+SALES ENGINE INSTANTIATIONS: 3
+  core/container/service-container.ts : line 11 : new SalesEngine(
+  core/container/v2/application-container.ts : line 32 : new SalesEngine(
+  core/sales-agent/test-sales-engine.ts : line 3 : new SalesEngine(
+
+============================================================
+TYPECHECK
+============================================================
+TYPECHECK EXIT CODE: 0
+TYPECHECK RESULT: PASS
+
+============================================================
+REAL SYSTEM TEST
+============================================================
+COMMAND: npm test
+
+> ghalam-ai@1.0.0 test
+> tsx final-system-test.ts
+
+
+============================================================
+ GHALAM-AI FINAL SYSTEM TEST
+============================================================
+PASS: Product repository contains initial products
+PASS: Product search finds office chair
+PASS: AI Brain processes customer message
+PASS: Knowledge engine accepts knowledge
+PASS: Approval engine processes request
+PASS: RAG engine retrieves product knowledge
+PASS: GhalamRuntime starts successfully
+PASS: GhalamRuntime processes customer message
+PASS: AI Orchestrator processes sales request
+
+============================================================
+ FINAL SYSTEM TEST: PASS
+============================================================
+NPM TEST EXIT CODE: 0
+REAL SYSTEM TEST RESULT: PASS
+
+============================================================
+POST-TEST GIT STATE
+============================================================
+WORKTREE STATUS: MODIFIED / UNTRACKED
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ M core/knowledge-base/knowledge-engine.ts
+ M core/knowledge-base/product-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+============================================================
+LEGACY GIT DELETION STATE
+============================================================
+APPROVAL | WORKTREE_STATUS= D core/approval/approval-engine.ts | HEAD_EXISTS=True
+DECISION | WORKTREE_STATUS= D core/decision-engine/decision-engine.ts | HEAD_EXISTS=True
+PRODUCT_REPOSITORY | WORKTREE_STATUS= D core/database/repository/product-repository.ts | HEAD_EXISTS=True
+PRODUCT_DATABASE | WORKTREE_STATUS= D core/product/product-database.ts | HEAD_EXISTS=True
+SALES_ENGINE | WORKTREE_STATUS= D core/sales-agent/sales-engine.ts | HEAD_EXISTS=True
+
+============================================================
+R10 FINAL DECISION MATRIX
+============================================================
+LEGACY APPROVAL CONSUMERS       : 0
+LEGACY DECISION CONSUMERS       : 0
+LEGACY PRODUCT REPO CONSUMERS   : 0
+LEGACY PRODUCT DB CONSUMERS     : 0
+LEGACY SALES ENGINE CONSUMERS   : 0
+
+OLD Product SYMBOL IMPORTS      : 0
+OLD ApprovalEngine IMPORTS      : 0
+OLD DecisionEngine IMPORTS      : 0
+OLD SalesEngine IMPORTS         : 0
+OLD products IMPORTS            : 0
+searchProduct() CALLS           : 0
+
+CANONICAL ApprovalEngine IMPORTS: 3
+CANONICAL DecisionEngine IMPORTS: 1
+CANONICAL ProductRepository     : 3
+CANONICAL SalesEngine IMPORTS   : 3
+SalesEngine INSTANTIATIONS      : 3
+
+CANONICAL FILES EXIST            : True
+LEGACY FILES ABSENT CURRENTLY    : True
+TYPECHECK EXIT CODE              : 0
+NPM TEST EXIT CODE               : 0
+
+============================================================
+R10 FINAL GATE
+============================================================
+LEGACY SEMANTIC CONSUMERS: PASS
+LEGACY API CONSUMERS: PASS
+CANONICAL FILE EXISTENCE: PASS
+LEGACY WORKTREE ABSENCE: PASS
+TYPECHECK: PASS
+REAL SYSTEM TEST: PASS
+
+============================================================
+R10 FINAL GATE: PASS
+LEGACY PATHS ARE SEMANTICALLY CONSUMER-SAFE
+LEGACY APIs HAVE ZERO ACTIVE CONSUMERS
+CANONICAL FILES EXIST
+TYPECHECK PASSES
+REAL SYSTEM TEST PASSES
+============================================================
+
+============================================================
+R10 SAFETY
+============================================================
+DELETE: NO
+RESTORE: NO
+RESET: NO
+CHECKOUT: NO
+COMMIT: NO
+SOURCE MODIFICATION: NO
+GIT HISTORY MODIFICATION: NO
+AUDIT REPORT CREATION: YES
+============================================================

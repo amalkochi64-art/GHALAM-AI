@@ -1,0 +1,86 @@
+﻿====================================================================================================
+GHALAM-AI PHASE 27.5 - ENTRYPOINT INTEGRATION VALIDATION
+READ-ONLY AUDIT
+====================================================================================================
+
+[01] ENTRYPOINT EXISTENCE
+CANONICAL : apps/api/src/app.ts
+EXISTS    : True
+
+LEGACY    : app.ts
+EXISTS    : True
+
+[02] PACKAGE.JSON
+PACKAGE.JSON : VALID
+NAME         : ghalam-ai
+VERSION      : 1.0.0
+MAIN         : NOT DEFINED
+
+SCRIPT [dev] : tsx app.ts
+SCRIPT [build] : tsc
+SCRIPT [test] : tsx final-system-test.ts
+
+[03] PACKAGE SCRIPT REFERENCES
+CANONICAL SCRIPT REFERENCES : 0
+
+LEGACY SCRIPT REFERENCES : 1
+  <- dev
+
+[04] SOURCE INVENTORY
+SOURCE FILE COUNT : 135
+
+[05] ENTRYPOINT REFERENCES
+CANONICAL PATH REFERENCES : 0
+
+LEGACY app.ts REFERENCES : 0
+
+[06] CANONICAL RUNTIME SIGNALS
+server.listen : 0
+listen : 0
+express : 1
+GhalamRuntime : 0
+AIOrchestrator : 0
+AIBrain : 0
+app.post : 1
+app.get : 1
+app.use : 1
+createServer : 0
+
+TOTAL RUNTIME SIGNALS : 4
+
+[07] CANONICAL DIRECT IMPORT SPECIFIERS
+IMPORT : express
+IMPORT : ./core-adapter
+
+DIRECT IMPORT COUNT : 2
+UNRESOLVED RELATIVE IMPORT COUNT : 0
+
+[08] TSCONFIG
+TSCONFIG : VALID
+ROOT DIR : .
+OUT DIR  : ./dist
+
+[09] TYPECHECK
+TYPECHECK : PASS
+
+[10] FINAL VALIDATION
+CANONICAL EXISTS       : True
+LEGACY EXISTS          : True
+LEGACY REFERENCED      : True
+PACKAGE VALID          : True
+TSCONFIG VALID         : True
+TYPECHECK              : True
+RUNTIME SIGNALS        : 4
+UNRESOLVED IMPORTS     : 0
+VALIDATION STATUS      : PASS WITH WARNINGS
+CLEANUP GATE           : NO
+
+[11] INTEGRITY
+READ-ONLY       : YES
+SOURCE MODIFIED : NO
+SOURCE DELETED  : NO
+SOURCE RENAMED  : NO
+SOURCE MOVED    : NO
+
+[12] REPORT
+REPORT PATH : C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.5-entrypoint-integration-validation\PHASE-27.5-ENTRYPOINT-INTEGRATION-VALIDATION-20260829-172454.txt

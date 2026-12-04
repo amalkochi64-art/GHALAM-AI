@@ -1,0 +1,7 @@
+﻿"Family","ExistingFiles","DependencyReferences","ExportRecords","Decision"
+"app","2","0","1","REQUIRES_ARCHITECTURAL_REVIEW"
+"approval-service","2","0","4","REQUIRES_ARCHITECTURAL_REVIEW"
+"memory-store","2","0","2","REQUIRES_ARCHITECTURAL_REVIEW"
+"customer-memory","2","0","2","REQUIRES_ARCHITECTURAL_REVIEW"
+"customer-profile","3","0","3","REQUIRES_ARCHITECTURAL_REVIEW"
+"knowledge-engine","2","0","2","REQUIRES_ARCHITECTURAL_REVIEW"

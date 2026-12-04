@@ -1,0 +1,6 @@
+﻿"File","Signals","Bytes"
+"package.json","PACKAGE_MANIFEST | DEV_SCRIPT | BUILD_SCRIPT","389"
+"apps\api\src\app.ts","EXPRESS_APP | DEFAULT_EXPORT","238"
+"apps\api\src\server.ts","SERVER_LISTENER","146"
+"app.ts","","247"
+"system-test.ts","","822"

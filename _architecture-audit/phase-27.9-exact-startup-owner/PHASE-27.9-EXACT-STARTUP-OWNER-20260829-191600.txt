@@ -1,0 +1,419 @@
+﻿========================================================================================================================
+GHALAM-AI PHASE 27.9 - EXACT STARTUP OWNER RESOLUTION
+READ-ONLY / NO SOURCE MODIFICATION
+========================================================================================================================
+
+ROOT : C:\ayob\Projects\GHALAM-AI
+
+[01] TARGET EXISTENCE
+
+LEGACY    : True
+CANONICAL  : True
+ADAPTER    : True
+
+[02] PACKAGE DEV CONTRACT
+
+PACKAGE.JSON : VALID
+DEV SCRIPT   : tsx app.ts
+
+[03] ACTIVE SOURCE TREE
+
+SOURCE FILE COUNT : 320
+
+[04] EXACT STARTUP SIGNALS
+
+STARTUP SIGNAL COUNT : 2
+
+FILE    : apps/api/src/server.ts
+LINE    : 5
+PATTERN : app.listen
+CODE    : app.listen(PORT, () => {
+
+FILE    : _finalization-backup/FINAL-20260825-165146/apps/api/src/server.ts
+LINE    : 5
+PATTERN : app.listen
+CODE    : app.listen(PORT, () => {
+
+[05] STARTUP SIGNAL CONTEXT
+
+----- CONTEXT apps/api/src/server.ts:5 -----
+    1: import app from "./app";
+    2: 
+    3: const PORT = 3000;
+    4: 
+    5: app.listen(PORT, () => {
+    6:   console.log(
+    7:     `GHALAM-AI API running on port ${PORT}`
+    8:   );
+    9: });
+
+----- CONTEXT _finalization-backup/FINAL-20260825-165146/apps/api/src/server.ts:5 -----
+    1: import app from "./app";
+    2: 
+    3: const PORT = 3000;
+    4: 
+    5: app.listen(PORT, () => {
+    6:   console.log(
+    7:     `GHALAM-AI API running on port ${PORT}`
+    8:   );
+    9: });
+
+[06] TARGET STARTUP OWNERSHIP
+
+LEGACY STARTUP SIGNALS    : 0
+CANONICAL STARTUP SIGNALS : 0
+ADAPTER STARTUP SIGNALS   : 0
+
+[07] ENTRYPOINT REFERENCE MAP
+
+REFERENCE : legacy-app-ts
+
+
+COUNT : 0
+
+REFERENCE : canonical-app-ts
+
+
+COUNT : 0
+
+REFERENCE : core-adapter
+
+  apps/api/src/app.ts:2 -> import { coreAdapter } from "./core-adapter";
+  dist/apps/api/src/app.js:7 -> const core_adapter_1 = require("./core-adapter");
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/app.ts:2 -> import { coreAdapter } from "./core-adapter";
+
+COUNT : 3
+
+REFERENCE : ghalam-runtime
+
+  core/runtime/ghalam-runtime.ts:6 -> export class GhalamRuntime {
+  dist/core/runtime/ghalam-runtime.js:3 -> exports.GhalamRuntime = void 0;
+  dist/core/runtime/ghalam-runtime.js:7 -> class GhalamRuntime {
+  dist/core/runtime/ghalam-runtime.js:25 -> exports.GhalamRuntime = GhalamRuntime;
+  dist/core/runtime/ghalam-runtime.js:25 -> exports.GhalamRuntime = GhalamRuntime;
+  dist/final-system-test.js:43 -> const runtime = new ghalam_runtime_1.GhalamRuntime();
+  dist/final-system-test.js:45 -> assert(runtimeStart.status === "ONLINE", "GhalamRuntime starts successfully");
+  dist/final-system-test.js:47 -> assert(runtimeMessage !== undefined, "GhalamRuntime processes customer message");
+  dist/runtime-test.js:4 -> const runtime = new ghalam_runtime_1.GhalamRuntime();
+  final-system-test.ts:5 -> import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+  final-system-test.ts:92 -> const runtime = new GhalamRuntime();
+  final-system-test.ts:102 -> "GhalamRuntime starts successfully"
+  final-system-test.ts:113 -> "GhalamRuntime processes customer message"
+  runtime-test.ts:1 -> import { GhalamRuntime } from "./core/runtime/ghalam-runtime";
+  runtime-test.ts:5 -> new GhalamRuntime();
+
+COUNT : 15
+
+REFERENCE : ai-orchestrator
+
+  core/kernel/ai-kernel.ts:1 -> import { AIOrchestrator } from "../orchestrator/ai-orchestrator";
+  core/kernel/ai-kernel.ts:14 -> private readonly orchestrator: AIOrchestrator;
+  core/kernel/ai-kernel.ts:19 -> this.orchestrator = new AIOrchestrator();
+  core/orchestrator/ai-orchestrator.ts:3 -> export class AIOrchestrator {
+  core/orchestrator/test-orchestrator.ts:1 -> import { AIOrchestrator } from "./ai-orchestrator";
+  core/orchestrator/test-orchestrator.ts:3 -> const ai = new AIOrchestrator();
+  dist/core/kernel/ai-kernel.js:10 -> this.orchestrator = new ai_orchestrator_1.AIOrchestrator();
+  dist/core/orchestrator/ai-orchestrator.js:3 -> exports.AIOrchestrator = void 0;
+  dist/core/orchestrator/ai-orchestrator.js:5 -> class AIOrchestrator {
+  dist/core/orchestrator/ai-orchestrator.js:25 -> exports.AIOrchestrator = AIOrchestrator;
+  dist/core/orchestrator/ai-orchestrator.js:25 -> exports.AIOrchestrator = AIOrchestrator;
+  dist/core/orchestrator/test-orchestrator.js:4 -> const ai = new ai_orchestrator_1.AIOrchestrator();
+  dist/final-system-test.js:48 -> const orchestrator = new ai_orchestrator_1.AIOrchestrator();
+  dist/integration-test.js:4 -> const ai = new ai_orchestrator_1.AIOrchestrator();
+  final-system-test.ts:6 -> import { AIOrchestrator } from "./core/orchestrator/ai-orchestrator";
+  final-system-test.ts:116 -> const orchestrator = new AIOrchestrator();
+  integration-test.ts:1 -> import {AIOrchestrator} from "./core/orchestrator/ai-orchestrator";
+  integration-test.ts:4 -> const ai = new AIOrchestrator();
+
+COUNT : 18
+
+REFERENCE : ai-brain
+
+  core/brain/ai-brain.ts:5 -> export class AIBrain {
+  core/kernel/ai-kernel.ts:2 -> import { AIBrain } from "../brain/ai-brain";
+  core/kernel/ai-kernel.ts:15 -> private readonly brain: AIBrain;
+  core/kernel/ai-kernel.ts:20 -> this.brain = new AIBrain();
+  core/runtime/ghalam-runtime.ts:3 -> import { AIBrain } from "../brain/ai-brain";
+  core/runtime/ghalam-runtime.ts:18 -> new AIBrain();
+  dist/core/brain/ai-brain.js:3 -> exports.AIBrain = void 0;
+  dist/core/brain/ai-brain.js:6 -> class AIBrain {
+  dist/core/brain/ai-brain.js:27 -> exports.AIBrain = AIBrain;
+  dist/core/brain/ai-brain.js:27 -> exports.AIBrain = AIBrain;
+  dist/core/kernel/ai-kernel.js:11 -> this.brain = new ai_brain_1.AIBrain();
+  dist/core/runtime/ghalam-runtime.js:10 -> brain = new ai_brain_1.AIBrain();
+  dist/brain-test.js:4 -> const brain = new ai_brain_1.AIBrain();
+  dist/final-system-test.js:25 -> const brain = new ai_brain_1.AIBrain();
+  dist/system-test.js:7 -> const brain = new ai_brain_1.AIBrain();
+  brain-test.ts:1 -> import { AIBrain } from "./core/brain/ai-brain";
+  brain-test.ts:5 -> new AIBrain();
+  final-system-test.ts:2 -> import { AIBrain } from "./core/brain/ai-brain";
+  final-system-test.ts:38 -> const brain = new AIBrain();
+  system-test.ts:1 -> import {AIBrain} from "./core/brain/ai-brain";
+  system-test.ts:7 -> const brain=new AIBrain();
+
+COUNT : 21
+
+REFERENCE : core-adapter-class
+
+  apps/api/src/app.ts:2 -> import { coreAdapter } from "./core-adapter";
+  apps/api/src/app.ts:24 -> const result = coreAdapter.process(input);
+  apps/api/src/core-adapter.ts:11 -> export class CoreAdapter {
+  apps/api/src/core-adapter.ts:29 -> export const coreAdapter = new CoreAdapter();
+  apps/api/src/core-adapter.ts:29 -> export const coreAdapter = new CoreAdapter();
+  dist/apps/api/src/app.js:20 -> const result = core_adapter_1.coreAdapter.process(input);
+  dist/apps/api/src/core-adapter.js:3 -> exports.coreAdapter = exports.CoreAdapter = void 0;
+  dist/apps/api/src/core-adapter.js:3 -> exports.coreAdapter = exports.CoreAdapter = void 0;
+  dist/apps/api/src/core-adapter.js:5 -> class CoreAdapter {
+  dist/apps/api/src/core-adapter.js:14 -> exports.CoreAdapter = CoreAdapter;
+  dist/apps/api/src/core-adapter.js:14 -> exports.CoreAdapter = CoreAdapter;
+  dist/apps/api/src/core-adapter.js:15 -> exports.coreAdapter = new CoreAdapter();
+  dist/apps/api/src/core-adapter.js:15 -> exports.coreAdapter = new CoreAdapter();
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/app.ts:2 -> import { coreAdapter } from "./core-adapter";
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/app.ts:24 -> const result = coreAdapter.process(input);
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts:10 -> export class CoreAdapter {
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts:24 -> export const coreAdapter = new CoreAdapter();
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts:24 -> export const coreAdapter = new CoreAdapter();
+
+COUNT : 18
+
+[08] DIRECT IMPORT GRAPH
+
+TARGET : app.ts
+
+  REFERENCED BY : apps/api/src/server.ts
+  REFERENCED BY : core/admin/approval/service/approval-service.ts
+  REFERENCED BY : core/admin/approval/approval-engine.ts
+  REFERENCED BY : core/container/v2/application-container.ts
+  REFERENCED BY : core/container/service-container.ts
+  REFERENCED BY : core/orchestrator/ai-orchestrator.ts
+  REFERENCED BY : core/sales/offer/offer-workflow.ts
+  REFERENCED BY : dist/apps/api/src/server.js
+  REFERENCED BY : dist/core/admin/approval/service/approval-service.js
+  REFERENCED BY : dist/core/container/v2/application-container.js
+  REFERENCED BY : dist/core/container/service-container.js
+  REFERENCED BY : dist/core/orchestrator/ai-orchestrator.js
+  REFERENCED BY : dist/final-system-test.js
+  REFERENCED BY : dist/system-test.js
+  REFERENCED BY : _finalization-backup/FINAL-20260825-165146/apps/api/src/server.ts
+  REFERENCED BY : _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts
+  REFERENCED BY : final-system-test.ts
+  REFERENCED BY : system-test.ts
+
+TARGET : apps/api/src/app.ts
+
+  REFERENCED BY : apps/api/src/server.ts
+  REFERENCED BY : core/admin/approval/service/approval-service.ts
+  REFERENCED BY : core/admin/approval/approval-engine.ts
+  REFERENCED BY : core/container/v2/application-container.ts
+  REFERENCED BY : core/container/service-container.ts
+  REFERENCED BY : core/orchestrator/ai-orchestrator.ts
+  REFERENCED BY : core/sales/offer/offer-workflow.ts
+  REFERENCED BY : dist/apps/api/src/server.js
+  REFERENCED BY : dist/core/admin/approval/service/approval-service.js
+  REFERENCED BY : dist/core/container/v2/application-container.js
+  REFERENCED BY : dist/core/container/service-container.js
+  REFERENCED BY : dist/core/orchestrator/ai-orchestrator.js
+  REFERENCED BY : dist/final-system-test.js
+  REFERENCED BY : dist/system-test.js
+  REFERENCED BY : _finalization-backup/FINAL-20260825-165146/apps/api/src/server.ts
+  REFERENCED BY : _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts
+  REFERENCED BY : final-system-test.ts
+  REFERENCED BY : system-test.ts
+
+TARGET : apps/api/src/core-adapter.ts
+
+  REFERENCED BY : apps/api/src/app.ts
+  REFERENCED BY : dist/apps/api/src/app.js
+  REFERENCED BY : _finalization-backup/FINAL-20260825-165146/apps/api/src/app.ts
+
+[09] PACKAGE -> ENTRYPOINT RELATION
+
+DEV SCRIPT         : tsx app.ts
+DEV USES LEGACY    : True
+DEV USES CANONICAL : False
+
+[10] RUNTIME OWNERSHIP REFERENCES
+
+TERM : class GhalamRuntime
+  FOUND : core/runtime/ghalam-runtime.ts
+  FOUND : dist/core/runtime/ghalam-runtime.js
+
+TERM : class AIOrchestrator
+  FOUND : core/orchestrator/ai-orchestrator.ts
+  FOUND : dist/core/orchestrator/ai-orchestrator.js
+
+TERM : class AIBrain
+  FOUND : core/brain/ai-brain.ts
+  FOUND : dist/core/brain/ai-brain.js
+
+TERM : class CoreAdapter
+  FOUND : apps/api/src/core-adapter.ts
+  FOUND : dist/apps/api/src/core-adapter.js
+  FOUND : _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts
+
+[11] EXECUTABLE CANDIDATE ANALYSIS
+
+----- CANDIDATE : app.ts -----
+LINES : 19
+
+    1: import { AIKernel } from "./core/kernel/ai-kernel";
+
+----- CANDIDATE : apps/api/src/app.ts -----
+LINES : 50
+
+    1: import express, { Request, Response } from "express";
+    2: import { coreAdapter } from "./core-adapter";
+    4: const app = express();
+    6: app.use(express.json());
+   24:             const result = coreAdapter.process(input);
+   49: export default app;
+
+[12] RUNTIME ENVIRONMENT
+
+NODE : v24.17.0
+TSX  : tsx v4.22.4 node v24.17.0
+
+[13] TYPECHECK
+
+TSC EXIT : 0
+TYPECHECK : PASS
+
+[14] GIT STATUS
+
+ M agents/sales-agent/execution/sales-executor.ts
+ M apps/api/src/app.ts
+ D core/ai-agent/conversation-engine.ts
+ D core/ai-agent/industry-selector.ts
+ D core/approval/approval-engine.ts
+ D core/audit/audit-log.ts
+ D core/authentication/owner-auth.ts
+ D core/authentication/security-levels.ts
+ D core/backup/backup-engine.ts
+ D core/backup/backup-policy.ts
+ M core/brain/ai-brain.ts
+ M core/container/service-container.ts
+ M core/container/v2/application-container.ts
+ D core/customer-intelligence/behavior-analysis.ts
+ D core/customer-intelligence/customer-memory.ts
+ D core/customer-intelligence/customer-scoring.ts
+ D core/customer-intelligence/preference-engine.ts
+ M core/customer-intelligence/service/customer-service.ts
+ M core/customer-intelligence/test-customer-intelligence.ts
+ D core/database/customers.ts
+ D core/database/logs.ts
+ D core/database/orders.ts
+ D core/database/prices.ts
+ D core/database/products.ts
+ D core/database/repository/product-repository.ts
+ D core/database/schema.ts
+ D core/database/users.ts
+ D core/decision-engine/decision-engine.ts
+ D core/finance/asset-engine.ts
+ D core/finance/bank/bank-api.ts
+ D core/finance/bank/bank-connector.ts
+ D core/finance/bank/sms-reader.ts
+ D core/finance/bank/transaction-sync.ts
+ D core/finance/financial-engine.ts
+ D core/finance/matching/amount-check.ts
+ D core/finance/matching/time-check.ts
+ D core/finance/matching/tracking-check.ts
+ D core/finance/matching/transaction-matcher.ts
+ D core/finance/payment-engine.ts
+ D core/finance/receipt/fraud-detector.ts
+ D core/finance/receipt/ocr-engine.ts
+ D core/finance/receipt/receipt-reader.ts
+ D core/finance/receipt/receipt-validator.ts
+ D core/finance/reports/finance-report.ts
+ D core/finance/transaction-engine.ts
+ D core/finance/wallet-engine.ts
+ D core/industry-engine/bank-mode.ts
+ D core/industry-engine/gold-mode.ts
+ D core/industry-engine/government-mode.ts
+ D core/industry-engine/shop-mode.ts
+ M core/kernel/ai-kernel.ts
+ M core/knowledge-base/knowledge-engine.ts
+ M core/knowledge-base/product-kb.ts
+ D core/memory/memory-service.ts
+ D core/memory/models/memory-document.ts
+ D core/memory/repository/memory-repository.ts
+ D core/memory/vector/vector-engine.ts
+ M core/orchestrator/ai-orchestrator.ts
+ D core/permissions/access-control.ts
+ D core/permissions/permissions.ts
+ D core/permissions/roles.ts
+ D core/product/analytics/product-analytics.ts
+ D core/product/analytics/product-metrics-service.ts
+ M core/product/brain/product-brain.ts
+ M core/product/filter/product-filter-engine.ts
+ D core/product/intelligence/models/product-score.ts
+ D core/product/intelligence/product-intelligence-engine.ts
+ M core/product/intelligence/services/product-analysis-service.ts
+ D core/product/inventory/models/inventory-model.ts
+ M core/product/inventory/models/stock-status.ts
+ D core/product/knowledge/product-knowledge-engine.ts
+ M core/product/models/product-model.ts
+ D core/product/pricing/models/price-rule.ts
+ D core/product/pricing/models/pricing-model.ts
+ D core/product/product-database.ts
+ D core/product/product-service.ts
+ M core/product/ranking/product-ranking-engine.ts
+ D core/product/ranking/ranking-engine-service.ts
+ M core/product/recommendation/product-recommendation-engine.ts
+ D core/product/recommendation/recommendation-service.ts
+ M core/product/repository/product-repository.ts
+ M core/product/search/product-search-engine.ts
+ M core/product/service/product-service.ts
+ D core/product/tests/product-engine-test.ts
+ M core/rag/context/sales-context.ts
+ M core/rag/loader/knowledge-loader.ts
+ M core/rag/service/rag-service.ts
+ D core/sales-agent/negotiation-engine.ts
+ D core/sales-agent/offer-engine.ts
+ D core/sales-agent/sales-engine.ts
+ M core/sales-agent/test-sales-engine.ts
+ M core/sales/offer/offer-engine.ts
+ D core/video-agent/camera-analysis.ts
+ D core/video-agent/video-call.ts
+ D core/vision-ai/image-analyzer.ts
+ D core/voice-engine/speech-to-text.ts
+ D core/voice-engine/text-to-speech.ts
+ D core/voice-engine/voice-call-manager.ts
+ M integration-test.ts
+ M package.json
+ M product-test.ts
+ M rag-service-test.ts
+ M system-test.ts
+ M tsconfig.json
+?? _architecture-audit/
+?? _architecture-backup/
+?? _finalization-backup/
+?? apps/api/src/core-adapter.ts
+?? final-system-test.ts
+
+[15] FINAL VERDICT
+
+LEGACY EXISTS             : True
+CANONICAL EXISTS          : True
+ADAPTER EXISTS            : True
+DEV USES LEGACY           : True
+DEV USES CANONICAL        : False
+LEGACY STARTUP SIGNALS    : 0
+CANONICAL STARTUP SIGNALS : 0
+ADAPTER STARTUP SIGNALS   : 0
+TOTAL STARTUP SIGNALS     : 2
+
+VERDICT : STARTUP IS INDIRECT / NON-TARGET
+NEXT    : FOLLOW IMPORT / CALL GRAPH
+
+DELETE app.ts : FORBIDDEN
+PACKAGE.JSON MIGRATION : FORBIDDEN
+SOURCE MODIFICATION : FORBIDDEN
+
+[16] INTEGRITY
+
+READ-ONLY       : YES
+SOURCE MODIFIED : NO
+SOURCE DELETED  : NO
+SOURCE RENAMED  : NO
+SOURCE MOVED    : NO
+

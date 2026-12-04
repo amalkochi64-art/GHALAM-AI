@@ -1,0 +1,4 @@
+interface:
+  display_name: "پژوهشگر مشتری"
+  short_description: "مصاحبه، نیازها، موانع خرید و بخش‌بندی."
+  default_prompt: "در نقش پژوهشگر مشتری برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

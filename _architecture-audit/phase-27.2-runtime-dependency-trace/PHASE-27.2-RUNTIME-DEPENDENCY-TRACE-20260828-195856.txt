@@ -1,0 +1,445 @@
+﻿
+====================================================================================================
+[01] AUDIT HEADER
+====================================================================================================
+PROJECT ROOT      : C:\ayob\Projects\GHALAM-AI
+TIMESTAMP          : 2026-08-28 19:59:05
+PHASE              : 27.2
+AUDIT              : RUNTIME DEPENDENCY TRACE
+MODE               : READ-ONLY
+SOURCE MODIFIED    : NO
+SOURCE DELETED     : NO
+SOURCE RENAMED     : NO
+SOURCE MOVED       : NO
+
+====================================================================================================
+[02] SOURCE DISCOVERY
+====================================================================================================
+SOURCE FILES       : 135
+
+====================================================================================================
+[03] IMPORT TRACE
+====================================================================================================
+IMPORT RECORDS     : 135
+RUNTIME SIGNALS    : 55
+
+====================================================================================================
+[04] IMPORT STATUS
+====================================================================================================
+RESOLVED IMPORTS   : 122
+UNRESOLVED IMPORTS : 11
+EXTERNAL IMPORTS   : 2
+
+UNRESOLVED IMPORTS:
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts
+    -> ../../../core/kernel/ai-kernel
+  _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts
+    -> ../approval-engine
+  _finalization-backup/FINAL-20260825-165146/core/brain/memory/memory-store.ts
+    -> ./memory-record
+  _finalization-backup/FINAL-20260825-165146/core/customer/profile/customer-profile-service.ts
+    -> ../../database/repository/customer-repository
+  _finalization-backup/FINAL-20260825-165146/core/knowledge/knowledge-engine.ts
+    -> ./knowledge-item
+  _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts
+    -> ./product-kb
+  _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts
+    -> ./pricing-kb
+  _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts
+    -> ./faq-kb
+  _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts
+    -> ./sales-kb
+  _finalization-backup/FINAL-20260825-165146/core/product/repository/product-repository.ts
+    -> ../models/product-model
+  _finalization-backup/FINAL-20260825-165146/core/product/service/product-service.ts
+    -> ../models/product-model
+
+====================================================================================================
+[05] RUNTIME SIGNALS
+====================================================================================================
+
+====================================================================================================
+[06] CANONICAL ARCHITECTURE FILES
+====================================================================================================
+EXISTS  : app.ts
+  SIZE  : 247
+EXISTS  : apps/api/src/app.ts
+  SIZE  : 908
+EXISTS  : core/brain/ai-brain.ts
+  SIZE  : 567
+EXISTS  : core/brain/decision/decision-engine.ts
+  SIZE  : 534
+EXISTS  : core/brain/memory/memory-store.ts
+  SIZE  : 428
+EXISTS  : core/knowledge/knowledge-engine.ts
+  SIZE  : 310
+EXISTS  : core/knowledge-base/knowledge-engine.ts
+  SIZE  : 393
+EXISTS  : core/product/repository/product-repository.ts
+  SIZE  : 1960
+MISSING : core/product/product-database.ts
+EXISTS  : core/admin/approval/service/approval-service.ts
+  SIZE  : 315
+EXISTS  : core/approval/approval-service.ts
+  SIZE  : 1249
+MISSING : agents/sales-agent/agent.ts
+MISSING : agents/sales-agent/sales-executor.ts
+
+====================================================================================================
+[07] DUPLICATE FAMILIES
+====================================================================================================
+DUPLICATE FAMILIES : 14
+
+FAMILY: app
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/app.ts
+  app.ts
+  apps/api/src/app.ts
+
+FAMILY: approval-service
+  _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts
+  core/admin/approval/service/approval-service.ts
+  core/approval/approval-service.ts
+
+FAMILY: core-adapter
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts
+  apps/api/src/core-adapter.ts
+
+FAMILY: customer-memory
+  _finalization-backup/20260812-181528/core/customer-intelligence/customer-memory.ts
+  _finalization-backup/FINAL-20260825-165146/core/customer-intelligence/memory/customer-memory.ts
+  core/customer/memory/storage/customer-memory.ts
+  core/customer-intelligence/memory/customer-memory.ts
+
+FAMILY: customer-profile
+  _finalization-backup/FINAL-20260825-165146/core/customer/profile/customer-profile.ts
+  _finalization-backup/FINAL-20260825-165146/core/customer-intelligence/models/customer-profile.ts
+  core/customer/profile/customer-profile.ts
+  core/customer-intelligence/models/customer-profile.ts
+  core/sales-agent/customer-profile.ts
+
+FAMILY: customer-profile-service
+  _finalization-backup/FINAL-20260825-165146/core/customer/profile/customer-profile-service.ts
+  core/customer/profile/customer-profile-service.ts
+
+FAMILY: customer-scoring
+  _finalization-backup/20260812-181528/core/customer-intelligence/customer-scoring.ts
+  core/customer-intelligence/scoring/customer-scoring.ts
+
+FAMILY: knowledge-engine
+  _finalization-backup/FINAL-20260825-165146/core/knowledge/knowledge-engine.ts
+  _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts
+  core/knowledge/knowledge-engine.ts
+  core/knowledge-base/knowledge-engine.ts
+
+FAMILY: memory-store
+  _finalization-backup/FINAL-20260825-165146/core/brain/memory/memory-store.ts
+  core/brain/memory/memory-store.ts
+  core/memory/memory-store.ts
+
+FAMILY: offer-engine
+  _finalization-backup/20260812-181528/core/sales-agent/offer-engine.ts
+  core/sales/offer/offer-engine.ts
+
+FAMILY: product-repository
+  _finalization-backup/FINAL-20260825-165146/core/product/repository/product-repository.ts
+  core/product/repository/product-repository.ts
+
+FAMILY: product-search-engine
+  _finalization-backup/FINAL-20260825-165146/core/product/search/product-search-engine.ts
+  core/product/search/product-search-engine.ts
+
+FAMILY: product-service
+  _finalization-backup/20260812-181528/core/product/product-service.ts
+  _finalization-backup/FINAL-20260825-165146/core/product/service/product-service.ts
+  core/product/service/product-service.ts
+
+FAMILY: server
+  _finalization-backup/FINAL-20260825-165146/apps/api/src/server.ts
+  apps/api/src/server.ts
+
+====================================================================================================
+[08] CRITICAL ROLE CHECK
+====================================================================================================
+
+ROLE: Knowledge
+  FILE       : core/knowledge/knowledge-engine.ts
+  IMPORTERS  : 0
+  FILE       : core/knowledge-base/knowledge-engine.ts
+  IMPORTERS  : 0
+
+ROLE: ProductRepository
+  FILE       : core/product/repository/product-repository.ts
+  IMPORTERS  : 0
+
+ROLE: Decision
+  FILE       : core/brain/decision/decision-engine.ts
+  IMPORTERS  : 0
+
+ROLE: Memory
+  FILE       : core/brain/memory/memory-store.ts
+  IMPORTERS  : 0
+
+ROLE: Runtime
+  FILE       : app.ts
+  IMPORTERS  : 0
+  FILE       : apps/api/src/app.ts
+  IMPORTERS  : 0
+
+ROLE: Approval
+  FILE       : core/admin/approval/service/approval-service.ts
+  IMPORTERS  : 0
+  FILE       : core/approval/approval-service.ts
+  IMPORTERS  : 0
+
+====================================================================================================
+[09] BUILD CONFIGURATION
+====================================================================================================
+PACKAGE.JSON       : VALID
+PACKAGE NAME       : ghalam-ai
+PACKAGE VERSION    : 1.0.0
+SCRIPT [dev] : tsx app.ts
+SCRIPT [build] : tsc
+SCRIPT [test] : tsx final-system-test.ts
+TSCONFIG.JSON      : EXISTS
+
+====================================================================================================
+[10] GIT STATE
+====================================================================================================
+BRANCH             : rag-engine-v1
+WORKTREE           : MODIFIED
+
+GIT STATUS:
+   M agents/sales-agent/execution/sales-executor.ts
+   M apps/api/src/app.ts
+   D core/ai-agent/conversation-engine.ts
+   D core/ai-agent/industry-selector.ts
+   D core/approval/approval-engine.ts
+   D core/audit/audit-log.ts
+   D core/authentication/owner-auth.ts
+   D core/authentication/security-levels.ts
+   D core/backup/backup-engine.ts
+   D core/backup/backup-policy.ts
+   M core/brain/ai-brain.ts
+   M core/container/service-container.ts
+   M core/container/v2/application-container.ts
+   D core/customer-intelligence/behavior-analysis.ts
+   D core/customer-intelligence/customer-memory.ts
+   D core/customer-intelligence/customer-scoring.ts
+   D core/customer-intelligence/preference-engine.ts
+   M core/customer-intelligence/service/customer-service.ts
+   M core/customer-intelligence/test-customer-intelligence.ts
+   D core/database/customers.ts
+   D core/database/logs.ts
+   D core/database/orders.ts
+   D core/database/prices.ts
+   D core/database/products.ts
+   D core/database/repository/product-repository.ts
+   D core/database/schema.ts
+   D core/database/users.ts
+   D core/decision-engine/decision-engine.ts
+   D core/finance/asset-engine.ts
+   D core/finance/bank/bank-api.ts
+   D core/finance/bank/bank-connector.ts
+   D core/finance/bank/sms-reader.ts
+   D core/finance/bank/transaction-sync.ts
+   D core/finance/financial-engine.ts
+   D core/finance/matching/amount-check.ts
+   D core/finance/matching/time-check.ts
+   D core/finance/matching/tracking-check.ts
+   D core/finance/matching/transaction-matcher.ts
+   D core/finance/payment-engine.ts
+   D core/finance/receipt/fraud-detector.ts
+   D core/finance/receipt/ocr-engine.ts
+   D core/finance/receipt/receipt-reader.ts
+   D core/finance/receipt/receipt-validator.ts
+   D core/finance/reports/finance-report.ts
+   D core/finance/transaction-engine.ts
+   D core/finance/wallet-engine.ts
+   D core/industry-engine/bank-mode.ts
+   D core/industry-engine/gold-mode.ts
+   D core/industry-engine/government-mode.ts
+   D core/industry-engine/shop-mode.ts
+   M core/kernel/ai-kernel.ts
+   M core/knowledge-base/knowledge-engine.ts
+   M core/knowledge-base/product-kb.ts
+   D core/memory/memory-service.ts
+   D core/memory/models/memory-document.ts
+   D core/memory/repository/memory-repository.ts
+   D core/memory/vector/vector-engine.ts
+   M core/orchestrator/ai-orchestrator.ts
+   D core/permissions/access-control.ts
+   D core/permissions/permissions.ts
+   D core/permissions/roles.ts
+   D core/product/analytics/product-analytics.ts
+   D core/product/analytics/product-metrics-service.ts
+   M core/product/brain/product-brain.ts
+   M core/product/filter/product-filter-engine.ts
+   D core/product/intelligence/models/product-score.ts
+   D core/product/intelligence/product-intelligence-engine.ts
+   M core/product/intelligence/services/product-analysis-service.ts
+   D core/product/inventory/models/inventory-model.ts
+   M core/product/inventory/models/stock-status.ts
+   D core/product/knowledge/product-knowledge-engine.ts
+   M core/product/models/product-model.ts
+   D core/product/pricing/models/price-rule.ts
+   D core/product/pricing/models/pricing-model.ts
+   D core/product/product-database.ts
+   D core/product/product-service.ts
+   M core/product/ranking/product-ranking-engine.ts
+   D core/product/ranking/ranking-engine-service.ts
+   M core/product/recommendation/product-recommendation-engine.ts
+   D core/product/recommendation/recommendation-service.ts
+   M core/product/repository/product-repository.ts
+   M core/product/search/product-search-engine.ts
+   M core/product/service/product-service.ts
+   D core/product/tests/product-engine-test.ts
+   M core/rag/context/sales-context.ts
+   M core/rag/loader/knowledge-loader.ts
+   M core/rag/service/rag-service.ts
+   D core/sales-agent/negotiation-engine.ts
+   D core/sales-agent/offer-engine.ts
+   D core/sales-agent/sales-engine.ts
+   M core/sales-agent/test-sales-engine.ts
+   M core/sales/offer/offer-engine.ts
+   D core/video-agent/camera-analysis.ts
+   D core/video-agent/video-call.ts
+   D core/vision-ai/image-analyzer.ts
+   D core/voice-engine/speech-to-text.ts
+   D core/voice-engine/text-to-speech.ts
+   D core/voice-engine/voice-call-manager.ts
+   M integration-test.ts
+   M package.json
+   M product-test.ts
+   M rag-service-test.ts
+   M system-test.ts
+   M tsconfig.json
+  ?? _architecture-audit/
+  ?? _architecture-backup/
+  ?? _finalization-backup/
+  ?? apps/api/src/core-adapter.ts
+  ?? final-system-test.ts
+
+====================================================================================================
+[11] DECISION + APPROVAL TRACE
+====================================================================================================
+DECISION REFERENCES : 1
+  core/brain/ai-brain.ts -> ./decision/decision-engine [RESOLVED]
+
+APPROVAL REFERENCES : 7
+  _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts -> ../approval-engine [UNRESOLVED]
+  core/admin/approval/service/approval-service.ts -> ../approval-engine [RESOLVED]
+  core/container/service-container.ts -> ../admin/approval/approval-engine [RESOLVED]
+  core/container/v2/application-container.ts -> ../../admin/approval/service/approval-service [RESOLVED]
+  core/sales/offer/offer-workflow.ts -> ../../admin/approval/service/approval-service [RESOLVED]
+  final-system-test.ts -> ./core/admin/approval/approval-engine [RESOLVED]
+  system-test.ts -> ./core/admin/approval/approval-engine [RESOLVED]
+
+====================================================================================================
+[12] RUNTIME ENTRYPOINT DECISION
+====================================================================================================
+ENTRYPOINT CANDIDATES : 2
+
+ENTRYPOINT : app.ts
+IMPORTERS  : 0
+
+ENTRYPOINT : apps/api/src/app.ts
+IMPORTERS  : 0
+
+====================================================================================================
+[13] RUNTIME TRACE SUMMARY
+====================================================================================================
+RUNTIME FILES      : 41
+  _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts
+  _finalization-backup/FINAL-20260825-165146/core/brain/memory/memory-store.ts
+  _finalization-backup/FINAL-20260825-165146/core/knowledge/knowledge-engine.ts
+  _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts
+  _finalization-backup/FINAL-20260825-165146/core/product/repository/product-repository.ts
+  _finalization-backup/FINAL-20260825-165146/core/product/search/product-search-engine.ts
+  _finalization-backup/FINAL-20260825-165146/core/product/service/product-service.ts
+  agents/sales-agent/execution/sales-executor.ts
+  brain-test.ts
+  core/admin/approval/approval-engine.ts
+  core/admin/approval/service/approval-service.ts
+  core/ai-agent/customer-brain.ts
+  core/autobuilder/registry/template-registry.ts
+  core/brain/ai-brain.ts
+  core/brain/decision/decision-engine.ts
+  core/brain/memory/memory-store.ts
+  core/container/service-container.ts
+  core/container/v2/application-container.ts
+  core/kernel/ai-kernel.ts
+  core/knowledge/knowledge-engine.ts
+  core/knowledge-base/knowledge-engine.ts
+  core/orchestrator/ai-orchestrator.ts
+  core/orchestrator/test-orchestrator.ts
+  core/product/brain/product-decision.ts
+  core/product/inventory/models/stock-status.ts
+  core/product/repository/product-repository.ts
+  core/product/search/product-search-engine.ts
+  core/product/service/product-service.ts
+  core/rag/controller/rag-controller.ts
+  core/rag/engine/rag-engine.ts
+  core/rag/loader/knowledge-loader.ts
+  core/rag/service/rag-service.ts
+  core/runtime/ghalam-runtime.ts
+  core/sales/engine/sales-engine.ts
+  core/sales-agent/test-sales-engine.ts
+  final-system-test.ts
+  integration-test.ts
+  rag-service-test.ts
+  rag-test.ts
+  runtime-test.ts
+  system-test.ts
+
+====================================================================================================
+[14] DEPENDENCY HEALTH
+====================================================================================================
+TOTAL IMPORTS      : 135
+RESOLVED           : 122
+UNRESOLVED         : 11
+EXTERNAL           : 2
+RESOLUTION RATE    : 90.37%
+
+====================================================================================================
+[15] OWNERSHIP DECISION
+====================================================================================================
+OWNERSHIP DECISION : UNDECIDED
+
+====================================================================================================
+[16] CLEANUP GATE
+====================================================================================================
+CLEANUP ALLOWED    : NO
+
+====================================================================================================
+[17] REPORT
+====================================================================================================
+REPORT PATH        : C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.2-runtime-dependency-trace\PHASE-27.2-RUNTIME-DEPENDENCY-TRACE-20260828-195856.txt
+READ-ONLY          : YES
+SOURCE MODIFIED    : NO
+SOURCE DELETED     : NO
+SOURCE RENAMED     : NO
+SOURCE MOVED       : NO
+
+====================================================================================================
+[18] FINAL STATUS
+====================================================================================================
+FINAL STATUS       : FAIL
+OWNERSHIP DECISION : UNDECIDED
+CLEANUP GATE       : NO
+FAILURES           : 0
+WARNINGS           : 13
+
+WARNINGS:
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts -> ../../../core/kernel/ai-kernel
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts -> ../approval-engine
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/brain/memory/memory-store.ts -> ./memory-record
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/customer/profile/customer-profile-service.ts -> ../../database/repository/customer-repository
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge/knowledge-engine.ts -> ./knowledge-item
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts -> ./product-kb
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts -> ./pricing-kb
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts -> ./faq-kb
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts -> ./sales-kb
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/product/repository/product-repository.ts -> ../models/product-model
+  - UNRESOLVED IMPORT: _finalization-backup/FINAL-20260825-165146/core/product/service/product-service.ts -> ../models/product-model
+  - Multiple runtime entrypoint candidates exist. Entrypoint ownership requires explicit architectural decision.
+  - One or more relative imports could not be resolved.

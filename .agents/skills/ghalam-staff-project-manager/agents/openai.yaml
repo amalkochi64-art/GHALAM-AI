@@ -1,0 +1,4 @@
+interface:
+  display_name: "مدیر پروژه"
+  short_description: "زمان‌بندی، وابستگی، ریسک، وضعیت و کنترل محدوده."
+  default_prompt: "در نقش مدیر پروژه برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

@@ -1,0 +1,334 @@
+
+==============================================================================================================
+[STEP 01] ABSOLUTE BASELINE + READ-ONLY SAFETY
+==============================================================================================================
+ROOT = C:\ayob\Projects\GHALAM-AI
+DATE = 2026-09-10 16:42:27
+BRANCH = rag-engine-v1
+HEAD = a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e
+PASS | EXPECTED BRANCH
+PASS | EXPECTED HEAD
+
+READ-ONLY CONTRACT:
+MODIFY = NO
+DELETE = NO
+RESTORE = NO
+RENAME = NO
+RESET = NO
+CHECKOUT = NO
+CLEAN = NO
+INSTALL = NO
+SOURCE WRITE = NO
+
+==============================================================================================================
+[STEP 02] REAL TYPESCRIPT SOURCE INVENTORY
+==============================================================================================================
+REAL_TYPESCRIPT_SOURCE_COUNT = 108
+ZERO_BYTE_TYPESCRIPT_COUNT = 0
+PASS | ZERO-BYTE TS CHECK
+
+==============================================================================================================
+[STEP 03] MOJIBAKE RAW BYTE FORENSICS
+==============================================================================================================
+FINAL_TEST_RAW_BYTE_LENGTH = 6328
+PASS | FILE IS VALID UTF-8
+MOJIBAKE_SIGNATURE_COUNT = 33
+MOJIBAKE_SUSPICIOUS_LINE_COUNT_SHOWN = 8
+
+MOJIBAKE_LINE 43 =     "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط¹â€ ط¸â€ ط·آ¯ط¸â€،ط·ع؛"
+RECOVERY_CANDIDATE_LINE_43 = UNAVAILABLE
+
+MOJIBAKE_LINE 56 =     title: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾",
+RECOVERY_CANDIDATE_LINE_56 = UNAVAILABLE
+
+MOJIBAKE_LINE 57 =     content: "ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ ط·آ§ط·آ¯ط·آ§ط·آ±ط؛إ’"
+RECOVERY_CANDIDATE_LINE_57 = UNAVAILABLE
+
+MOJIBAKE_LINE 80 =     "ط·آµط¸â€ ط·آ¯ط¸â€‍ط؛إ’ ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ط؛إ’ ط¹â€ ط·آ±ط¸â€¦ط؛إ’ ط·آ¨ط·آ§ ط·آ·ط·آ±ط·آ§ط·آ­ط؛إ’ ط¸â€‍ط¸ث†ط¹آ©ط·آ³"
+RECOVERY_CANDIDATE_LINE_80 = UNAVAILABLE
+
+MOJIBAKE_LINE 84 =     "ط·آµط¸â€ ط·آ¯ط¸â€‍ط؛إ’ ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾ط؛إ’"
+RECOVERY_CANDIDATE_LINE_84 = UNAVAILABLE
+
+MOJIBAKE_LINE 96 =     "ط¸â€¦ط·آ¨ط¸â€‍ط¸â€¦ط·آ§ط¸â€  ط¸â€ڑط¸â€‍ط¸â€¦",
+RECOVERY_CANDIDATE_LINE_96 = UNAVAILABLE
+
+MOJIBAKE_LINE 108 =     "ط¸â€ڑط؛إ’ط¸â€¦ط·ع¾ ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾"
+RECOVERY_CANDIDATE_LINE_108 = UNAVAILABLE
+
+MOJIBAKE_LINE 122 =         products: ["ط¸â€¦ط؛إ’ط·آ² ط¸â€¦ط·آ¯ط؛إ’ط·آ±ط؛إ’ط·ع¾"],
+RECOVERY_CANDIDATE_LINE_122 = UNAVAILABLE
+
+IMPORTANT:
+NO FILE WAS MODIFIED.
+NO AUTOMATIC REPAIR WAS ATTEMPTED.
+CLASSIFICATION | MOJIBAKE = FILE-CONTENT CORRUPTION CONFIRMED
+CLASSIFICATION | REPAIR = NOT PERFORMED
+
+==============================================================================================================
+[STEP 04] PREFERENCE AUTHORITY FORENSICS
+==============================================================================================================
+ABSENT | .\core\product\preference\product-preference-engine.ts
+ABSENT | .\core\customer-intelligence\preference-engine.ts
+PREFERENCE_ACTIVE_REFERENCE_RECORD_COUNT = 0
+
+GIT HISTORY | OLD PREFERENCE ENGINE
+GIT | e52ecff Initialize GHALAM AI core architecture
+GIT | 41ad66e GHALAM-AI v1.0 foundation setup
+PASS | HISTORICAL PREFERENCE ENGINE CONFIRMED
+
+GIT OBJECT FORENSICS | HISTORICAL PREFERENCE FILE
+WARNING | HISTORICAL PREFERENCE FILE COULD NOT BE RETRIEVED
+
+==============================================================================================================
+[STEP 05] DECISION ENGINE CURRENT IMPLEMENTATION FORENSICS
+==============================================================================================================
+PASS | CURRENT DecisionEngine EXISTS
+CURRENT_DECISION_ENGINE_SIZE = 534 bytes
+CURRENT_CLASS | export class DecisionEngine
+CURRENT_IMPORT | import { ReasoningEngine } from "../reasoning/reasoning-engine";
+CURRENT_METHOD | decide(
+CURRENT_METHOD | private mapAction(
+CURRENT_METHOD | switch(
+
+CURRENT DECISION ENGINE PREVIEW:
+CURRENT_LINE_1 = import { ReasoningEngine } from "../reasoning/reasoning-engine";
+CURRENT_LINE_2 = 
+CURRENT_LINE_3 = 
+CURRENT_LINE_4 = export class DecisionEngine {
+CURRENT_LINE_5 = 
+CURRENT_LINE_6 = 
+CURRENT_LINE_7 = private reasoning =
+CURRENT_LINE_8 = new ReasoningEngine();
+CURRENT_LINE_9 = 
+CURRENT_LINE_10 = 
+CURRENT_LINE_11 = 
+CURRENT_LINE_12 = decide(
+CURRENT_LINE_13 = context:any
+CURRENT_LINE_14 = ){
+CURRENT_LINE_15 = 
+CURRENT_LINE_16 = 
+CURRENT_LINE_17 = const result =
+CURRENT_LINE_18 = this.reasoning.analyze(
+CURRENT_LINE_19 = context
+CURRENT_LINE_20 = );
+CURRENT_LINE_21 = 
+CURRENT_LINE_22 = 
+CURRENT_LINE_23 = 
+CURRENT_LINE_24 = return {
+CURRENT_LINE_25 = 
+CURRENT_LINE_26 = 
+CURRENT_LINE_27 = action:
+CURRENT_LINE_28 = this.mapAction(
+CURRENT_LINE_29 = result.intent
+CURRENT_LINE_30 = ),
+CURRENT_LINE_31 = 
+CURRENT_LINE_32 = 
+CURRENT_LINE_33 = confidence:
+CURRENT_LINE_34 = result.confidence,
+CURRENT_LINE_35 = 
+CURRENT_LINE_36 = 
+CURRENT_LINE_37 = intent:
+CURRENT_LINE_38 = result.intent
+CURRENT_LINE_39 = 
+CURRENT_LINE_40 = 
+CURRENT_LINE_41 = };
+CURRENT_LINE_42 = 
+CURRENT_LINE_43 = 
+CURRENT_LINE_44 = }
+CURRENT_LINE_45 = 
+CURRENT_LINE_46 = 
+CURRENT_LINE_47 = 
+CURRENT_LINE_48 = private mapAction(
+CURRENT_LINE_49 = intent:string
+CURRENT_LINE_50 = ){
+CURRENT_LINE_51 = 
+CURRENT_LINE_52 = 
+CURRENT_LINE_53 = switch(intent){
+CURRENT_LINE_54 = 
+CURRENT_LINE_55 = 
+CURRENT_LINE_56 = case "sales":
+CURRENT_LINE_57 = return "START_SALES";
+CURRENT_LINE_58 = 
+CURRENT_LINE_59 = 
+CURRENT_LINE_60 = case "support":
+CURRENT_LINE_61 = return "START_SUPPORT";
+CURRENT_LINE_62 = 
+CURRENT_LINE_63 = 
+CURRENT_LINE_64 = default:
+CURRENT_LINE_65 = return "GENERAL_RESPONSE";
+CURRENT_LINE_66 = 
+CURRENT_LINE_67 = 
+CURRENT_LINE_68 = }
+CURRENT_LINE_69 = 
+CURRENT_LINE_70 = 
+CURRENT_LINE_71 = 
+CURRENT_LINE_72 = }
+CURRENT_LINE_73 = 
+CURRENT_LINE_74 = 
+CURRENT_LINE_75 = 
+CURRENT_LINE_76 = }
+CURRENT_LINE_77 = 
+
+==============================================================================================================
+[STEP 06] DECISION ENGINE ACTIVE REFERENCE MAP
+==============================================================================================================
+DECISION_REFERENCE_RECORD_COUNT = 4
+DECISION_REFERENCE | C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts:2 | import { DecisionEngine } from "./decision/decision-engine";
+DECISION_REFERENCE | C:\ayob\Projects\GHALAM-AI\core\brain\ai-brain.ts:13 | new DecisionEngine();
+DECISION_REFERENCE | C:\ayob\Projects\GHALAM-AI\core\brain\decision\decision-engine.ts:4 | export class DecisionEngine {
+DECISION_REFERENCE | C:\ayob\Projects\GHALAM-AI\core\product\brain\product-decision.ts:26 | export class ProductDecisionEngine {
+PASS | AIBrain actively references DecisionEngine
+PASS | CURRENT DecisionEngine IS NOT ORPHANED
+
+==============================================================================================================
+[STEP 07] OLD DECISION ENGINE HISTORICAL FORENSICS
+==============================================================================================================
+OLD_PATH = core/decision-engine/decision-engine.ts
+HISTORICAL GIT LOG FOUND
+GIT | 98cb3a7 cleanup duplicate decision engine
+
+SEARCHING GIT OBJECT DATABASE FOR OLD DECISION ENGINE...
+PASS | OLD DECISION ENGINE RETRIEVED FROM GIT
+SOURCE_COMMIT = 98cb3a7fde9c9608576a16be6fd6337757b2ec39
+OLD_CLASS | export class DecisionEngine
+OLD_METHOD | analyze(
+OLD_METHOD | if(
+
+OLD DECISION ENGINE PREVIEW:
+OLD_LINE_1 = export class DecisionEngine {
+OLD_LINE_2 = 
+OLD_LINE_3 = 
+OLD_LINE_4 =     analyze(message:string){
+OLD_LINE_5 = 
+OLD_LINE_6 = 
+OLD_LINE_7 =         const text =
+OLD_LINE_8 =         message.toLowerCase();
+OLD_LINE_9 = 
+OLD_LINE_10 = 
+OLD_LINE_11 =         let intent =
+OLD_LINE_12 =         "GENERAL";
+OLD_LINE_13 = 
+OLD_LINE_14 = 
+OLD_LINE_15 =         if(
+OLD_LINE_16 =             text.includes("┘é█î┘à╪ز") ||
+OLD_LINE_17 =             text.includes("╪«╪▒█î╪»") ||
+OLD_LINE_18 =             text.includes("╪│┘╪د╪▒╪┤")
+OLD_LINE_19 =         ){
+OLD_LINE_20 = 
+OLD_LINE_21 =             intent="SALE";
+OLD_LINE_22 = 
+OLD_LINE_23 =         }
+OLD_LINE_24 = 
+OLD_LINE_25 = 
+OLD_LINE_26 =         return {
+OLD_LINE_27 = 
+OLD_LINE_28 =             intent,
+OLD_LINE_29 = 
+OLD_LINE_30 =             confidence:80,
+OLD_LINE_31 = 
+OLD_LINE_32 =             requiresApproval:
+OLD_LINE_33 =             intent==="SALE",
+OLD_LINE_34 = 
+OLD_LINE_35 =             action:
+OLD_LINE_36 =             intent==="SALE"
+OLD_LINE_37 =             ?
+OLD_LINE_38 =             "START_SALES_FLOW"
+OLD_LINE_39 =             :
+OLD_LINE_40 =             "ANSWER"
+OLD_LINE_41 = 
+OLD_LINE_42 =         };
+OLD_LINE_43 = 
+OLD_LINE_44 =     }
+OLD_LINE_45 = 
+OLD_LINE_46 = }
+
+CURRENT_SHA256 = 377ED4319E07C1516EB73CDEF5C086FAEC78D14BC75F53C4486C5A2DD5B33415
+HISTORICAL_SHA256 = C54CCC466B567F741F7536454B611384EDC3AC3F00A9DB4929DA43750BAA53B6
+INFO | CURRENT AND HISTORICAL CONTENT DIFFER
+CURRENT_CLASS_NAME = DecisionEngine
+HISTORICAL_CLASS_NAME = DecisionEngine
+CLASSIFICATION | DECISION_ENGINE = ACTIVE CURRENT IMPLEMENTATION WITH HISTORICAL PREDECESSOR
+CLASSIFICATION | DECISION_ENGINE = DO NOT DELETE / DO NOT RESTORE
+
+==============================================================================================================
+[STEP 08] PRODUCT -> SALES CONTRACT PRESERVATION
+==============================================================================================================
+PASS | REQUIRED CONTRACT FILE | .\core\product\models\product-model.ts
+PASS | REQUIRED CONTRACT FILE | .\core\product\repository\product-repository.ts
+PASS | REQUIRED CONTRACT FILE | .\core\product\search\product-search-engine.ts
+PASS | REQUIRED CONTRACT FILE | .\core\product\filter\product-filter-engine.ts
+PASS | REQUIRED CONTRACT FILE | .\core\product\ranking\product-ranking-engine.ts
+PASS | REQUIRED CONTRACT FILE | .\core\product\recommendation\product-recommendation-engine.ts
+PASS | REQUIRED CONTRACT FILE | .\core\product\service\product-service.ts
+PASS | REQUIRED CONTRACT FILE | .\agents\sales-agent\execution\sales-executor.ts
+PASS | PRODUCT SERVICE METHOD | recommendProducts
+PASS | PRODUCT SERVICE METHOD | searchProducts
+PASS | PRODUCT SERVICE METHOD | getProducts
+PASS | PRODUCT SERVICE METHOD | getProduct
+PASS | PRODUCT SERVICE METHOD | create
+PASS | PRODUCT SERVICE METHOD | updateProduct
+PASS | PRODUCT SERVICE METHOD | deleteProduct
+
+==============================================================================================================
+[STEP 09] LEGACY IMPORT FORENSIC GATE
+==============================================================================================================
+REAL_LEGACY_SOURCE_HIT_COUNT = 0
+PASS | NO ACTIVE LEGACY IMPORT HIT
+
+==============================================================================================================
+[STEP 10] BUILD / TEST / FINAL CLASSIFICATION
+==============================================================================================================
+TSC_EXIT = 0
+PASS | TYPESCRIPT TYPECHECK
+NPM_TEST_EXIT = 0
+PASS | NPM TEST
+
+==========================================================================
+FINAL FORENSIC CLASSIFICATION
+==========================================================================
+HARD_FAILURE_COUNT = 0
+WARNING_COUNT = 2
+
+CLASSIFICATIONS:
+CLASSIFICATION | MOJIBAKE = FILE-CONTENT CORRUPTION CONFIRMED
+CLASSIFICATION | REPAIR = NOT PERFORMED
+CLASSIFICATION | DECISION_ENGINE = ACTIVE CURRENT IMPLEMENTATION WITH HISTORICAL PREDECESSOR
+CLASSIFICATION | DECISION_ENGINE = DO NOT DELETE / DO NOT RESTORE
+
+FAILURES:
+NONE
+
+WARNINGS:
+WARNING | MOJIBAKE_REPAIR_PENDING
+WARNING | PREFERENCE_HISTORY_UNAVAILABLE
+
+READ-ONLY GUARANTEE:
+SOURCE MODIFICATION = NO
+SOURCE DELETE = NO
+SOURCE RESTORE = NO
+SOURCE RENAME = NO
+GIT RESET = NO
+GIT CHECKOUT = NO
+GIT CLEAN = NO
+PACKAGE INSTALL = NO
+
+==============================================================================================================
+PHASE 28.6 FORENSIC CLASSIFICATION DECISION
+==============================================================================================================
+DECISION = FORENSICALLY CLASSIFIED - READY FOR CONTROLLED REMEDIATION
+
+PHASE 28.5 = HARD PASS
+PHASE 28.6 = FORENSIC CLASSIFICATION COMPLETE
+PHASE 28.7 = CONTROLLED REMEDIATION ELIGIBLE
+
+REMEDIATION RULE:
+1. Mojibake may be repaired only with a verified exact recovery candidate.
+2. Preference Engine must NOT be created unless an active contract requires it.
+3. Current DecisionEngine must NOT be deleted.
+4. Historical DecisionEngine must NOT be restored.
+5. Product -> Sales E2E must remain PASS.
+6. TSC and NPM TEST must remain PASS.
+7. Every source modification requires a before/after forensic gate.
+
+REPORT_TARGET = C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-28.6-forensic-classification-20260910-164227\PHASE-28.6-FORENSIC-CLASSIFICATION-20260910-164227.txt

@@ -1,0 +1,55 @@
+﻿====================================================================================================
+GHALAM-AI PHASE 27.4 - CANONICAL ENTRYPOINT RESOLUTION
+READ-ONLY
+====================================================================================================
+
+[01] PACKAGE SIGNALS
+PACKAGE.JSON : VALID
+NAME : ghalam-ai
+VERSION : 1.0.0
+SCRIPT [dev] : tsx app.ts
+SCRIPT [build] : tsc
+SCRIPT [test] : tsx final-system-test.ts
+
+[02] ENTRYPOINT SIGNAL ANALYSIS
+
+FILE : app.ts
+ARCHITECTURE SCORE : 0
+
+FILE : apps/api/src/app.ts
+ARCHITECTURE SCORE : 16
+  express : 1
+  app.post : 1
+  app.get : 1
+  app.use : 1
+  process : 1
+  export default : 1
+
+[03] PACKAGE SCRIPT REFERENCES
+app.ts SCRIPT REFERENCES : 1
+  <- script [dev]
+apps/api/src/app.ts SCRIPT REFERENCES : 0
+
+[04] IMPORT REFERENCES
+app.ts IMPORT/REFERENCE COUNT : 0
+apps/api/src/app.ts IMPORT/REFERENCE COUNT : 0
+
+[05] RESOLUTION
+CANDIDATE 1 : apps/api/src/app.ts
+SCORE 1     : 16
+CANDIDATE 2 : app.ts
+SCORE 2     : 0
+CANONICAL ENTRYPOINT : apps/api/src/app.ts
+DECISION : RESOLVED BY RUNTIME SIGNALS
+
+[06] INTEGRITY
+SOURCE MODIFIED : NO
+SOURCE DELETED  : NO
+SOURCE RENAMED  : NO
+SOURCE MOVED    : NO
+
+[07] TYPECHECK
+TYPECHECK : PASS
+
+[08] REPORT
+REPORT PATH : C:\ayob\Projects\GHALAM-AI\_architecture-audit\phase-27.4-entrypoint-resolution\PHASE-27.4-ENTRYPOINT-RESOLUTION-20260829-164024.txt

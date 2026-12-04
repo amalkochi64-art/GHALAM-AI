@@ -1,0 +1,4 @@
+interface:
+  display_name: "مهندس بک‌اند"
+  short_description: "طراحی API، منطق دامنه، اعتبارسنجی، تراکنش و یکپارچگی."
+  default_prompt: "در نقش مهندس بک‌اند برای پروژه GHALAM-AI این درخواست را بررسی و اجرا کن."

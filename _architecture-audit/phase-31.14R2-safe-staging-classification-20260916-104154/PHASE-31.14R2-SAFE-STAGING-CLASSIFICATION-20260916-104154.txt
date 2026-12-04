@@ -1,0 +1,1299 @@
+﻿################################################################
+# PHASE 31.14R2 :: SAFE STAGING CLASSIFICATION
+# READ-ONLY / NO SOURCE MUTATION / NO INDEX MUTATION
+################################################################
+TIMESTAMP = 20260916-104154
+
+============================================================
+[GATE 01] REPOSITORY / BRANCH / HEAD LOCK
+============================================================
+REPOSITORY = C:\ayob\Projects\GHALAM-AI
+BRANCH = rag-engine-v1
+HEAD = 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+[GATE 01] PASS
+
+============================================================
+[GATE 02] INDEX SAFETY LOCK
+============================================================
+STAGED COUNT = 0
+[GATE 02] PASS
+
+============================================================
+[GATE 03] WORKTREE STATUS BASELINE
+============================================================
+STATUS COUNT = 113
+STATUS =  M agents/sales-agent/execution/sales-executor.ts
+STATUS =  M apps/api/src/app.ts
+STATUS =  D core/ai-agent/conversation-engine.ts
+STATUS =  D core/ai-agent/industry-selector.ts
+STATUS =  D core/approval/approval-engine.ts
+STATUS =  D core/audit/audit-log.ts
+STATUS =  D core/authentication/owner-auth.ts
+STATUS =  D core/authentication/security-levels.ts
+STATUS =  D core/backup/backup-engine.ts
+STATUS =  D core/backup/backup-policy.ts
+STATUS =  M core/brain/ai-brain.ts
+STATUS =  M core/container/service-container.ts
+STATUS =  M core/container/v2/application-container.ts
+STATUS =  D core/customer-intelligence/behavior-analysis.ts
+STATUS =  D core/customer-intelligence/customer-memory.ts
+STATUS =  D core/customer-intelligence/customer-scoring.ts
+STATUS =  D core/customer-intelligence/preference-engine.ts
+STATUS =  M core/customer-intelligence/service/customer-service.ts
+STATUS =  M core/customer-intelligence/test-customer-intelligence.ts
+STATUS =  D core/customer/memory/storage/customer-memory.ts
+STATUS =  D core/customer/profile/customer-profile.ts
+STATUS =  D core/database/customers.ts
+STATUS =  D core/database/logs.ts
+STATUS =  D core/database/orders.ts
+STATUS =  D core/database/prices.ts
+STATUS =  D core/database/products.ts
+STATUS =  D core/database/repository/product-repository.ts
+STATUS =  D core/database/schema.ts
+STATUS =  D core/database/users.ts
+STATUS =  D core/decision-engine/decision-engine.ts
+STATUS =  D core/finance/asset-engine.ts
+STATUS =  D core/finance/bank/bank-api.ts
+STATUS =  D core/finance/bank/bank-connector.ts
+STATUS =  D core/finance/bank/sms-reader.ts
+STATUS =  D core/finance/bank/transaction-sync.ts
+STATUS =  D core/finance/financial-engine.ts
+STATUS =  D core/finance/matching/amount-check.ts
+STATUS =  D core/finance/matching/time-check.ts
+STATUS =  D core/finance/matching/tracking-check.ts
+STATUS =  D core/finance/matching/transaction-matcher.ts
+STATUS =  D core/finance/payment-engine.ts
+STATUS =  D core/finance/receipt/fraud-detector.ts
+STATUS =  D core/finance/receipt/ocr-engine.ts
+STATUS =  D core/finance/receipt/receipt-reader.ts
+STATUS =  D core/finance/receipt/receipt-validator.ts
+STATUS =  D core/finance/reports/finance-report.ts
+STATUS =  D core/finance/transaction-engine.ts
+STATUS =  D core/finance/wallet-engine.ts
+STATUS =  D core/industry-engine/bank-mode.ts
+STATUS =  D core/industry-engine/gold-mode.ts
+STATUS =  D core/industry-engine/government-mode.ts
+STATUS =  D core/industry-engine/shop-mode.ts
+STATUS =  M core/kernel/ai-kernel.ts
+STATUS =  D core/knowledge-base/knowledge-engine.ts
+STATUS =  D core/memory/memory-service.ts
+STATUS =  D core/memory/models/memory-document.ts
+STATUS =  D core/memory/repository/memory-repository.ts
+STATUS =  D core/memory/vector/vector-engine.ts
+STATUS =  M core/orchestrator/ai-orchestrator.ts
+STATUS =  D core/permissions/access-control.ts
+STATUS =  D core/permissions/permissions.ts
+STATUS =  D core/permissions/roles.ts
+STATUS =  D core/product/analytics/product-analytics.ts
+STATUS =  D core/product/analytics/product-metrics-service.ts
+STATUS =  M core/product/brain/product-brain.ts
+STATUS =  M core/product/filter/product-filter-engine.ts
+STATUS =  D core/product/intelligence/models/product-score.ts
+STATUS =  D core/product/intelligence/product-intelligence-engine.ts
+STATUS =  M core/product/intelligence/services/product-analysis-service.ts
+STATUS =  D core/product/inventory/models/inventory-model.ts
+STATUS =  M core/product/inventory/models/stock-status.ts
+STATUS =  D core/product/knowledge/product-knowledge-engine.ts
+STATUS =  M core/product/models/product-model.ts
+STATUS =  D core/product/pricing/models/price-rule.ts
+STATUS =  D core/product/pricing/models/pricing-model.ts
+STATUS =  D core/product/product-service.ts
+STATUS =  M core/product/ranking/product-ranking-engine.ts
+STATUS =  D core/product/ranking/ranking-engine-service.ts
+STATUS =  M core/product/recommendation/product-recommendation-engine.ts
+STATUS =  D core/product/recommendation/recommendation-service.ts
+STATUS =  M core/product/repository/product-repository.ts
+STATUS =  M core/product/search/product-search-engine.ts
+STATUS =  M core/product/service/product-service.ts
+STATUS =  D core/product/tests/product-engine-test.ts
+STATUS =  M core/rag/context/sales-context.ts
+STATUS =  M core/rag/loader/knowledge-loader.ts
+STATUS =  M core/rag/service/rag-service.ts
+STATUS =  M core/runtime/ghalam-runtime.ts
+STATUS =  D core/sales-agent/customer-profile.ts
+STATUS =  D core/sales-agent/negotiation-engine.ts
+STATUS =  D core/sales-agent/offer-engine.ts
+STATUS =  D core/sales-agent/sales-engine.ts
+STATUS =  M core/sales-agent/test-sales-engine.ts
+STATUS =  M core/sales/offer/offer-engine.ts
+STATUS =  D core/video-agent/camera-analysis.ts
+STATUS =  D core/video-agent/video-call.ts
+STATUS =  D core/vision-ai/image-analyzer.ts
+STATUS =  D core/voice-engine/speech-to-text.ts
+STATUS =  D core/voice-engine/text-to-speech.ts
+STATUS =  D core/voice-engine/voice-call-manager.ts
+STATUS =  M integration-test.ts
+STATUS =  M package.json
+STATUS =  M product-test.ts
+STATUS =  M rag-service-test.ts
+STATUS =  M system-test.ts
+STATUS =  M tsconfig.json
+STATUS = ?? _architecture-audit/
+STATUS = ?? _architecture-backup/
+STATUS = ?? _finalization-backup/
+STATUS = ?? apps/api/src/core-adapter.ts
+STATUS = ?? core/identity/
+STATUS = ?? core/tenant/
+STATUS = ?? final-system-test.ts
+[GATE 03] PASS
+
+============================================================
+[GATE 04] STATUS CLASSIFICATION
+============================================================
+MODIFIED = 31
+DELETED = 75
+UNTRACKED = 7
+RENAMED = 0
+OTHER = 0
+[GATE 04] PASS
+
+============================================================
+[GATE 05] AUTHORIZED MODIFIED ARCHITECTURE SET
+============================================================
+AUTHORIZED MODIFIED COUNT = 31
+AUTHORIZED-MODIFIED = agents/sales-agent/execution/sales-executor.ts
+AUTHORIZED-MODIFIED = apps/api/src/app.ts
+AUTHORIZED-MODIFIED = core/brain/ai-brain.ts
+AUTHORIZED-MODIFIED = core/container/service-container.ts
+AUTHORIZED-MODIFIED = core/container/v2/application-container.ts
+AUTHORIZED-MODIFIED = core/customer-intelligence/service/customer-service.ts
+AUTHORIZED-MODIFIED = core/customer-intelligence/test-customer-intelligence.ts
+AUTHORIZED-MODIFIED = core/kernel/ai-kernel.ts
+AUTHORIZED-MODIFIED = core/orchestrator/ai-orchestrator.ts
+AUTHORIZED-MODIFIED = core/product/brain/product-brain.ts
+AUTHORIZED-MODIFIED = core/product/filter/product-filter-engine.ts
+AUTHORIZED-MODIFIED = core/product/intelligence/services/product-analysis-service.ts
+AUTHORIZED-MODIFIED = core/product/inventory/models/stock-status.ts
+AUTHORIZED-MODIFIED = core/product/models/product-model.ts
+AUTHORIZED-MODIFIED = core/product/ranking/product-ranking-engine.ts
+AUTHORIZED-MODIFIED = core/product/recommendation/product-recommendation-engine.ts
+AUTHORIZED-MODIFIED = core/product/repository/product-repository.ts
+AUTHORIZED-MODIFIED = core/product/search/product-search-engine.ts
+AUTHORIZED-MODIFIED = core/product/service/product-service.ts
+AUTHORIZED-MODIFIED = core/rag/context/sales-context.ts
+AUTHORIZED-MODIFIED = core/rag/loader/knowledge-loader.ts
+AUTHORIZED-MODIFIED = core/rag/service/rag-service.ts
+AUTHORIZED-MODIFIED = core/runtime/ghalam-runtime.ts
+AUTHORIZED-MODIFIED = core/sales-agent/test-sales-engine.ts
+AUTHORIZED-MODIFIED = core/sales/offer/offer-engine.ts
+AUTHORIZED-MODIFIED = integration-test.ts
+AUTHORIZED-MODIFIED = package.json
+AUTHORIZED-MODIFIED = product-test.ts
+AUTHORIZED-MODIFIED = rag-service-test.ts
+AUTHORIZED-MODIFIED = system-test.ts
+AUTHORIZED-MODIFIED = tsconfig.json
+OUTSIDE AUTHORIZED MODIFIED COUNT = 0
+[GATE 05] PASS
+
+============================================================
+[GATE 06] CURRENT DELETION FORENSICS
+============================================================
+ARCHITECTURE DELETED COUNT = 75
+ARCHITECTURE-DELETED = core/ai-agent/conversation-engine.ts
+ARCHITECTURE-DELETED = core/ai-agent/industry-selector.ts
+ARCHITECTURE-DELETED = core/approval/approval-engine.ts
+ARCHITECTURE-DELETED = core/audit/audit-log.ts
+ARCHITECTURE-DELETED = core/authentication/owner-auth.ts
+ARCHITECTURE-DELETED = core/authentication/security-levels.ts
+ARCHITECTURE-DELETED = core/backup/backup-engine.ts
+ARCHITECTURE-DELETED = core/backup/backup-policy.ts
+ARCHITECTURE-DELETED = core/customer-intelligence/behavior-analysis.ts
+ARCHITECTURE-DELETED = core/customer-intelligence/customer-memory.ts
+ARCHITECTURE-DELETED = core/customer-intelligence/customer-scoring.ts
+ARCHITECTURE-DELETED = core/customer-intelligence/preference-engine.ts
+ARCHITECTURE-DELETED = core/customer/memory/storage/customer-memory.ts
+ARCHITECTURE-DELETED = core/customer/profile/customer-profile.ts
+ARCHITECTURE-DELETED = core/database/customers.ts
+ARCHITECTURE-DELETED = core/database/logs.ts
+ARCHITECTURE-DELETED = core/database/orders.ts
+ARCHITECTURE-DELETED = core/database/prices.ts
+ARCHITECTURE-DELETED = core/database/products.ts
+ARCHITECTURE-DELETED = core/database/repository/product-repository.ts
+ARCHITECTURE-DELETED = core/database/schema.ts
+ARCHITECTURE-DELETED = core/database/users.ts
+ARCHITECTURE-DELETED = core/decision-engine/decision-engine.ts
+ARCHITECTURE-DELETED = core/finance/asset-engine.ts
+ARCHITECTURE-DELETED = core/finance/bank/bank-api.ts
+ARCHITECTURE-DELETED = core/finance/bank/bank-connector.ts
+ARCHITECTURE-DELETED = core/finance/bank/sms-reader.ts
+ARCHITECTURE-DELETED = core/finance/bank/transaction-sync.ts
+ARCHITECTURE-DELETED = core/finance/financial-engine.ts
+ARCHITECTURE-DELETED = core/finance/matching/amount-check.ts
+ARCHITECTURE-DELETED = core/finance/matching/time-check.ts
+ARCHITECTURE-DELETED = core/finance/matching/tracking-check.ts
+ARCHITECTURE-DELETED = core/finance/matching/transaction-matcher.ts
+ARCHITECTURE-DELETED = core/finance/payment-engine.ts
+ARCHITECTURE-DELETED = core/finance/receipt/fraud-detector.ts
+ARCHITECTURE-DELETED = core/finance/receipt/ocr-engine.ts
+ARCHITECTURE-DELETED = core/finance/receipt/receipt-reader.ts
+ARCHITECTURE-DELETED = core/finance/receipt/receipt-validator.ts
+ARCHITECTURE-DELETED = core/finance/reports/finance-report.ts
+ARCHITECTURE-DELETED = core/finance/transaction-engine.ts
+ARCHITECTURE-DELETED = core/finance/wallet-engine.ts
+ARCHITECTURE-DELETED = core/industry-engine/bank-mode.ts
+ARCHITECTURE-DELETED = core/industry-engine/gold-mode.ts
+ARCHITECTURE-DELETED = core/industry-engine/government-mode.ts
+ARCHITECTURE-DELETED = core/industry-engine/shop-mode.ts
+ARCHITECTURE-DELETED = core/knowledge-base/knowledge-engine.ts
+ARCHITECTURE-DELETED = core/memory/memory-service.ts
+ARCHITECTURE-DELETED = core/memory/models/memory-document.ts
+ARCHITECTURE-DELETED = core/memory/repository/memory-repository.ts
+ARCHITECTURE-DELETED = core/memory/vector/vector-engine.ts
+ARCHITECTURE-DELETED = core/permissions/access-control.ts
+ARCHITECTURE-DELETED = core/permissions/permissions.ts
+ARCHITECTURE-DELETED = core/permissions/roles.ts
+ARCHITECTURE-DELETED = core/product/analytics/product-analytics.ts
+ARCHITECTURE-DELETED = core/product/analytics/product-metrics-service.ts
+ARCHITECTURE-DELETED = core/product/intelligence/models/product-score.ts
+ARCHITECTURE-DELETED = core/product/intelligence/product-intelligence-engine.ts
+ARCHITECTURE-DELETED = core/product/inventory/models/inventory-model.ts
+ARCHITECTURE-DELETED = core/product/knowledge/product-knowledge-engine.ts
+ARCHITECTURE-DELETED = core/product/pricing/models/price-rule.ts
+ARCHITECTURE-DELETED = core/product/pricing/models/pricing-model.ts
+ARCHITECTURE-DELETED = core/product/product-service.ts
+ARCHITECTURE-DELETED = core/product/ranking/ranking-engine-service.ts
+ARCHITECTURE-DELETED = core/product/recommendation/recommendation-service.ts
+ARCHITECTURE-DELETED = core/product/tests/product-engine-test.ts
+ARCHITECTURE-DELETED = core/sales-agent/customer-profile.ts
+ARCHITECTURE-DELETED = core/sales-agent/negotiation-engine.ts
+ARCHITECTURE-DELETED = core/sales-agent/offer-engine.ts
+ARCHITECTURE-DELETED = core/sales-agent/sales-engine.ts
+ARCHITECTURE-DELETED = core/video-agent/camera-analysis.ts
+ARCHITECTURE-DELETED = core/video-agent/video-call.ts
+ARCHITECTURE-DELETED = core/vision-ai/image-analyzer.ts
+ARCHITECTURE-DELETED = core/voice-engine/speech-to-text.ts
+ARCHITECTURE-DELETED = core/voice-engine/text-to-speech.ts
+ARCHITECTURE-DELETED = core/voice-engine/voice-call-manager.ts
+OUTSIDE ARCHITECTURE DELETED COUNT = 0
+[GATE 06] PASS
+
+============================================================
+[GATE 07] UNTRACKED ROOT FORENSICS
+============================================================
+UNTRACKED ROOT = _architecture-audit/
+ROOT FILE COUNT = 426
+UNTRACKED-FILE = _architecture-audit/20260813-115906/branch.txt :: SIZE=18 :: SHA256=82CF4DA9135FB8520162BA3E6816C5F2AFF892F26D0B11D760B9D3290D7DEE5C
+UNTRACKED-FILE = _architecture-audit/20260813-115906/canonical-status.txt :: SIZE=1353 :: SHA256=E05827EF3BC3C7725ED998DE145BA0D4D86C6AF776ACD1D034D2575A169C20BD
+UNTRACKED-FILE = _architecture-audit/20260813-115906/core-content.txt :: SIZE=11167 :: SHA256=A7123BDD3A4FE437F3C8A2741C8631493F16395F8FCECEB21D74D7CE55AE69BB
+UNTRACKED-FILE = _architecture-audit/20260813-115906/duplicate-families.csv :: SIZE=1349 :: SHA256=4AE0681A0064CE7D63D23F863E40FDD970338F9CB03FCBAC2CE17007FF85254F
+UNTRACKED-FILE = _architecture-audit/20260813-115906/empty-files.txt :: SIZE=6333 :: SHA256=1E065295527AE57A8124EFD52764D4EDD1E82EC7005F5B3AF03BA56334E23E8E
+UNTRACKED-FILE = _architecture-audit/20260813-115906/git-status.txt :: SIZE=489 :: SHA256=157F5D99774F4A1A173F89637BD86AB26C3B6D98FC4E10B5F878E3C859F53890
+UNTRACKED-FILE = _architecture-audit/20260813-115906/import-graph.csv :: SIZE=7316 :: SHA256=EE40815DAFB2C70C79E40B3E4473A8B14E0CC144F1457D19CDF0E503E418D42E
+UNTRACKED-FILE = _architecture-audit/20260813-115906/last-commit.txt :: SIZE=54 :: SHA256=4523E5C2351E4E537317093CFC11EBDDD015B0780C580E1BE452030D301D5644
+UNTRACKED-FILE = _architecture-audit/20260813-115906/legacy-references.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/20260813-115906/typescript-inventory.csv :: SIZE=12207 :: SHA256=4B8A196D9A4C80C7203B4F1304E14817FAC66E7FBB03A7C2ABCD6D1469AC8C84
+UNTRACKED-FILE = _architecture-audit/28.3-28.7-BATCH-COMPLETION-20260906-085313/git-status-before.txt :: SIZE=4642 :: SHA256=391C7A9B78D1B277AF6B283A9F51D1D68ED128C1F7631C3C81B4CD268A22F47F
+UNTRACKED-FILE = _architecture-audit/ARCHITECTURE-DECISION-20260818-181629.txt :: SIZE=6728 :: SHA256=98553D040A991655F55D7F3A3757AB5462F57F8F66ED0F5218E93788B70E8ED7
+UNTRACKED-FILE = _architecture-audit/ARCHITECTURE-DECISION-20260818-201329.txt :: SIZE=12707 :: SHA256=367AB79AD7C3FC6B6E3D558F400E5770B18DC9D07A9E8185AD00A0389CCAACB3
+UNTRACKED-FILE = _architecture-audit/architecture-lock-20260828-171237/ARCHITECTURE-LOCK-REPORT.txt :: SIZE=7108 :: SHA256=248E0A2C2C2B760ADA592BF8FAA43B51984291FEC68269F144FA60730DD23C11
+UNTRACKED-FILE = _architecture-audit/CANONICAL-DEPENDENCY-20260818-182022.txt :: SIZE=7106 :: SHA256=3212E42A83E222579CC06F8298EAA6E8619F33503795A6D8D2A5340780C66602
+UNTRACKED-FILE = _architecture-audit/corrected-final-20260825-173246/CORRECTED-FINAL-ARCHITECTURE-GATE.txt :: SIZE=3879 :: SHA256=0CD34C44572514FE0B2E0B714E950FDE871BA15259C328EF647958266F0D93AB
+UNTRACKED-FILE = _architecture-audit/deletion-validation-20260828-172827/DELETION-VALIDATION-REPORT.txt :: SIZE=14866 :: SHA256=DF1630CBBFBD58B91BD8ECF71249627AA6FCDF22ED8E3A67C03F41E178B914CC
+UNTRACKED-FILE = _architecture-audit/DUPLICATE-RESOLUTION-20260818-181806.txt :: SIZE=12609 :: SHA256=214FA76DBA4CC311062491C8A54BCB9150247F00D9D1F360F723BC5D83E074E6
+UNTRACKED-FILE = _architecture-audit/duplicate-resolution-20260825-173517/DUPLICATE-DEPENDENCY-RESOLUTION.txt :: SIZE=7392 :: SHA256=B81EE384479E19D2A5D1E0A5505178258AA38B449C023AD0790E02C80CDD7C12
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/APPROVAL-DECISION-HITS.csv :: SIZE=403 :: SHA256=8A7A0CB502E81552D6EF231995316B8B593717AB0E3553B32CE0B4BDC454BFD7
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/APPROVAL-DECISION-HITS.txt :: SIZE=585 :: SHA256=2F8C566FA9296BCCECDB70A3A9B6EF4709C5970A1D03D69347179381B14C1A4D
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/branch.txt :: SIZE=18 :: SHA256=82CF4DA9135FB8520162BA3E6816C5F2AFF892F26D0B11D760B9D3290D7DEE5C
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/build.txt :: SIZE=74 :: SHA256=A891761C5ADB20E29090D81A0C74198FD7A6C5B5EA56049D7E811E78CBBCF61E
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/CANONICAL.csv :: SIZE=1062 :: SHA256=12A76BCADE0069BB6552E81E9EE5B04876007491FBDB0ECA1A462566F7032B00
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/DUPLICATE-FAMILIES.csv :: SIZE=1409 :: SHA256=812904302AB42C49F90A13D72EAB595F1D7B273036A1291764809B2AF0D41B3E
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/DUPLICATE-FAMILIES.txt :: SIZE=1709 :: SHA256=3123DC019424AD9978BFDD6327A379D80A91C247F2C06D47296C514DD4040744
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/EMPTY-DOMAINS.txt :: SIZE=587 :: SHA256=89A3C5841FA8DC574E789874DE087CC5734AA7A1AA304071785715AAE71198EF
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/EMPTY-FILES.csv :: SIZE=5578 :: SHA256=88AD2856D77EFDEECC6B6BB826917C1D88269CECDD89D11B8A34FB92A357B1A5
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/ENTRYPOINTS.csv :: SIZE=51 :: SHA256=91DC43ADE371EC8786D1674C98BC8790E2C2A640CEA399D36995BD672364E02E
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/git-status.txt :: SIZE=489 :: SHA256=157F5D99774F4A1A173F89637BD86AB26C3B6D98FC4E10B5F878E3C859F53890
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/LEGACY-HITS.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/NONEMPTY-FILES.csv :: SIZE=7394 :: SHA256=C5CCEE7728D43E0F4AA995EED8FF626AEE2669572F5B748F08D1E61A57B61C74
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/package.json.snapshot :: SIZE=394 :: SHA256=6AFF0A5DFF1FE4D07D8A74A55A5D79056AA4FB385AC1F741ED1FCE7F4899385F
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/recent-commits.txt :: SIZE=298 :: SHA256=3E4E82F826C39905E5B0266A4440CA5E70D5019CC3C940C64BD196C77F284C24
+UNTRACKED-FILE = _architecture-audit/FINAL-20260813-120455/tsconfig.json :: SIZE=348 :: SHA256=F951B3D16AF90736E6B21E825D073FC49C5084A4E9E4479DB68CAAA35069215D
+UNTRACKED-FILE = _architecture-audit/final-architecture-20260825-173122/FINAL-ARCHITECTURE-AUDIT.txt :: SIZE=13872 :: SHA256=7F3811F6EC779EC8A2EF9451DA3B2ACA78F8814834ECDA72BB01B2B969E25E5B
+UNTRACKED-FILE = _architecture-audit/FINAL-ARCHITECTURE-DECISION-20260819-153351.txt :: SIZE=5614 :: SHA256=08CE68AD20BA4E1B19734D0428794DEEB16A873E9C3929743D30FDCCA341E321
+UNTRACKED-FILE = _architecture-audit/final-continuation-20260828-170755/FINAL-CONTINUATION-REPORT.txt :: SIZE=4313 :: SHA256=84F6E2601502E12D953BA5DCB563105EEF6CAFAE42D9A1BB5BC25368596FE5C9
+UNTRACKED-FILE = _architecture-audit/final-delete-audit-20260825-174636/FINAL-DELETE-AUDIT.txt :: SIZE=1794 :: SHA256=CD27FCA8ED378E40182CF9274DB56A07A891A99751480A66D0228A2569A70DBC
+UNTRACKED-FILE = _architecture-audit/final-delete-audit-v2-20260825-174753/FINAL-DEPENDENCY-DELETE-AUDIT-V2.txt :: SIZE=8684 :: SHA256=6934C18960FEEC9528B49ED1B3D283371F8160BD95A04C9C82756D244F1F18B0
+UNTRACKED-FILE = _architecture-audit/FINAL-DEPENDENCY-AUDIT-20260818-201704.txt :: SIZE=11900 :: SHA256=EA7594E02177CC1028E25D9FE101B2D4CB933994DAFC83A843ED9305E7C556B5
+UNTRACKED-FILE = _architecture-audit/final-dependency-capability-20260828-173204/FINAL-DEPENDENCY-CAPABILITY-REPORT.txt :: SIZE=14701 :: SHA256=CEF30DEDA74AE43F2909E6B7ACC99A47622EA550F52A7AFF41E31CD7AC5780DB
+UNTRACKED-FILE = _architecture-audit/FINAL-DUPLICATE-CONTENT-20260818-200924.txt :: SIZE=10293 :: SHA256=3F66B4295325DF61F419E056F53E8427D080306DCA0469CF4AA0832C491C6666
+UNTRACKED-FILE = _architecture-audit/FINAL-ZERO-BYTE-ARCHITECTURAL-DECISION-20260819-151257.txt :: SIZE=2151 :: SHA256=A3D0A6F1160554FAE82183FDC4FE901C3A61AAA1A566C6373F4AB8C32208FD0A
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/APPROVAL-DECISION-FORENSICS.csv :: SIZE=1172 :: SHA256=8EF35B785C65C01C9E6E38DEDD0BEBEF535A0A30DCA5DA4535327E089CF3C7F4
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/branch.txt :: SIZE=18 :: SHA256=82CF4DA9135FB8520162BA3E6816C5F2AFF892F26D0B11D760B9D3290D7DEE5C
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/build.txt :: SIZE=74 :: SHA256=A891761C5ADB20E29090D81A0C74198FD7A6C5B5EA56049D7E811E78CBBCF61E
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/CANONICAL.csv :: SIZE=1062 :: SHA256=12A76BCADE0069BB6552E81E9EE5B04876007491FBDB0ECA1A462566F7032B00
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/DUPLICATE-FAMILIES.csv :: SIZE=1409 :: SHA256=C3446CB11EA2010C2B3487E845D9EEBA8F3C4357F621AD2A196EEF437A697A9C
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/DUPLICATE-REFERENCES.csv :: SIZE=5304 :: SHA256=ED60E3D22C9A76F90EFC50CBC4594C3198F10292BE2793FE07CE574BC4C9E071
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/EMPTY-FILE-REFERENCES.csv :: SIZE=451 :: SHA256=9A2A824E59456CF2217B766C0B963679A4322C52CE2B48A12DAC72B9F478D1D6
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/git-status.txt :: SIZE=489 :: SHA256=157F5D99774F4A1A173F89637BD86AB26C3B6D98FC4E10B5F878E3C859F53890
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/POTENTIAL-ORPHANS.csv :: SIZE=5738 :: SHA256=1ABE08B57DB01AD2B0B9094088E9E13A9CAFE786BC024F523C57C2E827B19E8B
+UNTRACKED-FILE = _architecture-audit/FORENSIC-20260813-120750/recent-commits.txt :: SIZE=298 :: SHA256=3E4E82F826C39905E5B0266A4440CA5E70D5019CC3C940C64BD196C77F284C24
+UNTRACKED-FILE = _architecture-audit/legacy-closure-20260905-191638/LEGACY-CLOSURE-20260905-191638.txt :: SIZE=32954 :: SHA256=6908F38ED411D9FE45657C962D12D22FA2719D411D8AE2D7245DA2152028B375
+UNTRACKED-FILE = _architecture-audit/phase-2.1/deleted-files-diff.txt :: SIZE=6134 :: SHA256=25C87FADA829056938A6187F0AD817104FE4EEB70F1120DF401C2959EF8A9A88
+UNTRACKED-FILE = _architecture-audit/phase-2.1/deleted-files-status.txt :: SIZE=445 :: SHA256=FDE4C21FB2F259D75DD337AEA20F0F75728068DC380CB40380BE09F240518490
+UNTRACKED-FILE = _architecture-audit/phase-2.1/duplicate-basename-report.csv :: SIZE=748 :: SHA256=C0632EAAF909055BC3EEFEDA378A408C2496D5DDC11C439EF02D665F96692CF1
+UNTRACKED-FILE = _architecture-audit/phase-2.1/duplicate-classification.csv :: SIZE=993 :: SHA256=5E13C021A205A0E059C73E2B8516E3D26A583755CF6AAC88513135FF7F93410E
+UNTRACKED-FILE = _architecture-audit/phase-2.1/duplicate-references.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/phase-2.1/PHASE-2.1-REPORT.txt :: SIZE=295 :: SHA256=4F234FD2D687476BEA04D9F4D4056FD6F3694ADD7FF1472E3E52CDF5E533CFED
+UNTRACKED-FILE = _architecture-audit/phase-2.1-repaired/01-file-metadata.csv :: SIZE=37012 :: SHA256=86F8E3FA79C64496E177F6504698801E1164A693369A9F3DD470B1974F86960F
+UNTRACKED-FILE = _architecture-audit/phase-2.1-repaired/02-duplicate-families.csv :: SIZE=923 :: SHA256=1E09FB2C4F8B0A1AFE7105FCD8EDD006210A24363AE5BBDA55D40EC3AC7C2E28
+UNTRACKED-FILE = _architecture-audit/phase-2.1-repaired/03-duplicate-comparison.csv :: SIZE=1343 :: SHA256=18D7C97E69800EBF19400E211D5661AFF6075E0E03E76B8900DC6D683B6CDAB7
+UNTRACKED-FILE = _architecture-audit/phase-2.1-repaired/04-architecture-references.csv :: SIZE=8647 :: SHA256=3AB155A2695611EC29D186E1C6F91CD15A344AB2C2D0A99011174F34A25B2871
+UNTRACKED-FILE = _architecture-audit/phase-2.1-repaired/05-import-export.csv :: SIZE=20738 :: SHA256=1CFE2ADFA715E2722344003E319644CB41DED5907D4C003D7AD4630075529928
+UNTRACKED-FILE = _architecture-audit/phase-2.1-repaired/06-backup-files.csv :: SIZE=372 :: SHA256=B190BAFC19EF786346615E50A332D1AA95F0E4004C06AC3CA0F682BDE84AC189
+UNTRACKED-FILE = _architecture-audit/phase-2.1-repaired/07-legacy-canonical-hotspots.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/phase-2.1-repaired/08-build.txt :: SIZE=39 :: SHA256=F2C96E8C944C09A212FD952972EA7AF11C045E2B06B044F74A11B68E657EC0D1
+UNTRACKED-FILE = _architecture-audit/phase-2.1-repaired/PHASE-2.1-FINAL-REPORT.txt :: SIZE=2082 :: SHA256=2374CB1EE872049766BE2538857F156A59F74D4BA49E325596A99007DE386DF1
+UNTRACKED-FILE = _architecture-audit/phase-2.2/duplicate-usage-report.csv :: SIZE=2101 :: SHA256=9ACD943C81EB202B8AC0A57EAB3683C065165A41B3E68EFE61BFFFFF66655122
+UNTRACKED-FILE = _architecture-audit/phase-2.2/explicit-path-references.csv :: SIZE=5273 :: SHA256=D5F2F5C9B8DB5684D0FD1C9903A29EDD77938DEBF28883C4F0666E528E7F2760
+UNTRACKED-FILE = _architecture-audit/phase-2.2/PHASE-2.2-REPORT.txt :: SIZE=357 :: SHA256=105788976CB12CA8AD1A0E46AA5D1DF8EF52156578E5A6D6FF29C0E60763A092
+UNTRACKED-FILE = _architecture-audit/phase-2.2/resolved-import-graph.csv :: SIZE=11451 :: SHA256=6D6F5F38E9826D2367FC2409FED3925B6D45D8D6653B9107C38DC603E9BF9784
+UNTRACKED-FILE = _architecture-audit/phase-2.2/unresolved-imports.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-A-ARCHITECTURE-DECISION-20260818-204521.txt :: SIZE=22405 :: SHA256=B2D3C9A06360381A4C51A874E0EB18EE4F65F274FF96BF1E7F2F7B863309CDD3
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-AUDIT-20260818-203321.txt :: SIZE=11336 :: SHA256=11205446B59F84E4CC23E7EE43340C2D41C0EE280A5E39FEBDFAC72A93411502
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-B-PRE-CLEANUP-STATUS-20260818-211140.txt :: SIZE=507 :: SHA256=09CD8BABDA1D761567E3EC3B85B3BFC0DBD1448D0FFECB6BCEC28486B1CDACA6
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-B-SAFE-CLEANUP-20260818-211140.txt :: SIZE=4393 :: SHA256=CBD8623C6590F9DAD0684A80D50C371748ABD755D9F0F8D5E2B8E85375416106
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-C-FORENSIC-20260819-075503.txt :: SIZE=17307 :: SHA256=FFBD42412E4049F523199DF4A6CA74923D45778EE28689FBC747D92745CB2625
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-audit/01-canonical-dependency-report.csv :: SIZE=4934 :: SHA256=53C14366E1B2698FB3452324E4CB01D282D3DBDBB6B7D59ABD78E76698A86C63
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-audit/PHASE-2.2-SUMMARY.txt :: SIZE=1060 :: SHA256=3ECF6E10B6A254CB1CBAB3CF051F4CADCFB85104F21D29DDB6F30184078776E7
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-authority/01-family-file-status.csv :: SIZE=1435 :: SHA256=9185137FCB2729B9D18CA1606FD949D911EDCEE78FABD2D97AE4A8248BCEC2CC
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-authority/02-import-dependency-map.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-authority/03-export-surface.csv :: SIZE=1336 :: SHA256=BFF27E4AF0B45B5FA338AFCD54C3B055F7BB792F3F37A38520D401C8F42C8758
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-authority/04-family-decision-gate.csv :: SIZE=445 :: SHA256=3ADA42181611EABE521E72C7FC1D1A2F843C822947D694C308911DA16E56941E
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-authority/06-build.txt :: SIZE=39 :: SHA256=F2C96E8C944C09A212FD952972EA7AF11C045E2B06B044F74A11B68E657EC0D1
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-authority/PHASE-2.2-FINAL-REPORT.txt :: SIZE=1095 :: SHA256=1CFC5D3B98C990D2FC7EB1AEFC328881217A8B6DB50A950017A439042F84F9E0
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-resolution/01-external-dependency-references.csv :: SIZE=16237 :: SHA256=60BE045EED208ABD70DE469D9588C4EE66F00CC287870E6D3E4EDD8585D10022
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-resolution/02-candidate-summary.csv :: SIZE=1873 :: SHA256=FF446DE44EC2CF974496A29E7E32F795DC0E898D650DCCC0A12AAA8DEFE6753A
+UNTRACKED-FILE = _architecture-audit/phase-2.2-dependency-resolution/PHASE-2.2-FINAL-REPORT.txt :: SIZE=1468 :: SHA256=877246A0233EB0C5712D59013910B78208C1D52E075E8B92C2B94C368F40A164
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-F-CLEAN-20260819-080453.txt :: SIZE=12830 :: SHA256=CC0C03A455E1B1B35A1AE5F5945986CD8CBE04D27D3C846B69B801CD05D9C275
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-F-FORENSIC-20260819-081121.txt :: SIZE=8658 :: SHA256=8FD38AA4D5E49853016DF09814120AACDF9ABE456ABFEB09F388544A5E1DE875
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-G-IMPORT-FORENSIC-20260819-081323.txt :: SIZE=7525 :: SHA256=352B83CD863B7ACD6B35FFFFA188C5894AFFCD551D9F60771B6E1658E23883F2
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-H-RESOLVED-IMPORT-20260819-081509.txt :: SIZE=6728 :: SHA256=164CB6B39C8035237301D3C5A5FF5EA223313081DE67213446EE3B2E598C3F8E
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-I-COMPLETE-IMPORT-FORENSIC-20260819-081801.txt :: SIZE=5790 :: SHA256=2991F61ACE01E45103DBDA945366229074D668FDDFE051EBFFF3FEE17A81FD56
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-J-EXACT-ZERO-BYTE-AUDIT-20260819-083101.txt :: SIZE=19037 :: SHA256=414D904D64B369A7B9D7D550D84318B452C1A573749FAC336AFF4A85EDD787B2
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-J-FINAL-ZERO-BYTE-CLEANUP-20260819-083340.txt :: SIZE=674 :: SHA256=93FEC2931F3F9A9E906EB1F80ECC9919B37754C0668B226527DF5EF3030B18EB
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-J-FINAL-ZERO-BYTE-CLEANUP-20260819-083427.txt :: SIZE=674 :: SHA256=843D53F6BBC59DD01D64F0E34130B622CA79A8B24F6689F21E2AE8C6FF5B50A0
+UNTRACKED-FILE = _architecture-audit/PHASE-2.2-J-ZERO-BYTE-DISPOSITION-20260819-082426.txt :: SIZE=17225 :: SHA256=6957860673AE269A32F4F06AE0AF6BAD4CDCFCF48EADADD017B51FC9708213E7
+UNTRACKED-FILE = _architecture-audit/phase-2.3-real-import-resolution/01-real-import-resolution.csv :: SIZE=12763 :: SHA256=3EA259F6A3AA4F3CA03791516E2EE202561700D32F86C52DC96D220353ACCC18
+UNTRACKED-FILE = _architecture-audit/phase-2.3-real-import-resolution/02-target-real-dependency-summary.csv :: SIZE=3093 :: SHA256=A3BBE44C3E2E758DDADD260325D74CB471EE334E4A361AA9748133E62DCA27CA
+UNTRACKED-FILE = _architecture-audit/phase-2.3-real-import-resolution/03-family-real-dependency-summary.csv :: SIZE=294 :: SHA256=B70AEBF179B6F34FD3AC1C02D8F6E01BAA918DB1DF52F0963DAFE639472829B6
+UNTRACKED-FILE = _architecture-audit/phase-2.3-real-import-resolution/04-unresolved-relative-imports.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/phase-2.3-real-import-resolution/PHASE-2.3-FINAL-REPORT.txt :: SIZE=1695 :: SHA256=CEAC0F906B4511474D9A931D6A3F035774349CB012FE34E3067908B2E32F2A27
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/01-package-scripts.csv :: SIZE=90 :: SHA256=2E4C65A5B4E879FF9896FA29D52A6A36C49BEAF2F80B8AAC07426A540F1C38D3
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/02-tsconfig-report.csv :: SIZE=410 :: SHA256=577DA66CE23D4EFCA3D2C7BABC94F8A55C5C1058C952CC130C33228ECE152830
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/03-entrypoint-signals.csv :: SIZE=254 :: SHA256=C601B94D6150AD18EAC385609DF7E17FB0626243254041A78AEEE0D3602F31EF
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/04-target-architecture-records.csv :: SIZE=3662 :: SHA256=9CDB64E92C829475B1F9D1571FDAAE05DBBBECB9B999B8983F2F3C0653FAB894
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/05-git-history-signals.csv :: SIZE=2246 :: SHA256=9822E2E249BB9043276023CC65D32D65AD8E5AC3377F90211D98991E5B48B625
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/app.ts.txt :: SIZE=252 :: SHA256=BD27E5D1A755DED49CF8F51913B9AB2DC57C57BF22D41F89AB779259AB9663E9
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/apps__api__src__app.ts.txt :: SIZE=243 :: SHA256=7EAAA40EDDBCFEA757760ED969093851B19F718DFB3FE37202853B4C84FA3AD6
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__admin__approval__service__approval-service.ts.txt :: SIZE=317 :: SHA256=9605A0B63B65041C9DAD5F29923ED19A7DF2F4148B281744F3FE60F07CA15E22
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__approval__approval-service.ts.txt :: SIZE=1254 :: SHA256=0D1EE88882E57EE16FBBA5CCB1372A1C4B9B79682598317400D67CD028C40D92
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__brain__memory__memory-store.ts.txt :: SIZE=430 :: SHA256=A6C1A9A1B8C27254B989B5F0CF6A31579C0C2CC483CA1FE3AB6D366EC2DF80DE
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__customer__memory__storage__customer-memory.ts.txt :: SIZE=119 :: SHA256=688AA63C25EAB676469D2F55C9B81E7DCE3CBA839B2A92E4715F947B6D1B87AB
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__customer__profile__customer-profile.ts.txt :: SIZE=157 :: SHA256=A04C43BFE4C85E83D5034C0372B88183A49F7FC3D66597D9D40E2859FEFB156D
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__customer-intelligence__memory__customer-memory.ts.txt :: SIZE=857 :: SHA256=67AC7F41230B41E1FAE5DDA984485B81ED3115B03C8DAB8D1F1F95529C4F5E33
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__customer-intelligence__models__customer-profile.ts.txt :: SIZE=315 :: SHA256=80C79B4BFDAB2A72BE5E23726A0B4ECC97CF43070FC0522194ECAD4F0E411AE4
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__knowledge__knowledge-engine.ts.txt :: SIZE=312 :: SHA256=53BB5480A717978062592D56E5E5D6A2C5F0539A685492AFAB3A0595DF2511C0
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__knowledge-base__knowledge-engine.ts.txt :: SIZE=393 :: SHA256=0E26B5AEC14CC4337D129792FC8B9BA8BD60A4FA19D6C74A37B65F6C329D361D
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__memory__memory-store.ts.txt :: SIZE=239 :: SHA256=E583C9B20A2FC84C4C14997E5A3FF6761107C4802EDAA74CE9B13EC419199D81
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/core__sales-agent__customer-profile.ts.txt :: SIZE=92 :: SHA256=68F16DE3462C7209BFDF9CD1B9B0E9E4A6472B05015C48FEB8DF65F12A23EE7A
+UNTRACKED-FILE = _architecture-audit/phase-2.4-canonical-architecture/PHASE-2.4-FINAL-REPORT.txt :: SIZE=2034 :: SHA256=A7A2BA4404F32B9CDBF60931F2D08502765B79258AADE4D57DF55C54D0DEB400
+UNTRACKED-FILE = _architecture-audit/phase-2.5-canonical-selection/01-real-import-graph.csv :: SIZE=12336 :: SHA256=D5013D9896C2CAA121FD1B25AFA8B5FA9EDA385842C531A3BAA93721D8F7FFF9
+UNTRACKED-FILE = _architecture-audit/phase-2.5-canonical-selection/02-target-real-usage.csv :: SIZE=1615 :: SHA256=4B0A87118C506E12539B5A6A439391887A701CF1B960CE1D04C04356C0323E2E
+UNTRACKED-FILE = _architecture-audit/phase-2.5-canonical-selection/03-canonical-decision-matrix.csv :: SIZE=2647 :: SHA256=DE87FEEC894E9EC7383B49E95600E371E3524EE61E38F8310417C1330CA4A39E
+UNTRACKED-FILE = _architecture-audit/phase-2.5-canonical-selection/04-unresolved-relative-imports.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/phase-2.5-canonical-selection/05-family-decision-summary.csv :: SIZE=660 :: SHA256=A8E56E0FFDB6FE1ABB41BB5628F8D7E1CDF3502D98DA6E317BBCA4E2AC503164
+UNTRACKED-FILE = _architecture-audit/phase-2.5-canonical-selection/PHASE-2.5-FINAL-REPORT.txt :: SIZE=1659 :: SHA256=AB644263E10221BF5608927061D597297FA19BE82481C3397FD09DA34F4502E3
+UNTRACKED-FILE = _architecture-audit/phase-2.6-runtime-entrypoint-audit/01-package-runtime-surface.csv :: SIZE=120 :: SHA256=9E37CFFBA9265333AE723BD1DEB676E9400132FF5CE4837DD899977D7E96E31A
+UNTRACKED-FILE = _architecture-audit/phase-2.6-runtime-entrypoint-audit/02-tsconfig-surface.csv :: SIZE=261 :: SHA256=7DBC6BAD08A9C79C43ED8DF152B1B865650B14720E7437E8E4A345B366C35984
+UNTRACKED-FILE = _architecture-audit/phase-2.6-runtime-entrypoint-audit/03-non-relative-imports.csv :: SIZE=66 :: SHA256=C60DFE8C3D172A0DB681AA8A6CAE8C430FE4DF6CF42738FE018A8EF2E4FB76B0
+UNTRACKED-FILE = _architecture-audit/phase-2.6-runtime-entrypoint-audit/04-dynamic-imports.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/phase-2.6-runtime-entrypoint-audit/05-entrypoint-candidates.csv :: SIZE=178 :: SHA256=078CF3AF68EB4B5DF1A701CBA7D288F042EC9083F30C1C8E4BEB7C0A2551B7A1
+UNTRACKED-FILE = _architecture-audit/phase-2.6-runtime-entrypoint-audit/06-export-surface.csv :: SIZE=5534 :: SHA256=BE29D7BFE250055341CB1E4270246A5136D42BBB61533C4FCA9E4937BF7BF2ED
+UNTRACKED-FILE = _architecture-audit/phase-2.6-runtime-entrypoint-audit/07-git-tracking.csv :: SIZE=8260 :: SHA256=9F81204B92BBC99AF36CD3E6369970216F06EB2A2EEBD675F8E34E8CE4E06006
+UNTRACKED-FILE = _architecture-audit/phase-2.6-runtime-entrypoint-audit/PHASE-2.6-FINAL-REPORT.txt :: SIZE=1663 :: SHA256=FCD69EB10E5AE654D694667FA4387549966BD7543545736C4D537B1C5A4B08AE
+UNTRACKED-FILE = _architecture-audit/phase-2/branch.txt :: SIZE=32 :: SHA256=C542C038A45507994C3875AB4EE7FA1BD8C095719FEEA0F6EA7414D29DE40A9C
+UNTRACKED-FILE = _architecture-audit/phase-2/canonical-inventory.txt :: SIZE=5366 :: SHA256=2AA3964C1917381E5639BC5EB5EE9C948F4DC407A44A7A3BB8D307C9FB0AEADF
+UNTRACKED-FILE = _architecture-audit/phase-2/git-status.txt :: SIZE=1010 :: SHA256=7AD03A1E7A78FE9AE08D9787B97BE6F6252D9E3759775AF9C93838B1B861B484
+UNTRACKED-FILE = _architecture-audit/phase-2/import-graph.csv :: SIZE=10925 :: SHA256=044915524A56B74F7ECD03DFA8E4F5E3B49864EAF10B95693B7ADAA487F091A0
+UNTRACKED-FILE = _architecture-audit/phase-2/PHASE-2-REPORT.txt :: SIZE=444 :: SHA256=16391D8B28BE0B09ADD5444DEAF5E7244545749B01F24159AE886DD0FAF82932
+UNTRACKED-FILE = _architecture-audit/phase-2/typescript-count.txt :: SIZE=12 :: SHA256=7977DEEA4CF7C8EB7782FDF485217B5DD16D15F4C4A259173085E810FCBF431B
+UNTRACKED-FILE = _architecture-audit/phase-27.10-indirect-boot-trace/PHASE-27.10-INDIRECT-BOOT-TRACE-20260901-101731.txt :: SIZE=27009 :: SHA256=CC079399A9FF30EFBB5ADDF34EE1BC19BDA6808C040629E93CECF0C3CCA2CD22
+UNTRACKED-FILE = _architecture-audit/phase-27.10-indirect-boot-trace/PHASE-27.10-INDIRECT-BOOT-TRACE-20260901-102058.txt :: SIZE=27009 :: SHA256=6A79202806AF2D5615424BC2378F7B715771A36B08CE185A471C5F2828292246
+UNTRACKED-FILE = _architecture-audit/phase-27.10-indirect-boot-trace/RUNTIME-STDERR-20260901-101731.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.10-indirect-boot-trace/RUNTIME-STDERR-20260901-102058.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.10-indirect-boot-trace/RUNTIME-STDOUT-20260901-101731.txt :: SIZE=125 :: SHA256=C9E9812B1FE340A1A7B519ED5801C5D8FBD1328202F0BD395124A3BA18D22610
+UNTRACKED-FILE = _architecture-audit/phase-27.10-indirect-boot-trace/RUNTIME-STDOUT-20260901-102058.txt :: SIZE=125 :: SHA256=C9E9812B1FE340A1A7B519ED5801C5D8FBD1328202F0BD395124A3BA18D22610
+UNTRACKED-FILE = _architecture-audit/phase-27.10-safe-boot-trace/PHASE-27.10-SAFE-BOOT-TRACE-20260901-102444.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.10-safe-boot-trace/RUNTIME-STDERR-20260901-102444.log :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.10-safe-boot-trace/RUNTIME-STDOUT-20260901-102444.log :: SIZE=125 :: SHA256=C9E9812B1FE340A1A7B519ED5801C5D8FBD1328202F0BD395124A3BA18D22610
+UNTRACKED-FILE = _architecture-audit/phase-27.12-boot-contract/BOOT-CONTRACT-20260901-103758.txt :: SIZE=20017 :: SHA256=CD972D48046B646618D292D7CFBD6E733D3078DAF4BE8B261A6D533D8EF6F2DF
+UNTRACKED-FILE = _architecture-audit/phase-27.12-boot-contract/build-20260901-103758.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.12-boot-contract/build-20260901-103758.stdout.txt :: SIZE=32 :: SHA256=6F14F15AA17888B8EA20F30EFDD26ACAC02B24D9AD48A9B68F71D632E98C8D8F
+UNTRACKED-FILE = _architecture-audit/phase-27.12-boot-contract/typecheck-20260901-103758.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.12-boot-contract/typecheck-20260901-103758.stdout.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-dev-boot-migration-r1/build-20260901-104340.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-dev-boot-migration-r1/build-20260901-104340.stdout.txt :: SIZE=32 :: SHA256=6F14F15AA17888B8EA20F30EFDD26ACAC02B24D9AD48A9B68F71D632E98C8D8F
+UNTRACKED-FILE = _architecture-audit/phase-27.13-dev-boot-migration-r1/runtime-20260901-104340.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-dev-boot-migration-r1/runtime-20260901-104340.stdout.txt :: SIZE=53 :: SHA256=335E4C77DA71BF7EE939B92F7EB52B1901ADB40F8CCD86B714CF1CEF56B35CD8
+UNTRACKED-FILE = _architecture-audit/phase-27.13-dev-boot-migration-r1/test-20260901-104340.stderr.txt :: SIZE=6347 :: SHA256=DABEE3392FB3ADB7B39DF200B545CB54FC4759BC8BAC7BA22D84A8C6B12E3AC0
+UNTRACKED-FILE = _architecture-audit/phase-27.13-dev-boot-migration-r1/test-20260901-104340.stdout.txt :: SIZE=52 :: SHA256=FC713F0DD8A9E81123DF30B9CAB70D90F3916A7478177CB9A9135A51AA79A8F4
+UNTRACKED-FILE = _architecture-audit/phase-27.13-dev-boot-migration-r1/typecheck-20260901-104340.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-dev-boot-migration-r1/typecheck-20260901-104340.stdout.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r2/package.json.backup-20260901-115258 :: SIZE=618 :: SHA256=BACF041467ED92D9BC6246ED34B776ECFACD52A9B26116186C5FEDE163DA4EF3
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/build-20260901-193156.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/build-20260901-193156.stdout.txt :: SIZE=74 :: SHA256=A891761C5ADB20E29090D81A0C74198FD7A6C5B5EA56049D7E811E78CBBCF61E
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/MIGRATION_SUCCESS-20260901-193156.txt :: SIZE=752 :: SHA256=2E34E4CEC757C1D58068F5A2E3A95303C58FF84CC712D386706BB57B35E6F4C4
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/package.json.before-r3-20260901-193156.backup :: SIZE=618 :: SHA256=BACF041467ED92D9BC6246ED34B776ECFACD52A9B26116186C5FEDE163DA4EF3
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/runtime-20260901-193156.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/runtime-20260901-193156.stdout.txt :: SIZE=53 :: SHA256=335E4C77DA71BF7EE939B92F7EB52B1901ADB40F8CCD86B714CF1CEF56B35CD8
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/test-20260901-193156.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/test-20260901-193156.stdout.txt :: SIZE=1532 :: SHA256=85DA08D8E07D4AEC6042E9E9BA6901FADC7671EE62E1D9E3E619F3C39D998C5E
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/typecheck-20260901-193156.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r3/typecheck-20260901-193156.stdout.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r4-forensic-gate-20260901-193037/PHASE-27.13-R4-FORENSIC-GATE-20260901-193037.txt :: SIZE=43263 :: SHA256=813DF76BA86B4AE7E5537CD4A2623DD7A262D521ACF53A1B23AC9D0167585D79
+UNTRACKED-FILE = _architecture-audit/phase-27.13-r4-forensic-gate-20260901-201653/PHASE-27.13-R4-FORENSIC-GATE-20260901-201653.txt :: SIZE=2109 :: SHA256=7FD16444B286A92EB8F83C39CA389A2942CD9B36830AD33759B137EB2ACAA7AE
+UNTRACKED-FILE = _architecture-audit/phase-27.14-api-equivalence-20260905-160519/PHASE-27.14-API-EQUIVALENCE-20260905-160519.txt :: SIZE=8051 :: SHA256=BFB3AB1CBD108DC55913DD3E214B2EE2B9EC65C7C93F82554F6C4450B5DD94BE
+UNTRACKED-FILE = _architecture-audit/phase-27.14-entry-gate-20260901-201901/build.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.14-entry-gate-20260901-201901/build.stdout.txt :: SIZE=74 :: SHA256=A891761C5ADB20E29090D81A0C74198FD7A6C5B5EA56049D7E811E78CBBCF61E
+UNTRACKED-FILE = _architecture-audit/phase-27.14-entry-gate-20260901-201901/PHASE-27.14-ENTRY-GATE-20260901-201901.txt :: SIZE=8460 :: SHA256=F03C75B5F795036830108E6F9C1558D25D2E452532176E2F2E9AE6F79A869F5F
+UNTRACKED-FILE = _architecture-audit/phase-27.14-entry-gate-20260901-201901/system-test.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.14-entry-gate-20260901-201901/system-test.stdout.txt :: SIZE=1532 :: SHA256=85DA08D8E07D4AEC6042E9E9BA6901FADC7671EE62E1D9E3E619F3C39D998C5E
+UNTRACKED-FILE = _architecture-audit/phase-27.14-entry-gate-20260901-201901/typecheck.stderr.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.14-entry-gate-20260901-201901/typecheck.stdout.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-27.14-final-target-proof-20260905-160021/PHASE-27.14-FINAL-TARGET-PROOF-20260905-160021.txt :: SIZE=9773 :: SHA256=A9BB040468AA880B09598883024AA274F9832C3BB45568E4AA3F2830266D35FD
+UNTRACKED-FILE = _architecture-audit/phase-27.14-r10-semantic-runtime-20260905-185820/PHASE-27.14-R10-SEMANTIC-RUNTIME-20260905-185820.txt :: SIZE=13523 :: SHA256=9178CE4DEC814B664AAE0CFCA39245E43064FB5CFB4C860D49579A14711B77E0
+UNTRACKED-FILE = _architecture-audit/phase-27.14-r3-forensic-20260905-154030/PHASE-27.14-R3-FORENSIC-20260905-154030.txt :: SIZE=37090 :: SHA256=6B01695B9EA2436EC7A1C585C3FAF3D257DDE8FA93FFD4065EC9810F44FA8AC1
+UNTRACKED-FILE = _architecture-audit/phase-27.14-r5-clean-20260905-155119/PHASE-27.14-R5-CLEAN-20260905-155119.txt :: SIZE=17603 :: SHA256=2AE12F92F5B6DFC3D5BDA4DA47E0B92FC6017E893AB4E3D6B1A8F363E10BC98E
+UNTRACKED-FILE = _architecture-audit/phase-27.14-r6-final-20260905-155750/PHASE-27.14-R6-FINAL-20260905-155750.txt :: SIZE=8028 :: SHA256=ED223D0355DD3C9964BE3D26783B8F361F92238C0C7CC0BBBFA892981652829E
+UNTRACKED-FILE = _architecture-audit/phase-27.14-r7-consumer-proof-20260905-181314/PHASE-27.14-R7-CONSUMER-PROOF-20260905-181314.txt :: SIZE=17818 :: SHA256=9E85D58B35C9C80A25AE615F89CAE7F9191F1A32AC4381755EDDC96D36F5BE13
+UNTRACKED-FILE = _architecture-audit/phase-27.14-r8-exact-consumer-20260905-181459/PHASE-27.14-R8-EXACT-CONSUMER-20260905-181459.txt :: SIZE=9460 :: SHA256=75C3C6726E27E31FE4C7E61740E9F1E3F71567973DB11F9AA0DE58F2A2D0227E
+UNTRACKED-FILE = _architecture-audit/phase-27.2-runtime-dependency-trace/PHASE-27.2-RUNTIME-DEPENDENCY-TRACE-20260828-195856.txt :: SIZE=19938 :: SHA256=F8B500FEB1EE9B2DB87BC7BB13DAF2F6C8A5063ED690467B0CD3594872640F7A
+UNTRACKED-FILE = _architecture-audit/phase-27.2-runtime-dependency-trace/PHASE-27.2-RUNTIME-DEPENDENCY-TRACE-20260828-200122.txt :: SIZE=19824 :: SHA256=68E3FB7DEC17E01C85F70F89C1BD96A3450A1EA3B512C8E04BB76AC6AA9E1E07
+UNTRACKED-FILE = _architecture-audit/phase-27.2-runtime-dependency-trace/RUNTIME-DEPENDENCY-TRACE-20260828-193725.txt :: SIZE=39700 :: SHA256=262C1BA545EF31CA5F4681D88678261FD7F7695530A6358716E8687CC7FC0BB2
+UNTRACKED-FILE = _architecture-audit/phase-27.2-runtime-dependency-trace/RUNTIME-DEPENDENCY-TRACE-20260828-193954.txt :: SIZE=16057 :: SHA256=FADA10611889E5CAF110C60BF6941BC596D2D7F430C0E1C9E64CE17F03743C0C
+UNTRACKED-FILE = _architecture-audit/phase-27.2-runtime-dependency-trace/RUNTIME-DEPENDENCY-TRACE-20260828-194322.txt :: SIZE=61357 :: SHA256=68690823226449E4A63DFD8440834CB22D9B81BB4AFCE8CA77570233058ABBB3
+UNTRACKED-FILE = _architecture-audit/phase-27.2-runtime-dependency-trace/RUNTIME-DEPENDENCY-TRACE-20260828-194406.txt :: SIZE=61357 :: SHA256=94D1B52CAE3A5F9D9F4C65E45E18AD4891D7AADB4425600AC1C13516AFBA2193
+UNTRACKED-FILE = _architecture-audit/phase-27.3-architecture-resolution/PHASE-27.3-ARCHITECTURE-RESOLUTION-20260828-201213.txt :: SIZE=5950 :: SHA256=10366105CCEE40FC921ED8394A03B4C09296C5A0D4D9D48720BFBDAF98231CA6
+UNTRACKED-FILE = _architecture-audit/phase-27.4-entrypoint-resolution/PHASE-27.4-ENTRYPOINT-RESOLUTION-20260829-164024.txt :: SIZE=1410 :: SHA256=A860C126CD645E2A8CAC0862C9063DDE27E084FD9FBB654D357E699088DAC3D4
+UNTRACKED-FILE = _architecture-audit/phase-27.5-entrypoint-integration-validation/PHASE-27.5-ENTRYPOINT-INTEGRATION-VALIDATION-20260829-172454.txt :: SIZE=1995 :: SHA256=EC2BCF1581C5B9A1A9EE9F2055E5A4C375F4D2FE5F2F6BEDE4074E4A50C2E06A
+UNTRACKED-FILE = _architecture-audit/phase-27.6-entrypoint-chain-forensic/PHASE-27.6-ENTRYPOINT-CHAIN-FORENSIC-20260829-182349.txt :: SIZE=8940 :: SHA256=B8EA24691DE9080197FCB4D6210D9937ADC934EB2508B46D1F90FC9918C058ED
+UNTRACKED-FILE = _architecture-audit/phase-27.7-entrypoint-runtime-parity/PHASE-27.7-ENTRYPOINT-RUNTIME-PARITY-20260829-190226.txt :: SIZE=8600 :: SHA256=A44D5118EBC73FA0D320F2ED050F435DCA35EAA50750ADD1F7FF67431DD4477A
+UNTRACKED-FILE = _architecture-audit/phase-27.8-runtime-boot-forensic/PHASE-27.8-RUNTIME-BOOT-FORENSIC-20260829-190912.txt :: SIZE=15413 :: SHA256=2261F4B3D1804496533A4A67211F29539BB0FC223A8FD5B5C73471EC37FFC165
+UNTRACKED-FILE = _architecture-audit/phase-27.9-exact-startup-owner/PHASE-27.9-EXACT-STARTUP-OWNER-20260829-191600.txt :: SIZE=16768 :: SHA256=D58A30DCDC4F5864CB65399194A917F8CA102FDD4958E353A07B087C2E1E0CD4
+UNTRACKED-FILE = _architecture-audit/phase-28.1-capability-audit-20260905-192347/PHASE-28.1-CAPABILITY-AUDIT-20260905-192347.txt :: SIZE=38618 :: SHA256=74A65069BE60BF1BDD82C6B0297081AAE331012D88DB6C919508C518E564DF4A
+UNTRACKED-FILE = _architecture-audit/phase-28.2b-product-sales-forensic-20260905-193912/npm-test.txt :: SIZE=1532 :: SHA256=85DA08D8E07D4AEC6042E9E9BA6901FADC7671EE62E1D9E3E619F3C39D998C5E
+UNTRACKED-FILE = _architecture-audit/phase-28.2b-product-sales-forensic-20260905-193912/PHASE-28.2B-PRODUCT-SALES-FORENSIC-20260905-193912.txt :: SIZE=50393 :: SHA256=1E7242F57551A7B982D469A289C9E73874465C700F9A80B2F414ACCB414663A3
+UNTRACKED-FILE = _architecture-audit/phase-28.2c-contract-audit-20260905-194523/PHASE-28.2C-CONTRACT-AUDIT-20260905-194523.txt :: SIZE=158708 :: SHA256=243C1B05024CBAC60318496DF605CE227B1767EC0A9D96B6770BB7FF855A7B05
+UNTRACKED-FILE = _architecture-audit/phase-28.2d-pipeline-design-20260905-195154/PHASE-28.2D-PIPELINE-DESIGN-20260905-195154.txt :: SIZE=40221 :: SHA256=BA7C866E12F4B659631879129F2318A9A064DEDD41ED5592651B2433104F59FF
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.1-product-filter-20260905-195555/PHASE-28.2E.1-PRODUCT-FILTER-20260905-195555.txt :: SIZE=35182 :: SHA256=DC8F5F5930D6379B117E804316ECD964FCDCC7102879AB973240601B1DAEC3C8
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.1-product-filter-20260905-195748/phase-28.2e.1-filter-behavior-test.ts :: SIZE=2299 :: SHA256=61CE6A10915EB2173C617C661BD2387B65449ED929F31C07B282C6F24939F8BE
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.1-product-filter-20260905-195748/PHASE-28.2E.1-PRODUCT-FILTER-20260905-195748.txt :: SIZE=22908 :: SHA256=79D4872859BA54F38590BFAC4091C549E1ED09FE54513C773C54308674DF2FE1
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.1-product-filter-verification-20260905-200116/PHASE-28.2E.1-PRODUCT-FILTER-VERIFICATION-20260905-200116.txt :: SIZE=17113 :: SHA256=CF6A4E146AA9011FD3DBA1DB028E238F7AD544A06B2219216B012A644AB2A516
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.2-closure-20260905-202128/PHASE-28.2E.2-CLOSURE-20260905-202128.txt :: SIZE=12437 :: SHA256=6C66E16668DDC4485B444409A454D82E9E4D5B405BA1FA1ECA1740EC39BF134C
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.2-closure-20260905-202128/phase-28.2e.2-runtime-test.ts :: SIZE=3802 :: SHA256=D2B5F870C55BD375776986ADCA14CF308BB3317E95FEA1672AD0AF80B14941DB
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.2-contract-forensic-20260905-200906/PHASE-28.2E.2-CONTRACT-FORENSIC-20260905-200906.txt :: SIZE=33512 :: SHA256=F7B57DC1678ED8BA9C39A4B0330CF6933AEC90ABC92C767AC5221E70AAA7B108
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.2-final-gate-20260905-201851/PHASE-28.2E.2-FINAL-GATE-20260905-201851.txt :: SIZE=5803 :: SHA256=5A56568802DD6CB1C37014676BE389B510AD750A87802E69D08D5D4B6B5941BD
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.2-final-gate-20260905-201851/phase-28.2e.2-product-pipeline-e2e-test.ts :: SIZE=4590 :: SHA256=AD37D4C8B992AA66EB87F8364518ECDB288CD5A4247937A3ABDF2CB3DAA7ACFA
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237/phase-28.2e.2-product-pipeline-e2e-test.ts :: SIZE=4518 :: SHA256=8DC6A2C15D67EDAB10BCC07F267495029CF97943116FA84CF3BF876E9AB82518
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-product-sales-forensic-20260905-202838/PHASE-28.2E.3-PRODUCT-SALES-FORENSIC-20260905-202838.txt :: SIZE=50445 :: SHA256=CA7494CDD30C43F597CCC1826AAE84F344934B1D469A2EA05052E048C8A06762
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-product-sales-runtime-20260905-204337/PRE-SOURCE-HASHES.txt :: SIZE=502 :: SHA256=AB0F81EBECF0EFE158C5F183FA1DDA6DEF4D17B8FCB4CB72DD361A2FD8AA99FB
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/DIRECT-E2E-OUTPUT.txt :: SIZE=418 :: SHA256=A7DF394C249D1FC4D122C65AFF50143F58441D6AC185C8DFF2FD0A9E93823936
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/NPM-TEST-OUTPUT.txt :: SIZE=530 :: SHA256=E24E77A2802D1EA8E012FB00785F8CD9AD551591C5981F3396FCE9217F97FDF7
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/PHASE-28.2E.3-R2-SEARCH-REPAIR-20260905-205737.txt :: SIZE=1495 :: SHA256=D52A6538610F6ADC017CE705AD4A830ED13C7E3860D3473AEA83E229B7461443
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/search-probe.ts :: SIZE=1756 :: SHA256=0938F10C286BA0439F83C4FC5906807887C8018AF381A053EDD8509725655E86
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r2-search-repair-20260905-205737/SEARCH-PROBE-OUTPUT.txt :: SIZE=2530 :: SHA256=3577C1ED051C135ED4F0FDAC9440AB503E95DFA9F810CFF88BBBC05B71D2C0E1
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/FINAL-SYSTEM-TEST-INSPECTION.txt :: SIZE=5975 :: SHA256=3EE3D2342B26526875BBD2199E1D6E38498560A20F8A922B2FEF81A482941863
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/NPM-TEST-OUTPUT.txt :: SIZE=530 :: SHA256=E24E77A2802D1EA8E012FB00785F8CD9AD551591C5981F3396FCE9217F97FDF7
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/PHASE-28.2E.3-R3-REAL-GATE-20260905-211348.txt :: SIZE=457 :: SHA256=A177B1CFBF6206E265CC64ED9BAC8268216298453176136B72B9DBBD73DD408C
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/product-sales-probe.ts :: SIZE=2216 :: SHA256=2927F3315D62873C0DC446D24788D0126B8BE570150089DE27B66A6F90BD0DC3
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260905-211348/PRODUCT-SALES-PROBE-OUTPUT.txt :: SIZE=424 :: SHA256=F1541489F209CA5300811A90769F009BF2F788A02E78587767395E95287F391F
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/FINAL-SYSTEM-TEST-INSPECTION.txt :: SIZE=5975 :: SHA256=7E5CC320416682A50902775710BF08F12B55F310A8B690AE82EA1C26D5BDBD10
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/NPM-TEST-OUTPUT.txt :: SIZE=530 :: SHA256=E24E77A2802D1EA8E012FB00785F8CD9AD551591C5981F3396FCE9217F97FDF7
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/PHASE-28.2E.3-R3-REAL-GATE-20260906-072719.txt :: SIZE=457 :: SHA256=0D6449ED2EAC346276BC6A9462F87EEFC43DF7FBCC368F660D5130BDB0D9503B
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/product-sales-probe.ts :: SIZE=2216 :: SHA256=2927F3315D62873C0DC446D24788D0126B8BE570150089DE27B66A6F90BD0DC3
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r3-real-gate-20260906-072719/PRODUCT-SALES-PROBE-OUTPUT.txt :: SIZE=424 :: SHA256=F1541489F209CA5300811A90769F009BF2F788A02E78587767395E95287F391F
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-r4-20260906-073104/npm-test.txt :: SIZE=530 :: SHA256=E24E77A2802D1EA8E012FB00785F8CD9AD551591C5981F3396FCE9217F97FDF7
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-repair-20260905-205030/PHASE-28.2E.3-REPAIR-20260905-205030.txt :: SIZE=1288 :: SHA256=741AB20036C4073F9E4074B620E407AC1BDE4B646B663F43E685C1FE613A8226
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-sales-contract-final-20260905-203501/PHASE-28.2E.3-SALES-CONTRACT-FINAL-20260905-203501.txt :: SIZE=25675 :: SHA256=A7409BC9D5515EB856A3E8EF605FAA4CCD763EDD516CD3F4FDB5BA3248FD6BD4
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-test-fixture-20260906-073840/final-system-test.txt :: SIZE=2680 :: SHA256=A2CAC4FDCEE8D0B1884FC44DBEC3EF994BD95B887E47BA07E7E9BCE8CAAC4AD4
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.3-test-fixture-20260906-073840/PHASE-28.2E.3-FINAL-REAL-PASS-20260906-073840.txt :: SIZE=1783 :: SHA256=4368C28CA8DCE5B7B5F00951F94A361203FEE62B9CAE74C5275854EE4AEDAEA9
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.4-repair-20260906-075020/tsc-after-repair.txt :: SIZE=234 :: SHA256=8885A7C132980B05262C17FE38520D346524704BFD5CA615668E2D56B6260C61
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.4-runtime-forensic-20260906-074831/final-system-test-before-repair.txt :: SIZE=2680 :: SHA256=A2CAC4FDCEE8D0B1884FC44DBEC3EF994BD95B887E47BA07E7E9BCE8CAAC4AD4
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.4-runtime-forensic-20260906-074831/orchestrator-product-sales-e2e.txt :: SIZE=364 :: SHA256=AF46FC180C3891CDD1B520EA01364F874F491A3FA4461545B5D164344CA6CA67
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.4-runtime-forensic-20260906-074831/tsc.txt :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.4-runtime-forensic-20260906-074831/tsc-final.txt :: SIZE=118 :: SHA256=542DBEB5258D287AFE72D5E083FE3620C3D697ABD8A963F50D5AA012173AA0D5
+UNTRACKED-FILE = _architecture-audit/phase-28.2e.5-formal-closure-20260906-082022/PHASE-28.2E.5-FORMAL-CLOSURE-20260906-082022.txt :: SIZE=11838 :: SHA256=FF8863F1421DE26D15E63A4DDD2A5CD41A59E0EAFA4484D6C8B15B8991156987
+UNTRACKED-FILE = _architecture-audit/phase-28.2-product-sales-forensic-20260905-193120/PHASE-28.2-PRODUCT-SALES-FORENSIC-20260905-193120.txt :: SIZE=39183 :: SHA256=3AE0D6DC196DC05CF70297054320EC432E3AA50A1398D1BED5EE3900099F8B0F
+UNTRACKED-FILE = _architecture-audit/phase-28.3-28.7-20260910-153513/PHASE-28.3-28.7-GATE-20260910-153513.txt :: SIZE=9851 :: SHA256=2C163FF2611209509E8EF3065529CCC515E6FD28F09BED195DDBDC8BB902D3D3
+UNTRACKED-FILE = _architecture-audit/phase-28.3-28.7-contract-forensics-20260906-090009/current-npm-test-20260906-090009.txt :: SIZE=2792 :: SHA256=54954C259F91484C3B71F5896A808C8718AB1F5519C86BEAE9C58EE5097455B2
+UNTRACKED-FILE = _architecture-audit/phase-28.3-28.7-contract-forensics-20260906-090009/PHASE-28.3-28.7-CONTRACT-FORENSICS-20260906-090009.txt :: SIZE=80277 :: SHA256=110CBE861A2545F7862B71C670E5C8BCCE80D9133C83E5B20775ACA599B438AC
+UNTRACKED-FILE = _architecture-audit/phase-28.5-authority-gate-20260910-155742/PHASE-28.5-AUTHORITY-GATE-20260910-155742.txt :: SIZE=6237 :: SHA256=6EC1AE133B5106DD0B68B3A6E2AA903F31103F99AC5305B925AE88B6AF0E89F9
+UNTRACKED-FILE = _architecture-audit/phase-28.5-authority-gate-fixed-20260910-155945/PHASE-28.5-AUTHORITY-GATE-FIXED-20260910-155945.txt :: SIZE=23771 :: SHA256=BAFF2B4C8FBCDD188E81824B0251DDC4FBE703E06DD3140E882602687F92BF30
+UNTRACKED-FILE = _architecture-audit/phase-28.5-revalidation-20260910-160343/PHASE-28.5-REVALIDATION-20260910-160343.txt :: SIZE=8799 :: SHA256=E838771D8F95F3073A45B3438495751BDAB43AEC5899694BF69191C0272CABB7
+UNTRACKED-FILE = _architecture-audit/phase-28.5-to-28.7-20260910-163907/PHASE-28.5-TO-28.7-ENTRY-GATE-20260910-163907.txt :: SIZE=8951 :: SHA256=B8D0C5F5FC3D678EC565720FFC48044CF9C4D2BF9D4655B6631B8B46204E2150
+UNTRACKED-FILE = _architecture-audit/phase-28.6-forensic-classification-20260910-164227/PHASE-28.6-FORENSIC-CLASSIFICATION-20260910-164227.txt :: SIZE=13718 :: SHA256=EF54A1F2D10CF159EF462F0B2555705483BA28E86105D234EF44C1638347CF4E
+UNTRACKED-FILE = _architecture-audit/phase-28.7-controlled-remediation-20260910-165156/PHASE-28.7-CONTROLLED-REMEDIATION-20260910-165156.txt :: SIZE=15831 :: SHA256=DC0F80CD1ED640C279FCF3750E502D19E564BB5B16F71F45A26BC263DE1851CD
+UNTRACKED-FILE = _architecture-audit/phase-28.7-gate-revalidation-20260910-173256/PHASE-28.7-GATE-REVALIDATION-20260910-173256.txt :: SIZE=5454 :: SHA256=7E59D00DDAA560C142A27BCFE9C8E485478024D141D5E2B6CCB3FDCF27FF4C08
+UNTRACKED-FILE = _architecture-audit/phase-28.8-exact-recovery-20260910-175233/PHASE-28.8-EXACT-RECOVERY-20260910-175233.txt :: SIZE=2790 :: SHA256=4F62D33E41E150C056AB81FB32E648F93A286E7F808D104EFC7B17AD7EFABCCB
+UNTRACKED-FILE = _architecture-audit/phase-28-forensic-discovery-20260906-174121/PHASE-28-FORENSIC-DISCOVERY-20260906-174121.txt :: SIZE=517875 :: SHA256=1B3536F813CFFB8F6B4CBD6E12961636DDCD68CA53D03C7FFFED7497C86A7C4A
+UNTRACKED-FILE = _architecture-audit/phase-29-identity-multitenancy-20260910-180324/npm-test-output.txt :: SIZE=2792 :: SHA256=54954C259F91484C3B71F5896A808C8718AB1F5519C86BEAE9C58EE5097455B2
+UNTRACKED-FILE = _architecture-audit/phase-29-identity-multitenancy-20260910-180324/PHASE-29-IDENTITY-MULTITENANCY-20260910-180324.txt :: SIZE=4874 :: SHA256=407D3BAEF29D884E12BA2DD3A1FF2099E9F2A35B40000A214C0247F13C9F6477
+UNTRACKED-FILE = _architecture-audit/phase-29-identity-multitenancy-20260910-180324/tenant-isolation-output.txt :: SIZE=264 :: SHA256=4F909A2E34EB559F6F9D1444F6655C4D6BC3809BB2774DBF570D564DD8BFA0B9
+UNTRACKED-FILE = _architecture-audit/phase-29-identity-multitenancy-20260910-180324/tsc-output.txt :: SIZE=74 :: SHA256=A891761C5ADB20E29090D81A0C74198FD7A6C5B5EA56049D7E811E78CBBCF61E
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/01-branch.txt :: SIZE=18 :: SHA256=82CF4DA9135FB8520162BA3E6816C5F2AFF892F26D0B11D760B9D3290D7DEE5C
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/01-git-state.txt :: SIZE=639 :: SHA256=9FED3F6CF09D7EBA1C0DE1492F54BE7CE45B64602708242E499D1CB0D17AB303
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/01-git-status.txt :: SIZE=507 :: SHA256=09CD8BABDA1D761567E3EC3B85B3BFC0DBD1448D0FFECB6BCEC28486B1CDACA6
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/02-source-inventory.txt :: SIZE=6947 :: SHA256=33B8E1830F8C9D3BE8942521E55F078D757DE4E4F7634E9076FE539F174DA58F
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/03-build.txt :: SIZE=39 :: SHA256=F2C96E8C944C09A212FD952972EA7AF11C045E2B06B044F74A11B68E657EC0D1
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/03-initial-source-hashes.csv :: SIZE=20484 :: SHA256=A8876265016114C949954E122F9E6868BA6070672A026635EB4AA5FA407B6542
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/04-source-inventory.txt :: SIZE=6947 :: SHA256=F1DAE23BCB95554F3240E04575583363939618950BABE0B253BDC6C5D7F244E8
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/05-build-output.txt :: SIZE=39 :: SHA256=F2C96E8C944C09A212FD952972EA7AF11C045E2B06B044F74A11B68E657EC0D1
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/05-duplicate-families.csv :: SIZE=1415 :: SHA256=A3EBD7C75CC18FF513701023321E8BD37E1DB467E000D5A647B671FE344E6474
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/05-duplicate-filename-families.csv :: SIZE=1415 :: SHA256=A3EBD7C75CC18FF513701023321E8BD37E1DB467E000D5A647B671FE344E6474
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/06-file-metadata.csv :: SIZE=2003 :: SHA256=645D05409ACE908EA5506BA994A2FD86F3FD0C11F14297276416BB5F2FB6326D
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/07-duplicate-comparison.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/07-duplicate-filename-families.csv :: SIZE=1415 :: SHA256=A2590911ACD8585C8999FADA301903B330B8E91767E61A3C3FBF61247254DDA6
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/08-architecture-references.csv :: SIZE=8534 :: SHA256=FC066F144435ADF4078996D8F62CB10F1908025A03E58F81C22335329A969EA1
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/08-import-export.csv :: SIZE=1250 :: SHA256=F134B18E9484C67528812FD880CAC63E9C4A794DBBEABE06C17C61DA01A7BDFF
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/08-import-export-analysis.csv :: SIZE=1250 :: SHA256=F4F045448563F6708043A166D4E3904E636186AC2A87554433F06D3216931038
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/08-source-references.csv :: SIZE=50182 :: SHA256=AA48FDBE78BCBD3D56B1D4909D3A03C24892019E01B342EBCA2B18A05BF6CB0B
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/08-target-references.csv :: SIZE=16411 :: SHA256=F58398747DB2B0B5DE8950843CA02BCA0A5D9E216325C5299B7A4F0CF015CE62
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/09-architectural-hotspots.csv :: SIZE=8534 :: SHA256=17EB88C98EA24176049C24DD863EBACAE21A69C1DF69EF2C0F4EAE3E8EAD6675
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/09-import-export.csv :: SIZE=1250 :: SHA256=F134B18E9484C67528812FD880CAC63E9C4A794DBBEABE06C17C61DA01A7BDFF
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/10-canonical-legacy-analysis.csv :: SIZE=934 :: SHA256=E24C556EBC1EC0311900450FC2D5DDC656589E8BD5E499E3444A0AB58A0FBE49
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/10-final-build.txt :: SIZE=39 :: SHA256=F2C96E8C944C09A212FD952972EA7AF11C045E2B06B044F74A11B68E657EC0D1
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/10-final-source-hashes.csv :: SIZE=19522 :: SHA256=02C2B449D51C84926BD25E06EC449380783CC8567358AD617D91C278DA6E0CD0
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/10-legacy-canonical-hotspots.csv :: SIZE=3 :: SHA256=F1945CD6C19E56B3C1C78943EF5EC18116907A4CA1EFC40A57D48AB1DB7ADFC5
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/11-final-build.txt :: SIZE=39 :: SHA256=F2C96E8C944C09A212FD952972EA7AF11C045E2B06B044F74A11B68E657EC0D1
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/11-final-source-hashes.csv :: SIZE=19522 :: SHA256=02C2B449D51C84926BD25E06EC449380783CC8567358AD617D91C278DA6E0CD0
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/11-source-integrity.txt :: SIZE=713 :: SHA256=BB7EB6F5B1CE9753E50986A9AA5745D229593CFEC76B75750040CD92D4C7E91C
+UNTRACKED-FILE = _architecture-audit/phase-2-complete/PHASE-2-FINAL-REPORT.txt :: SIZE=2328 :: SHA256=9B417EC5579E202241B92C77E9C3956A7E61461098DA8C29AC57F2B53FFADFDA
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185154/PHASE-30-TENANT-CONTEXT-INTEGRATION-20260910-185154.txt :: SIZE=1018 :: SHA256=8C6A3636A5BEA760FD4A6822982F00557D0A02685D9B122505C1F03A6037F93E
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/agents/sales-agent/execution/sales-executor.ts :: SIZE=2381 :: SHA256=16A6ED0FBBBC27022AFBDFF4FB69A02E9B232AFB26D3FC5246B9A6C65ADD5625
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/apps/api/src/core-adapter.ts :: SIZE=519 :: SHA256=94EFA3CE4606D095A0C2DF027812E31F70DC2692220B911C38D08FF829189422
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/brain/ai-brain.ts :: SIZE=567 :: SHA256=3C7962F08B2648EDF6C1D44A3258BEB7601A97EDF3350C0048CFEE2E69587C0D
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/kernel/ai-kernel.ts :: SIZE=2050 :: SHA256=EC3C012CF8AB8491DBC393907B996A5F7F69F7032BE59A67E50B85B7FF1405E3
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/orchestrator/ai-orchestrator.ts :: SIZE=1623 :: SHA256=C5C2DAC532EE66D08AB087151E393AE286F55D5462B3EBD3432B6405EA04AA7C
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/runtime/ghalam-runtime.ts :: SIZE=743 :: SHA256=ABC992F725680910E21C06BE0CF9BAF0332AC47D5798C1414777B456A2F8A5CA
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185154/source-backup/core/tenant/tenant-context.ts :: SIZE=869 :: SHA256=0094A9971FC2C5B750BF9A9CAE1C17D906B6A1CA180119838802B8F872EBA952
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185358/PHASE-30-TENANT-CONTEXT-INTEGRATION-20260910-185358.txt :: SIZE=868 :: SHA256=2A13F20108F8E2B710FDB8EC52AB6A5409599C55E95E504E0523DE6ADC6EA898
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/agents/sales-agent/execution/sales-executor.ts :: SIZE=2381 :: SHA256=16A6ED0FBBBC27022AFBDFF4FB69A02E9B232AFB26D3FC5246B9A6C65ADD5625
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/apps/api/src/core-adapter.ts :: SIZE=519 :: SHA256=94EFA3CE4606D095A0C2DF027812E31F70DC2692220B911C38D08FF829189422
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/brain/ai-brain.ts :: SIZE=567 :: SHA256=3C7962F08B2648EDF6C1D44A3258BEB7601A97EDF3350C0048CFEE2E69587C0D
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/kernel/ai-kernel.ts :: SIZE=2050 :: SHA256=EC3C012CF8AB8491DBC393907B996A5F7F69F7032BE59A67E50B85B7FF1405E3
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/orchestrator/ai-orchestrator.ts :: SIZE=1623 :: SHA256=C5C2DAC532EE66D08AB087151E393AE286F55D5462B3EBD3432B6405EA04AA7C
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/runtime/ghalam-runtime.ts :: SIZE=743 :: SHA256=ABC992F725680910E21C06BE0CF9BAF0332AC47D5798C1414777B456A2F8A5CA
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-185358/source-backup/core/tenant/tenant-context.ts :: SIZE=869 :: SHA256=0094A9971FC2C5B750BF9A9CAE1C17D906B6A1CA180119838802B8F872EBA952
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/agents/sales-agent/execution/sales-executor.ts :: SIZE=2381 :: SHA256=16A6ED0FBBBC27022AFBDFF4FB69A02E9B232AFB26D3FC5246B9A6C65ADD5625
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/apps/api/src/core-adapter.ts :: SIZE=519 :: SHA256=94EFA3CE4606D095A0C2DF027812E31F70DC2692220B911C38D08FF829189422
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/brain/ai-brain.ts :: SIZE=853 :: SHA256=3C8B72E852F4323237ED103C11B07B64695EEACD2C44424A4FC95C0C229D18DA
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/kernel/ai-kernel.ts :: SIZE=2763 :: SHA256=A767DDC92A727E914D82447D93655152EF13CB60DEEE867EF610099F5EDC1950
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/orchestrator/ai-orchestrator.ts :: SIZE=2428 :: SHA256=2AE6C22446F825D88B600A6922187FEC99C3199FB43E5094E325402083CEDA18
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/runtime/ghalam-runtime.ts :: SIZE=743 :: SHA256=ABC992F725680910E21C06BE0CF9BAF0332AC47D5798C1414777B456A2F8A5CA
+UNTRACKED-FILE = _architecture-audit/phase-30-tenant-context-integration-20260910-202203/source-backup/core/tenant/tenant-context.ts :: SIZE=869 :: SHA256=0094A9971FC2C5B750BF9A9CAE1C17D906B6A1CA180119838802B8F872EBA952
+UNTRACKED-FILE = _architecture-audit/phase-30-test-type-narrowing-repair-20260910-202857/tenant-context-integration-test.ts :: SIZE=3114 :: SHA256=D523252D53B089A57EC4B4C7BFA6557C830F389E7DCE3888BC5AB549F096B2BA
+UNTRACKED-FILE = _architecture-audit/phase-31.10-final-commit-gate-20260912-161040/PHASE-31.10-FINAL-COMMIT-GATE-20260912-161040.txt :: SIZE=12866 :: SHA256=ECF2AB3358D1A5D2C051D9C0EB947932566885584BB385E25769FD422E6DDAD8
+UNTRACKED-FILE = _architecture-audit/phase-31.11-controlled-commit-20260912-161249/PHASE-31.11-CONTROLLED-COMMIT-20260912-161249.txt :: SIZE=7542 :: SHA256=96966AEA4E86842FBCE8989066EE57336467F349D823FB99DBE45B6CD7DBE945
+UNTRACKED-FILE = _architecture-audit/phase-31.12-post-commit-verification-20260912-161801/PHASE-31.12-POST-COMMIT-VERIFICATION-20260912-161801.txt :: SIZE=1018 :: SHA256=42D4365D286AFEAD9F7962899BE8376B9AABF6F989B7DBD8A26F0F5914FBA871
+UNTRACKED-FILE = _architecture-audit/phase-31.12R2-post-commit-verification-20260912-163205/PHASE-31.12R2-POST-COMMIT-VERIFICATION-20260912-163205.txt :: SIZE=3989 :: SHA256=9CEC4C2B67235A4A06E364F5C8B77C577F03B1B361E7AD44B8E2B6E4FE38A231
+UNTRACKED-FILE = _architecture-audit/phase-31.12R3-approval-forensic-20260912-163930/PHASE-31.12R3-APPROVAL-FORENSIC-20260912-163930.txt :: SIZE=2004 :: SHA256=8E6A042DE6EC2082A0D7F2C84434F8113BF8DD7DE663919F43AF429B523169E8
+UNTRACKED-FILE = _architecture-audit/phase-31.12R4-post-commit-architecture-20260912-165456/PHASE-31.12R4-POST-COMMIT-ARCHITECTURE-20260912-165456.txt :: SIZE=4233 :: SHA256=055ECABF7FEB5A934F218FBB40BC9A684ADD2E8BB9ABA3BBD3D1E6D0A33D98B8
+UNTRACKED-FILE = _architecture-audit/phase-31.12R5-graph-path-forensic-20260912-165810/PHASE-31.12R5-GRAPH-PATH-FORENSIC-20260912-165810.txt :: SIZE=3410 :: SHA256=747FB45B6226143C1BE948FD6CCA44BE2E49FFF4E090839B1203304037C78EBE
+UNTRACKED-FILE = _architecture-audit/phase-31.12R6-graph-canonicalization-20260912-170108/PHASE-31.12R6-GRAPH-CANONICALIZATION-20260912-170108.txt :: SIZE=2866 :: SHA256=0CBBA853E8F8CD87484D5C10F32A9A22F6A8ED81A29E1747667C732F4357CB9E
+UNTRACKED-FILE = _architecture-audit/phase-31.12R7-canonical-import-resolution-20260912-173457/PHASE-31.12R7-CANONICAL-IMPORT-RESOLUTION-20260912-173457.txt :: SIZE=12233 :: SHA256=3FFA17799EC6FDDEC441B8BAB2ACAD5D32A6E11FE950F43475267817F99BE492
+UNTRACKED-FILE = _architecture-audit/phase-31.12R8-post-commit-architecture-verification-20260912-173738/PHASE-31.12R8-POST-COMMIT-ARCHITECTURE-VERIFICATION-20260912-173738.txt :: SIZE=12337 :: SHA256=DCDA7F0C78C5DEAFCC0B34FB1C43897D40FC3EB73CF5C47C0872BE8A9E6BD250
+UNTRACKED-FILE = _architecture-audit/phase-31.12R9-architecture-integrity-closure-20260912-173953/PHASE-31.12R9-ARCHITECTURE-INTEGRITY-CLOSURE-20260912-173953.txt :: SIZE=12677 :: SHA256=493EACD959A06FBEF6CAD3867DBAAC2B41A80B4E110A511AA1A7EFD00889A54C
+UNTRACKED-FILE = _architecture-audit/phase-31.13-worktree-forensic-20260916-095806/PHASE-31.13-WORKTREE-FORENSIC-20260916-095806.txt :: SIZE=23271 :: SHA256=21D7B9B6599231679673F9497921F8082F6CF216202CC1B0F2D7C337347F859E
+UNTRACKED-FILE = _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/DELETED-FILES.txt :: SIZE=34716 :: SHA256=6F0AD43854E2404671032EDF34F1A02FDEEB18C7EBDE40723262B638727E201E
+UNTRACKED-FILE = _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/DIFF-NAME-ONLY.txt :: SIZE=4206 :: SHA256=CFB6C3863462EB558A977B67388BBC041392A37AF6517AB44BFC4352CF07B451
+UNTRACKED-FILE = _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/DIFF-STAT.txt :: SIZE=6925 :: SHA256=EAE1F3D412774FB106E2B8BFA23B0D1B3FBD60928103B3AEF680E434A71E235F
+UNTRACKED-FILE = _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/PHASE-31.1-WORKTREE-FORENSIC-20260911-165735.txt :: SIZE=50193 :: SHA256=CAE87A3BDF486AA84F82BBB894CE21ACA73D205209370E7DB52E2759D4FD1FA7
+UNTRACKED-FILE = _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/RENAME-COPY-DETECTION.txt :: SIZE=4430 :: SHA256=3B3A533E03BA65E7100AE1CC94F4CFDD662F11B899740409D33C0345B14AD471
+UNTRACKED-FILE = _architecture-audit/phase-31.1-worktree-forensic-20260911-165735/STATUS-RAW.txt :: SIZE=4713 :: SHA256=0E768F1BCEE4FB8F776B022BD75DC728F4740E6FD240D663408B93C6632B6136
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/ACTIVE-SOURCE-INDEX.txt :: SIZE=4228 :: SHA256=2C79D27735550D98546D7C7605651B19CCB085270FA22930FC4BE7A5A40140E1
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/CANONICAL-REPLACEMENT-MATRIX.txt :: SIZE=10612 :: SHA256=BBDF727545B3DD0C331DFD6B0B32A7B004532345B6657FAED7E4CE3B686882F6
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/DIFF-NAME-STATUS.txt :: SIZE=4430 :: SHA256=3B3A533E03BA65E7100AE1CC94F4CFDD662F11B899740409D33C0345B14AD471
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/IMPORT-RESOLUTION.txt :: SIZE=20919 :: SHA256=43EEDF2192A570098F392A3E87743B64CFE0D9D964739382331B0436759CEFDE
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/PHASE-31.2-CANONICAL-REPLACEMENT-FORENSIC-20260911-170629.txt :: SIZE=8810 :: SHA256=68FD152D39C57987D394ABB295E9AD0210DCD81E8131BCEDBC8B7E47B08727D4
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170629/STATUS-SNAPSHOT.txt :: SIZE=4713 :: SHA256=0E768F1BCEE4FB8F776B022BD75DC728F4740E6FD240D663408B93C6632B6136
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/ACTIVE-SOURCE-INDEX.txt :: SIZE=4228 :: SHA256=2C79D27735550D98546D7C7605651B19CCB085270FA22930FC4BE7A5A40140E1
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/CANONICAL-REPLACEMENT-MATRIX.txt :: SIZE=10612 :: SHA256=BBDF727545B3DD0C331DFD6B0B32A7B004532345B6657FAED7E4CE3B686882F6
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/DIFF-NAME-STATUS.txt :: SIZE=4430 :: SHA256=3B3A533E03BA65E7100AE1CC94F4CFDD662F11B899740409D33C0345B14AD471
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/IMPORT-RESOLUTION.txt :: SIZE=20919 :: SHA256=43EEDF2192A570098F392A3E87743B64CFE0D9D964739382331B0436759CEFDE
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/PHASE-31.2-CANONICAL-REPLACEMENT-FORENSIC-20260911-170853.txt :: SIZE=8809 :: SHA256=29E06631A7CA35705A3A724149E33346C76FD44A822AFD876AC1B57A2E467EE4
+UNTRACKED-FILE = _architecture-audit/phase-31.2-canonical-replacement-forensic-20260911-170853/STATUS-SNAPSHOT.txt :: SIZE=4713 :: SHA256=0E768F1BCEE4FB8F776B022BD75DC728F4740E6FD240D663408B93C6632B6136
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/CANONICAL-SOURCE-SHA256.txt :: SIZE=1378 :: SHA256=81DC4015DCF8D7DB254493E639B29365B505CD10557406A1C977F1DA1B12F9C3
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/PHASE-31.7R2-PRE-MUTATION-LOCK-20260912-124229.txt :: SIZE=5 :: SHA256=F01A374E9C81E3DB89B3A42940C4D6A5447684986A1296E42BF13F196EED6295
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/agents/sales-agent/execution/sales-executor.ts :: SIZE=2839 :: SHA256=0CBA6F4DDF02C865C83BAD052567B6022564893368CAD3C32112790F62AD23FF
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/admin/approval/approval-engine.ts :: SIZE=462 :: SHA256=4453C2A09EC5480F043B4A8B7EF4A93BE36AE9E08998E0DB7E1170AF705A916F
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/admin/approval/approval-request.ts :: SIZE=105 :: SHA256=1DBB2505B0194D32B271A4FAD8E742559B55FFADE9968CDA55B69AED3D33FA03
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/admin/approval/service/approval-service.ts :: SIZE=315 :: SHA256=331939C6F3275B6409607539926C36FD6EF8704F8D01C8C1878471E165330FFD
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/brain/ai-brain.ts :: SIZE=853 :: SHA256=3C8B72E852F4323237ED103C11B07B64695EEACD2C44424A4FC95C0C229D18DA
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/kernel/ai-kernel.ts :: SIZE=2763 :: SHA256=A767DDC92A727E914D82447D93655152EF13CB60DEEE867EF610099F5EDC1950
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/knowledge/knowledge-engine.ts :: SIZE=310 :: SHA256=11081714BB05AE60D051014FFF1DFD0F87AB1D9F8BB601232211ECF2D1B87DA4
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/orchestrator/ai-orchestrator.ts :: SIZE=2446 :: SHA256=937EB65C1863E693552AA8C219FE963B12731B3FA335F520D950BB895096F65B
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/product/models/product-model.ts :: SIZE=241 :: SHA256=25B6A147897D9398D022F09DCC325369F1C737ECC1FA8CC65C33407FF53FF0F1
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/product/repository/product-repository.ts :: SIZE=1960 :: SHA256=30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/product/service/product-service.ts :: SIZE=1912 :: SHA256=20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/runtime/ghalam-runtime.ts :: SIZE=886 :: SHA256=144A72747612FB21ACA176F6076765162BF474C6D1C5AD415F4E6B7DDE9CC266
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core/tenant/tenant-context.ts :: SIZE=869 :: SHA256=0094A9971FC2C5B750BF9A9CAE1C17D906B6A1CA180119838802B8F872EBA952
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_approval_approval-service.ts.head.txt :: SIZE=1256 :: SHA256=F769D7E9720DC67511B88D3198F4638C09C963637D86F0443F27D77EB8C500FF
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_knowledge-base_faq-kb.ts.head.txt :: SIZE=173 :: SHA256=23D44F647E55D55D7194C9543246ED5873623629A34D3DAF117F96C57A8EDA9A
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_knowledge-base_pricing-kb.ts.head.txt :: SIZE=67 :: SHA256=E9EA481CFA391EACB0DD90E75EE3A23FE32A9FC49D894233907A49DA8704DF7B
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_knowledge-base_product-kb.ts.head.txt :: SIZE=173 :: SHA256=DCF7320ACA5DF2B272905E6A093777D82F513933C83B857D7F5421756707705B
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_knowledge-base_sales-kb.ts.head.txt :: SIZE=141 :: SHA256=D104EE29633091795ABA46F898CCE2789BC4840B1A37339218CFB30A35318602
+UNTRACKED-FILE = _architecture-audit/phase-31.7R2-pre-mutation-lock-20260912-124229/source-backup/core_product_product-database.ts.head.txt :: SIZE=1380 :: SHA256=0406C2926175D52979D47B45A9B234D1F4B3842F7043966AD6DFF4633DC89DD8
+UNTRACKED-FILE = _architecture-audit/phase-31.8R5-final-deletion-proof-20260912-153813/PHASE-31.8R5-FINAL-DELETION-PROOF-20260912-153813.txt :: SIZE=11708 :: SHA256=D1CD5BA3FD25CF6DACAD992917C65576711921EA39262B91F89BD99D2524B8B7
+UNTRACKED-FILE = _architecture-audit/phase-31.9-master-commit-readiness-20260912-155432/PHASE-31.9-MASTER-COMMIT-READINESS-20260912-155432.txt :: SIZE=4714 :: SHA256=B8A650039CF0810D31E7B1DF0B563364528BE935127D41303245ACEE7A6AE0B4
+UNTRACKED-FILE = _architecture-audit/phase-31.9-master-commit-readiness-20260912-160417/PHASE-31.9-MASTER-COMMIT-READINESS-20260912-160417.txt :: SIZE=4714 :: SHA256=B8A650039CF0810D31E7B1DF0B563364528BE935127D41303245ACEE7A6AE0B4
+UNTRACKED-FILE = _architecture-audit/phase-31.9R2-exact-legacy-forensic-20260912-160732/PHASE-31.9R2-EXACT-LEGACY-FORENSIC-20260912-160732.txt :: SIZE=5474 :: SHA256=E0403BAC043DA5FBC3E2BDD0757D454A0875D4F62544A1AC6A1C7076E64BEB9A
+UNTRACKED-FILE = _architecture-audit/phase-31-entry-forensic-20260911-164533/PHASE-31-ENTRY-FORENSIC-20260911-164533.txt :: SIZE=10256 :: SHA256=190B3C8776B0B2CD09299BCBEAED87227871ACA877A3F8B03B6EA43EE50979A0
+UNTRACKED-FILE = _architecture-audit/phase-architecture-lock-20260828-173718/ARCHITECTURE-LOCK-REPORT.txt :: SIZE=1037 :: SHA256=28DB3D23AF5CAF8A6D57092F63E30DD618BC91B738F4880B35D8B01B2B5961F2
+UNTRACKED-FILE = _architecture-audit/PHASE-CLEANUP-20260818-181409.txt :: SIZE=8718 :: SHA256=5463D629CDD12500FF233B651109CB9ECD2CA160330699C66829DF96C89C6474
+UNTRACKED-FILE = _architecture-audit/phase-final-capability-20260828-173459/PHASE-FINAL-CAPABILITY-REPORT.txt :: SIZE=346 :: SHA256=F7EAB2E18E7474D217BB9D56995789E939B39617F457DD291692B02E65653A2A
+UNTRACKED-FILE = _architecture-audit/post-cleanup-20260905-192003/POST-CLEANUP-ARCHITECTURE-GATE-20260905-192003.txt :: SIZE=13970 :: SHA256=D860F1BB3B4B9E8612031308B97D21480FD925C20BE6B6ECCAC86C9BE7CE0E26
+UNTRACKED-FILE = _architecture-audit/PRE-CLEANUP-FORENSIC-20260818-182230.txt :: SIZE=2668 :: SHA256=2A066A61B6F8A8FD02A541EDEADB2A5037382DFC0C22D3430034178766EE6A02
+UNTRACKED-FILE = _architecture-audit/PRE-CLEANUP-SNAPSHOT-20260818-181409.txt :: SIZE=16939 :: SHA256=A483E4BF31E419C81B0B4DA385B9B55C1043F76DBA10CA5180D4511E1B48BAF2
+UNTRACKED-FILE = _architecture-audit/PRE-RESTORE-DECISION-20260819-153713.txt :: SIZE=3778 :: SHA256=030B09A491ECD8E681C1682AC157762AB4E33F692FD35AE1946436EDC8B91A63
+UNTRACKED-FILE = _architecture-audit/PRODUCT-DOMAIN-FINAL-AUDIT-20260819-154053.txt :: SIZE=6923 :: SHA256=ACA1D63A9C8150EFEAFCF02E23AEB9F4D9C0522F7338FD836CB4F61E0CACBA2B
+UNTRACKED-FILE = _architecture-audit/production-readiness-20260828-174234/ARCHITECTURE-MANIFEST.txt :: SIZE=1327 :: SHA256=15982E9E28275290869C41940B6546318EFF1BA26D5C079FB3B20482E35DE6B2
+UNTRACKED-FILE = _architecture-audit/production-readiness-20260828-174234/PRODUCTION-READINESS-REPORT.txt :: SIZE=7945 :: SHA256=FF7F4191307AD7093574386794C2A56452522494EDE9E56BE5C5F269334026CC
+UNTRACKED-FILE = _architecture-audit/product-migration-backup-20260819-154334/product-database.ts :: SIZE=1045 :: SHA256=6EB1072E057E9CFADC9926F9600CD1A96F6DC72A1D191CD28C1E735829C32A4C
+UNTRACKED-FILE = _architecture-audit/product-migration-backup-20260819-154334/product-model.ts :: SIZE=198 :: SHA256=6B58D3D7FCFA3D73F203B7AF5A3B5CCCB8B07F3D78C8266AAB70576E31F253AE
+UNTRACKED-FILE = _architecture-audit/product-migration-backup-20260819-154334/product-repository.ts :: SIZE=1255 :: SHA256=51DD73CA188B22084EB41760F06FA641FACF69155A89CBF0A708A802AB891835
+UNTRACKED-FILE = _architecture-audit/product-migration-backup-20260819-154334/sales-executor.ts :: SIZE=850 :: SHA256=7E51665F0B9DA9094D92C0F747613B568D32480EFCDC041493188CDBA55D20A6
+UNTRACKED-FILE = _architecture-audit/PRODUCT-SERVICE-CONTRACT-20260819-153916.txt :: SIZE=5761 :: SHA256=7F3624B6D5DB21982A9E908774E38B3A7CEB48437385790C8F5E98BCAC3FBA97
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/CONTENT-MANIFEST.csv :: SIZE=2606 :: SHA256=BEFAFEB2D6ABEE27EBC171544B9071B322BEBDE7843E4A98EBB832375E777D06
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__admin__approval__approval-engine.ts :: SIZE=464 :: SHA256=931085DB40ECB5C0338FC40FA1FB6F80FECAF19ACA545456D1CE616EB580857E
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__brain__decision__decision-engine.ts :: SIZE=536 :: SHA256=A60BDDDDA463C13C8ADA2128BA38DF99F2C44FC8633660BCB2EE42CB51481A91
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__brain__memory__memory-store.ts :: SIZE=430 :: SHA256=A6C1A9A1B8C27254B989B5F0CF6A31579C0C2CC483CA1FE3AB6D366EC2DF80DE
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer__memory__storage__customer-memory.ts :: SIZE=119 :: SHA256=688AA63C25EAB676469D2F55C9B81E7DCE3CBA839B2A92E4715F947B6D1B87AB
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer__profile__customer-profile.ts :: SIZE=157 :: SHA256=A04C43BFE4C85E83D5034C0372B88183A49F7FC3D66597D9D40E2859FEFB156D
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer__profile__customer-profile-service.ts :: SIZE=352 :: SHA256=8272EF32F51C5A3A1F516FF4BDB303DD73E2BB9831CF1A705FD97D4316C0BADF
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer__scoring__customer-score-engine.ts :: SIZE=194 :: SHA256=D68387572D41E74083FBDBDD306A8C386E5836DE804954DB0EA8A15050662405
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer-intelligence__memory__customer-memory.ts :: SIZE=857 :: SHA256=67AC7F41230B41E1FAE5DDA984485B81ED3115B03C8DAB8D1F1F95529C4F5E33
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer-intelligence__models__customer-profile.ts :: SIZE=315 :: SHA256=80C79B4BFDAB2A72BE5E23726A0B4ECC97CF43070FC0522194ECAD4F0E411AE4
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__customer-intelligence__scoring__customer-scoring.ts :: SIZE=405 :: SHA256=0286C8217FAA78866598C6B2DDA2BA27E5EC4CB4CA255687394EDF6CDCC652F7
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__knowledge__knowledge-engine.ts :: SIZE=312 :: SHA256=53BB5480A717978062592D56E5E5D6A2C5F0539A685492AFAB3A0595DF2511C0
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__knowledge-base__knowledge-engine.ts :: SIZE=393 :: SHA256=0E26B5AEC14CC4337D129792FC8B9BA8BD60A4FA19D6C74A37B65F6C329D361D
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__memory__memory-store.ts :: SIZE=239 :: SHA256=E583C9B20A2FC84C4C14997E5A3FF6761107C4802EDAA74CE9B13EC419199D81
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__product__repository__product-repository.ts :: SIZE=1260 :: SHA256=AD38906B418691EDDA26CB2B82D1DBA7802B45D0BC08288D0559AA3308B717BA
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__product__service__product-service.ts :: SIZE=764 :: SHA256=A3C866422456EB5490D094165FE3809BB99841B4503440A66A400F40CF458E7A
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__sales__engine__sales-engine.ts :: SIZE=96 :: SHA256=CDF49AFE2CF7EC1A42756CA19ADF1F4FDF24D0F446CD1FF0966D3CC6A949513B
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__sales__offer__offer-engine.ts :: SIZE=234 :: SHA256=A49685B6EE804C7C04E0A152E5B1E0973C09C4E8A20A62C164392CDBD049D58E
+UNTRACKED-FILE = _architecture-audit/RECONSTRUCTION-CONTENT-20260813-122532/core__sales-agent__customer-profile.ts :: SIZE=92 :: SHA256=68F16DE3462C7209BFDF9CD1B9B0E9E4A6472B05015C48FEB8DF65F12A23EE7A
+UNTRACKED-FILE = _architecture-audit/REMAINING-ZERO-BYTE-ARCHITECTURAL-AUDIT-20260819-151727.txt :: SIZE=989 :: SHA256=C605617AC7FBF262FA2A8841D776FC6B9F85304C4B18BB30385765F3E28C700E
+UNTRACKED-FILE = _architecture-audit/sales-orchestrator-20260828-185610/SALES-ORCHESTRATOR-AUDIT-20260828-185610.txt :: SIZE=17088 :: SHA256=FE2F738B3985B26330878A7F4050C93BA6223014C64356EDB592053F4B584C47
+UNTRACKED-FILE = _architecture-audit/sales-orchestrator-deep-20260828-190121/SALES-ORCHESTRATOR-DEEP-AUDIT-20260828-190121.txt :: SIZE=9894 :: SHA256=36A06E477FE7F49D265959F273AE06AA5442F28644E0FE127C85FDD8CD966F95
+UNTRACKED-FILE = _architecture-audit/tsconfig-pre-audit-fix-20260813-122705.json :: SIZE=348 :: SHA256=F951B3D16AF90736E6B21E825D073FC49C5084A4E9E4479DB68CAAA35069215D
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-ARCHITECTURAL-AUDIT-V2-20260819-151910.txt :: SIZE=16034 :: SHA256=E6A8FBDDB11058FA34304D86B3876524C41F67E76BABF66EAD30E0FBADDF621D
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-CLASSIFICATION-20260819-092727.txt :: SIZE=151 :: SHA256=5B9BEE04EE2A4F7E7BD95BC3D24ADE32C7FDFA2A7312CAE413E7D744EB4250D1
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-CLASSIFICATION-V2-20260819-092911.txt :: SIZE=372 :: SHA256=ED02A1CDB99D393E3085C3EEBA09BE30FD44B01479F652CAD3859CE0797E99B3
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-CRITICAL-ANALYSIS-20260819-150732.txt :: SIZE=10642 :: SHA256=6B38E9FE4557FDC9BAA36F3CDDCFDCB7AF174F7266D41B2B00926162EDB30FFB
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-DATABASE-MIGRATION-AUDIT-20260819-094713.txt :: SIZE=1245 :: SHA256=DD4C4B9E0B861D4C6991FC683D9F01245B374146786D6B80184AF9579661EB9F
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-DATABASE-MIGRATION-AUDIT-20260819-150500.txt :: SIZE=1245 :: SHA256=57227BBC20E779F546EF7E6FDF145EDFFF5D6E1935AF27F333A17F898CED79AE
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-DECISION-V2-20260819-093235.txt :: SIZE=7718 :: SHA256=542387787496612629C817CB0C7E51276AFC4A61DD706F249F4F8E069D8B9B0E
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-DELETE-SNAPSHOT-20260819-153045.txt :: SIZE=1761 :: SHA256=305246AD143C30B7C88EAA55D88FFF2F4A795BCB183442C98A2E2ABFC6AF0806
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-FINAL-DECISION-20260819-093058.txt :: SIZE=6046 :: SHA256=29D904EC3B3654FAC9231DF0D12C48FA51FCD202CD55F9E9BBCBF30B45D82CE1
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-GIT-HISTORY-20260819-093410.txt :: SIZE=26875 :: SHA256=4B06340C68293B09D4B427A3605ADB0C18FDC825FBCBF3F8C4D84FD35084AE7B
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-HISTORICAL-CONTENT-V3-20260819-093744.txt :: SIZE=30733 :: SHA256=4C7E9F9E5636596664237321D7FCB9B8C5A462BCA4FD14FEDF1DD0C457AABE25
+UNTRACKED-FILE = _architecture-audit/ZERO-BYTE-RESTORATION-DECISION-20260819-094028.txt :: SIZE=31392 :: SHA256=6C18C5010C4F6EEF996DBEFD0983EC3F229977301EE2ADF73A7966A90A44F772
+UNTRACKED-FILE = _architecture-audit/zero-capability-audit-20260905-190306/ZERO-CAPABILITY-AUDIT-20260905-190306.txt :: SIZE=8234 :: SHA256=1A09CC5B086112D84CF5C881B7891D95D345A99A180A50D77504ED218B99B8F7
+UNTRACKED ROOT = _architecture-backup/
+ROOT FILE COUNT = 118
+UNTRACKED-FILE = _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/.env.example :: SIZE=235 :: SHA256=5DDE25CE90A47617E655AB06298EFA7D77195A7D1CA580361B404F89319020BA
+UNTRACKED-FILE = _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/apps/api/src/app.ts :: SIZE=908 :: SHA256=51109FA481351CE7385F12DD9689716F0DAE2FA6AC2EF789661B895D8B62F02C
+UNTRACKED-FILE = _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/container/v2/application-container.ts :: SIZE=1474 :: SHA256=A1A927DB58AEDFE44E03B959DA8FF1353ADE8F77227747B3703EADAEA55246C6
+UNTRACKED-FILE = _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/memory/semantic/semantic-search.ts :: SIZE=530 :: SHA256=A98F73CFF0593FF14CBD2551F2BFCF747733DA4AB92BEEE021ED69AFEF213E7F
+UNTRACKED-FILE = _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/rag/product/product-retriever.ts :: SIZE=361 :: SHA256=32B5C4C9981556A58AF372C8F3AA5C3C221F041B763AEC1621F198C112E23D1F
+UNTRACKED-FILE = _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/rag/retriever/context-retriever.ts :: SIZE=397 :: SHA256=4BBAA48F8EF2F5640A08F5345FF47A6D9B2BB8083FEFBF7E2E6E07BEF2C4DFCD
+UNTRACKED-FILE = _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/rag/service/rag-service.ts :: SIZE=792 :: SHA256=A5FDFBCD2D4083E24A1285B4361786E46CA86D68E2D6BA6D8DFBCFB960F44DD0
+UNTRACKED-FILE = _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/core/security/security-service.ts :: SIZE=193 :: SHA256=D16EFC01FE95AD27FDDA9051442C3690548C7DE760B436F1E7F86C3F48025569
+UNTRACKED-FILE = _architecture-backup/28.3-28.7-BATCH-COMPLETION-20260906-085313/package.json :: SIZE=634 :: SHA256=FA63391DA771D4E3549B31D070F8C3425115111372F34AFAC276A6896FDED9F7
+UNTRACKED-FILE = _architecture-backup/api-kernel-integration-20260824-185056/app.ts :: SIZE=238 :: SHA256=AA651A7A2E933A6195F34E35AAEE82BCFA4A50B88EB01FECE51922BC3AA11E2A
+UNTRACKED-FILE = _architecture-backup/api-kernel-integration-20260824-185056/server.ts :: SIZE=146 :: SHA256=C9B52CC258411F6505C6CACD42DB465DAB5EABFF85E1B1D4017120E8018D45F7
+UNTRACKED-FILE = _architecture-backup/legacy-closure-20260905-191638/core/approval/approval-service.ts :: SIZE=1249 :: SHA256=86CADF90990F65D3DE2C1E754541F5568877B20D0FCC0FE334448932BDA30E23
+UNTRACKED-FILE = _architecture-backup/legacy-closure-20260905-191638/core/customer/memory/storage/customer-memory.ts :: SIZE=117 :: SHA256=DDCFE56731AA1B9D8BC5E13E6A9A7ABDEA117C2B8F2A5B4808425B2A0556A8E2
+UNTRACKED-FILE = _architecture-backup/legacy-closure-20260905-191638/core/customer/profile/customer-profile.ts :: SIZE=155 :: SHA256=7C165ADFBC95CD94F1E17D5731CBDAFA2FE1DA4E0A98D7EADDE5003820D946F3
+UNTRACKED-FILE = _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/faq-kb.ts :: SIZE=166 :: SHA256=C84118426704DF0F4E30D62545E27C7D30C0C963FA3C760C3BC665676AC346A3
+UNTRACKED-FILE = _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/knowledge-engine.ts :: SIZE=393 :: SHA256=0E26B5AEC14CC4337D129792FC8B9BA8BD60A4FA19D6C74A37B65F6C329D361D
+UNTRACKED-FILE = _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/pricing-kb.ts :: SIZE=60 :: SHA256=511A36ABDDF462D1EBDEC2CB7CE2221A8A05F2BD0CFE60545819E9B07C6211EE
+UNTRACKED-FILE = _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/product-kb.ts :: SIZE=171 :: SHA256=7A11C10C9503341A7750A415B8429D60C58F8EB10D7432305D2702630DD66DC5
+UNTRACKED-FILE = _architecture-backup/legacy-closure-20260905-191638/core/knowledge-base/sales-kb.ts :: SIZE=134 :: SHA256=5DEC3B559355C9C9BD4EC12447BFA39FD9C5584E1C48E8EABB6C06EFF48396EE
+UNTRACKED-FILE = _architecture-backup/legacy-closure-20260905-191638/core/sales-agent/customer-profile.ts :: SIZE=87 :: SHA256=D025051E83DD9926EF2759C9C2814A8A6C9092328B38BA1E52AE2906BDAEAB83
+UNTRACKED-FILE = _architecture-backup/phase-1.6.3-intent-routing-20260828-184205/apps/api/src/core-adapter.ts :: SIZE=440 :: SHA256=40DD30CDB2B0FDCEBF628B21A8BFE3DA9E7F93745FB65B177DACFE911F502F1A
+UNTRACKED-FILE = _architecture-backup/phase-1.6.3-intent-routing-20260828-184205/core/kernel/ai-kernel.ts :: SIZE=413 :: SHA256=4D3A53ADD6D11519B62AF9C4CD95D6CC6FFD103F936FF19B766ACDF58AE2A2FF
+UNTRACKED-FILE = _architecture-backup/phase-1.6.3-intent-routing-20260828-184205/core/orchestrator/ai-orchestrator.ts :: SIZE=608 :: SHA256=4D851CB6F5F515BD8EAFBFC6CE56F139BDDC253E2F9DE9B1BAAB959DF99F5A65
+UNTRACKED-FILE = _architecture-backup/phase-1.6.4-build-repair-20260828-184413/core/sales-agent/test-sales-engine.ts :: SIZE=677 :: SHA256=B71D21B65518EE29DB361F7BFC8C50230AC9D445F792B49EFD49FA98877A8DB2
+UNTRACKED-FILE = _architecture-backup/phase-1.6.4-final-sales-test-20260828-185251/core/sales-agent/test-sales-engine.ts :: SIZE=748 :: SHA256=A1F79A2FC1FBE3F2C0CE5A270D4FC0C6413ABE0CB44024BA17D8E567C41BE46B
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.1-product-filter-20260905-195555/product-filter-engine.ts :: SIZE=2 :: SHA256=7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.1-product-filter-20260905-195748/product-filter-engine.ts :: SIZE=4157 :: SHA256=9137E5737BA3F2A3188CDC111538713769EB8A54DE345C443C4F1ED357EEF10C
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.1-product-filter-20260905-200116/product-filter-engine.ts :: SIZE=4157 :: SHA256=9137E5737BA3F2A3188CDC111538713769EB8A54DE345C443C4F1ED357EEF10C
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237/core/product/ranking/product-ranking-engine.ts :: SIZE=412 :: SHA256=FD051B602C56A1E44A16F3904361FFC3F3BE160F287FF211D02F25CE2EB989B0
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237/core/product/recommendation/product-recommendation-engine.ts :: SIZE=225 :: SHA256=AED673587E63CDEFCEAF47584651D556D9391D084C42CCB4F72DA41A9C827CB3
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.2-search-filter-ranking-recommendation-20260905-201237/core/product/service/product-service.ts :: SIZE=764 :: SHA256=A3C866422456EB5490D094165FE3809BB99841B4503440A66A400F40CF458E7A
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-product-sales-runtime-20260905-204337/ai-orchestrator.ts :: SIZE=919 :: SHA256=E44E27FBD249FCB0805EA6FF861BFC25F81A3A73952C63FC4EEE04DF604A9694
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-product-sales-runtime-20260905-204337/application-container.ts :: SIZE=1019 :: SHA256=FB304F8CCD977E21E59F08395410DACBADBE79AAF541255AF59C9F1175F140E4
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-product-sales-runtime-20260905-204337/final-system-test.ts :: SIZE=3209 :: SHA256=49795472FC881B5F50E24B676FE9CF1D94BCD59F3C7835D05FB6094173AE7597
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-product-sales-runtime-20260905-204337/sales-executor.ts :: SIZE=978 :: SHA256=390FE33140D3A3BC7B08163222660DCCD5E8071370038AD5911D5E6AF04CDE6D
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/ai-orchestrator.ts :: SIZE=1623 :: SHA256=C5C2DAC532EE66D08AB087151E393AE286F55D5462B3EBD3432B6405EA04AA7C
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/final-system-test.ts :: SIZE=5593 :: SHA256=3D1819B32BDEDB8C4855A189F7D7EE1D1BDB5751C050E9FD67EBD9776EDE8CEB
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/product-repository.ts :: SIZE=1960 :: SHA256=30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/product-search-engine.ts :: SIZE=282 :: SHA256=6CFA263A55656EF08F324685C246960276FA1727568CDFD609FDBB075B47D07D
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/product-service.ts :: SIZE=1912 :: SHA256=20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-r2-search-repair-20260905-205737/sales-executor.ts :: SIZE=2381 :: SHA256=16A6ED0FBBBC27022AFBDFF4FB69A02E9B232AFB26D3FC5246B9A6C65ADD5625
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-r4-20260906-073104/final-system-test.ts.before-r4 :: SIZE=5593 :: SHA256=3D1819B32BDEDB8C4855A189F7D7EE1D1BDB5751C050E9FD67EBD9776EDE8CEB
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-repair-20260905-205030/agents__sales-agent__execution__sales-executor.ts :: SIZE=1971 :: SHA256=79B10707E366AAFEA02A30EC31BD385DE3077898571851A064728CAF29016BAE
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-repair-20260905-205030/core__orchestrator__ai-orchestrator.ts :: SIZE=1091 :: SHA256=E912DB576104E53353300584D6460DDF52E7E9711840B0DFDEABD7BB4067A5AF
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-repair-20260905-205030/final-system-test.ts :: SIZE=4921 :: SHA256=D53AAF7E0E41F641E25249D4F264FA5D02AC51C5565B5D4F724185EF9115AA82
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-search-encoding-20260906-073227/final-system-test.ts.before-search-encoding-repair :: SIZE=5593 :: SHA256=3D1819B32BDEDB8C4855A189F7D7EE1D1BDB5751C050E9FD67EBD9776EDE8CEB
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.3-test-fixture-20260906-073840/final-system-test.ts.before-fix :: SIZE=6390 :: SHA256=D3407AE61F44E0E185FC33A99447938EE4D8E559B564989D864535A3D8E6E588
+UNTRACKED-FILE = _architecture-backup/phase-28.2e.4-runtime-forensic-20260906-074831/final-system-test.ts :: SIZE=6328 :: SHA256=4E25F02142A8AC284EA3AD8CD4E13EB5337BF120D3697B85BFA841EF39312E66
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/app.ts :: SIZE=247 :: SHA256=7BB0A0E3D9BAA38331F42DA7C29D38A4A3E5420BDB75031C6A5A6F1DB616F690
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/apps/api/src/app.ts :: SIZE=908 :: SHA256=51109FA481351CE7385F12DD9689716F0DAE2FA6AC2EF789661B895D8B62F02C
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/apps/api/src/core-adapter.ts :: SIZE=440 :: SHA256=40DD30CDB2B0FDCEBF628B21A8BFE3DA9E7F93745FB65B177DACFE911F502F1A
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/core/admin/approval/service/approval-service.ts :: SIZE=315 :: SHA256=331939C6F3275B6409607539926C36FD6EF8704F8D01C8C1878471E165330FFD
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/core/brain/memory/memory-store.ts :: SIZE=428 :: SHA256=F377F5578D8CBB0DA40770C7FE13108B27FA052925A5FE1617BED58E36FEBB95
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/core/customer-intelligence/memory/customer-memory.ts :: SIZE=852 :: SHA256=1FCE8DA6727644CB7EE83ABA6867A672699318613D8D631D47C210C951A91697
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/core/knowledge/knowledge-engine.ts :: SIZE=310 :: SHA256=11081714BB05AE60D051014FFF1DFD0F87AB1D9F8BB601232211ECF2D1B87DA4
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/core/product/models/product-model.ts :: SIZE=241 :: SHA256=25B6A147897D9398D022F09DCC325369F1C737ECC1FA8CC65C33407FF53FF0F1
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/core/product/repository/product-repository.ts :: SIZE=1960 :: SHA256=30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/core/product/search/product-search-engine.ts :: SIZE=282 :: SHA256=6CFA263A55656EF08F324685C246960276FA1727568CDFD609FDBB075B47D07D
+UNTRACKED-FILE = _architecture-backup/phase-architecture-lock-20260828-173718/final-system-test.ts :: SIZE=3209 :: SHA256=49795472FC881B5F50E24B676FE9CF1D94BCD59F3C7835D05FB6094173AE7597
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/agents/sales-agent/execution/sales-executor.ts :: SIZE=976 :: SHA256=4BB0A60A8700CC9330C61992B8AC3027332C0E636277065C6269F72129BF0CFC
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/brain/ai-brain.ts :: SIZE=554 :: SHA256=00BE5BEFEF8E208B419B36E4A82CC6C99D68F376336161E475EE5E4EA86192A6
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/container/service-container.ts :: SIZE=484 :: SHA256=00D9D128A7326232ADAD7EADD8991502564B8CC9EE901CE793547107AF8433E5
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/container/v2/application-container.ts :: SIZE=1017 :: SHA256=188786A0B75E4AFE615D5BF37BD4CA14F5BBDF2AD6929E1743ACB6DEFE7240C7
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/customer-intelligence/service/customer-service.ts :: SIZE=569 :: SHA256=3875FCBE44494970F86E05116871D46917F246ED03BB71A1310A86D382F21A16
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/customer-intelligence/test-customer-intelligence.ts :: SIZE=687 :: SHA256=91579FB5CD05E73E1666EE9612A403609FB199399D5C100E10DBB0AD9C7DB428
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/knowledge-base/knowledge-engine.ts :: SIZE=388 :: SHA256=3984FFC49BA4A88E2A53BDB0264B7D94D54AF45FF9054CB8EE4BA8BB46A74E12
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/knowledge-base/product-kb.ts :: SIZE=166 :: SHA256=EB4684D7B6F81D8BC8C3D8FC7AF86B73C016DA6EA73882146C6869179A7D9054
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/product/brain/product-brain.ts :: SIZE=862 :: SHA256=736588DD2F0DA3B1E9A5D31A494DBFA50061D419BD9E2446E12AC025474FC0D2
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/product/inventory/models/stock-status.ts :: SIZE=365 :: SHA256=5E0014AC37927DC65124925D0FA983489D8AD9B68B3A5555ED05EDC2DB29EEBB
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/product/ranking/product-ranking-engine.ts :: SIZE=407 :: SHA256=056C89607794530214AC5793F14DA5B46DE8AB3FA3D8FAC7E5C42FF34E2818F5
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/product/recommendation/product-recommendation-engine.ts :: SIZE=220 :: SHA256=786B8A8B3A51869CF9C91ABEAF409C008C8BAC9C00AADF935BCB5B655A6B39A5
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/product/search/product-search-engine.ts :: SIZE=280 :: SHA256=F499CBA8244ADA60A42880DBB4ED644CE876F1C92CFBD8E6290DB7CBD4E8177F
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/product/service/product-service.ts :: SIZE=759 :: SHA256=830FC8268C57407F727EFFEC1192A04CF71612E5C3019820643FF2D7A7196B01
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/rag/context/sales-context.ts :: SIZE=109 :: SHA256=DBD5472091DD2D475687E55116DBB0BA848567B1F57FA53968AA99168072533D
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/rag/loader/knowledge-loader.ts :: SIZE=663 :: SHA256=93FD346198D77B135DA0FF58BB4252D6706644DF43E2E46949758DC5296A7E78
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/rag/service/rag-service.ts :: SIZE=784 :: SHA256=ADC34AF93D665C104476A4B418EB735E54612D01C838D20B5424754915D1B6F5
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/core/sales/offer/offer-engine.ts :: SIZE=232 :: SHA256=2C6902D9FB74AD96C43E901285DA94E42CBDD7E87071FF76B08840208E652809
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/final-system-test.ts :: SIZE=3207 :: SHA256=9D644246DE38806CF564391EE462B995E7A4AA9BB6813149D02C5D8DF99604B2
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/integration-test.ts :: SIZE=410 :: SHA256=701E56BD9FE4BC9698A75B568B4F5AD7FFBE607B31D796F425CC9E37A1E8B6D8
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/product-test.ts :: SIZE=470 :: SHA256=C5590EB1CEBCB1D2F24403CE10A440721E1054F8ABB2F9914F3C943553599C40
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/rag-service-test.ts :: SIZE=441 :: SHA256=5164DFC20624C0EC2747AB2E6BEC28882AE71DAA4329737A05869926563A4851
+UNTRACKED-FILE = _architecture-backup/phase-final-capability-20260828-173459/system-test.ts :: SIZE=822 :: SHA256=493E7F5CB33039F1CC1C705759570768A7BAEF87E3F5306C890B849BEB237CBE
+UNTRACKED-FILE = _architecture-backup/pre-product-test-repair-20260820-194122/product-test.ts :: SIZE=499 :: SHA256=6C5C29F63FAE84E86F2EBBE4D1A7269A6660A230E85C6EEAF8FF0127C20A64F0
+UNTRACKED-FILE = _architecture-backup/pre-product-test-repair-20260820-194122/tsconfig.json :: SIZE=807 :: SHA256=228F54917A78E64A866DA9C4B456866B1536CEC9F73C82679F78FAEE2AEDF502
+UNTRACKED-FILE = _architecture-backup/pre-product-test-repair-20260820-194803/product-test.ts :: SIZE=470 :: SHA256=C5590EB1CEBCB1D2F24403CE10A440721E1054F8ABB2F9914F3C943553599C40
+UNTRACKED-FILE = _architecture-backup/pre-product-test-repair-20260820-194803/tsconfig.json :: SIZE=882 :: SHA256=3314C14E3ED892615EAD989A7F8B3D147FD178676189B031C0FD400E8348364E
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/agents/sales-agent/src/agent.ts :: SIZE=821 :: SHA256=7DD824A58F763E04CA9B901F81450119DDEF731F97575C36E4DFC32D16E6535B
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/agents/sales-agent/src/prompts.ts :: SIZE=588 :: SHA256=A8C19A966587582533A31EED26D66A3DF0D3FBBC64586F1A852378AF818FD8B0
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/agents/sales-agent/src/rules.ts :: SIZE=595 :: SHA256=A7AB6243373CE5C2DD6E45E86957F435B0779F7ABF23FEDC22B5EC104D41322B
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/app.ts :: SIZE=247 :: SHA256=7BB0A0E3D9BAA38331F42DA7C29D38A4A3E5420BDB75031C6A5A6F1DB616F690
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/core/knowledge-base/knowledge-engine.ts :: SIZE=388 :: SHA256=3984FFC49BA4A88E2A53BDB0264B7D94D54AF45FF9054CB8EE4BA8BB46A74E12
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/core/knowledge-base/product-kb.ts :: SIZE=166 :: SHA256=EB4684D7B6F81D8BC8C3D8FC7AF86B73C016DA6EA73882146C6869179A7D9054
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/core/orchestrator/test-orchestrator.ts :: SIZE=273 :: SHA256=9F1F385A4CC9A4F84883AB6294B318E3D7838A943DFB7C36127A73A3665E0FFF
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/core/product/models/product-model.ts :: SIZE=241 :: SHA256=25B6A147897D9398D022F09DCC325369F1C737ECC1FA8CC65C33407FF53FF0F1
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/core/product/product-database.ts :: SIZE=1045 :: SHA256=6EB1072E057E9CFADC9926F9600CD1A96F6DC72A1D191CD28C1E735829C32A4C
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/core/product/repository/product-repository.ts :: SIZE=1960 :: SHA256=30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/core/product/search/product-search-engine.ts :: SIZE=414 :: SHA256=7317074D9C56283FCC6997BC83528DA88D7ED23D024E15D11419C806012A5A9D
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/core/product/service/product-service.ts :: SIZE=759 :: SHA256=830FC8268C57407F727EFFEC1192A04CF71612E5C3019820643FF2D7A7196B01
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/core/rag/generator/response-generator.ts :: SIZE=306 :: SHA256=032DE4D9006BE469F80A2E0B99E675CB071611C810AD1EAFB56E94506D4BB3A2
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-162633/product-test.ts :: SIZE=425 :: SHA256=DB9621384A6A79028E19BE2B86F5B3A0BB48BDAA78873E658B65C9392C3C519E
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/agents/sales-agent/src/agent.ts :: SIZE=821 :: SHA256=7DD824A58F763E04CA9B901F81450119DDEF731F97575C36E4DFC32D16E6535B
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/agents/sales-agent/src/prompts.ts :: SIZE=588 :: SHA256=A8C19A966587582533A31EED26D66A3DF0D3FBBC64586F1A852378AF818FD8B0
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/agents/sales-agent/src/rules.ts :: SIZE=595 :: SHA256=A7AB6243373CE5C2DD6E45E86957F435B0779F7ABF23FEDC22B5EC104D41322B
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/app.ts :: SIZE=247 :: SHA256=7BB0A0E3D9BAA38331F42DA7C29D38A4A3E5420BDB75031C6A5A6F1DB616F690
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/core/knowledge-base/knowledge-engine.ts :: SIZE=388 :: SHA256=3984FFC49BA4A88E2A53BDB0264B7D94D54AF45FF9054CB8EE4BA8BB46A74E12
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/core/knowledge-base/product-kb.ts :: SIZE=166 :: SHA256=EB4684D7B6F81D8BC8C3D8FC7AF86B73C016DA6EA73882146C6869179A7D9054
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/core/orchestrator/test-orchestrator.ts :: SIZE=273 :: SHA256=9F1F385A4CC9A4F84883AB6294B318E3D7838A943DFB7C36127A73A3665E0FFF
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/core/product/models/product-model.ts :: SIZE=241 :: SHA256=25B6A147897D9398D022F09DCC325369F1C737ECC1FA8CC65C33407FF53FF0F1
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/core/product/product-database.ts :: SIZE=1045 :: SHA256=6EB1072E057E9CFADC9926F9600CD1A96F6DC72A1D191CD28C1E735829C32A4C
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/core/product/repository/product-repository.ts :: SIZE=1960 :: SHA256=30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/core/product/search/product-search-engine.ts :: SIZE=414 :: SHA256=7317074D9C56283FCC6997BC83528DA88D7ED23D024E15D11419C806012A5A9D
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/core/product/service/product-service.ts :: SIZE=759 :: SHA256=830FC8268C57407F727EFFEC1192A04CF71612E5C3019820643FF2D7A7196B01
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/core/rag/generator/response-generator.ts :: SIZE=306 :: SHA256=032DE4D9006BE469F80A2E0B99E675CB071611C810AD1EAFB56E94506D4BB3A2
+UNTRACKED-FILE = _architecture-backup/product-canonicalization-20260819-163343/product-test.ts :: SIZE=477 :: SHA256=14729E91065964CC05C13DDE9CC761F69E36310052A65BD0D0EA441CC1D5A50C
+UNTRACKED-FILE = _architecture-backup/product-database-finalization-20260824-150538/product-database.ts :: SIZE=1045 :: SHA256=6EB1072E057E9CFADC9926F9600CD1A96F6DC72A1D191CD28C1E735829C32A4C
+UNTRACKED-FILE = _architecture-backup/product-database-finalization-20260824-150538/tsconfig.json :: SIZE=882 :: SHA256=3314C14E3ED892615EAD989A7F8B3D147FD178676189B031C0FD400E8348364E
+UNTRACKED-FILE = _architecture-backup/repair-20260824-145651/product-test.ts :: SIZE=470 :: SHA256=C5590EB1CEBCB1D2F24403CE10A440721E1054F8ABB2F9914F3C943553599C40
+UNTRACKED-FILE = _architecture-backup/repair-20260824-145651/tsconfig.json :: SIZE=882 :: SHA256=3314C14E3ED892615EAD989A7F8B3D147FD178676189B031C0FD400E8348364E
+UNTRACKED ROOT = _finalization-backup/
+ROOT FILE COUNT = 33
+UNTRACKED-FILE = _finalization-backup/20260809-123401/.gitignore :: SIZE=204 :: SHA256=A150C1B116F182DAF96CBECBA7F2FD2395FF3F449233A9D375D399CD2874ACD6
+UNTRACKED-FILE = _finalization-backup/20260809-123401/core-files.csv :: SIZE=15755 :: SHA256=23BF045AE53D9A2D7034219D8E3E3ED30F1B912AA19D1E6F90096E716E108235
+UNTRACKED-FILE = _finalization-backup/20260809-123401/package.json :: SIZE=389 :: SHA256=11A071D35EC78EBA597488AA6FF0699ED8EE64E29C440F00AF944D27292D9D93
+UNTRACKED-FILE = _finalization-backup/20260809-123401/SNAPSHOT.txt :: SIZE=150 :: SHA256=C52887335D434BC07A5DCD320DC8742F08E0886F3F0B155844261D26E4CB2530
+UNTRACKED-FILE = _finalization-backup/20260809-123401/staged.diff :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _finalization-backup/20260809-123401/tsconfig.json :: SIZE=348 :: SHA256=F951B3D16AF90736E6B21E825D073FC49C5084A4E9E4479DB68CAAA35069215D
+UNTRACKED-FILE = _finalization-backup/20260809-123401/working-tree.diff :: SIZE=16222 :: SHA256=3C3E86319D1ABADAED30B2C1048537B931E840105803115FC3E1ED92932D1265
+UNTRACKED-FILE = _finalization-backup/20260812-181528/branch.txt :: SIZE=18 :: SHA256=82CF4DA9135FB8520162BA3E6816C5F2AFF892F26D0B11D760B9D3290D7DEE5C
+UNTRACKED-FILE = _finalization-backup/20260812-181528/core/customer-intelligence/customer-memory.ts :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _finalization-backup/20260812-181528/core/customer-intelligence/customer-scoring.ts :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _finalization-backup/20260812-181528/core/product/product-service.ts :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _finalization-backup/20260812-181528/core/sales-agent/offer-engine.ts :: SIZE=0 :: SHA256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+UNTRACKED-FILE = _finalization-backup/20260812-181528/git-status-before.txt :: SIZE=290 :: SHA256=D554D4D1D59235066DCB5E2DD7963633FD03CE4264C54E69234396703FFE7747
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/apps/api/src/app.ts :: SIZE=908 :: SHA256=51109FA481351CE7385F12DD9689716F0DAE2FA6AC2EF789661B895D8B62F02C
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/apps/api/src/core-adapter.ts :: SIZE=440 :: SHA256=40DD30CDB2B0FDCEBF628B21A8BFE3DA9E7F93745FB65B177DACFE911F502F1A
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/apps/api/src/server.ts :: SIZE=146 :: SHA256=C9B52CC258411F6505C6CACD42DB465DAB5EABFF85E1B1D4017120E8018D45F7
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/admin/approval/service/approval-service.ts :: SIZE=315 :: SHA256=331939C6F3275B6409607539926C36FD6EF8704F8D01C8C1878471E165330FFD
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/brain/memory/memory-store.ts :: SIZE=428 :: SHA256=F377F5578D8CBB0DA40770C7FE13108B27FA052925A5FE1617BED58E36FEBB95
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/customer/profile/customer-profile.ts :: SIZE=155 :: SHA256=7C165ADFBC95CD94F1E17D5731CBDAFA2FE1DA4E0A98D7EADDE5003820D946F3
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/customer/profile/customer-profile-service.ts :: SIZE=350 :: SHA256=6DA96AE20FFABAABB0A99FA52AD189F726D95CD20C8B8F7E5979E64306C585D9
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/customer-intelligence/memory/customer-memory.ts :: SIZE=852 :: SHA256=1FCE8DA6727644CB7EE83ABA6867A672699318613D8D631D47C210C951A91697
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/customer-intelligence/models/customer-profile.ts :: SIZE=310 :: SHA256=0FC85A89F7F1373479A23B864FC485801197A1389FE028FEDFBF5E7438A3D05F
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/knowledge/knowledge-engine.ts :: SIZE=310 :: SHA256=11081714BB05AE60D051014FFF1DFD0F87AB1D9F8BB601232211ECF2D1B87DA4
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/knowledge-base/knowledge-engine.ts :: SIZE=388 :: SHA256=3984FFC49BA4A88E2A53BDB0264B7D94D54AF45FF9054CB8EE4BA8BB46A74E12
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/product/repository/product-repository.ts :: SIZE=1960 :: SHA256=30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/product/search/product-search-engine.ts :: SIZE=414 :: SHA256=7317074D9C56283FCC6997BC83528DA88D7ED23D024E15D11419C806012A5A9D
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/core/product/service/product-service.ts :: SIZE=759 :: SHA256=830FC8268C57407F727EFFEC1192A04CF71612E5C3019820643FF2D7A7196B01
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/package.json :: SIZE=389 :: SHA256=11A071D35EC78EBA597488AA6FF0699ED8EE64E29C440F00AF944D27292D9D93
+UNTRACKED-FILE = _finalization-backup/FINAL-20260825-165146/tsconfig.json :: SIZE=882 :: SHA256=3314C14E3ED892615EAD989A7F8B3D147FD178676189B031C0FD400E8348364E
+UNTRACKED-FILE = _finalization-backup/FINALIZATION-20260825-165146.txt :: SIZE=656 :: SHA256=E0ED9F798879B1F28C4FA034E5956CAF3D415F4F76F570DBDB9BD135A107F238
+UNTRACKED-FILE = _finalization-backup/phase-27.13-dev-boot-migration-20260901-104019/package.json.before-phase-27.13.json :: SIZE=618 :: SHA256=BACF041467ED92D9BC6246ED34B776ECFACD52A9B26116186C5FEDE163DA4EF3
+UNTRACKED-FILE = _finalization-backup/phase-27.13-r1-20260901-104340/package.json.before-phase-27.13-r1.json :: SIZE=618 :: SHA256=BACF041467ED92D9BC6246ED34B776ECFACD52A9B26116186C5FEDE163DA4EF3
+UNTRACKED-FILE = _finalization-backup/runtime-repair/package-20260825-172921.json :: SIZE=623 :: SHA256=AC8554F2DC80CDA3E0AD77EC57A939608C4E5B7FE09B09B847E5B621A919F0B7
+UNTRACKED ROOT = apps/api/src/core-adapter.ts
+UNTRACKED-FILE = apps/api/src/core-adapter.ts :: SIZE=1050 :: SHA256=9E06821A2DC0E6FB3E71553878A6C19FAD10D65AD00A87F31AFB5361C0341509
+UNTRACKED ROOT = core/identity/
+ROOT FILE COUNT = 2
+UNTRACKED-FILE = core/identity/identity-model.ts :: SIZE=660 :: SHA256=C4062E2E10C4C26D02F5DA079E57BA0C95155CFE475E266723B8B1498D62FA39
+UNTRACKED-FILE = core/identity/identity-service.ts :: SIZE=2756 :: SHA256=D9FF9232FED9B44D12645724A3F6D002E41E4A793DED8A7CE389BBCB2FF2DE23
+UNTRACKED ROOT = core/tenant/
+ROOT FILE COUNT = 5
+UNTRACKED-FILE = core/tenant/tenant-context.ts :: SIZE=869 :: SHA256=0094A9971FC2C5B750BF9A9CAE1C17D906B6A1CA180119838802B8F872EBA952
+UNTRACKED-FILE = core/tenant/tenant-context-integration-test.ts :: SIZE=3179 :: SHA256=FDC05F3D2B85394C7FE3D76A30EBC49E62D0BA152D06B9C371842C71903BC271
+UNTRACKED-FILE = core/tenant/tenant-isolation-test.ts :: SIZE=862 :: SHA256=8AD5960AFF8B1714DF3FBF924626FD4A22F9864BF7454D1D9616C38B6D5AE50E
+UNTRACKED-FILE = core/tenant/tenant-model.ts :: SIZE=516 :: SHA256=C385C566A112025BE557CE826A8B318B90F084972DDB45B5F73F3C94823EC3B1
+UNTRACKED-FILE = core/tenant/tenant-service.ts :: SIZE=1567 :: SHA256=203ECACD554B65CFE99EB34C56AE59539B466E66579E79FB04D4F79F9B14190C
+UNTRACKED ROOT = final-system-test.ts
+UNTRACKED-FILE = final-system-test.ts :: SIZE=6328 :: SHA256=4E25F02142A8AC284EA3AD8CD4E13EB5337BF120D3697B85BFA841EF39312E66
+UNTRACKED SOURCE/DOCUMENT COUNT = 214
+[GATE 07] PASS
+
+============================================================
+[GATE 08] ZERO-BYTE SAFETY
+============================================================
+PRODUCTION TS/TSX = 115
+ZERO-BYTE = 0
+[GATE 08] PASS
+
+============================================================
+[GATE 09] CANONICAL GRAPH TARGETS
+============================================================
+TARGET = core/admin/approval/service/approval-service.ts
+BYTES = 312
+LINES = 29
+TARGET = core/product/repository/product-repository.ts
+BYTES = 1957
+LINES = 93
+TARGET = core/knowledge/knowledge-engine.ts
+BYTES = 307
+LINES = 40
+TARGET = core/tenant/tenant-context.ts
+BYTES = 869
+LINES = 37
+[GATE 09] PASS
+
+============================================================
+[GATE 10] EXACT DIFF SUMMARY
+============================================================
+NAME STATUS COUNT = 106
+DIFF = M	agents/sales-agent/execution/sales-executor.ts
+DIFF = M	apps/api/src/app.ts
+DIFF = D	core/ai-agent/conversation-engine.ts
+DIFF = D	core/ai-agent/industry-selector.ts
+DIFF = D	core/approval/approval-engine.ts
+DIFF = D	core/audit/audit-log.ts
+DIFF = D	core/authentication/owner-auth.ts
+DIFF = D	core/authentication/security-levels.ts
+DIFF = D	core/backup/backup-engine.ts
+DIFF = D	core/backup/backup-policy.ts
+DIFF = M	core/brain/ai-brain.ts
+DIFF = M	core/container/service-container.ts
+DIFF = M	core/container/v2/application-container.ts
+DIFF = D	core/customer-intelligence/behavior-analysis.ts
+DIFF = D	core/customer-intelligence/customer-memory.ts
+DIFF = D	core/customer-intelligence/customer-scoring.ts
+DIFF = D	core/customer-intelligence/preference-engine.ts
+DIFF = M	core/customer-intelligence/service/customer-service.ts
+DIFF = M	core/customer-intelligence/test-customer-intelligence.ts
+DIFF = D	core/customer/memory/storage/customer-memory.ts
+DIFF = D	core/customer/profile/customer-profile.ts
+DIFF = D	core/database/customers.ts
+DIFF = D	core/database/logs.ts
+DIFF = D	core/database/orders.ts
+DIFF = D	core/database/prices.ts
+DIFF = D	core/database/products.ts
+DIFF = D	core/database/repository/product-repository.ts
+DIFF = D	core/database/schema.ts
+DIFF = D	core/database/users.ts
+DIFF = D	core/decision-engine/decision-engine.ts
+DIFF = D	core/finance/asset-engine.ts
+DIFF = D	core/finance/bank/bank-api.ts
+DIFF = D	core/finance/bank/bank-connector.ts
+DIFF = D	core/finance/bank/sms-reader.ts
+DIFF = D	core/finance/bank/transaction-sync.ts
+DIFF = D	core/finance/financial-engine.ts
+DIFF = D	core/finance/matching/amount-check.ts
+DIFF = D	core/finance/matching/time-check.ts
+DIFF = D	core/finance/matching/tracking-check.ts
+DIFF = D	core/finance/matching/transaction-matcher.ts
+DIFF = D	core/finance/payment-engine.ts
+DIFF = D	core/finance/receipt/fraud-detector.ts
+DIFF = D	core/finance/receipt/ocr-engine.ts
+DIFF = D	core/finance/receipt/receipt-reader.ts
+DIFF = D	core/finance/receipt/receipt-validator.ts
+DIFF = D	core/finance/reports/finance-report.ts
+DIFF = D	core/finance/transaction-engine.ts
+DIFF = D	core/finance/wallet-engine.ts
+DIFF = D	core/industry-engine/bank-mode.ts
+DIFF = D	core/industry-engine/gold-mode.ts
+DIFF = D	core/industry-engine/government-mode.ts
+DIFF = D	core/industry-engine/shop-mode.ts
+DIFF = M	core/kernel/ai-kernel.ts
+DIFF = D	core/knowledge-base/knowledge-engine.ts
+DIFF = D	core/memory/memory-service.ts
+DIFF = D	core/memory/models/memory-document.ts
+DIFF = D	core/memory/repository/memory-repository.ts
+DIFF = D	core/memory/vector/vector-engine.ts
+DIFF = M	core/orchestrator/ai-orchestrator.ts
+DIFF = D	core/permissions/access-control.ts
+DIFF = D	core/permissions/permissions.ts
+DIFF = D	core/permissions/roles.ts
+DIFF = D	core/product/analytics/product-analytics.ts
+DIFF = D	core/product/analytics/product-metrics-service.ts
+DIFF = M	core/product/brain/product-brain.ts
+DIFF = M	core/product/filter/product-filter-engine.ts
+DIFF = D	core/product/intelligence/models/product-score.ts
+DIFF = D	core/product/intelligence/product-intelligence-engine.ts
+DIFF = M	core/product/intelligence/services/product-analysis-service.ts
+DIFF = D	core/product/inventory/models/inventory-model.ts
+DIFF = M	core/product/inventory/models/stock-status.ts
+DIFF = D	core/product/knowledge/product-knowledge-engine.ts
+DIFF = M	core/product/models/product-model.ts
+DIFF = D	core/product/pricing/models/price-rule.ts
+DIFF = D	core/product/pricing/models/pricing-model.ts
+DIFF = D	core/product/product-service.ts
+DIFF = M	core/product/ranking/product-ranking-engine.ts
+DIFF = D	core/product/ranking/ranking-engine-service.ts
+DIFF = M	core/product/recommendation/product-recommendation-engine.ts
+DIFF = D	core/product/recommendation/recommendation-service.ts
+DIFF = M	core/product/repository/product-repository.ts
+DIFF = M	core/product/search/product-search-engine.ts
+DIFF = M	core/product/service/product-service.ts
+DIFF = D	core/product/tests/product-engine-test.ts
+DIFF = M	core/rag/context/sales-context.ts
+DIFF = M	core/rag/loader/knowledge-loader.ts
+DIFF = M	core/rag/service/rag-service.ts
+DIFF = M	core/runtime/ghalam-runtime.ts
+DIFF = D	core/sales-agent/customer-profile.ts
+DIFF = D	core/sales-agent/negotiation-engine.ts
+DIFF = D	core/sales-agent/offer-engine.ts
+DIFF = D	core/sales-agent/sales-engine.ts
+DIFF = M	core/sales-agent/test-sales-engine.ts
+DIFF = M	core/sales/offer/offer-engine.ts
+DIFF = D	core/video-agent/camera-analysis.ts
+DIFF = D	core/video-agent/video-call.ts
+DIFF = D	core/vision-ai/image-analyzer.ts
+DIFF = D	core/voice-engine/speech-to-text.ts
+DIFF = D	core/voice-engine/text-to-speech.ts
+DIFF = D	core/voice-engine/voice-call-manager.ts
+DIFF = M	integration-test.ts
+DIFF = M	package.json
+DIFF = M	product-test.ts
+DIFF = M	rag-service-test.ts
+DIFF = M	system-test.ts
+DIFF = M	tsconfig.json
+
+NUMSTAT:
+NUMSTAT = 100	37	agents/sales-agent/execution/sales-executor.ts
+NUMSTAT = 42	8	apps/api/src/app.ts
+NUMSTAT = 0	0	core/ai-agent/conversation-engine.ts
+NUMSTAT = 0	0	core/ai-agent/industry-selector.ts
+NUMSTAT = 0	57	core/approval/approval-engine.ts
+NUMSTAT = 0	0	core/audit/audit-log.ts
+NUMSTAT = 0	0	core/authentication/owner-auth.ts
+NUMSTAT = 0	0	core/authentication/security-levels.ts
+NUMSTAT = 0	0	core/backup/backup-engine.ts
+NUMSTAT = 0	0	core/backup/backup-policy.ts
+NUMSTAT = 21	11	core/brain/ai-brain.ts
+NUMSTAT = 1	0	core/container/service-container.ts
+NUMSTAT = 18	2	core/container/v2/application-container.ts
+NUMSTAT = 0	0	core/customer-intelligence/behavior-analysis.ts
+NUMSTAT = 0	0	core/customer-intelligence/customer-memory.ts
+NUMSTAT = 0	0	core/customer-intelligence/customer-scoring.ts
+NUMSTAT = 0	0	core/customer-intelligence/preference-engine.ts
+NUMSTAT = 2	5	core/customer-intelligence/service/customer-service.ts
+NUMSTAT = 3	3	core/customer-intelligence/test-customer-intelligence.ts
+NUMSTAT = 0	15	core/customer/memory/storage/customer-memory.ts
+NUMSTAT = 0	17	core/customer/profile/customer-profile.ts
+NUMSTAT = 0	0	core/database/customers.ts
+NUMSTAT = 0	0	core/database/logs.ts
+NUMSTAT = 0	0	core/database/orders.ts
+NUMSTAT = 0	0	core/database/prices.ts
+NUMSTAT = 0	0	core/database/products.ts
+NUMSTAT = 0	49	core/database/repository/product-repository.ts
+NUMSTAT = 0	0	core/database/schema.ts
+NUMSTAT = 0	0	core/database/users.ts
+NUMSTAT = 0	46	core/decision-engine/decision-engine.ts
+NUMSTAT = 0	0	core/finance/asset-engine.ts
+NUMSTAT = 0	0	core/finance/bank/bank-api.ts
+NUMSTAT = 0	0	core/finance/bank/bank-connector.ts
+NUMSTAT = 0	0	core/finance/bank/sms-reader.ts
+NUMSTAT = 0	0	core/finance/bank/transaction-sync.ts
+NUMSTAT = 0	0	core/finance/financial-engine.ts
+NUMSTAT = 0	0	core/finance/matching/amount-check.ts
+NUMSTAT = 0	0	core/finance/matching/time-check.ts
+NUMSTAT = 0	0	core/finance/matching/tracking-check.ts
+NUMSTAT = 0	0	core/finance/matching/transaction-matcher.ts
+NUMSTAT = 0	0	core/finance/payment-engine.ts
+NUMSTAT = 0	0	core/finance/receipt/fraud-detector.ts
+NUMSTAT = 0	0	core/finance/receipt/ocr-engine.ts
+NUMSTAT = 0	0	core/finance/receipt/receipt-reader.ts
+NUMSTAT = 0	0	core/finance/receipt/receipt-validator.ts
+NUMSTAT = 0	0	core/finance/reports/finance-report.ts
+NUMSTAT = 0	0	core/finance/transaction-engine.ts
+NUMSTAT = 0	0	core/finance/wallet-engine.ts
+NUMSTAT = 0	0	core/industry-engine/bank-mode.ts
+NUMSTAT = 0	0	core/industry-engine/gold-mode.ts
+NUMSTAT = 0	0	core/industry-engine/government-mode.ts
+NUMSTAT = 0	0	core/industry-engine/shop-mode.ts
+NUMSTAT = 93	11	core/kernel/ai-kernel.ts
+NUMSTAT = 0	22	core/knowledge-base/knowledge-engine.ts
+NUMSTAT = 0	0	core/memory/memory-service.ts
+NUMSTAT = 0	0	core/memory/models/memory-document.ts
+NUMSTAT = 0	0	core/memory/repository/memory-repository.ts
+NUMSTAT = 0	0	core/memory/vector/vector-engine.ts
+NUMSTAT = 97	38	core/orchestrator/ai-orchestrator.ts
+NUMSTAT = 0	0	core/permissions/access-control.ts
+NUMSTAT = 0	0	core/permissions/permissions.ts
+NUMSTAT = 0	0	core/permissions/roles.ts
+NUMSTAT = 0	0	core/product/analytics/product-analytics.ts
+NUMSTAT = 0	0	core/product/analytics/product-metrics-service.ts
+NUMSTAT = 2	2	core/product/brain/product-brain.ts
+NUMSTAT = 155	0	core/product/filter/product-filter-engine.ts
+NUMSTAT = 0	0	core/product/intelligence/models/product-score.ts
+NUMSTAT = 0	0	core/product/intelligence/product-intelligence-engine.ts
+NUMSTAT = 1	0	core/product/intelligence/services/product-analysis-service.ts
+NUMSTAT = 0	0	core/product/inventory/models/inventory-model.ts
+NUMSTAT = 2	2	core/product/inventory/models/stock-status.ts
+NUMSTAT = 0	0	core/product/knowledge/product-knowledge-engine.ts
+NUMSTAT = 12	23	core/product/models/product-model.ts
+NUMSTAT = 0	0	core/product/pricing/models/price-rule.ts
+NUMSTAT = 0	0	core/product/pricing/models/pricing-model.ts
+NUMSTAT = 0	0	core/product/product-service.ts
+NUMSTAT = 7	10	core/product/ranking/product-ranking-engine.ts
+NUMSTAT = 0	0	core/product/ranking/ranking-engine-service.ts
+NUMSTAT = 4	18	core/product/recommendation/product-recommendation-engine.ts
+NUMSTAT = 0	0	core/product/recommendation/recommendation-service.ts
+NUMSTAT = 90	97	core/product/repository/product-repository.ts
+NUMSTAT = 7	12	core/product/search/product-search-engine.ts
+NUMSTAT = 46	3	core/product/service/product-service.ts
+NUMSTAT = 0	0	core/product/tests/product-engine-test.ts
+NUMSTAT = 1	0	core/rag/context/sales-context.ts
+NUMSTAT = 1	5	core/rag/loader/knowledge-loader.ts
+NUMSTAT = 1	3	core/rag/service/rag-service.ts
+NUMSTAT = 9	1	core/runtime/ghalam-runtime.ts
+NUMSTAT = 0	5	core/sales-agent/customer-profile.ts
+NUMSTAT = 0	0	core/sales-agent/negotiation-engine.ts
+NUMSTAT = 0	0	core/sales-agent/offer-engine.ts
+NUMSTAT = 0	90	core/sales-agent/sales-engine.ts
+NUMSTAT = 11	44	core/sales-agent/test-sales-engine.ts
+NUMSTAT = 1	0	core/sales/offer/offer-engine.ts
+NUMSTAT = 0	0	core/video-agent/camera-analysis.ts
+NUMSTAT = 0	0	core/video-agent/video-call.ts
+NUMSTAT = 0	0	core/vision-ai/image-analyzer.ts
+NUMSTAT = 0	0	core/voice-engine/speech-to-text.ts
+NUMSTAT = 0	0	core/voice-engine/text-to-speech.ts
+NUMSTAT = 0	0	core/voice-engine/voice-call-manager.ts
+NUMSTAT = 1	1	integration-test.ts
+NUMSTAT = 18	21	package.json
+NUMSTAT = 14	12	product-test.ts
+NUMSTAT = 1	4	rag-service-test.ts
+NUMSTAT = 1	4	system-test.ts
+NUMSTAT = 23	19	tsconfig.json
+[GATE 10] PASS
+
+============================================================
+[GATE 11] MODIFIED FILE DIFF HASH SNAPSHOT
+============================================================
+MODIFIED = agents/sales-agent/execution/sales-executor.ts :: SIZE=2839 :: SHA256=0CBA6F4DDF02C865C83BAD052567B6022564893368CAD3C32112790F62AD23FF
+MODIFIED = apps/api/src/app.ts :: SIZE=908 :: SHA256=51109FA481351CE7385F12DD9689716F0DAE2FA6AC2EF789661B895D8B62F02C
+MODIFIED = core/brain/ai-brain.ts :: SIZE=853 :: SHA256=3C8B72E852F4323237ED103C11B07B64695EEACD2C44424A4FC95C0C229D18DA
+MODIFIED = core/container/service-container.ts :: SIZE=486 :: SHA256=121BEAE30E55CF9F3ACA7FD1CE98328BBA9049D2F13C7A2DD81ABC8E3564B80C
+MODIFIED = core/container/v2/application-container.ts :: SIZE=1474 :: SHA256=A1A927DB58AEDFE44E03B959DA8FF1353ADE8F77227747B3703EADAEA55246C6
+MODIFIED = core/customer-intelligence/service/customer-service.ts :: SIZE=568 :: SHA256=EA535106593B20EE93765D80440089E5317A1DE6D463D56D78F45150F0906CA2
+MODIFIED = core/customer-intelligence/test-customer-intelligence.ts :: SIZE=696 :: SHA256=36EBC1963E0222D0B974CFE22CFE7F00FDE3E19ABC34DD4027440FDD9173BF1C
+MODIFIED = core/kernel/ai-kernel.ts :: SIZE=2763 :: SHA256=A767DDC92A727E914D82447D93655152EF13CB60DEEE867EF610099F5EDC1950
+MODIFIED = core/orchestrator/ai-orchestrator.ts :: SIZE=2446 :: SHA256=937EB65C1863E693552AA8C219FE963B12731B3FA335F520D950BB895096F65B
+MODIFIED = core/product/brain/product-brain.ts :: SIZE=869 :: SHA256=1343E757212162AC3E811A8EFDE9278484219C9601C8D13217A947E55342A8E8
+MODIFIED = core/product/filter/product-filter-engine.ts :: SIZE=4157 :: SHA256=9137E5737BA3F2A3188CDC111538713769EB8A54DE345C443C4F1ED357EEF10C
+MODIFIED = core/product/intelligence/services/product-analysis-service.ts :: SIZE=2 :: SHA256=7EB70257593DA06F682A3DDDA54A9D260D4FC514F645237F5CA74B08F8DA61A6
+MODIFIED = core/product/inventory/models/stock-status.ts :: SIZE=370 :: SHA256=7EAEAB48B5CCA3AE45AAE8DC7184B4FF2DC54687351FCF635AF6F5D57024706C
+MODIFIED = core/product/models/product-model.ts :: SIZE=241 :: SHA256=25B6A147897D9398D022F09DCC325369F1C737ECC1FA8CC65C33407FF53FF0F1
+MODIFIED = core/product/ranking/product-ranking-engine.ts :: SIZE=410 :: SHA256=A0176F31D633D100974F3B40E115D70646D2D3AC24F8795EC98BC641C4342230
+MODIFIED = core/product/recommendation/product-recommendation-engine.ts :: SIZE=196 :: SHA256=C9F8AFE956934269FB9C0C66B97910FA23A614347ECD5A90596BA9ADE0D534C2
+MODIFIED = core/product/repository/product-repository.ts :: SIZE=1960 :: SHA256=30A0635F49B000D12573130C9D3A19343969106574EC9731FC286A349ACC77CE
+MODIFIED = core/product/search/product-search-engine.ts :: SIZE=282 :: SHA256=6CFA263A55656EF08F324685C246960276FA1727568CDFD609FDBB075B47D07D
+MODIFIED = core/product/service/product-service.ts :: SIZE=1912 :: SHA256=20142E3D87C632A3C774082ED93F149FD0077C3418CE9814DB134BE425C4F657
+MODIFIED = core/rag/context/sales-context.ts :: SIZE=111 :: SHA256=32C9CCF73D1C35C661AFCD3F5A55FDAE6DCF6D5A876B3C39866C2A7F9E578B4D
+MODIFIED = core/rag/loader/knowledge-loader.ts :: SIZE=675 :: SHA256=BFFB74ADEA424F8F002BDD6861D717F8E91B49E087CE6D2E55D379EDEADBDF14
+MODIFIED = core/rag/service/rag-service.ts :: SIZE=792 :: SHA256=A5FDFBCD2D4083E24A1285B4361786E46CA86D68E2D6BA6D8DFBCFB960F44DD0
+MODIFIED = core/runtime/ghalam-runtime.ts :: SIZE=886 :: SHA256=144A72747612FB21ACA176F6076765162BF474C6D1C5AD415F4E6B7DDE9CC266
+MODIFIED = core/sales-agent/test-sales-engine.ts :: SIZE=431 :: SHA256=B7857C090CAA8BA3A10EF4F09C2008D78AAB48BA595A6827263D804A1DB6683F
+MODIFIED = core/sales/offer/offer-engine.ts :: SIZE=234 :: SHA256=A49685B6EE804C7C04E0A152E5B1E0973C09C4E8A20A62C164392CDBD049D58E
+MODIFIED = integration-test.ts :: SIZE=412 :: SHA256=3C646286F098FE066E2467E61E721E4F0C211574A3956D2535A31BC7480191D5
+MODIFIED = package.json :: SIZE=634 :: SHA256=FA63391DA771D4E3549B31D070F8C3425115111372F34AFAC276A6896FDED9F7
+MODIFIED = product-test.ts :: SIZE=472 :: SHA256=D8848565B55071EA71A690B98476321C5F4EBDE0826642F2F3D45847D0E87911
+MODIFIED = rag-service-test.ts :: SIZE=451 :: SHA256=52D1808C6002772383937BBA226A7375E88B18466F894F8B6D3D71E162558044
+MODIFIED = system-test.ts :: SIZE=832 :: SHA256=BDABC8AD29D88601B69EC4316E7BE5D4A9B0E4D67C7CB7C34AC3E1BB6DDCD1B4
+MODIFIED = tsconfig.json :: SIZE=882 :: SHA256=3314C14E3ED892615EAD989A7F8B3D147FD178676189B031C0FD400E8348364E
+DELETED-HEAD-PROVENANCE = core/ai-agent/conversation-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/ai-agent/industry-selector.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/approval/approval-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/audit/audit-log.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/authentication/owner-auth.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/authentication/security-levels.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/backup/backup-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/backup/backup-policy.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/customer-intelligence/behavior-analysis.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/customer-intelligence/customer-memory.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/customer-intelligence/customer-scoring.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/customer-intelligence/preference-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/customer/memory/storage/customer-memory.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/customer/profile/customer-profile.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/database/customers.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/database/logs.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/database/orders.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/database/prices.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/database/products.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/database/repository/product-repository.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/database/schema.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/database/users.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/decision-engine/decision-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/asset-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/bank/bank-api.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/bank/bank-connector.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/bank/sms-reader.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/bank/transaction-sync.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/financial-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/matching/amount-check.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/matching/time-check.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/matching/tracking-check.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/matching/transaction-matcher.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/payment-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/receipt/fraud-detector.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/receipt/ocr-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/receipt/receipt-reader.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/receipt/receipt-validator.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/reports/finance-report.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/transaction-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/finance/wallet-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/industry-engine/bank-mode.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/industry-engine/gold-mode.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/industry-engine/government-mode.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/industry-engine/shop-mode.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/knowledge-base/knowledge-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/memory/memory-service.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/memory/models/memory-document.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/memory/repository/memory-repository.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/memory/vector/vector-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/permissions/access-control.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/permissions/permissions.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/permissions/roles.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/analytics/product-analytics.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/analytics/product-metrics-service.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/intelligence/models/product-score.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/intelligence/product-intelligence-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/inventory/models/inventory-model.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/knowledge/product-knowledge-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/pricing/models/price-rule.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/pricing/models/pricing-model.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/product-service.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/ranking/ranking-engine-service.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/recommendation/recommendation-service.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/product/tests/product-engine-test.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/sales-agent/customer-profile.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/sales-agent/negotiation-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/sales-agent/offer-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/sales-agent/sales-engine.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/video-agent/camera-analysis.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/video-agent/video-call.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/vision-ai/image-analyzer.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/voice-engine/speech-to-text.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/voice-engine/text-to-speech.ts :: PRESENT-IN-HEAD=YES
+DELETED-HEAD-PROVENANCE = core/voice-engine/voice-call-manager.ts :: PRESENT-IN-HEAD=YES
+[GATE 11] PASS
+
+============================================================
+[GATE 12] TYPECHECK
+============================================================
+TSC = PASS
+[GATE 12] PASS
+
+============================================================
+[GATE 13] BUILD
+============================================================
+BUILD = PASS
+[GATE 13] PASS
+
+============================================================
+[GATE 14] FULL SYSTEM TEST
+============================================================
+NPM TEST = PASS
+[GATE 14] PASS
+
+============================================================
+[GATE 15] POST-VALIDATION IMMUTABILITY
+============================================================
+BRANCH BEFORE = rag-engine-v1
+BRANCH AFTER = rag-engine-v1
+HEAD BEFORE = 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+HEAD AFTER = 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+STAGED AFTER = 0
+STATUS BEFORE = 113
+STATUS AFTER = 113
+[GATE 15] PASS
+
+============================================================
+[GATE 16] FINAL READ-ONLY SAFETY ASSERTION
+============================================================
+SOURCE MUTATION = NO
+INDEX MUTATION = NO
+RESTORE = NO
+RESET = NO
+CLEAN = NO
+COMMIT = NO
+PUSH = NO
+[GATE 16] PASS
+
+################################################################
+# PHASE 31.14R2 = PASS
+# SAFE STAGING CLASSIFICATION = COMPLETE
+# STATUS COUNT = 113
+# MODIFIED = 31
+# DELETED = 75
+# UNTRACKED = 7
+# AUTHORIZED MODIFIED = 31
+# ARCHITECTURE DELETED = 75
+# OUTSIDE ARCHITECTURE DELETED = 0
+# UNTRACKED SOURCE/DOCUMENT = 214
+# PRODUCTION TS/TSX = 115
+# ZERO-BYTE = 0
+# TSC = PASS
+# BUILD = PASS
+# NPM TEST = PASS
+# INDEX = CLEAN
+# BRANCH = rag-engine-v1
+# HEAD = 5aa2f9615a055b2f1af7974d7af9b4d30b64954a
+# NO SOURCE MUTATION
+# NO INDEX MUTATION
+# NO RESTORE
+# NO RESET
+# NO CLEAN
+# NO COMMIT
+# NO PUSH
+# NEXT = EXACT CANDIDATE STAGING GATE
+# REPORT = .\_architecture-audit\phase-31.14R2-safe-staging-classification-20260916-104154\PHASE-31.14R2-SAFE-STAGING-CLASSIFICATION-20260916-104154.txt
+################################################################

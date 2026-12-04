@@ -1,0 +1,90 @@
+﻿GHALAM-AI PRE-CLEANUP FORENSIC AUDIT
+TIMESTAMP: 20260818-182230
+ROOT: C:\ayob\Projects\GHALAM-AI
+SOURCE FILES: 178
+
+============================================================
+1. DUPLICATE FAMILY ANALYSIS
+============================================================
+
+TARGET: app.ts
+  FILE: apps/api/src/app.ts
+  SIZE: 238
+  REAL IMPORTERS: 1
+    -> apps/api/src/server.ts
+  FILE: app.ts
+  SIZE: 247
+  REAL IMPORTERS: 0
+
+TARGET: approval-service.ts
+  FILE: core/admin/approval/service/approval-service.ts
+  SIZE: 315
+  REAL IMPORTERS: 2
+    -> core/container/v2/application-container.ts
+    -> core/sales/offer/offer-workflow.ts
+  FILE: core/approval/approval-service.ts
+  SIZE: 1249
+  REAL IMPORTERS: 0
+
+TARGET: memory-store.ts
+  FILE: core/brain/memory/memory-store.ts
+  SIZE: 428
+  REAL IMPORTERS: 1
+    -> core/brain/ai-brain.ts
+  FILE: core/memory/memory-store.ts
+  SIZE: 234
+  REAL IMPORTERS: 0
+
+TARGET: customer-memory.ts
+  FILE: core/customer/memory/storage/customer-memory.ts
+  SIZE: 117
+  REAL IMPORTERS: 0
+  FILE: core/customer-intelligence/memory/customer-memory.ts
+  SIZE: 852
+  REAL IMPORTERS: 2
+    -> core/customer-intelligence/service/customer-service.ts
+    -> core/customer-intelligence/test-customer-intelligence.ts
+
+TARGET: customer-profile.ts
+  FILE: core/customer/profile/customer-profile.ts
+  SIZE: 155
+  REAL IMPORTERS: 0
+  FILE: core/customer-intelligence/models/customer-profile.ts
+  SIZE: 310
+  REAL IMPORTERS: 3
+    -> core/customer-intelligence/memory/customer-memory.ts
+    -> core/customer-intelligence/scoring/customer-scoring.ts
+    -> core/customer-intelligence/service/customer-service.ts
+  FILE: core/sales-agent/customer-profile.ts
+  SIZE: 87
+  REAL IMPORTERS: 0
+
+TARGET: knowledge-engine.ts
+  FILE: core/knowledge/knowledge-engine.ts
+  SIZE: 310
+  REAL IMPORTERS: 2
+    -> core/container/service-container.ts
+    -> system-test.ts
+  FILE: core/knowledge-base/knowledge-engine.ts
+  SIZE: 388
+  REAL IMPORTERS: 0
+
+============================================================
+2. REFERENCED ZERO-BYTE FILES
+============================================================
+
+============================================================
+3. LEGACY KNOWLEDGE ENGINE
+============================================================
+
+FILE: core/knowledge/knowledge-engine.ts
+REAL IMPORTERS: 2
+  -> core/container/service-container.ts
+  -> system-test.ts
+
+FILE: core/knowledge-base/knowledge-engine.ts
+REAL IMPORTERS: 0
+
+============================================================
+4. GIT STATE
+============================================================

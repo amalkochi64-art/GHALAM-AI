@@ -1,0 +1,7 @@
+﻿"CandidateA","CandidateB","ExistsA","ExistsB","Classification"
+"core/approval/approval-service.ts","core/admin/approval/service/approval-service.ts","True","True","BOTH_EXIST_REQUIRES_ARCHITECTURAL_REVIEW"
+"core/memory/memory-store.ts","core/brain/memory/memory-store.ts","True","True","BOTH_EXIST_REQUIRES_ARCHITECTURAL_REVIEW"
+"core/customer-intelligence/memory/customer-memory.ts","core/customer/memory/storage/customer-memory.ts","True","True","BOTH_EXIST_REQUIRES_ARCHITECTURAL_REVIEW"
+"core/customer-intelligence/models/customer-profile.ts","core/customer/profile/customer-profile.ts","True","True","BOTH_EXIST_REQUIRES_ARCHITECTURAL_REVIEW"
+"core/sales-agent/customer-profile.ts","core/customer/profile/customer-profile.ts","True","True","BOTH_EXIST_REQUIRES_ARCHITECTURAL_REVIEW"
+"core/knowledge/knowledge-engine.ts","core/knowledge-base/knowledge-engine.ts","True","True","BOTH_EXIST_REQUIRES_ARCHITECTURAL_REVIEW"

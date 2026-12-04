@@ -1,0 +1,426 @@
+﻿COMMIT 5aa2f9615a055b2f1af7974d7af9b4d30b64954a 2026-09-12 16:12:52 +0330 chore(architecture): remove obsolete legacy modules after final validation
+
+D	core/approval/approval-service.ts
+D	core/knowledge-base/faq-kb.ts
+D	core/knowledge-base/pricing-kb.ts
+D	core/knowledge-base/product-kb.ts
+D	core/knowledge-base/sales-kb.ts
+D	core/product/product-database.ts
+COMMIT a58322c6a6ccc8096f2d577dd9c2ef1d1889f36e 2026-08-05 12:16:54 +0330 Fix AI Orchestrator Container Integration
+
+M	core/container/v2/application-container.ts
+M	core/orchestrator/ai-orchestrator.ts
+M	core/sales/offer/offer-workflow.ts
+COMMIT 45240c8dd42fae1ded2ee2b601d93b17c087beee 2026-08-05 12:08:55 +0330 Complete Application Container V2 and AI Orchestrator Integration
+
+M	core/container/v2/application-container.ts
+M	core/orchestrator/ai-orchestrator.ts
+M	core/sales/offer/offer-workflow.ts
+COMMIT 9d1d4e1da00b4a9b373d06151719e75414673345 2026-08-05 12:05:48 +0330 Fix Container V2 Sales Engine Integration
+
+M	core/container/v2/application-container.ts
+M	core/sales/engine/sales-engine.ts
+COMMIT 8a589be4a1e4e959cbf20db1aab9f4211207b896 2026-08-05 11:56:56 +0330 Fix Application Container V2 Import Architecture
+
+A	core/container/v2/application-container.ts
+COMMIT 5055d0c77d1de213f092f6afdf607941cdb7bb63 2026-08-05 11:40:28 +0330 Complete Approval Workflow Customer Database Analytics Security Integration
+
+M	core/admin/approval/service/approval-service.ts
+M	core/analytics/analytics-engine.ts
+M	core/customer/profile/customer-profile-service.ts
+M	core/database/repository/customer-repository.ts
+M	core/database/repository/product-repository.ts
+M	core/security/security-service.ts
+COMMIT 109cb5282e0bae5dad6ca2b52ce9233aa198f66f 2026-08-05 10:24:20 +0330 Add Customer Repository Analytics and Security Layer
+
+A	core/analytics/analytics-engine.ts
+M	core/customer/profile/customer-profile-service.ts
+A	core/database/repository/customer-repository.ts
+A	core/database/repository/product-repository.ts
+A	core/security/security-service.ts
+COMMIT 848934d29c0e867495eb306a7e50705b9ad25c68 2026-08-05 10:01:23 +0330 Fix Offer Workflow Import Paths
+
+M	core/sales/offer/offer-workflow.ts
+COMMIT 754578c9cda284caa5fbf4d7217ed1aa4356ae01 2026-08-05 09:59:44 +0330 Integrate Approval Workflow with AI Orchestrator
+
+A	core/admin/approval/service/approval-service.ts
+M	core/orchestrator/ai-orchestrator.ts
+A	core/sales/offer/offer-workflow.ts
+COMMIT 6c429987b91690bb0fe9d8bf588f9f1758e72357 2026-08-05 09:58:23 +0330 Fix AIOrchestrator process compatibility
+
+M	core/orchestrator/ai-orchestrator.ts
+COMMIT fbfab7db9bb785487accf5dd99ad2d7da274d165 2026-08-05 09:49:05 +0330 Add AI Orchestrator Integration Layer
+
+A	core/container/service-container.ts
+M	core/orchestrator/ai-orchestrator.ts
+A	core/types/ai-types.ts
+COMMIT 779f4f1180bb2c9d5fc9dde9fd3c70d5a9bf72be 2026-08-05 09:41:42 +0330 Upgrade GHALAM AI Core Production Architecture
+
+A	core/config/config.ts
+A	core/customer/memory/storage/customer-memory.ts
+A	core/customer/scoring/customer-score-engine.ts
+A	core/events/event-bus.ts
+A	core/logging/logger.ts
+A	core/sales/engine/sales-engine.ts
+A	core/sales/offer/offer-engine.ts
+COMMIT bf5f70f0fb462580520268e770e773d1ebc1650c 2026-08-05 09:38:28 +0330 Build Customer Sales Knowledge Approval Core
+
+A	core/admin/approval/approval-engine.ts
+A	core/admin/approval/approval-request.ts
+A	core/customer/profile/customer-profile-service.ts
+A	core/customer/profile/customer-profile.ts
+A	core/knowledge/knowledge-engine.ts
+A	core/knowledge/knowledge-item.ts
+A	core/sales/pipeline/sales-lead.ts
+A	core/sales/pipeline/sales-pipeline.ts
+COMMIT 00561c545216ccac49cf1e5cb4d3d1cc2f5b6e18 2026-08-05 08:50:28 +0330 Add Customer Intelligence Core
+
+A	core/runtime/ghalam-runtime.ts
+COMMIT 0d896ec314f141293ac69648e4cbfbb55540fddf 2026-08-05 08:26:11 +0330 Add AI Brain Memory Reasoning and Decision Engine
+
+A	core/brain/ai-brain.ts
+A	core/brain/context/ai-context.ts
+A	core/brain/decision/decision-engine.ts
+A	core/brain/memory/memory-record.ts
+A	core/brain/memory/memory-store.ts
+A	core/brain/reasoning/reasoning-engine.ts
+COMMIT 8855794cd4bd71eef512206e8d12e3bf8d8fc630 2026-08-05 08:22:33 +0330 Add SaaS Platform Core Tenant Plugin Agent Workflow Architecture
+
+A	core/platform/agents/agent-definition.ts
+A	core/platform/agents/agent-factory.ts
+A	core/platform/platform-core.ts
+A	core/platform/plugins/plugin-registry.ts
+A	core/platform/plugins/plugin.ts
+A	core/platform/tenant/tenant-registry.ts
+A	core/platform/tenant/tenant.ts
+A	core/platform/workflow/workflow-engine.ts
+A	core/platform/workflow/workflow.ts
+COMMIT e604020ec7da054c9a347eaa04994467cba10fbd 2026-08-05 08:17:46 +0330 Add AI Business Auto Builder and Activation Engine
+
+A	core/autobuilder/activation-engine.ts
+A	core/autobuilder/generator/business-auto-builder.ts
+A	core/autobuilder/registry/template-registry.ts
+A	core/autobuilder/templates/business-template.ts
+COMMIT 1f55f2c8d70e5ec0daffcbcbce4ccaf5bf5e9990 2026-08-05 08:14:12 +0330 Add Multi Business Core and Industry Engine
+
+A	core/business/business-config.ts
+A	core/business/business-profile.ts
+A	core/business/business-service.ts
+A	core/business/tenant-manager.ts
+A	core/industry/industry-engine.ts
+A	core/industry/industry-registry.ts
+COMMIT 426d26f1590186b5aa00a0da1bf754caee5e4146 2026-08-05 08:08:21 +0330 Fix RAG service template string issue
+
+M	core/rag/service/rag-service.ts
+COMMIT ed18f0d9e026ec596c6ae8b4ae638ae8f336d080 2026-08-05 08:05:59 +0330 Fix RAG Service Layer Implementation
+
+M	core/rag/context/sales-context.ts
+M	core/rag/controller/rag-controller.ts
+M	core/rag/loader/knowledge-loader.ts
+M	core/rag/product/product-retriever.ts
+M	core/rag/service/rag-service.ts
+COMMIT 1efb849ee4e5012b7a5e99238a11997ca2204d08 2026-08-05 08:04:59 +0330 Fix RAG Service Layer and Product Retriever
+
+M	core/rag/product/product-retriever.ts
+M	core/rag/service/rag-service.ts
+COMMIT f463f3c3e6a2f818bf2339a746a9a085f1099312 2026-08-05 07:59:42 +0330 Add RAG Knowledge Loader and Controller
+
+A	core/rag/controller/rag-controller.ts
+A	core/rag/loader/knowledge-loader.ts
+COMMIT d4df6a1a14e20ad20d9082d35930f0d4db3b7375 2026-08-05 07:55:07 +0330 Build RAG Product Service Layer
+
+A	core/rag/context/sales-context.ts
+M	core/rag/generator/response-generator.ts
+A	core/rag/product/product-retriever.ts
+A	core/rag/service/rag-service.ts
+COMMIT c4ee6cd56b0e92dc13eb5dd77ebf8c3ab9320553 2026-08-05 07:44:33 +0330 Implement RAG Engine v1
+
+A	core/rag/engine/rag-engine.ts
+A	core/rag/generator/response-generator.ts
+A	core/rag/retriever/context-retriever.ts
+COMMIT d36d6627fda959abda8e596e064eacce44e98d58 2026-08-05 07:38:29 +0330 Implement Vector Memory and Semantic Search
+
+A	core/memory/memory-service.ts
+A	core/memory/models/memory-document.ts
+A	core/memory/repository/memory-repository.ts
+A	core/memory/semantic/semantic-search.ts
+A	core/memory/vector/embedding-engine.ts
+A	core/memory/vector/vector-document.ts
+A	core/memory/vector/vector-engine.ts
+A	core/memory/vector/vector-store.ts
+COMMIT ec47e40810b35613cd3564201f764da80e1e802e 2026-08-04 21:07:56 +0330 Build Product Service Layer
+
+M	core/product/service/product-service.ts
+COMMIT db4c06db767a96f7913f90bfe15c38eecfaa823e 2026-08-04 21:06:35 +0330 Complete Product Service and Decision Layer
+
+M	core/product/brain/product-decision.ts
+A	core/product/service/product-service.ts
+COMMIT a17d65053497245945a36bb9ab4bd6505c5d0b9a 2026-08-04 20:56:28 +0330 Build Product Repository Layer
+
+M	core/product/repository/product-repository.ts
+COMMIT 5140c2e39cdbb14d7ac960be83c9ff1d56dc5f9a 2026-08-04 20:52:56 +0330 Fix Product Repository nullable tags handling
+
+M	core/product/repository/product-repository.ts
+COMMIT 70b4f38d449c186cb2cfd56143fd0d0b6f544443 2026-08-04 20:49:11 +0330 Fix Product Repository and stabilize Product Brain
+
+M	core/product/repository/product-repository.ts
+COMMIT 4bbb949331f5a9614dd90e1c13ae4fd48b9ce415 2026-08-04 20:43:19 +0330 Fix Product Model Tags and Complete Product Brain
+
+M	core/product/models/product-model.ts
+COMMIT a6fba6363ba67911f80cef3a7f16c03a4f3acb34 2026-08-04 20:42:09 +0330 Build Unified Product AI Brain Core
+
+A	core/product/brain/product-brain.ts
+A	core/product/brain/product-decision.ts
+M	core/product/intelligence/models/product-intelligence-model.ts
+M	core/product/intelligence/services/product-intelligence-service.ts
+M	core/product/inventory/inventory-engine.ts
+M	core/product/models/product-model.ts
+M	core/product/pricing/pricing-engine.ts
+M	core/product/recommendation/product-recommendation-engine.ts
+COMMIT 0c775c6a49346bfca0da6c057ad7be1cbcd9bb1c 2026-08-04 20:13:06 +0330 Complete Product AI Brain Intelligence Layer
+
+M	core/product/intelligence/models/product-intelligence-model.ts
+M	core/product/intelligence/services/product-intelligence-service.ts
+M	core/product/inventory/inventory-engine.ts
+M	core/product/pricing/pricing-engine.ts
+M	core/product/recommendation/product-recommendation-engine.ts
+COMMIT 22a827ac556870787f8fb4ee4b51010695695907 2026-08-04 19:35:39 +0330 Complete Product AI Brain Core Engines V3
+
+M	core/product/intelligence/services/product-intelligence-service.ts
+M	core/product/inventory/inventory-engine.ts
+M	core/product/pricing/pricing-engine.ts
+M	core/product/ranking/product-ranking-engine.ts
+M	core/product/recommendation/product-recommendation-engine.ts
+COMMIT bbc04f909b02b18f258e889fb341d5f959d7a532 2026-08-04 19:30:09 +0330 Fix Product Brain Core Engine Modules
+
+M	core/product/inventory/inventory-engine.ts
+M	core/product/pricing/pricing-engine.ts
+M	core/product/recommendation/product-recommendation-engine.ts
+COMMIT a4d81e245282b96ad19214de7006a1d73f3c75b6 2026-08-04 19:18:44 +0330 Fix Product AI Brain Imports and Integrate Core Modules
+
+M	core/product/inventory/models/stock-status.ts
+COMMIT 673ee56c46af54cf093d0732b2955332c58df83a 2026-08-04 19:12:22 +0330 Build Product Intelligence Core V2
+
+A	core/product/analytics/product-metrics-service.ts
+A	core/product/intelligence/models/product-intelligence-model.ts
+A	core/product/intelligence/services/product-analysis-service.ts
+A	core/product/inventory/models/inventory-model.ts
+M	core/product/inventory/models/stock-status.ts
+A	core/product/pricing/models/pricing-model.ts
+A	core/product/product-service.ts
+A	core/product/ranking/ranking-engine-service.ts
+A	core/product/recommendation/recommendation-service.ts
+COMMIT 3bb98c53e1b1245c80776e672be6040d7e85891c 2026-08-04 19:06:49 +0330 Expand Product Intelligence Architecture
+
+A	core/product/intelligence/models/product-score.ts
+A	core/product/intelligence/services/product-intelligence-service.ts
+A	core/product/inventory/models/stock-status.ts
+A	core/product/pricing/models/price-rule.ts
+COMMIT 587b0dee1885148b4f3562aaa610c5cc9e7db760 2026-08-04 19:04:38 +0330 Implement Product Intelligence Layer V1
+
+A	core/product/analytics/product-analytics.ts
+A	core/product/intelligence/product-intelligence-engine.ts
+A	core/product/inventory/inventory-engine.ts
+A	core/product/pricing/pricing-engine.ts
+COMMIT 5e29f5d09f465dfc6e54e575c7181ccfdfce41c7 2026-08-04 17:57:18 +0330 Implement Product Model and Repository
+
+M	core/product/models/product-model.ts
+M	core/product/repository/product-repository.ts
+M	core/product/search/product-search-engine.ts
+COMMIT 9c906690c58f1323c0042bd9fc8fe656ab735060 2026-08-04 17:36:39 +0330 Initialize Product Knowledge Engine structure
+
+A	core/product/filter/product-filter-engine.ts
+A	core/product/knowledge/product-knowledge-engine.ts
+A	core/product/models/product-model.ts
+A	core/product/ranking/product-ranking-engine.ts
+A	core/product/recommendation/product-recommendation-engine.ts
+A	core/product/repository/product-repository.ts
+A	core/product/search/product-search-engine.ts
+A	core/product/tests/product-engine-test.ts
+COMMIT 5a337d6e393a9391ab4fd93a91a35bede8ade127 2026-08-04 17:33:42 +0330 Clean duplicate modules and stabilize architecture
+
+D	core/approval-engine/approval-engine.ts
+D	core/sales-agent/sales-executor.ts
+COMMIT dd9a7d638959789ba0492d3e481be7cc0e390d1d 2026-08-04 17:32:28 +0330 Prepare architecture cleanup before AI Brain integration
+
+A	core/approval-engine/approval-engine.ts
+A	core/sales-agent/sales-executor.ts
+COMMIT 0ec2021a3d00d4351a09b225a01e467ef6d26967 2026-08-04 17:01:52 +0330 Upgrade Approval Service Workflow
+
+M	core/approval/approval-service.ts
+COMMIT 61201fe148690085dba2d3232bb1ea776e7b7c00 2026-08-04 16:54:50 +0330 Add Owner Approval Service
+
+A	core/approval/approval-service.ts
+A	core/kernel/ai-kernel.ts
+A	core/kernel/system-context.ts
+COMMIT 5fe867e605f439970a13dc70bd8728645000e19b 2026-08-04 16:42:12 +0330 Upgrade Approval Engine with Owner Control
+
+M	core/approval/approval-engine.ts
+A	core/orchestrator/test-orchestrator.ts
+COMMIT f710fe74b04d33e3c44cd0553422f96083638339 2026-08-04 16:34:45 +0330 Integrate AI Orchestrator with Sales Approval Flow
+
+M	core/orchestrator/ai-orchestrator.ts
+COMMIT ae589f576a04ecf322db7ce3c407c382e883c1ba 2026-08-04 16:27:27 +0330 Add Sales Engine V1 Test
+
+M	core/sales-agent/sales-engine.ts
+A	core/sales-agent/test-sales-engine.ts
+COMMIT c6cdfb59723f826348f9c2019ee6ad7c061c9763 2026-08-04 16:10:03 +0330 Fix Customer Intelligence Test Data
+
+M	core/customer-intelligence/test-customer-intelligence.ts
+COMMIT a66f64d90e8311183145202ea38bea3212915113 2026-08-04 16:07:39 +0330 Fix Customer Profile Compatibility with Scoring Engine
+
+M	core/customer-intelligence/models/customer-profile.ts
+COMMIT 5a3ac00c9ff8445faf1de305052deaa19b2a80a0 2026-08-04 16:05:18 +0330 Upgrade Customer Profile Model
+
+M	core/customer-intelligence/models/customer-profile.ts
+M	core/customer-intelligence/test-customer-intelligence.ts
+M	core/sales-agent/sales-engine.ts
+COMMIT a3784436221a2c16ac171fef16e21eb48697bcb0 2026-08-04 15:57:09 +0330 Upgrade Customer Memory V2 with get and update methods
+
+M	core/customer-intelligence/memory/customer-memory.ts
+COMMIT 2628309b623c1b6220c0c9162a3eac0a8db70b78 2026-08-04 15:44:30 +0330 Stabilize AI Orchestrator and Customer Memory
+
+M	core/customer-intelligence/memory/customer-memory.ts
+M	core/orchestrator/ai-orchestrator.ts
+COMMIT dbab6dc4396752280ad189cc450887612f69e575 2026-07-22 20:07:13 +0330 Fix customer intelligence memory architecture
+
+M	core/customer-intelligence/memory/customer-memory.ts
+D	core/memory/customer/customer-memory.ts
+D	core/memory/customer/customer-scoring.ts
+D	core/memory/customer/customer-service.ts
+D	core/memory/customer/test-memory.ts
+COMMIT 007806c998b35a909b41471d1be370809662b2b5 2026-07-21 18:43:53 +0330 Connect customer intelligence memory service
+
+M	core/customer-intelligence/memory/customer-memory.ts
+A	core/customer-intelligence/service/customer-service.ts
+M	core/orchestrator/ai-orchestrator.ts
+COMMIT ef73acf5a3684acc2cb7936c7687a7bb55be06c2 2026-07-21 16:31:38 +0330 Create customer intelligence v2 architecture
+
+A	core/customer-intelligence/memory/customer-memory.ts
+A	core/customer-intelligence/models/customer-profile.ts
+A	core/customer-intelligence/scoring/customer-scoring.ts
+A	core/customer-intelligence/test-customer-intelligence.ts
+COMMIT 2ca95333be1a9dc3abc8e11518122875c7678d0d 2026-07-21 15:54:49 +0330 Fix customer memory test and exports
+
+M	core/memory/customer/customer-memory.ts
+M	core/memory/customer/customer-scoring.ts
+M	core/memory/customer/customer-service.ts
+M	core/memory/customer/test-memory.ts
+COMMIT 82655cc4342ac0f75f16c532777132b34e7129f6 2026-07-21 12:48:14 +0330 Integrate customer memory with AI orchestrator
+
+A	core/memory/customer/customer-memory.ts
+A	core/memory/customer/customer-scoring.ts
+A	core/memory/customer/customer-service.ts
+A	core/memory/customer/test-memory.ts
+M	core/orchestrator/ai-orchestrator.ts
+COMMIT b2edfa97fb88fef73ed59266d18a55c2a54b97e9 2026-07-21 10:12:36 +0330 Fix product search and sales executor
+
+M	core/orchestrator/ai-orchestrator.ts
+M	core/product/product-database.ts
+COMMIT 03d0c872dfc123399f972455640b7ed2bcfb8cb0 2026-07-16 19:41:03 +0330 Improve product intelligence database
+
+M	core/product/product-database.ts
+COMMIT 2e09414c5029fb5a533ba0a2af87e0bdda3df717 2026-07-16 19:33:00 +0330 Add product knowledge base foundation
+
+A	core/product/product-database.ts
+COMMIT 28a7581b21097ddf25bf6870c563eddbf9b092d4 2026-07-16 19:15:24 +0330 Fix orchestrator async execution flow
+
+M	core/orchestrator/ai-orchestrator.ts
+COMMIT 0ccd7affe31fcc697b886208231f288733c2e8b7 2026-07-16 18:56:49 +0330 Fix sales agent execution directory structure
+
+M	core/memory/memory-store.ts
+COMMIT d85bde9855ae9b21e6c18baadfd6c61650b8d8c8 2026-07-16 18:45:15 +0330 Connect Sales Agent execution layer to AI orchestrator
+
+M	core/memory/memory-store.ts
+M	core/orchestrator/ai-orchestrator.ts
+COMMIT 98cb3a7fde9c9608576a16be6fd6337757b2ec39 2026-07-16 17:28:15 +0330 cleanup duplicate decision engine
+
+D	core/ai-agent/decision-engine.ts
+A	core/approval/approval-engine.ts
+A	core/decision-engine/decision-engine.ts
+A	core/memory/memory-store.ts
+A	core/orchestrator/ai-orchestrator.ts
+COMMIT fe9b04b9a853637b772c972cb4eb87004643206e 2026-07-08 13:04:48 -0400 Complete Knowledge Engine and Sales Engine
+
+M	core/sales-agent/sales-engine.ts
+COMMIT fe9998aa749a4df5a12652c733eebecc04f388cf 2026-06-30 07:52:59 -0400 Complete Knowledge Base v2 architecture
+
+M	core/knowledge-base/faq-kb.ts
+M	core/knowledge-base/knowledge-engine.ts
+M	core/knowledge-base/pricing-kb.ts
+M	core/knowledge-base/product-kb.ts
+M	core/knowledge-base/prompt-library.ts
+M	core/knowledge-base/sales-kb.ts
+M	core/sales-agent/customer-profile.ts
+COMMIT 65d81a4d8db63d7f3e7c43b8e8f350c9e16d1172 2026-06-28 00:39:57 -0400 Add Company Knowledge Base
+
+M	core/knowledge-base/company-kb.ts
+COMMIT b05d9cf939330447199d51e948a119c917c1dc45 2026-06-27 12:50:12 -0400 Create Knowledge Base architecture
+
+A	core/knowledge-base/company-kb.ts
+A	core/knowledge-base/faq-kb.ts
+A	core/knowledge-base/knowledge-engine.ts
+A	core/knowledge-base/pricing-kb.ts
+A	core/knowledge-base/product-kb.ts
+A	core/knowledge-base/prompt-library.ts
+A	core/knowledge-base/sales-kb.ts
+COMMIT e5a97055e0a878ef38705385f5208b602252b694 2026-06-27 12:23:23 -0400 Enable Customer Brain module
+
+M	core/ai-agent/customer-brain.ts
+COMMIT e52ecff676a61a327a19664055c991e47ae2ff81 2026-06-27 08:19:57 -0400 Initialize GHALAM AI core architecture
+
+A	core/ai-agent/conversation-engine.ts
+A	core/ai-agent/customer-brain.ts
+A	core/ai-agent/decision-engine.ts
+A	core/ai-agent/industry-selector.ts
+A	core/audit/audit-log.ts
+A	core/authentication/owner-auth.ts
+A	core/authentication/security-levels.ts
+A	core/backup/backup-engine.ts
+A	core/backup/backup-policy.ts
+A	core/customer-intelligence/behavior-analysis.ts
+A	core/customer-intelligence/customer-memory.ts
+A	core/customer-intelligence/customer-scoring.ts
+A	core/customer-intelligence/preference-engine.ts
+A	core/database/customers.ts
+A	core/database/logs.ts
+A	core/database/orders.ts
+A	core/database/prices.ts
+A	core/database/products.ts
+A	core/database/schema.ts
+A	core/database/users.ts
+A	core/finance/asset-engine.ts
+A	core/finance/bank/bank-api.ts
+A	core/finance/bank/bank-connector.ts
+A	core/finance/bank/sms-reader.ts
+A	core/finance/bank/transaction-sync.ts
+A	core/finance/financial-engine.ts
+A	core/finance/matching/amount-check.ts
+A	core/finance/matching/time-check.ts
+A	core/finance/matching/tracking-check.ts
+A	core/finance/matching/transaction-matcher.ts
+A	core/finance/payment-engine.ts
+A	core/finance/receipt/fraud-detector.ts
+A	core/finance/receipt/ocr-engine.ts
+A	core/finance/receipt/receipt-reader.ts
+A	core/finance/receipt/receipt-validator.ts
+A	core/finance/reports/finance-report.ts
+A	core/finance/transaction-engine.ts
+A	core/finance/wallet-engine.ts
+A	core/industry-engine/bank-mode.ts
+A	core/industry-engine/gold-mode.ts
+A	core/industry-engine/government-mode.ts
+A	core/industry-engine/shop-mode.ts
+A	core/permissions/access-control.ts
+A	core/permissions/permissions.ts
+A	core/permissions/roles.ts
+A	core/sales-agent/customer-profile.ts
+A	core/sales-agent/negotiation-engine.ts
+A	core/sales-agent/offer-engine.ts
+A	core/sales-agent/sales-engine.ts
+A	core/video-agent/camera-analysis.ts
+A	core/video-agent/video-call.ts
+A	core/vision-ai/image-analyzer.ts
+A	core/voice-engine/speech-to-text.ts
+A	core/voice-engine/text-to-speech.ts
+A	core/voice-engine/voice-call-manager.ts
