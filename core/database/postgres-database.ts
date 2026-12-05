@@ -500,6 +500,418 @@ CREATE INDEX IF NOT EXISTS offline_sync_inbox_tenant_actor_received_idx
     ON offline_sync_inbox (tenant_id, actor_id, received_at DESC);
 `;
 
+
+const DATABASE_MIGRATION_10 = `
+CREATE TABLE IF NOT EXISTS hr_employees (
+    tenant_id text NOT NULL REFERENCES tenant_registry(tenant_id) ON DELETE CASCADE,
+    id text NOT NULL,
+    employee_number text NOT NULL,
+    first_name text NOT NULL,
+    last_name text NOT NULL,
+    work_email text,
+    phone text,
+    department text,
+    job_title text,
+    status text NOT NULL CHECK (status IN ('active', 'inactive', 'terminated')),
+    hire_date date NOT NULL,
+    created_by text NOT NULL,
+    created_at timestamptz NOT NULL,
+    updated_at timestamptz NOT NULL,
+    payload jsonb NOT NULL,
+    PRIMARY KEY (tenant_id, id),
+    CONSTRAINT hr_employees_tenant_employee_number_uq UNIQUE (tenant_id, employee_number)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS hr_employees_tenant_work_email_uq
+    ON hr_employees (tenant_id, lower(work_email))
+    WHERE work_email IS NOT NULL;
+CREATE INDEX IF NOT EXISTS hr_employees_tenant_status_created_idx
+    ON hr_employees (tenant_id, status, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS hr_employment_contracts (
+    tenant_id text NOT NULL REFERENCES tenant_registry(tenant_id) ON DELETE CASCADE,
+    id text NOT NULL,
+    employee_id text NOT NULL,
+    contract_number text NOT NULL,
+    country_code char(2) NOT NULL CHECK (country_code ~ '^[A-Z]{2}
+    private readonly pool: Pool;
+    private readonly transactionContext = new AsyncLocalStorage<PoolClient>();
+
+    constructor(options: DatabaseOptions) {
+        let parsed: URL;
+        try {
+            parsed = new URL(options.connectionString);
+        } catch {
+            throw new Error("DATABASE_URL_INVALID");
+        }
+        if (!(["postgres:", "postgresql:"].includes(parsed.protocol)) || !parsed.hostname || !parsed.pathname || parsed.pathname === "/") {
+            throw new Error("DATABASE_URL_INVALID");
+        }
+
+        this.pool = new Pool({
+            connectionString: options.connectionString,
+            max: options.maxConnections ?? 10,
+            connectionTimeoutMillis: options.connectionTimeoutMillis ?? 5_000,
+            idleTimeoutMillis: 30_000,
+            allowExitOnIdle: false,
+            ...(options.ssl && { ssl: { rejectUnauthorized: true } })
+        });
+    }
+
+    static fromEnvironment(env: NodeJS.ProcessEnv = process.env): PostgresDatabase {
+        const connectionString = env.DATABASE_URL;
+        if (!connectionString) throw new Error("DATABASE_URL_REQUIRED");
+        const maxConnections = env.DATABASE_POOL_MAX ? Number(env.DATABASE_POOL_MAX) : undefined;
+        if (maxConnections !== undefined && (!Number.isInteger(maxConnections) || maxConnections < 1 || maxConnections > 100)) {
+            throw new Error("DATABASE_POOL_MAX_INVALID");
+        }
+        const ssl = env.DATABASE_SSL === "true" || (env.NODE_ENV === "production" && env.DATABASE_SSL !== "false");
+        return new PostgresDatabase({ connectionString, maxConnections, ssl });
+    }
+
+    query<Row extends QueryResultRow = QueryResultRow>(sql: string, values: readonly unknown[] = []): Promise<QueryResult<Row>> {
+        const transactionClient = this.transactionContext.getStore();
+        if (transactionClient) return transactionClient.query<Row>(sql, [...values]);
+        return this.pool.query<Row>(sql, [...values]);
+    }
+
+    async transaction<T>(operation: (client: PoolClient) => Promise<T>): Promise<T> {
+        const activeClient = this.transactionContext.getStore();
+        if (activeClient) return operation(activeClient);
+
+        const client = await this.pool.connect();
+        let transactionOpen = false;
+        try {
+            await client.query("BEGIN");
+            transactionOpen = true;
+            const result = await this.transactionContext.run(client, () => operation(client));
+            await client.query("COMMIT");
+            transactionOpen = false;
+            return result;
+        } catch (error) {
+            if (transactionOpen) {
+                try {
+                    await client.query("ROLLBACK");
+                } catch {
+                    // Preserve the operation error; the pool will discard broken clients.
+                }
+            }
+            throw error;
+        } finally {
+            client.release();
+        }
+    }
+
+    async migrate(): Promise<void> {
+        await this.transaction(async client => {
+            await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", ["ghalam-ai-schema-migrations"]);
+            await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
+                version integer PRIMARY KEY,
+                applied_at timestamptz NOT NULL DEFAULT now()
+            )`);
+            const baseApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [1]);
+            if (!baseApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_1);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [1]);
+            }
+            const approvalAuditApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [2]);
+            if (!approvalAuditApplied.rowCount) {
+                await client.query("ALTER TABLE approval_requests ADD COLUMN IF NOT EXISTS approved_by text, ADD COLUMN IF NOT EXISTS approved_at timestamptz");
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [2]);
+            }
+            const conversationIndexApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [3]);
+            if (!conversationIndexApplied.rowCount) {
+                await client.query("CREATE INDEX IF NOT EXISTS memory_documents_conversation_user_idx ON memory_documents (tenant_id, (payload->>'userId'), created_at DESC) WHERE kind = 'brain-conversation'");
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [3]);
+            }
+            const auditEventsApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [4]);
+            if (!auditEventsApplied.rowCount) {
+                await client.query(`CREATE TABLE IF NOT EXISTS audit_events (
+                    tenant_id text NOT NULL REFERENCES tenant_registry(tenant_id) ON DELETE CASCADE,
+                    id text NOT NULL,
+                    actor_id text NOT NULL,
+                    action text NOT NULL,
+                    resource_type text NOT NULL,
+                    resource_id text NOT NULL,
+                    outcome text NOT NULL CHECK (outcome IN ('STARTED', 'SUCCEEDED', 'FAILED')),
+                    details jsonb NOT NULL DEFAULT '{}'::jsonb,
+                    created_at timestamptz NOT NULL,
+                    PRIMARY KEY (tenant_id, id)
+                )`);
+                await client.query("CREATE INDEX IF NOT EXISTS audit_events_tenant_created_idx ON audit_events (tenant_id, created_at DESC, id DESC)");
+                await client.query("CREATE INDEX IF NOT EXISTS audit_events_tenant_actor_created_idx ON audit_events (tenant_id, actor_id, created_at DESC)");
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [4]);
+            }
+            const inventoryLedgerApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [5]);
+            if (!inventoryLedgerApplied.rowCount) {
+                await client.query(`CREATE TABLE IF NOT EXISTS stock_movements (
+                    tenant_id text NOT NULL REFERENCES tenant_registry(tenant_id) ON DELETE CASCADE,
+                    id text NOT NULL,
+                    product_id text NOT NULL,
+                    actor_id text NOT NULL,
+                    movement_type text NOT NULL CHECK (movement_type IN ('receive', 'issue')),
+                    quantity integer NOT NULL CHECK (quantity > 0),
+                    delta integer NOT NULL,
+                    reason text NOT NULL,
+                    request_key text NOT NULL,
+                    stock_after integer NOT NULL CHECK (stock_after >= 0),
+                    payload jsonb NOT NULL,
+                    created_at timestamptz NOT NULL,
+                    PRIMARY KEY (tenant_id, id),
+                    UNIQUE (tenant_id, request_key),
+                    FOREIGN KEY (tenant_id, product_id) REFERENCES products(tenant_id, id) ON DELETE RESTRICT
+                )`);
+                await client.query("CREATE INDEX IF NOT EXISTS stock_movements_tenant_product_created_idx ON stock_movements (tenant_id, product_id, created_at DESC)");
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [5]);
+            }
+            const intelligenceLearningApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [6]);
+            if (!intelligenceLearningApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_6);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [6]);
+            }
+            const salesOrdersApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [7]);
+            if (!salesOrdersApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_7);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [7]);
+            }
+            const tradeCycleApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [8]);
+            if (!tradeCycleApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_8);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [8]);
+            }
+            const offlineInboxApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [9]);
+            if (!offlineInboxApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_9);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [9]);
+            }
+            const hrCoreApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [10]);
+            if (!hrCoreApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_10);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [10]);
+            }
+        });
+    }
+
+    async ensureTenant(client: PoolClient, tenantId: string): Promise<void> {
+        if (typeof tenantId !== "string" || tenantId.trim().length === 0 || tenantId.length > 128) {
+            throw new Error("TENANT_ID_INVALID");
+        }
+        await client.query("INSERT INTO tenant_registry (tenant_id) VALUES ($1) ON CONFLICT (tenant_id) DO NOTHING", [tenantId]);
+    }
+
+    async isHealthy(): Promise<boolean> {
+        try {
+            const result = await this.pool.query<{ ok: number }>("SELECT 1 AS ok");
+            return result.rows[0]?.ok === 1;
+        } catch {
+            return false;
+        }
+    }
+
+    async close(): Promise<void> {
+        await this.pool.end();
+    }
+}
+),
+    work_location_code text NOT NULL,
+    legal_employer text NOT NULL,
+    employment_type text NOT NULL CHECK (employment_type IN ('permanent', 'fixed_term', 'part_time', 'hourly', 'contractor')),
+    start_date date NOT NULL,
+    end_date date,
+    base_salary_minor numeric(16, 0) NOT NULL CHECK (base_salary_minor >= 0),
+    currency_code char(3) NOT NULL CHECK (currency_code ~ '^[A-Z]{3}
+    private readonly pool: Pool;
+    private readonly transactionContext = new AsyncLocalStorage<PoolClient>();
+
+    constructor(options: DatabaseOptions) {
+        let parsed: URL;
+        try {
+            parsed = new URL(options.connectionString);
+        } catch {
+            throw new Error("DATABASE_URL_INVALID");
+        }
+        if (!(["postgres:", "postgresql:"].includes(parsed.protocol)) || !parsed.hostname || !parsed.pathname || parsed.pathname === "/") {
+            throw new Error("DATABASE_URL_INVALID");
+        }
+
+        this.pool = new Pool({
+            connectionString: options.connectionString,
+            max: options.maxConnections ?? 10,
+            connectionTimeoutMillis: options.connectionTimeoutMillis ?? 5_000,
+            idleTimeoutMillis: 30_000,
+            allowExitOnIdle: false,
+            ...(options.ssl && { ssl: { rejectUnauthorized: true } })
+        });
+    }
+
+    static fromEnvironment(env: NodeJS.ProcessEnv = process.env): PostgresDatabase {
+        const connectionString = env.DATABASE_URL;
+        if (!connectionString) throw new Error("DATABASE_URL_REQUIRED");
+        const maxConnections = env.DATABASE_POOL_MAX ? Number(env.DATABASE_POOL_MAX) : undefined;
+        if (maxConnections !== undefined && (!Number.isInteger(maxConnections) || maxConnections < 1 || maxConnections > 100)) {
+            throw new Error("DATABASE_POOL_MAX_INVALID");
+        }
+        const ssl = env.DATABASE_SSL === "true" || (env.NODE_ENV === "production" && env.DATABASE_SSL !== "false");
+        return new PostgresDatabase({ connectionString, maxConnections, ssl });
+    }
+
+    query<Row extends QueryResultRow = QueryResultRow>(sql: string, values: readonly unknown[] = []): Promise<QueryResult<Row>> {
+        const transactionClient = this.transactionContext.getStore();
+        if (transactionClient) return transactionClient.query<Row>(sql, [...values]);
+        return this.pool.query<Row>(sql, [...values]);
+    }
+
+    async transaction<T>(operation: (client: PoolClient) => Promise<T>): Promise<T> {
+        const activeClient = this.transactionContext.getStore();
+        if (activeClient) return operation(activeClient);
+
+        const client = await this.pool.connect();
+        let transactionOpen = false;
+        try {
+            await client.query("BEGIN");
+            transactionOpen = true;
+            const result = await this.transactionContext.run(client, () => operation(client));
+            await client.query("COMMIT");
+            transactionOpen = false;
+            return result;
+        } catch (error) {
+            if (transactionOpen) {
+                try {
+                    await client.query("ROLLBACK");
+                } catch {
+                    // Preserve the operation error; the pool will discard broken clients.
+                }
+            }
+            throw error;
+        } finally {
+            client.release();
+        }
+    }
+
+    async migrate(): Promise<void> {
+        await this.transaction(async client => {
+            await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", ["ghalam-ai-schema-migrations"]);
+            await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
+                version integer PRIMARY KEY,
+                applied_at timestamptz NOT NULL DEFAULT now()
+            )`);
+            const baseApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [1]);
+            if (!baseApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_1);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [1]);
+            }
+            const approvalAuditApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [2]);
+            if (!approvalAuditApplied.rowCount) {
+                await client.query("ALTER TABLE approval_requests ADD COLUMN IF NOT EXISTS approved_by text, ADD COLUMN IF NOT EXISTS approved_at timestamptz");
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [2]);
+            }
+            const conversationIndexApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [3]);
+            if (!conversationIndexApplied.rowCount) {
+                await client.query("CREATE INDEX IF NOT EXISTS memory_documents_conversation_user_idx ON memory_documents (tenant_id, (payload->>'userId'), created_at DESC) WHERE kind = 'brain-conversation'");
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [3]);
+            }
+            const auditEventsApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [4]);
+            if (!auditEventsApplied.rowCount) {
+                await client.query(`CREATE TABLE IF NOT EXISTS audit_events (
+                    tenant_id text NOT NULL REFERENCES tenant_registry(tenant_id) ON DELETE CASCADE,
+                    id text NOT NULL,
+                    actor_id text NOT NULL,
+                    action text NOT NULL,
+                    resource_type text NOT NULL,
+                    resource_id text NOT NULL,
+                    outcome text NOT NULL CHECK (outcome IN ('STARTED', 'SUCCEEDED', 'FAILED')),
+                    details jsonb NOT NULL DEFAULT '{}'::jsonb,
+                    created_at timestamptz NOT NULL,
+                    PRIMARY KEY (tenant_id, id)
+                )`);
+                await client.query("CREATE INDEX IF NOT EXISTS audit_events_tenant_created_idx ON audit_events (tenant_id, created_at DESC, id DESC)");
+                await client.query("CREATE INDEX IF NOT EXISTS audit_events_tenant_actor_created_idx ON audit_events (tenant_id, actor_id, created_at DESC)");
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [4]);
+            }
+            const inventoryLedgerApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [5]);
+            if (!inventoryLedgerApplied.rowCount) {
+                await client.query(`CREATE TABLE IF NOT EXISTS stock_movements (
+                    tenant_id text NOT NULL REFERENCES tenant_registry(tenant_id) ON DELETE CASCADE,
+                    id text NOT NULL,
+                    product_id text NOT NULL,
+                    actor_id text NOT NULL,
+                    movement_type text NOT NULL CHECK (movement_type IN ('receive', 'issue')),
+                    quantity integer NOT NULL CHECK (quantity > 0),
+                    delta integer NOT NULL,
+                    reason text NOT NULL,
+                    request_key text NOT NULL,
+                    stock_after integer NOT NULL CHECK (stock_after >= 0),
+                    payload jsonb NOT NULL,
+                    created_at timestamptz NOT NULL,
+                    PRIMARY KEY (tenant_id, id),
+                    UNIQUE (tenant_id, request_key),
+                    FOREIGN KEY (tenant_id, product_id) REFERENCES products(tenant_id, id) ON DELETE RESTRICT
+                )`);
+                await client.query("CREATE INDEX IF NOT EXISTS stock_movements_tenant_product_created_idx ON stock_movements (tenant_id, product_id, created_at DESC)");
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [5]);
+            }
+            const intelligenceLearningApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [6]);
+            if (!intelligenceLearningApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_6);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [6]);
+            }
+            const salesOrdersApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [7]);
+            if (!salesOrdersApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_7);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [7]);
+            }
+            const tradeCycleApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [8]);
+            if (!tradeCycleApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_8);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [8]);
+            }
+            const offlineInboxApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [9]);
+            if (!offlineInboxApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_9);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [9]);
+            }
+        });
+    }
+
+    async ensureTenant(client: PoolClient, tenantId: string): Promise<void> {
+        if (typeof tenantId !== "string" || tenantId.trim().length === 0 || tenantId.length > 128) {
+            throw new Error("TENANT_ID_INVALID");
+        }
+        await client.query("INSERT INTO tenant_registry (tenant_id) VALUES ($1) ON CONFLICT (tenant_id) DO NOTHING", [tenantId]);
+    }
+
+    async isHealthy(): Promise<boolean> {
+        try {
+            const result = await this.pool.query<{ ok: number }>("SELECT 1 AS ok");
+            return result.rows[0]?.ok === 1;
+        } catch {
+            return false;
+        }
+    }
+
+    async close(): Promise<void> {
+        await this.pool.end();
+    }
+}
+),
+    currency_exponent smallint NOT NULL CHECK (currency_exponent BETWEEN 0 AND 4),
+    pay_frequency text NOT NULL CHECK (pay_frequency IN ('monthly', 'weekly', 'biweekly', 'hourly')),
+    status text NOT NULL CHECK (status IN ('draft', 'active', 'ended', 'cancelled')),
+    created_by text NOT NULL,
+    created_at timestamptz NOT NULL,
+    updated_at timestamptz NOT NULL,
+    payload jsonb NOT NULL,
+    PRIMARY KEY (tenant_id, id),
+    CONSTRAINT hr_employment_contracts_tenant_contract_number_uq UNIQUE (tenant_id, contract_number),
+    CONSTRAINT hr_employment_contracts_employee_fk
+        FOREIGN KEY (tenant_id, employee_id) REFERENCES hr_employees (tenant_id, id) ON DELETE RESTRICT,
+    CHECK (end_date IS NULL OR end_date >= start_date)
+);
+CREATE INDEX IF NOT EXISTS hr_contracts_tenant_employee_dates_idx
+    ON hr_employment_contracts (tenant_id, employee_id, start_date DESC, end_date);
+CREATE INDEX IF NOT EXISTS hr_contracts_tenant_status_start_idx
+    ON hr_employment_contracts (tenant_id, status, start_date DESC);
+`;
+
 export class PostgresDatabase {
     private readonly pool: Pool;
     private readonly transactionContext = new AsyncLocalStorage<PoolClient>();
