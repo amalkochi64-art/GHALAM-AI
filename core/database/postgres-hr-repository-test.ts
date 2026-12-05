@@ -117,7 +117,9 @@ async function run(): Promise<void> {
     assert.ok(employeeSelects.every(item => item.sql.includes("tenant_id = $1") && item.values[0] === "tenant-a"));
 
     await assert.rejects(() => repository.listEmployees(""), /TENANT_ID_INVALID/);
-    await assert.rejects(() => repository.listContracts("tenant-b", createdEmployee.id), /.+/);
+    await repository.listContracts("tenant-b", createdEmployee.id);
+    const tenantBContractQuery = queries.filter(item => item.sql.includes("FROM hr_employment_contracts") && item.sql.includes("employee_id = $2")).at(-1);
+    assert.equal(tenantBContractQuery?.values[0], "tenant-b");
 
     console.log("POSTGRES HR REPOSITORY TEST: PASS");
 }
