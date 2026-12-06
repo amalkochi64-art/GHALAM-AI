@@ -24,7 +24,11 @@ if (requestPostgres && !process.env.DATABASE_URL) {
     stop("--postgres requires DATABASE_URL. Configure a dedicated test database in .env; do not use production data.");
 }
 
-const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+const npmCli = process.env.npm_execpath;
+const npmCommand = npmCli ? process.execPath : (process.platform === "win32" ? "npm.cmd" : "npm");
+if (process.platform === "win32" && !npmCli) {
+    stop("npm_execpath is missing; invoke verification through npm on Windows.");
+}
 const steps = [
     ["TypeScript build", ["run", "build"]],
     ["Full automated test suite", ["test"]]
@@ -38,11 +42,12 @@ if (requestPostgres) {
 
 for (const [label, args] of steps) {
     console.log(`\n========== ${label} ==========`);
-    const result = spawnSync(npm, args, {
+    const npmArgs = npmCli ? [npmCli, ...args] : args;
+    const result = spawnSync(npmCommand, npmArgs, {
         cwd: projectRoot,
         env: process.env,
         stdio: "inherit",
-        shell: process.platform === "win32",
+        shell: false,
         windowsHide: true
     });
     if (result.error) stop(`${label} could not start: ${result.error.message}`);
