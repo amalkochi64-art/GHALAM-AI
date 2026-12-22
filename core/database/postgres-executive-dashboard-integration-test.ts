@@ -136,6 +136,8 @@ async function run(): Promise<void> {
 
         const forbidden = await request(baseUrl, tenantId, ["support"], "/api/dashboard/executive");
         assert.equal(forbidden.response.status, 403);
+        const salesForbidden = await request(baseUrl, tenantId, ["sales"], "/api/dashboard/executive");
+        assert.equal(salesForbidden.response.status, 403);
         const invalidRange = await request(baseUrl, tenantId, ["accounting"], "/api/dashboard/executive?from=2026-12-31&to=2026-01-01");
         assert.equal(invalidRange.response.status, 400);
         const excessiveRange = await request(baseUrl, tenantId, ["accounting"], "/api/dashboard/executive?from=2024-01-01&to=2026-01-01");
