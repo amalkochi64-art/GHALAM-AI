@@ -259,6 +259,44 @@ async function run(): Promise<void> {
             })
         });
         assert.equal(deniedWrite.status, 403);
+        const unauthenticatedRead = await fetch(`${baseUrl}/api/hr/employees`);
+        assert.equal(unauthenticatedRead.status, 401);
+        const apiContractResponse = await fetch(`${baseUrl}/api/hr/contracts`, {
+            method: "POST",
+            headers: { "content-type": "application/json", authorization: `Bearer ${hrToken}` },
+            body: JSON.stringify({
+                employeeId: apiEmployeeId,
+                contractNumber: `API-CON-${randomUUID().slice(0, 8)}`,
+                countryCode: "US",
+                workLocationCode: "US-NC",
+                legalEmployer: "GHALAM API Integration",
+                employmentType: "fixed_term",
+                startDate: "2026-04-01",
+                endDate: "2026-12-31",
+                baseSalaryMinor: 150000,
+                currencyCode: "USD",
+                currencyExponent: 2,
+                payFrequency: "monthly"
+            })
+        });
+        assert.equal(apiContractResponse.status, 201);
+        const apiContractBody = await apiContractResponse.json() as { contract: { id: string } };
+        const apiContractId = apiContractBody.contract.id;
+        const apiContractRead = await fetch(`${baseUrl}/api/hr/contracts/${apiContractId}`, {
+            headers: { authorization: `Bearer ${hrToken}` }
+        });
+        assert.equal(apiContractRead.status, 200);
+        const apiContractActivation = await fetch(`${baseUrl}/api/hr/contracts/${apiContractId}/activate`, {
+            method: "POST",
+            headers: { authorization: `Bearer ${hrToken}` }
+        });
+        assert.equal(apiContractActivation.status, 200);
+        const apiContractEnd = await fetch(`${baseUrl}/api/hr/contracts/${apiContractId}/end`, {
+            method: "POST",
+            headers: { "content-type": "application/json", authorization: `Bearer ${hrToken}` },
+            body: JSON.stringify({ endDate: "2026-11-30" })
+        });
+        assert.equal(apiContractEnd.status, 200);
         const statusResponse = await fetch(`${baseUrl}/api/hr/employees/${apiEmployeeId}/status`, {
             method: "PATCH",
             headers: { "content-type": "application/json", authorization: `Bearer ${hrToken}` },
@@ -270,7 +308,7 @@ async function run(): Promise<void> {
             [tenantA]
         );
         assert.ok(Number(audit.rows[0].count) >= 3, "HR API mutations must be audited");
-        console.log("POSTGRES HR AUTHENTICATED API, RBAC, TENANT ISOLATION AND AUDIT: PASS");
+        console.log("POSTGRES HR AUTHENTICATED EMPLOYEE/CONTRACT API, RBAC, TENANT ISOLATION AND AUDIT: PASS");
 
         console.log("POSTGRES HR MIGRATION 10: PASS");
         console.log("POSTGRES HR EMPLOYEE CREATE/READ/UPDATE/STATUS AND TENANT ISOLATION: PASS");
