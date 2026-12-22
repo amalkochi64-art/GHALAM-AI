@@ -113,12 +113,10 @@ async function run(): Promise<void> {
 
         const activated = await repository.activateContract(tenantA, "integration-admin-a", contractA.id);
         assert.equal(activated?.status, "active");
-        await assert.rejects(
-            () => repository.activateContract(tenantB, "integration-admin-b", contractA.id),
-            /$^/
-        ).catch(error => {
-            if (error instanceof assert.AssertionError) throw error;
-        });
+        assert.equal(
+            await repository.activateContract(tenantB, "integration-admin-b", contractA.id),
+            undefined
+        );
 
         console.log("POSTGRES HR MIGRATION 10: PASS");
         console.log("POSTGRES HR EMPLOYEE CRUD READ/CREATE AND TENANT ISOLATION: PASS");
