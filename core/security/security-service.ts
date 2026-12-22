@@ -1,4 +1,4 @@
-export type SecurityRole = "admin" | "sales" | "support" | "marketing" | "customer" | "inventory" | "purchasing" | "accounting";
+export type SecurityRole = "admin" | "sales" | "support" | "marketing" | "customer" | "inventory" | "purchasing" | "accounting" | "hr";
 
 export class SecurityService {
     checkPermission(roles: readonly string[], action: string): boolean {
@@ -7,6 +7,17 @@ export class SecurityService {
         }
 
         if (roles.includes("admin")) return true;
+        if ([
+            "HR_EMPLOYEE_READ",
+            "HR_EMPLOYEE_CREATE",
+            "HR_EMPLOYEE_UPDATE",
+            "HR_EMPLOYEE_STATUS_UPDATE",
+            "HR_CONTRACT_READ",
+            "HR_CONTRACT_CREATE",
+            "HR_CONTRACT_ACTIVATE",
+            "HR_CONTRACT_END",
+            "HR_CONTRACT_CANCEL"
+        ].includes(action)) return roles.includes("hr");
         if (action === "CREATE_OFFER") return roles.includes("sales");
         if (["PRODUCT_CREATE", "PRODUCT_UPDATE", "PRODUCT_DELETE", "INVENTORY_MOVEMENT", "RAG_WRITE"].includes(action)) return roles.includes("inventory");
         if (action === "APPROVAL_LIST") return roles.includes("sales");
