@@ -19,6 +19,8 @@ import { SalesPipeline } from "../../../core/sales/pipeline/sales-pipeline";
 import { SalesLead } from "../../../core/sales/pipeline/sales-lead";
 import { PostgresSalesOrderService } from "../../../core/database/postgres-sales-order-service";
 import { PostgresTradeCycleService } from "../../../core/database/postgres-trade-cycle-service";
+import { PostgresHrRepository } from "../../../core/database/postgres-hr-repository";
+import { HrEmployeeInput, HrEmploymentContractInput } from "../../../core/hr/hr-models";
 import { rateLimitApiRequest } from "./rate-limit";
 import { offlineQueueMiddleware } from "./offline-queue";
 import { getOfflineDurableStore } from "../../../core/database/offline-persistence";
@@ -34,6 +36,9 @@ const salesOrderService = process.env.DATABASE_URL
     : undefined;
 const tradeCycleService = process.env.DATABASE_URL
     ? new PostgresTradeCycleService(getSharedDatabase())
+    : undefined;
+const hrRepository = process.env.DATABASE_URL
+    ? new PostgresHrRepository(getSharedDatabase())
     : undefined;
 const SALES_LEAD_STAGES = new Set(["new", "qualified", "proposal", "negotiation", "won", "lost"]);
 const SALES_LEAD_TRANSITIONS: Readonly<Record<string, readonly string[]>> = {
@@ -1445,6 +1450,194 @@ app.get("/api/accounting/journal", async (req: Request, res: Response) => {
         console.error("[ACCOUNTING_JOURNAL_READ_FAILED]", error instanceof Error ? error.message : "UNKNOWN_ERROR");
         res.status(500).json({ success: false, error: "ACCOUNTING_JOURNAL_READ_FAILED" });
     }
+});
+
+
+function respondToHrError(error: unknown, res: Response): void {
+    if (respondToAuditFailure(error, res)) return;
+    const code = error instanceof Error ? error.message : "";
+    const conflicts = new Set([
+        "HR_EMPLOYEE_NUMBER_ALREADY_EXISTS",
+        "HR_CONTRACT_NUMBER_ALREADY_EXISTS",
+        "HR_EMPLOYEE_EMAIL_ALREADY_EXISTS",
+        "HR_ACTIVE_CONTRACT_EXISTS",
+        "HR_CONTRACT_DATE_OVERLAP",
+        "HR_CONTRACT_NOT_DRAFT",
+        "HR_CONTRACT_NOT_ACTIVE",
+        "HR_EMPLOYEE_TERMINATED"
+    ]);
+    const notFound = new Set(["HR_EMPLOYEE_NOT_FOUND", "HR_CONTRACT_NOT_FOUND"]);
+    const validation = code.startsWith("HR_") || code === "TENANT_ID_INVALID" || code === "ACTOR_ID_INVALID";
+    const status = conflicts.has(code) ? 409 : notFound.has(code) ? 404 : validation ? 400 : 500;
+    res.status(status).json({
+        success: false,
+        error: /^[A-Z0-9_]{3,96}$/.test(code) ? code : "HR_OPERATION_FAILED"
+    });
+}
+
+function validHrBody(value: unknown, allowed: readonly string[], required: readonly string[]): value is Record<string, unknown> {
+    if (!isRecord(value)) return false;
+    const keys = Object.keys(value);
+    return keys.every(key => allowed.includes(key)) && required.every(key => typeof value[key] === "string" && String(value[key]).trim().length > 0);
+}
+
+app.get("/api/hr/employees", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_EMPLOYEE_READ", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    const rawLimit = req.query.limit;
+    const limit = rawLimit === undefined ? 100 : typeof rawLimit === "string" && /^\\d{1,3}$/.test(rawLimit) ? Number(rawLimit) : Number.NaN;
+    if (!Number.isInteger(limit) || limit < 1 || limit > 500) { res.status(400).json({ success: false, error: "INVALID_LIMIT" }); return; }
+    try {
+        res.json({ success: true, employees: await hrRepository.listEmployees(principal.tenantId, limit) });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.get("/api/hr/employees/:id", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_EMPLOYEE_READ", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    try {
+        const employee = await hrRepository.findEmployee(principal.tenantId, routeId(req));
+        if (!employee) { res.status(404).json({ success: false, error: "HR_EMPLOYEE_NOT_FOUND" }); return; }
+        res.json({ success: true, employee });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.post("/api/hr/employees", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_EMPLOYEE_CREATE", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    const fields = ["employeeNumber", "firstName", "lastName", "workEmail", "phone", "department", "jobTitle", "hireDate"] as const;
+    if (!req.is("application/json") || !validHrBody(req.body, fields, ["employeeNumber", "firstName", "lastName", "hireDate"])) {
+        res.status(400).json({ success: false, error: "INVALID_HR_EMPLOYEE" }); return;
+    }
+    try {
+        const employee = await runAudited(principal, "hr.employee.create", "hr_employee", "pending", {}, () =>
+            hrRepository.createEmployee(principal.tenantId, principal.subject, req.body as unknown as HrEmployeeInput),
+            value => value.id);
+        res.status(201).json({ success: true, employee });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.put("/api/hr/employees/:id", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_EMPLOYEE_UPDATE", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    const fields = ["employeeNumber", "firstName", "lastName", "workEmail", "phone", "department", "jobTitle", "hireDate"] as const;
+    if (!req.is("application/json") || !validHrBody(req.body, fields, ["employeeNumber", "firstName", "lastName", "hireDate"])) {
+        res.status(400).json({ success: false, error: "INVALID_HR_EMPLOYEE" }); return;
+    }
+    try {
+        const employee = await runAudited(principal, "hr.employee.update", "hr_employee", routeId(req), {}, async () => {
+            const updated = await hrRepository.updateEmployee(principal.tenantId, principal.subject, routeId(req), req.body as unknown as HrEmployeeInput);
+            if (!updated) throw new Error("HR_EMPLOYEE_NOT_FOUND");
+            return updated;
+        });
+        res.json({ success: true, employee });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.patch("/api/hr/employees/:id/status", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_EMPLOYEE_STATUS_UPDATE", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    if (!req.is("application/json") || !isRecord(req.body) || Object.keys(req.body).length !== 1 ||
+        !["active", "inactive", "terminated"].includes(String(req.body.status))) {
+        res.status(400).json({ success: false, error: "INVALID_HR_EMPLOYEE_STATUS" }); return;
+    }
+    try {
+        const employee = await runAudited(principal, "hr.employee.status.update", "hr_employee", routeId(req), { status: String(req.body.status) }, async () => {
+            const updated = await hrRepository.setEmployeeStatus(principal.tenantId, principal.subject, routeId(req), req.body.status as "active" | "inactive" | "terminated");
+            if (!updated) throw new Error("HR_EMPLOYEE_NOT_FOUND");
+            return updated;
+        });
+        res.json({ success: true, employee });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.get("/api/hr/employees/:id/contracts", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_CONTRACT_READ", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    try {
+        res.json({ success: true, contracts: await hrRepository.listContracts(principal.tenantId, routeId(req)) });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.post("/api/hr/contracts", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_CONTRACT_CREATE", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    const fields = ["employeeId", "contractNumber", "countryCode", "workLocationCode", "legalEmployer", "employmentType", "startDate", "endDate", "baseSalaryMinor", "currencyCode", "currencyExponent", "payFrequency"] as const;
+    if (!req.is("application/json") || !isRecord(req.body) || Object.keys(req.body).some(key => !fields.includes(key as typeof fields[number])) ||
+        !["employeeId", "contractNumber", "countryCode", "workLocationCode", "legalEmployer", "employmentType", "startDate", "currencyCode", "payFrequency"].every(key => typeof req.body[key] === "string") ||
+        typeof req.body.baseSalaryMinor !== "number" || typeof req.body.currencyExponent !== "number") {
+        res.status(400).json({ success: false, error: "INVALID_HR_CONTRACT" }); return;
+    }
+    try {
+        const contract = await runAudited(principal, "hr.contract.create", "hr_contract", "pending", {}, () =>
+            hrRepository.createContract(principal.tenantId, principal.subject, req.body as unknown as HrEmploymentContractInput),
+            value => value.id);
+        res.status(201).json({ success: true, contract });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.get("/api/hr/contracts/:id", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_CONTRACT_READ", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    try {
+        const contract = await hrRepository.findContract(principal.tenantId, routeId(req));
+        if (!contract) { res.status(404).json({ success: false, error: "HR_CONTRACT_NOT_FOUND" }); return; }
+        res.json({ success: true, contract });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.post("/api/hr/contracts/:id/activate", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_CONTRACT_ACTIVATE", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    try {
+        const contract = await runAudited(principal, "hr.contract.activate", "hr_contract", routeId(req), {}, async () => {
+            const updated = await hrRepository.activateContract(principal.tenantId, principal.subject, routeId(req));
+            if (!updated) throw new Error("HR_CONTRACT_NOT_FOUND");
+            return updated;
+        });
+        res.json({ success: true, contract });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.post("/api/hr/contracts/:id/end", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_CONTRACT_END", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    const body = req.body;
+    if (body !== undefined && (!isRecord(body) || Object.keys(body).some(key => key !== "endDate") || (body.endDate !== undefined && typeof body.endDate !== "string"))) {
+        res.status(400).json({ success: false, error: "INVALID_HR_CONTRACT_END" }); return;
+    }
+    try {
+        const contract = await runAudited(principal, "hr.contract.end", "hr_contract", routeId(req), {}, async () => {
+            const updated = await hrRepository.endContract(principal.tenantId, principal.subject, routeId(req), isRecord(body) ? body.endDate as string | undefined : undefined);
+            if (!updated) throw new Error("HR_CONTRACT_NOT_FOUND");
+            return updated;
+        });
+        res.json({ success: true, contract });
+    } catch (error) { respondToHrError(error, res); }
+});
+
+app.post("/api/hr/contracts/:id/cancel", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "HR_CONTRACT_CANCEL", res))) return;
+    if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
+    try {
+        const contract = await runAudited(principal, "hr.contract.cancel", "hr_contract", routeId(req), {}, async () => {
+            const updated = await hrRepository.cancelContract(principal.tenantId, principal.subject, routeId(req));
+            if (!updated) throw new Error("HR_CONTRACT_NOT_FOUND");
+            return updated;
+        });
+        res.json({ success: true, contract });
+    } catch (error) { respondToHrError(error, res); }
 });
 
 app.use((
