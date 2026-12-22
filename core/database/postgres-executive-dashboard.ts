@@ -93,11 +93,11 @@ export class PostgresExecutiveDashboard {
                 (SELECT COALESCE(sum(stock),0)::text FROM products WHERE tenant_id=$1 AND is_sample=false) AS inventory_units,
                 (SELECT count(*)::int FROM (
                     SELECT journal.id FROM journal_entries journal
-                    JOIN journal_lines line ON line.tenant_id=journal.tenant_id AND line.journal_id=journal.id
+                    LEFT JOIN journal_lines line ON line.tenant_id=journal.tenant_id AND line.journal_id=journal.id
                     WHERE journal.tenant_id=$1 AND journal.created_at >= $2::date
                         AND journal.created_at < ($3::date + interval '1 day')
                     GROUP BY journal.id
-                    HAVING sum(line.debit) <> sum(line.credit)
+                    HAVING COALESCE(sum(line.debit), 0) <> COALESCE(sum(line.credit), 0)
                 ) unbalanced) AS unbalanced_journals_count,
                 COALESCE((SELECT jsonb_agg(to_jsonb(invoice_summary) ORDER BY currency_code) FROM invoice_summary), '[]'::jsonb) AS financial_by_currency,
                 COALESCE((SELECT jsonb_agg(to_jsonb(payment_summary) ORDER BY currency_code) FROM payment_summary), '[]'::jsonb) AS payments_by_currency,
