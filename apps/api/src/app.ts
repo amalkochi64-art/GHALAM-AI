@@ -20,6 +20,7 @@ import { SalesLead } from "../../../core/sales/pipeline/sales-lead";
 import { PostgresSalesOrderService } from "../../../core/database/postgres-sales-order-service";
 import { PostgresTradeCycleService } from "../../../core/database/postgres-trade-cycle-service";
 import { PostgresHrRepository } from "../../../core/database/postgres-hr-repository";
+import { PostgresExecutiveDashboard } from "../../../core/database/postgres-executive-dashboard";
 import { HrEmployeeInput, HrEmploymentContractInput } from "../../../core/hr/hr-models";
 import { rateLimitApiRequest } from "./rate-limit";
 import { offlineQueueMiddleware } from "./offline-queue";
@@ -39,6 +40,9 @@ const tradeCycleService = process.env.DATABASE_URL
     : undefined;
 const hrRepository = process.env.DATABASE_URL
     ? new PostgresHrRepository(getSharedDatabase())
+    : undefined;
+const executiveDashboard = process.env.DATABASE_URL
+    ? new PostgresExecutiveDashboard(getSharedDatabase())
     : undefined;
 const SALES_LEAD_STAGES = new Set(["new", "qualified", "proposal", "negotiation", "won", "lost"]);
 const SALES_LEAD_TRANSITIONS: Readonly<Record<string, readonly string[]>> = {
@@ -1449,6 +1453,49 @@ app.get("/api/accounting/journal", async (req: Request, res: Response) => {
     } catch (error) {
         console.error("[ACCOUNTING_JOURNAL_READ_FAILED]", error instanceof Error ? error.message : "UNKNOWN_ERROR");
         res.status(500).json({ success: false, error: "ACCOUNTING_JOURNAL_READ_FAILED" });
+    }
+});
+
+
+app.get("/api/dashboard/executive", async (req: Request, res: Response) => {
+    const principal = authenticate(req, res);
+    if (!principal || !(await hasRole(principal, "DASHBOARD_READ", res))) return;
+    if (!executiveDashboard) {
+        res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" });
+        return;
+    }
+    const from = req.query.from;
+    const to = req.query.to;
+    if ((from !== undefined && typeof from !== "string") || (to !== undefined && typeof to !== "string")) {
+        res.status(400).json({ success: false, error: "DASHBOARD_DATE_RANGE_INVALID" });
+        return;
+    }
+    try {
+        const dashboard = await runAudited(
+            principal,
+            "dashboard.executive.read",
+            "executive_dashboard",
+            principal.tenantId,
+            { from: typeof from === "string" ? from : null, to: typeof to === "string" ? to : null },
+            () => executiveDashboard.get(principal.tenantId, {
+                ...(typeof from === "string" && { from }),
+                ...(typeof to === "string" && { to })
+            })
+        );
+        res.json({ success: true, dashboard });
+    } catch (error) {
+        const code = error instanceof Error ? error.message : "";
+        const invalid = new Set([
+            "TENANT_ID_INVALID",
+            "DASHBOARD_FROM_DATE_INVALID",
+            "DASHBOARD_TO_DATE_INVALID",
+            "DASHBOARD_DATE_RANGE_INVALID",
+            "DASHBOARD_DATE_RANGE_TOO_LARGE"
+        ]);
+        res.status(invalid.has(code) ? 400 : 500).json({
+            success: false,
+            error: invalid.has(code) ? code : "EXECUTIVE_DASHBOARD_READ_FAILED"
+        });
     }
 });
 
