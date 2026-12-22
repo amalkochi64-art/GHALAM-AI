@@ -18,7 +18,7 @@ export class SecurityService {
             "HR_CONTRACT_END",
             "HR_CONTRACT_CANCEL"
         ].includes(action)) return roles.includes("hr");
-        if (action === "DASHBOARD_READ") return roles.some(role => ["accounting", "sales", "purchasing", "inventory", "hr"].includes(role));
+        if (action === "DASHBOARD_READ") return roles.includes("accounting");
         if (action === "CREATE_OFFER") return roles.includes("sales");
         if (["PRODUCT_CREATE", "PRODUCT_UPDATE", "PRODUCT_DELETE", "INVENTORY_MOVEMENT", "RAG_WRITE"].includes(action)) return roles.includes("inventory");
         if (action === "APPROVAL_LIST") return roles.includes("sales");
