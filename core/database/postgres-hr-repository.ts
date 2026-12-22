@@ -39,6 +39,18 @@ function mapUniqueViolation(error: unknown, constraint: string, code: string): n
     throw error;
 }
 
+function mapEmployeeUniqueViolation(error: unknown): never {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "23505" && "constraint" in error) {
+        if (error.constraint === "hr_employees_tenant_employee_number_uq") {
+            throw new Error("HR_EMPLOYEE_NUMBER_ALREADY_EXISTS");
+        }
+        if (error.constraint === "hr_employees_tenant_work_email_uq") {
+            throw new Error("HR_EMPLOYEE_EMAIL_ALREADY_EXISTS");
+        }
+    }
+    throw error;
+}
+
 export class PostgresHrRepository {
     constructor(private readonly database: PostgresDatabase) {}
 
@@ -80,7 +92,7 @@ export class PostgresHrRepository {
                 return { ...result.rows[0].payload };
             });
         } catch (error) {
-            mapUniqueViolation(error, "hr_employees_tenant_employee_number_uq", "HR_EMPLOYEE_NUMBER_ALREADY_EXISTS");
+            mapEmployeeUniqueViolation(error);
         }
     }
 
@@ -357,7 +369,12 @@ export class PostgresHrRepository {
         validateActorId(actorIdInput);
         const contractId = validateTenantId(contractIdInput);
         const endDate = endDateInput ?? new Date().toISOString().slice(0, 10);
-        if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(endDate) || !Number.isFinite(Date.parse(`${endDate}T00:00:00.000Z`))) {
+        if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(endDate)) {
+            throw new Error("HR_CONTRACT_END_DATE_INVALID");
+        }
+        const [year, month, day] = endDate.split("-").map(Number);
+        const parsedEndDate = new Date(Date.UTC(year, month - 1, day));
+        if (parsedEndDate.getUTCFullYear() !== year || parsedEndDate.getUTCMonth() !== month - 1 || parsedEndDate.getUTCDate() !== day) {
             throw new Error("HR_CONTRACT_END_DATE_INVALID");
         }
 
