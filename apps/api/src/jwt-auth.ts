@@ -25,7 +25,7 @@ const EXPECTED_ISSUER = "ghalam-ai";
 const EXPECTED_AUDIENCE = "ghalam-ai-api";
 const MAX_TOKEN_LENGTH = 8_192;
 const MAX_CLAIM_LENGTH = 128;
-const ALLOWED_ROLES = new Set(["admin", "sales", "support", "marketing", "customer", "inventory", "purchasing", "accounting"]);
+const ALLOWED_ROLES = new Set(["admin", "sales", "support", "marketing", "customer", "inventory", "purchasing", "accounting", "hr"]);
 
 function decodeJsonObject<T extends object>(
     encoded: string
