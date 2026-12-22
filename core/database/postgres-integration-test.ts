@@ -55,7 +55,7 @@ async function run(): Promise<void> {
         await database.migrate();
         migrated = true;
         const versions = await database.query<{ version: number }>("SELECT version FROM schema_migrations ORDER BY version");
-        for (const version of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+        for (const version of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
             if (!versions.rows.some(row => Number(row.version) === version)) throw new Error(`MIGRATION_${version}_MISSING`);
         }
 
