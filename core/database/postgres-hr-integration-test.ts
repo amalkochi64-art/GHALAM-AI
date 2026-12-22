@@ -95,6 +95,16 @@ async function run(): Promise<void> {
             }),
             /HR_EMPLOYEE_NUMBER_ALREADY_EXISTS/
         );
+        await assert.rejects(
+            () => repository.createEmployee(tenantA, "integration-admin-a", {
+                employeeNumber: "EMP-EMAIL-DUPLICATE",
+                firstName: "Duplicate",
+                lastName: "Email",
+                workEmail: employeeA.workEmail,
+                hireDate: "2026-01-04"
+            }),
+            /HR_EMPLOYEE_EMAIL_ALREADY_EXISTS/
+        );
 
         const contractA = await repository.createContract(tenantA, "integration-admin-a", {
             employeeId: employeeA.id,
@@ -148,6 +158,25 @@ async function run(): Promise<void> {
 
         const activated = await repository.activateContract(tenantA, "integration-admin-a", contractA.id);
         assert.equal(activated?.status, "active");
+        const overlappingContract = await repository.createContract(tenantA, "integration-admin-a", {
+            employeeId: employeeA.id,
+            contractNumber: "CON-OVERLAP",
+            countryCode: "US",
+            workLocationCode: "US-NC",
+            legalEmployer: "GHALAM Integration",
+            employmentType: "fixed_term",
+            startDate: "2026-06-01",
+            endDate: "2026-12-31",
+            baseSalaryMinor: 110000,
+            currencyCode: "USD",
+            currencyExponent: 2,
+            payFrequency: "monthly"
+        });
+        await assert.rejects(
+            () => repository.activateContract(tenantA, "integration-admin-a", overlappingContract.id),
+            /HR_CONTRACT_DATE_OVERLAP/
+        );
+        assert.equal((await repository.cancelContract(tenantA, "integration-admin-a", overlappingContract.id))?.status, "cancelled");
         await assert.rejects(
             () => repository.setEmployeeStatus(tenantA, "integration-admin-a", employeeA.id, "terminated"),
             /HR_ACTIVE_CONTRACT_EXISTS/
