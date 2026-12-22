@@ -1486,7 +1486,7 @@ app.get("/api/hr/employees", async (req: Request, res: Response) => {
     if (!principal || !(await hasRole(principal, "HR_EMPLOYEE_READ", res))) return;
     if (!hrRepository) { res.status(503).json({ success: false, error: "PERSISTENT_STORAGE_REQUIRED" }); return; }
     const rawLimit = req.query.limit;
-    const limit = rawLimit === undefined ? 100 : typeof rawLimit === "string" && /^\\d{1,3}$/.test(rawLimit) ? Number(rawLimit) : Number.NaN;
+    const limit = rawLimit === undefined ? 100 : typeof rawLimit === "string" && /^\d{1,3}$/.test(rawLimit) ? Number(rawLimit) : Number.NaN;
     if (!Number.isInteger(limit) || limit < 1 || limit > 500) { res.status(400).json({ success: false, error: "INVALID_LIMIT" }); return; }
     try {
         res.json({ success: true, employees: await hrRepository.listEmployees(principal.tenantId, limit) });
