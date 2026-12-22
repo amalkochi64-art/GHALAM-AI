@@ -50,3 +50,8 @@ jobs:
         env:
           DATABASE_URL: postgresql://ghalam:ci-test-password@localhost:5432/ghalam_test
           DATABASE_SSL: "false"
+      - name: Run real PostgreSQL HR integration tests
+        run: npm run test:hr:database
+        env:
+          DATABASE_URL: postgresql://ghalam:ci-test-password@localhost:5432/ghalam_test
+          DATABASE_SSL: "false"
