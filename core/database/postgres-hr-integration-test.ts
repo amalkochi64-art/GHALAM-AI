@@ -1,8 +1,31 @@
 import "dotenv/config";
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
+import type { Server } from "node:http";
 import { PostgresDatabase } from "./postgres-database";
 import { PostgresHrRepository } from "./postgres-hr-repository";
+import { closeSharedDatabase } from "./shared-database";
+
+function encodeBase64Url(value: unknown): string {
+    return Buffer.from(JSON.stringify(value)).toString("base64url");
+}
+
+function issueHrToken(tenantId: string, subject: string, roles: string[]): string {
+    const secret = process.env.JWT_SECRET;
+    if (!secret) throw new Error("HR_API_TEST_JWT_SECRET_MISSING");
+    const header = encodeBase64Url({ alg: "HS256", typ: "JWT" });
+    const claims = encodeBase64Url({
+        sub: subject,
+        tenantId,
+        iss: "ghalam-ai",
+        aud: "ghalam-ai-api",
+        roles,
+        exp: Math.floor(Date.now() / 1000) + 180
+    });
+    const content = `${header}.${claims}`;
+    const signature = createHmac("sha256", secret).update(content).digest("base64url");
+    return `${content}.${signature}`;
+}
 
 async function run(): Promise<void> {
     if (!process.env.DATABASE_URL) {
@@ -13,6 +36,10 @@ async function run(): Promise<void> {
     const repository = new PostgresHrRepository(database);
     const tenantA = `hr-integration-a-${randomUUID()}`;
     const tenantB = `hr-integration-b-${randomUUID()}`;
+    let apiServer: Server | undefined;
+    const previousJwtSecret = process.env.JWT_SECRET;
+    const previousStorageMode = process.env.GHALAM_STORAGE_MODE;
+    const previousLearningPersistence = process.env.GHALAM_LEARNING_PERSISTENCE;
 
     try {
         await database.migrate();
@@ -157,11 +184,80 @@ async function run(): Promise<void> {
             undefined
         );
 
+        process.env.JWT_SECRET = "ghalam-hr-postgres-api-integration-secret-2026";
+        process.env.GHALAM_STORAGE_MODE = "postgresql";
+        process.env.GHALAM_LEARNING_PERSISTENCE = "postgres";
+        const { default: apiApp } = await import("../../apps/api/src/app");
+        apiServer = apiApp.listen(0, "127.0.0.1");
+        await new Promise<void>((resolve, reject) => {
+            apiServer!.once("listening", resolve);
+            apiServer!.once("error", reject);
+        });
+        const address = apiServer.address();
+        if (!address || typeof address === "string") throw new Error("HR_API_TEST_SERVER_BIND_FAILED");
+        const baseUrl = `http://127.0.0.1:${address.port}`;
+        const hrToken = issueHrToken(tenantA, "integration-hr-admin", ["hr"]);
+        const salesToken = issueHrToken(tenantA, "integration-sales-user", ["sales"]);
+        const employeeResponse = await fetch(`${baseUrl}/api/hr/employees`, {
+            method: "POST",
+            headers: { "content-type": "application/json", authorization: `Bearer ${hrToken}` },
+            body: JSON.stringify({
+                employeeNumber: `API-${randomUUID().slice(0, 8)}`,
+                firstName: "API",
+                lastName: "Employee",
+                hireDate: "2026-03-01"
+            })
+        });
+        assert.equal(employeeResponse.status, 201);
+        const employeeBody = await employeeResponse.json() as { employee: { id: string } };
+        const apiEmployeeId = employeeBody.employee.id;
+        const readResponse = await fetch(`${baseUrl}/api/hr/employees/${apiEmployeeId}`, {
+            headers: { authorization: `Bearer ${hrToken}` }
+        });
+        assert.equal(readResponse.status, 200);
+        const crossTenantRead = await fetch(`${baseUrl}/api/hr/employees/${apiEmployeeId}`, {
+            headers: { authorization: `Bearer ${issueHrToken(tenantB, "integration-hr-b", ["hr"])}` }
+        });
+        assert.equal(crossTenantRead.status, 404);
+        const deniedWrite = await fetch(`${baseUrl}/api/hr/employees`, {
+            method: "POST",
+            headers: { "content-type": "application/json", authorization: `Bearer ${salesToken}` },
+            body: JSON.stringify({
+                employeeNumber: "DENIED-001",
+                firstName: "Denied",
+                lastName: "User",
+                hireDate: "2026-03-01"
+            })
+        });
+        assert.equal(deniedWrite.status, 403);
+        const statusResponse = await fetch(`${baseUrl}/api/hr/employees/${apiEmployeeId}/status`, {
+            method: "PATCH",
+            headers: { "content-type": "application/json", authorization: `Bearer ${hrToken}` },
+            body: JSON.stringify({ status: "inactive" })
+        });
+        assert.equal(statusResponse.status, 200);
+        const audit = await database.query<{ count: string }>(
+            "SELECT count(*)::text AS count FROM audit_events WHERE tenant_id = $1 AND action LIKE 'hr.%'",
+            [tenantA]
+        );
+        assert.ok(Number(audit.rows[0].count) >= 3, "HR API mutations must be audited");
+        console.log("POSTGRES HR AUTHENTICATED API, RBAC, TENANT ISOLATION AND AUDIT: PASS");
+
         console.log("POSTGRES HR MIGRATION 10: PASS");
         console.log("POSTGRES HR EMPLOYEE CREATE/READ/UPDATE/STATUS AND TENANT ISOLATION: PASS");
         console.log("POSTGRES HR CONTRACT PERSISTENCE AND FULL STATUS LIFECYCLE: PASS");
         console.log("POSTGRES HR CONSTRAINTS AND CROSS-TENANT REFERENCES: PASS");
     } finally {
+        if (apiServer) {
+            await new Promise<void>(resolve => apiServer!.close(() => resolve()));
+        }
+        await closeSharedDatabase().catch(() => undefined);
+        if (previousJwtSecret === undefined) delete process.env.JWT_SECRET;
+        else process.env.JWT_SECRET = previousJwtSecret;
+        if (previousStorageMode === undefined) delete process.env.GHALAM_STORAGE_MODE;
+        else process.env.GHALAM_STORAGE_MODE = previousStorageMode;
+        if (previousLearningPersistence === undefined) delete process.env.GHALAM_LEARNING_PERSISTENCE;
+        else process.env.GHALAM_LEARNING_PERSISTENCE = previousLearningPersistence;
         await database.query(
             "DELETE FROM tenant_registry WHERE tenant_id = ANY($1::text[])",
             [[tenantA, tenantB]]
