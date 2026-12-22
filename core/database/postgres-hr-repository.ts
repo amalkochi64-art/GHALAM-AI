@@ -369,7 +369,7 @@ export class PostgresHrRepository {
         validateActorId(actorIdInput);
         const contractId = validateTenantId(contractIdInput);
         const endDate = endDateInput ?? new Date().toISOString().slice(0, 10);
-        if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(endDate)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(endDate)) {
             throw new Error("HR_CONTRACT_END_DATE_INVALID");
         }
         const [year, month, day] = endDate.split("-").map(Number);
