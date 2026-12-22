@@ -244,4 +244,182 @@ export class PostgresHrRepository {
         );
         return result.rows.map(row => ({ ...row.payload }));
     }
+    async updateEmployee(
+        tenantIdInput: string,
+        actorIdInput: string,
+        employeeIdInput: string,
+        input: HrEmployeeInput
+    ): Promise<HrEmployee | undefined> {
+        const tenantId = validateTenantId(tenantIdInput);
+        const actorId = validateActorId(actorIdInput);
+        const employeeId = validateTenantId(employeeIdInput);
+        const employeeInput = validateEmployeeInput(input);
+
+        try {
+            return await this.database.transaction(async client => {
+                const locked = await client.query<HrEmployeeRow>(
+                    "SELECT payload FROM hr_employees WHERE tenant_id = $1 AND id = $2 FOR UPDATE",
+                    [tenantId, employeeId]
+                );
+                const current = locked.rows[0]?.payload;
+                if (!current) return undefined;
+                const updated: HrEmployee = {
+                    ...current,
+                    ...employeeInput,
+                    updatedAt: new Date().toISOString()
+                };
+                const result = await client.query<HrEmployeeRow>(
+                    `UPDATE hr_employees
+                     SET employee_number = $3, first_name = $4, last_name = $5, work_email = $6,
+                         phone = $7, department = $8, job_title = $9, hire_date = $10::date,
+                         updated_at = $11, payload = $12::jsonb
+                     WHERE tenant_id = $1 AND id = $2
+                     RETURNING payload`,
+                    [
+                        tenantId, employeeId, updated.employeeNumber, updated.firstName, updated.lastName,
+                        updated.workEmail ?? null, updated.phone ?? null, updated.department ?? null,
+                        updated.jobTitle ?? null, updated.hireDate, updated.updatedAt, JSON.stringify(updated)
+                    ]
+                );
+                return result.rows[0] ? { ...result.rows[0].payload } : undefined;
+            });
+        } catch (error) {
+            mapUniqueViolation(error, "hr_employees_tenant_employee_number_uq", "HR_EMPLOYEE_NUMBER_ALREADY_EXISTS");
+        }
+    }
+
+    async setEmployeeStatus(
+        tenantIdInput: string,
+        actorIdInput: string,
+        employeeIdInput: string,
+        status: "active" | "inactive" | "terminated"
+    ): Promise<HrEmployee | undefined> {
+        const tenantId = validateTenantId(tenantIdInput);
+        validateActorId(actorIdInput);
+        const employeeId = validateTenantId(employeeIdInput);
+        if (!["active", "inactive", "terminated"].includes(status)) {
+            throw new Error("HR_EMPLOYEE_STATUS_INVALID");
+        }
+
+        return this.database.transaction(async client => {
+            const locked = await client.query<HrEmployeeRow>(
+                "SELECT payload FROM hr_employees WHERE tenant_id = $1 AND id = $2 FOR UPDATE",
+                [tenantId, employeeId]
+            );
+            const current = locked.rows[0]?.payload;
+            if (!current) return undefined;
+            if (current.status === "terminated" && status !== "terminated") {
+                throw new Error("HR_EMPLOYEE_TERMINATED");
+            }
+            if (current.status === status) return { ...current };
+            if (status === "terminated") {
+                const activeContracts = await client.query<{ id: string }>(
+                    "SELECT id FROM hr_employment_contracts WHERE tenant_id = $1 AND employee_id = $2 AND status = 'active' LIMIT 1",
+                    [tenantId, employeeId]
+                );
+                if (activeContracts.rows[0]) throw new Error("HR_ACTIVE_CONTRACT_EXISTS");
+            }
+
+            const updated: HrEmployee = {
+                ...current,
+                status,
+                updatedAt: new Date().toISOString()
+            };
+            const result = await client.query<HrEmployeeRow>(
+                `UPDATE hr_employees SET status = $3, updated_at = $4, payload = $5::jsonb
+                 WHERE tenant_id = $1 AND id = $2 RETURNING payload`,
+                [tenantId, employeeId, status, updated.updatedAt, JSON.stringify(updated)]
+            );
+            return result.rows[0] ? { ...result.rows[0].payload } : undefined;
+        });
+    }
+
+    async findContract(
+        tenantIdInput: string,
+        contractIdInput: string
+    ): Promise<HrEmploymentContract | undefined> {
+        const tenantId = validateTenantId(tenantIdInput);
+        const contractId = validateTenantId(contractIdInput);
+        const result = await this.database.query<HrContractRow>(
+            "SELECT payload FROM hr_employment_contracts WHERE tenant_id = $1 AND id = $2",
+            [tenantId, contractId]
+        );
+        return result.rows[0] ? { ...result.rows[0].payload } : undefined;
+    }
+
+    async endContract(
+        tenantIdInput: string,
+        actorIdInput: string,
+        contractIdInput: string,
+        endDateInput?: string
+    ): Promise<HrEmploymentContract | undefined> {
+        const tenantId = validateTenantId(tenantIdInput);
+        validateActorId(actorIdInput);
+        const contractId = validateTenantId(contractIdInput);
+        const endDate = endDateInput ?? new Date().toISOString().slice(0, 10);
+        if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(endDate) || !Number.isFinite(Date.parse(`${endDate}T00:00:00.000Z`))) {
+            throw new Error("HR_CONTRACT_END_DATE_INVALID");
+        }
+
+        return this.database.transaction(async client => {
+            const locked = await client.query<HrContractRow>(
+                "SELECT payload FROM hr_employment_contracts WHERE tenant_id = $1 AND id = $2 FOR UPDATE",
+                [tenantId, contractId]
+            );
+            const current = locked.rows[0]?.payload;
+            if (!current) return undefined;
+            if (current.status !== "active") throw new Error("HR_CONTRACT_NOT_ACTIVE");
+            if (endDate < current.startDate) throw new Error("HR_CONTRACT_DATE_RANGE_INVALID");
+            const updated: HrEmploymentContract = {
+                ...current,
+                endDate,
+                status: "ended",
+                updatedAt: new Date().toISOString()
+            };
+            const result = await client.query<HrContractRow>(
+                `UPDATE hr_employment_contracts
+                 SET end_date = $3::date, status = 'ended', updated_at = $4, payload = $5::jsonb
+                 WHERE tenant_id = $1 AND id = $2 AND status = 'active'
+                 RETURNING payload`,
+                [tenantId, contractId, endDate, updated.updatedAt, JSON.stringify(updated)]
+            );
+            if (!result.rows[0]) throw new Error("HR_CONTRACT_END_CONFLICT");
+            return { ...result.rows[0].payload };
+        });
+    }
+
+    async cancelContract(
+        tenantIdInput: string,
+        actorIdInput: string,
+        contractIdInput: string
+    ): Promise<HrEmploymentContract | undefined> {
+        const tenantId = validateTenantId(tenantIdInput);
+        validateActorId(actorIdInput);
+        const contractId = validateTenantId(contractIdInput);
+
+        return this.database.transaction(async client => {
+            const locked = await client.query<HrContractRow>(
+                "SELECT payload FROM hr_employment_contracts WHERE tenant_id = $1 AND id = $2 FOR UPDATE",
+                [tenantId, contractId]
+            );
+            const current = locked.rows[0]?.payload;
+            if (!current) return undefined;
+            if (current.status !== "draft") throw new Error("HR_CONTRACT_NOT_DRAFT");
+            const updated: HrEmploymentContract = {
+                ...current,
+                status: "cancelled",
+                updatedAt: new Date().toISOString()
+            };
+            const result = await client.query<HrContractRow>(
+                `UPDATE hr_employment_contracts
+                 SET status = 'cancelled', updated_at = $3, payload = $4::jsonb
+                 WHERE tenant_id = $1 AND id = $2 AND status = 'draft'
+                 RETURNING payload`,
+                [tenantId, contractId, updated.updatedAt, JSON.stringify(updated)]
+            );
+            if (!result.rows[0]) throw new Error("HR_CONTRACT_CANCEL_CONFLICT");
+            return { ...result.rows[0].payload };
+        });
+    }
+
 }
