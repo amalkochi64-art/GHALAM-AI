@@ -45,6 +45,14 @@ async function run(): Promise<void> {
 
         assert.equal((await repository.findEmployee(tenantA, employeeA.id))?.id, employeeA.id);
         assert.equal(await repository.findEmployee(tenantB, employeeA.id), undefined);
+        const updatedEmployee = await repository.updateEmployee(tenantA, "integration-admin-a", employeeA.id, {
+            employeeNumber: "EMP-001",
+            firstName: "Updated",
+            lastName: "Employee A",
+            workEmail: employeeA.workEmail,
+            hireDate: "2026-01-01"
+        });
+        assert.equal(updatedEmployee?.firstName, "Updated");
         assert.equal((await repository.findEmployee(tenantB, employeeB.id))?.id, employeeB.id);
         assert.deepEqual((await repository.listEmployees(tenantA)).map(item => item.id), [employeeA.id]);
         await assert.rejects(
@@ -113,14 +121,45 @@ async function run(): Promise<void> {
 
         const activated = await repository.activateContract(tenantA, "integration-admin-a", contractA.id);
         assert.equal(activated?.status, "active");
+        await assert.rejects(
+            () => repository.setEmployeeStatus(tenantA, "integration-admin-a", employeeA.id, "terminated"),
+            /HR_ACTIVE_CONTRACT_EXISTS/
+        );
+        const ended = await repository.endContract(tenantA, "integration-admin-a", contractA.id, "2026-12-01");
+        assert.equal(ended?.status, "ended");
+        assert.equal((await repository.findContract(tenantA, contractA.id))?.status, "ended");
+        const terminated = await repository.setEmployeeStatus(tenantA, "integration-admin-a", employeeA.id, "terminated");
+        assert.equal(terminated?.status, "terminated");
+        await assert.rejects(
+            () => repository.setEmployeeStatus(tenantA, "integration-admin-a", employeeA.id, "active"),
+            /HR_EMPLOYEE_TERMINATED/
+        );
+
+        const contractB = await repository.createContract(tenantB, "integration-admin-b", {
+            employeeId: employeeB.id,
+            contractNumber: "CON-B-001",
+            countryCode: "US",
+            workLocationCode: "US-NC",
+            legalEmployer: "GHALAM Integration",
+            employmentType: "fixed_term",
+            startDate: "2026-02-01",
+            endDate: "2026-12-31",
+            baseSalaryMinor: 120000,
+            currencyCode: "USD",
+            currencyExponent: 2,
+            payFrequency: "monthly"
+        });
+        const cancelled = await repository.cancelContract(tenantB, "integration-admin-b", contractB.id);
+        assert.equal(cancelled?.status, "cancelled");
+        assert.equal((await repository.findContract(tenantB, contractB.id))?.status, "cancelled");
         assert.equal(
             await repository.activateContract(tenantB, "integration-admin-b", contractA.id),
             undefined
         );
 
         console.log("POSTGRES HR MIGRATION 10: PASS");
-        console.log("POSTGRES HR EMPLOYEE CRUD READ/CREATE AND TENANT ISOLATION: PASS");
-        console.log("POSTGRES HR CONTRACT PERSISTENCE AND LIFECYCLE ACTIVATION: PASS");
+        console.log("POSTGRES HR EMPLOYEE CREATE/READ/UPDATE/STATUS AND TENANT ISOLATION: PASS");
+        console.log("POSTGRES HR CONTRACT PERSISTENCE AND FULL STATUS LIFECYCLE: PASS");
         console.log("POSTGRES HR CONSTRAINTS AND CROSS-TENANT REFERENCES: PASS");
     } finally {
         await database.query(
