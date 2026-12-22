@@ -45,6 +45,11 @@ jobs:
         run: npm run build
       - name: Run test suite
         run: npm test
+      - name: Run standalone database migration command
+        run: npm run db:migrate
+        env:
+          DATABASE_URL: postgresql://ghalam:ci-test-password@localhost:5432/ghalam_test
+          DATABASE_SSL: "false"
       - name: Run PostgreSQL integration tests
         run: npm run test:database
         env:
