@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+dist
+build
+coverage
+.env
+.env.*
+!.env.example
+*.zip
+*.log
+_architecture-audit
+_architecture-backup
+_finalization-backup
