@@ -30,10 +30,16 @@ const steps = [
     ["Full automated test suite", ["test"]]
 ];
 if (requestPostgres) {
-    if (typeof manifest.scripts?.["test:database"] !== "string") {
-        stop("The test:database npm script is missing.");
+    for (const required of ["db:migrate", "test:database", "test:hr:database"]) {
+        if (typeof manifest.scripts?.[required] !== "string") {
+            stop(`Required PostgreSQL verification script is missing: ${required}`);
+        }
     }
-    steps.push(["PostgreSQL integration test", ["run", "test:database"]]);
+    steps.push(
+        ["Standalone PostgreSQL migrations", ["run", "db:migrate"]],
+        ["PostgreSQL integration tests", ["run", "test:database"]],
+        ["PostgreSQL HR integration tests", ["run", "test:hr:database"]]
+    );
 }
 
 for (const [label, args] of steps) {
