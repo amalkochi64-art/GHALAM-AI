@@ -683,6 +683,11 @@ CREATE TABLE IF NOT EXISTS hr_employment_contracts (
                 await client.query(DATABASE_MIGRATION_9);
                 await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [9]);
             }
+            const hrCoreApplied = await client.query<{ version: number }>("SELECT version FROM schema_migrations WHERE version = $1", [10]);
+            if (!hrCoreApplied.rowCount) {
+                await client.query(DATABASE_MIGRATION_10);
+                await client.query("INSERT INTO schema_migrations (version) VALUES ($1)", [10]);
+            }
         });
     }
 
