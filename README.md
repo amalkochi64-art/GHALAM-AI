@@ -4,7 +4,7 @@
 
 ## پیش‌نیازها
 
-- Node.js نسخهٔ ۱۸ یا بالاتر
+- Node.js نسخهٔ ۲۲٫۱۶ یا بالاتر (برای پشتیبانی از node:sqlite و صف آفلاین پایدار)
 - npm
 
 ## نصب و اجرا
@@ -19,11 +19,34 @@ npm run dev
 
 سرور API روی پورت `3000` اجرا می‌شود. سرور API و فرمان migration فایل `.env` ریشهٔ پروژه را با dotenv بارگذاری می‌کنند؛ ابزارهای تست و اسکریپت‌های مستقل به‌طور خودکار آن را بارگذاری نمی‌کنند. برای پایگاه‌دادهٔ محلی، `.env.example` را به `.env` کپی کنید، `POSTGRES_PASSWORD` و `JWT_SECRET` را با مقادیر تصادفی جایگزین کنید، سپس `docker compose up -d postgres` و `npm run db:migrate` را اجرا کنید. کلید تولیدشده را محرمانه نگه دارید و برای محیط واقعی از secret manager استفاده کنید.
 
-برای ساخت TypeScript و اجرای بررسی سیستمی موجود:
+برای ساخت TypeScript و اجرای بررسی کامل:
 
 ```powershell
 npm run build
 npm test
+npm run verify -- --postgres
+```
+
+فرمان آخر علاوه بر build و تست‌های واحد، migrationها و تست‌های یکپارچهٔ PostgreSQL شامل چرخهٔ مالی، HR و داشبورد مدیریتی را اجرا می‌کند. فقط از پایگاه‌دادهٔ اختصاصی تست استفاده کنید؛ آن را به دیتابیس عملیاتی وصل نکنید.
+
+### اجرای کانتینری
+
+برای اجرای API و PostgreSQL با Docker Compose:
+
+```powershell
+Copy-Item .env.docker.example .env
+# مقادیر POSTGRES_PASSWORD و DATABASE_URL و JWT_SECRET را با مقادیر تصادفی واقعی جایگزین کنید.
+docker compose config
+docker compose up -d --build
+docker compose ps
+```
+
+در فایل .env مخصوص Compose، میزبان داخل DATABASE_URL باید `postgres` باشد، نه `localhost`. برای جلوگیری از مشکل encoding، یک رمز تصادفی hexadecimal برای PostgreSQL انتخاب کنید. پورت‌های API و PostgreSQL فقط روی loopback میزبان منتشر می‌شوند؛ برای دسترسی اینترنتی، reverse proxy با TLS و کنترل‌های شبکه را جداگانه پیکربندی کنید. دادهٔ PostgreSQL و صف آفلاین در volumeهای پایدار نگهداری می‌شوند.
+
+وضعیت API پس از بالا آمدن:
+
+```http
+GET /health/ready
 ```
 
 GitHub Actions در هر push و pull request همین build و test را با Node.js 22 اجرا می‌کند.
@@ -36,6 +59,13 @@ GitHub Actions در هر push و pull request همین build و test را با N
 - بدون کلید معتبر از classifier محلی استفاده می‌شود؛ خطای provider نیز با ثبت هشدار بی‌متن به classifier محلی fallback می‌کند.
 
 ## API
+
+### داشبورد مدیریتی
+
+- `GET /api/dashboard/executive` شاخص‌های عملیاتی، فروش و خرید، ماندهٔ فاکتورها، پرداخت‌ها، موجودی، کارکنان فعال و کنترل توازن اسناد را از PostgreSQL می‌خواند.
+- پارامترهای اختیاری `from=YYYY-MM-DD` و `to=YYYY-MM-DD` بازهٔ گزارش را مشخص می‌کنند؛ حداکثر بازه ۳۶۶ روز است.
+- ارقام مالی به تفکیک ارز برگردانده می‌شوند تا ارزهای مختلف با هم جمع نشوند.
+- دسترسی به این گزارش برای نقش `accounting` و `admin` محدود شده است و هر خواندن در Audit ثبت می‌شود.
 
 ### سلامت سرویس
 
