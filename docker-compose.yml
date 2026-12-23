@@ -31,6 +31,11 @@ services:
       DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-10}
       DATABASE_SSL: ${DATABASE_SSL:-false}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-astra}
       GHALAM_OFFLINE_DB_PATH: /var/lib/ghalam/offline.sqlite
     ports:
       - "127.0.0.1:${API_PORT:-3000}:3000"
