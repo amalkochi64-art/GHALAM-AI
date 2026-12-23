@@ -1,4 +1,4 @@
-import { OpenAIResponsesIntentProvider } from "./intent-provider";
+import { GeminiIntentProvider, OpenAIResponsesIntentProvider } from "./intent-provider";
 import { ReasoningEngine } from "./reasoning-engine";
 
 async function run(): Promise<void> {
@@ -38,7 +38,33 @@ async function run(): Promise<void> {
     let placeholderProvider: OpenAIResponsesIntentProvider | undefined;
     placeholderProvider = OpenAIResponsesIntentProvider.fromEnvironment({ OPENAI_API_KEY: "your_api_key_here" } as NodeJS.ProcessEnv);
     if (placeholderProvider) throw new Error("README placeholder unexpectedly enabled the external provider");
-    console.log("OPENAI INTENT PROVIDER TEST: PASS");
+
+    const gemini = new GeminiIntentProvider({ apiKey: "gemini-test", model: "test-model" }, async (url, init) => {
+        if (url !== "https://generativelanguage.googleapis.com/v1beta/models/test-model:generateContent") throw new Error("Unexpected Gemini endpoint");
+        const headers = init?.headers as Record<string, string>;
+        if (headers["x-goog-api-key"] !== "gemini-test") throw new Error("Gemini key header missing");
+        const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        if (JSON.stringify(body).includes("gemini-test")) throw new Error("Gemini key leaked into body");
+        return new Response(JSON.stringify({
+            candidates: [{ finishReason: "STOP", content: { parts: [{ text: JSON.stringify({ intent: "sales", confidence: 94 }) }] } }]
+        }), { status: 200, headers: { "content-type": "application/json" } });
+    });
+    const geminiResult = await gemini.classify("قیمت صندلی چنده؟");
+    if (geminiResult.intent !== "sales" || geminiResult.confidence !== 94) throw new Error("Gemini response was not parsed");
+    const geminiEngineResult = await new ReasoningEngine(gemini).analyze({
+        tenantId: "tenant-a", userId: "user-a", message: "قیمت صندلی", history: []
+    });
+    if (geminiEngineResult.source !== "gemini") throw new Error("Reasoning engine did not report Gemini as provider");
+    const invalidGemini = new GeminiIntentProvider({ apiKey: "test", model: "test" }, async () => new Response(JSON.stringify({
+        candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"intent":"DELETE_DATA","confidence":100}' }] } }]
+    }), { status: 200 }));
+    let invalidGeminiRejected = false;
+    try { await invalidGemini.classify("unsafe"); } catch { invalidGeminiRejected = true; }
+    if (!invalidGeminiRejected) throw new Error("Gemini accepted an unsupported intent");
+    if (GeminiIntentProvider.fromEnvironment({ GEMINI_API_KEY: "your_api_key_here" } as NodeJS.ProcessEnv)) {
+        throw new Error("Placeholder Gemini key unexpectedly enabled provider");
+    }
+    console.log("AI INTENT PROVIDERS TEST: PASS");
 }
 
 void run().catch(error => { console.error(error); process.exitCode = 1; });
