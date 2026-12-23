@@ -1,24 +1,39 @@
 # Project Gap Analysis
 
-## Verified foundation
+## Verified in hosted CI
 
-The current API has JWT tenant identity, endpoint authorization, product and customer operations, tenant-scoped approval/audit, RAG, unbounded conversation retrieval, PostgreSQL persistence adapters, health checks, rate limiting, and an idempotent inventory movement ledger. `npm run build` and `npm test` have passed in the local workspace during the current completion work.
+On 2026-12-23, commit `d9bc4802127beffe7f9b3adf5777574398a6d3a8` passed GitHub Actions run `51369239631` (run 65) on branch `repair/hr-postgres-20261222`. The job built the TypeScript project and production Docker image, validated Docker Compose, ran the full automated suite, applied migrations against a disposable PostgreSQL 16 service, and passed the PostgreSQL trade-cycle, offline-sync, executive-dashboard, and HR integration suites.
 
-## High priority outstanding work
+The PostgreSQL integration evidence includes:
+- Customer → sales order → inventory.
+- Supplier → purchase → goods receipt → invoice → payment.
+- Sales invoice → customer payment → sales return → refund.
+- Purchase return → supplier credit → refund.
+- Stock adjustment and valuation.
+- Double-entry journal balance, trial balance, base-currency lock, idempotency, rollback, and tenant isolation.
+- Durable offline queue → PostgreSQL inbox synchronization, with commands retained in pending-review state.
+- Executive dashboard aggregates, date-range validation, RBAC, and tenant isolation.
+- HR employee/contract API, lifecycle, constraints, audit, RBAC, and tenant isolation.
 
-1. Connect and validate a real PostgreSQL instance; run migrations 1–5 and exercise transactional operations against PostgreSQL.
-2. Replace in-process rate limiting and in-memory development fallbacks with shared production infrastructure where multi-replica deployment is intended.
-3. Add real organization/branch lifecycle and user/session management, including a trusted identity issuer integration.
-4. Complete sales order, quotation lifecycle, purchasing, suppliers, warehouses, transfers, stock counts, and reorder workflows.
-5. Implement accounting only with reviewed domain rules: chart of accounts, journal entries, AP/AR, reconciliation, reports, and audit controls.
-6. Add support tickets, human queues, SLA/escalation, notification delivery, and omnichannel adapters after credentials and official APIs are configured.
-7. Build responsive management and employee interfaces; add SaaS billing/entitlements and agent lifecycle only with explicit commercial requirements.
-8. Establish verified backups/restores, security review, dependency scanning, performance targets, observability, deployment, and recovery procedures.
+This is meaningful live database integration evidence against a disposable CI database. It is not a connection test against the store's own database or a production database. Provider tests use mocked responses; no real Gemini/OpenAI credential was exercised.
+
+## Remaining high-priority work
+
+1. **Production database and identity:** provision a dedicated production PostgreSQL service, configure secure secrets, trusted identity issuance, key rotation, session lifecycle, and controlled migrations. Do not reuse the CI database.
+2. **Accounting completion:** review chart of accounts, AP/AR controls, bank reconciliation, tax treatment, fiscal periods, close process, financial statements, and audit requirements with the business owner/accountant. Existing balanced-journal and trial-balance tests do not establish full accounting compliance.
+3. **HR completion:** implement and test payroll, attendance, leave, benefits, statutory rules, payslips, and approvals only after jurisdiction and payroll rules are confirmed.
+4. **Inventory completion:** add warehouses, transfers, cycle counts, reorder levels, purchasing approvals, supplier master lifecycle, and forecasting.
+5. **Offline/LAN/cloud operation:** validate multiple devices on a real local network, secure device identity, local server availability, network interruption, conflict review, idempotent reconciliation, cloud replication, and recovery. Current sync deliberately stores commands for review; it does not prove automatic business-command replay.
+6. **Security and scale:** perform a reviewed application threat model, authorization/tenant-boundary audit, secret and key management review, rate-limit redesign for multiple replicas, dependency/SAST scanning, load tests, and concurrency tests.
+7. **User-facing applications:** build responsive owner/manager/employee/sales interfaces and Android/iOS clients, with accessibility and end-to-end workflow tests.
+8. **Operational resilience:** implement encrypted backups, restore drills, centralized logs/metrics/traces, alerting, incident ownership, deployment automation, rollback, and defined RPO/RTO/SLO targets.
+9. **External integrations:** add official messaging/social/payment/email adapters only with authorized business accounts, sandbox validation, webhook verification, retry/idempotency, and credential rotation.
 
 ## External verification requirements
 
-- A reachable PostgreSQL service and safe test database are required to validate real migration and transaction behavior.
-- Provider credentials and approved business accounts are required before asserting any messaging, social, email, or payment integration.
-- Production deployment credentials, availability targets, data-retention rules, and recovery objectives are required before production-readiness approval.
+- Production PostgreSQL credentials and a dedicated safe environment are required for production database acceptance.
+- Real AI provider keys are required for live Gemini/OpenAI acceptance; never paste keys into chat or source control.
+- Authorized provider accounts and sandbox credentials are required before asserting external channel/payment integrations.
+- Production hosting, DNS/TLS, identity, backup storage, operational ownership, privacy/retention rules, and recovery objectives are required before production approval.
 
-No module is marked complete solely because a directory, skill, prototype, or backup copy exists.
+No module is complete solely because a directory, skill, prototype, mock, or backup copy exists.
