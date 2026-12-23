@@ -1,19 +1,30 @@
 import { AIContext } from "../context/ai-context";
-import { IntentClassification, IntentProvider, OpenAIResponsesIntentProvider } from "./intent-provider";
+import { GeminiIntentProvider, IntentClassification, IntentProvider, OpenAIResponsesIntentProvider } from "./intent-provider";
 
 export interface ReasoningResult extends IntentClassification {
     context: AIContext;
-    source: "openai" | "local" | "local-fallback";
+    source: "gemini" | "openai" | "local" | "local-fallback";
+}
+
+function providerFromEnvironment(env: NodeJS.ProcessEnv = process.env): IntentProvider | undefined {
+    const selected = env.AI_PROVIDER?.trim().toLowerCase();
+    if (selected === "local") return undefined;
+    if (selected === "gemini") return GeminiIntentProvider.fromEnvironment(env);
+    if (selected === "openai") return OpenAIResponsesIntentProvider.fromEnvironment(env);
+    if (selected) throw new Error("AI_PROVIDER_UNSUPPORTED");
+    if (env.GEMINI_API_KEY && !/^(your_|replace_|<)/i.test(env.GEMINI_API_KEY.trim())) return GeminiIntentProvider.fromEnvironment(env);
+    return OpenAIResponsesIntentProvider.fromEnvironment(env);
 }
 
 export class ReasoningEngine {
-    constructor(private readonly provider: IntentProvider | undefined = OpenAIResponsesIntentProvider.fromEnvironment()) {}
+    constructor(private readonly provider: IntentProvider | undefined = providerFromEnvironment()) {}
 
     async analyze(context: AIContext): Promise<ReasoningResult> {
         if (this.provider) {
             try {
                 const classification = await this.provider.classify(context.message);
-                return { ...classification, context, source: "openai" };
+                const source = this.provider instanceof GeminiIntentProvider ? "gemini" : "openai";
+                return { ...classification, context, source };
             } catch (error) {
                 const code = error instanceof Error ? error.message : "UNKNOWN_PROVIDER_ERROR";
                 console.warn("AI_INTENT_PROVIDER_FALLBACK", code.slice(0, 80));
