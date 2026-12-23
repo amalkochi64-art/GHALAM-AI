@@ -54,9 +54,11 @@ GitHub Actions در هر push و pull request همین build و test را با N
 
 ## مدل هوش مصنوعی
 
-- اگر `OPENAI_API_KEY` واقعی تنظیم شود، تحلیل intent از Responses API با `OPENAI_MODEL` انجام می‌شود؛ مقدار نمونه در `.env.example` است.
-- درخواست مدل فقط پیام جاری را می‌فرستد، `store: false` دارد و خروجی JSON را به `sales`، `support` یا `general` محدود می‌کند.
-- بدون کلید معتبر از classifier محلی استفاده می‌شود؛ خطای provider نیز با ثبت هشدار بی‌متن به classifier محلی fallback می‌کند.
+- ارائه‌دهنده از طریق `AI_PROVIDER` انتخاب می‌شود: `gemini`، `openai` یا `local`. مقدار پیش‌فرض نمونه‌ها `gemini` است.
+- برای Gemini، مقدار واقعی `GEMINI_API_KEY` و در صورت نیاز `GEMINI_MODEL` را در `.env` یا secret manager سرور تنظیم کنید؛ مدل پیش‌فرض `gemini-2.5-flash` است.
+- برای OpenAI، `AI_PROVIDER=openai`، کلید معتبر `OPENAI_API_KEY` و شناسهٔ مدل پشتیبانی‌شده در `OPENAI_MODEL` را تنظیم کنید. خطای `401 Unauthorized` معمولاً نشان‌دهندهٔ کلید نامعتبر، ناقص یا متعلق به پروژهٔ اشتباه است؛ تعویض نام مدل این خطا را برطرف نمی‌کند.
+- `AI_PROVIDER=local` اجرای classifier محلی را بدون فراخوانی سرویس بیرونی فعال می‌کند. اگر provider بیرونی انتخاب شده باشد اما کلید موجود نباشد یا درخواست آن شکست بخورد، موتور با ثبت کد خطای غیرحساس به classifier محلی fallback می‌کند.
+- کلیدها فقط در محیط سرور نگهداری شوند؛ آن‌ها را در کد، Git، مرورگر یا فایل‌های قابل انتشار قرار ندهید. تست provider از پاسخ mock استفاده می‌کند و جایگزین آزمون با کلید واقعی نیست.
 
 ## API
 
