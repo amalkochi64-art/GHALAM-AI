@@ -9,7 +9,7 @@
 - Latest previously verified source commit: `d9bc4802127beffe7f9b3adf5777574398a6d3a8`
 - PR4 (Gemini intent provider) was squash-merged into the repair branch at `7fe18c05eed800539f3f3589b2bf49e99a158bba`.
 - README provider configuration was committed as `d9bc4802127beffe7f9b3adf5777574398a6d3a8`.
-- The repository default branch is `knowledge-base-v2`; the repair branch is 46 commits ahead and contains the default branch history. This checkpoint does not merge or push to the default branch.
+- The repository default branch is `knowledge-base-v2`. This repair branch contains the default branch history plus additional repair/completion commits. This checkpoint does not merge or push to the default branch.
 
 ## Verified CI evidence
 
