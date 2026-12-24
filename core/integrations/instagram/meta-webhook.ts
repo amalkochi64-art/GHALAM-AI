@@ -72,7 +72,7 @@ export function parseInstagramWebhook(value: unknown): InstagramInboundEvent[] {
         if (!isRecord(rawEntry) || !validId(rawEntry.id)) continue;
         const entry = rawEntry as unknown as WebhookEntry;
         const accountId = entry.id as string;
-        for (const rawMessaging of entry.messaging ?? []) {
+        for (const rawMessaging of Array.isArray(entry.messaging) ? entry.messaging : []) {
             if (!isRecord(rawMessaging) || !isRecord(rawMessaging.sender) || !isRecord(rawMessaging.message)) continue;
             const messaging = rawMessaging as WebhookMessaging;
             const message = messaging.message as WebhookMessage;
@@ -89,7 +89,7 @@ export function parseInstagramWebhook(value: unknown): InstagramInboundEvent[] {
                 ...(typeof message.text === "string" && { text: message.text.slice(0, 10_000) })
             });
         }
-        for (const rawChange of entry.changes ?? []) {
+        for (const rawChange of Array.isArray(entry.changes) ? entry.changes : []) {
             if (!isRecord(rawChange) || rawChange.field !== "comments" || !isRecord(rawChange.value)) continue;
             const change = rawChange as unknown as WebhookChange;
             const comment = change.value;
@@ -98,7 +98,8 @@ export function parseInstagramWebhook(value: unknown): InstagramInboundEvent[] {
             if (!validId(commentId) || !validId(senderId)) continue;
             const timestamp = typeof comment.timestamp === "number" && Number.isFinite(comment.timestamp)
                 ? comment.timestamp
-                : typeof entry.time === "number" && Number.isFinite(entry.time) ? entry.time * 1000 : Date.now();
+                : typeof entry.time === "number" && Number.isFinite(entry.time) && entry.time > 0 ? entry.time * 1000 : undefined;
+            if (timestamp === undefined || timestamp <= 0) continue;
             events.push({
                 accountId,
                 senderId,
