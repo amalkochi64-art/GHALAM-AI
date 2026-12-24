@@ -48,7 +48,8 @@ function configuredProviders(env: NodeJS.ProcessEnv = process.env): NamedProvide
 function sourceForInjectedProvider(provider: IntentProvider): ProviderName {
     if (provider instanceof GeminiIntentProvider) return "gemini";
     if (provider instanceof OpenAIResponsesIntentProvider) return "openai";
-    return "inferway";
+    if (provider instanceof OpenAICompatibleIntentProvider) return provider.providerName;
+    return "openai";
 }
 
 export class ReasoningEngine {
