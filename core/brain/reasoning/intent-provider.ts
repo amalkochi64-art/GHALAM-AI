@@ -242,7 +242,7 @@ export class ClaudeIntentProvider implements IntentProvider {
         }
         if (!options.model.trim()) throw new Error("CLAUDE_MODEL_REQUIRED");
         this.apiVersion = options.apiVersion?.trim() || "2026-10-21";
-        if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(this.apiVersion)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(this.apiVersion)) {
             throw new Error("CLAUDE_API_VERSION_INVALID");
         }
         this.timeoutMillis = options.timeoutMillis ?? 10_000;
