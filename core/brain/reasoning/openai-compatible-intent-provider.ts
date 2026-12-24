@@ -58,6 +58,10 @@ export class OpenAICompatibleIntentProvider implements IntentProvider {
         });
     }
 
+    get providerName(): "inferway" | "malibu" {
+        return this.options.provider;
+    }
+
     async classify(message: string): Promise<IntentClassification> {
         if (typeof message !== "string" || !message.trim() || message.length > 10_000) {
             throw new Error("AI_MESSAGE_INVALID");
