@@ -18,7 +18,8 @@ async function run(): Promise<void> {
     const secret = "test-meta-app-secret-0123456789";
     const signature = "sha256=" + createHmac("sha256", secret).update(rawBody).digest("hex");
     if (!verifyMetaWebhookSignature(rawBody, signature, secret)) throw new Error("META_SIGNATURE_VALIDATION_FAILED");
-    if (verifyMetaWebhookSignature(rawBody, signature.slice(0, -1) + "0", secret)) throw new Error("META_SIGNATURE_INVALID_ACCEPTED");
+    const invalidSignature = "sha256=" + (signature.slice(7, 8) === "0" ? "1" : "0") + signature.slice(8);
+    if (verifyMetaWebhookSignature(rawBody, invalidSignature, secret)) throw new Error("META_SIGNATURE_INVALID_ACCEPTED");
     const events = parseInstagramWebhook(JSON.parse(rawBody.toString("utf8")));
     if (events.length !== 1 || events[0].externalMessageId !== "message-1" || events[0].kind !== "dm") {
         throw new Error("META_WEBHOOK_EVENT_NORMALIZATION_FAILED");
