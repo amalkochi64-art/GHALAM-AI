@@ -76,12 +76,13 @@ export function parseInstagramWebhook(value: unknown): InstagramInboundEvent[] {
             if (!isRecord(rawMessaging) || !isRecord(rawMessaging.sender) || !isRecord(rawMessaging.message)) continue;
             const messaging = rawMessaging as WebhookMessaging;
             const message = messaging.message as WebhookMessage;
-            if (message.is_echo === true || !validId(messaging.sender?.id) || !validId(message.mid)) continue;
+            const senderId = messaging.sender?.id;
+            if (message.is_echo === true || !validId(senderId) || !validId(message.mid)) continue;
             const timestamp = messaging.timestamp;
             if (typeof timestamp !== "number" || !Number.isFinite(timestamp) || timestamp <= 0) continue;
             events.push({
                 accountId,
-                senderId: messaging.sender.id,
+                senderId,
                 externalMessageId: message.mid,
                 occurredAt: new Date(timestamp),
                 kind: "dm",
@@ -92,14 +93,16 @@ export function parseInstagramWebhook(value: unknown): InstagramInboundEvent[] {
             if (!isRecord(rawChange) || rawChange.field !== "comments" || !isRecord(rawChange.value)) continue;
             const change = rawChange as unknown as WebhookChange;
             const comment = change.value;
-            if (!validId(comment?.id) || !isRecord(comment.from) || !validId(comment.from.id)) continue;
+            const commentId = comment?.id;
+            const senderId = comment?.from?.id;
+            if (!validId(commentId) || !validId(senderId)) continue;
             const timestamp = typeof comment.timestamp === "number" && Number.isFinite(comment.timestamp)
                 ? comment.timestamp
                 : typeof entry.time === "number" && Number.isFinite(entry.time) ? entry.time * 1000 : Date.now();
             events.push({
                 accountId,
-                senderId: comment.from.id,
-                externalMessageId: comment.id,
+                senderId,
+                externalMessageId: commentId,
                 occurredAt: new Date(timestamp),
                 kind: "comment",
                 ...(typeof comment.text === "string" && { text: comment.text.slice(0, 10_000) }),
