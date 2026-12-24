@@ -24,6 +24,40 @@ async function run(): Promise<void> {
     if (events.length !== 1 || events[0].externalMessageId !== "message-1" || events[0].kind !== "dm") {
         throw new Error("META_WEBHOOK_EVENT_NORMALIZATION_FAILED");
     }
+    const commentEvents = parseInstagramWebhook({
+        object: "instagram",
+        entry: [{
+            id: "ig-account-1",
+            time: 1_797_000_000,
+            changes: [{
+                field: "comments",
+                value: { id: "comment-1", text: "موجوده؟", from: { id: "ig-customer-2" }, media: { id: "media-1" } }
+            }]
+        }]
+    });
+    if (commentEvents.length !== 1 || commentEvents[0].kind !== "comment" ||
+        commentEvents[0].senderId !== "ig-customer-2" || commentEvents[0].mediaId !== "media-1") {
+        throw new Error("META_COMMENT_EVENT_NORMALIZATION_FAILED");
+    }
+    const echoEvents = parseInstagramWebhook({
+        object: "instagram",
+        entry: [{
+            id: "ig-account-1",
+            messaging: [{
+                sender: { id: "ig-account-1" },
+                timestamp: 1_797_000_000_000,
+                message: { mid: "echo-1", text: "outbound", is_echo: true }
+            }]
+        }]
+    });
+    if (echoEvents.length !== 0) throw new Error("META_ECHO_EVENT_WAS_NOT_IGNORED");
+    let malformedRejected = false;
+    try {
+        parseInstagramWebhook({ object: "instagram", entry: [{ id: "ig-account-1", messaging: {} }] });
+    } catch {
+        malformedRejected = true;
+    }
+    if (!malformedRejected) throw new Error("META_MALFORMED_COLLECTION_ACCEPTED");
     const record = toInstagramCrmRecord({
         tenantId: "ghalam-tenant",
         instagramAccountId: "ig-account-1",
