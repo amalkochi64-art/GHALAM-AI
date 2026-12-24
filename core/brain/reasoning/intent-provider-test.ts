@@ -1,4 +1,4 @@
-import { GeminiIntentProvider, OpenAIResponsesIntentProvider } from "./intent-provider";
+import { ClaudeIntentProvider, GeminiIntentProvider, OpenAIResponsesIntentProvider } from "./intent-provider";
 import { ReasoningEngine } from "./reasoning-engine";
 
 async function run(): Promise<void> {
@@ -63,6 +63,39 @@ async function run(): Promise<void> {
     if (!invalidGeminiRejected) throw new Error("Gemini accepted an unsupported intent");
     if (GeminiIntentProvider.fromEnvironment({ GEMINI_API_KEY: "your_api_key_here" } as NodeJS.ProcessEnv)) {
         throw new Error("Placeholder Gemini key unexpectedly enabled provider");
+    }
+    const claude = new ClaudeIntentProvider({
+        apiKey: "claude-test",
+        model: "claude-haiku-5-5",
+        apiVersion: "2026-10-21"
+    }, async (url, init) => {
+        if (url !== "https://api.anthropic.com/v1/messages") throw new Error("Claude provider used an unexpected endpoint");
+        const headers = init?.headers as Record<string, string>;
+        if (headers["x-api-key"] !== "claude-test") throw new Error("Claude API key header missing");
+        if (headers["anthropic-version"] !== "2026-10-21") throw new Error("Claude API version header missing");
+        const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+        if (body.model !== "claude-haiku-5-5" || body.max_tokens !== 128) throw new Error("Claude request configuration mismatch");
+        if (JSON.stringify(body).includes("claude-test")) throw new Error("Claude API key leaked into request body");
+        return new Response(JSON.stringify({
+            content: [{ type: "text", text: JSON.stringify({ intent: "sales", confidence: 96 }) }]
+        }), { status: 200, headers: { "content-type": "application/json" } });
+    });
+    const claudeResult = await claude.classify("برای دفتر صندلی مدیریتی می‌خواهم");
+    if (claudeResult.intent !== "sales" || claudeResult.confidence !== 96) throw new Error("Claude response was not parsed");
+    const claudeEngineResult = await new ReasoningEngine(claude).analyze({
+        tenantId: "tenant-a", userId: "user-a", message: "قیمت میز مدیریت", history: []
+    });
+    if (claudeEngineResult.source !== "claude") throw new Error("Reasoning engine did not report Claude as provider");
+
+    const invalidClaude = new ClaudeIntentProvider({ apiKey: "test", model: "test" }, async () => new Response(JSON.stringify({
+        content: [{ type: "text", text: '{"intent":"DELETE_DATA","confidence":100}' }]
+    }), { status: 200 }));
+    let invalidClaudeRejected = false;
+    try { await invalidClaude.classify("unsafe"); } catch { invalidClaudeRejected = true; }
+    if (!invalidClaudeRejected) throw new Error("Claude accepted an unsupported intent");
+
+    if (ClaudeIntentProvider.fromEnvironment({ CLAUDE_API_KEY: "your_claude_api_key_here" } as NodeJS.ProcessEnv)) {
+        throw new Error("Placeholder Claude key unexpectedly enabled provider");
     }
     console.log("AI INTENT PROVIDERS TEST: PASS");
 }
